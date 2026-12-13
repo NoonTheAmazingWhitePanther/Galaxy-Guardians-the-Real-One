@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @build+1  (4 blocks)
+#file de_memos.js js/debug/de_memos.js aea88d90d4e922f3b494621ceac15eb2aef0fb41
+@(top)+1 L1-2
+> // → de_memos.md#file
+> // @role: SUBJECT MEMOS — notes pinned to a console subject, kept across reloads. AUTOSAVE LAW: no save button, ever. Debounced at the same 600ms window ManualOverrides uses, so the engine has ONE idea of "stopped"
+@_schedule+1 L36
+> // → de_memos.md#injectstyle
+@get L75
+>   // → de_memos.md#memos
+@build+1 L122
+>       // → de_memos.md#build

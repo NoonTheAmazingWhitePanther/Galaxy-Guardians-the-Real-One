@@ -1,0 +1,24 @@
+#date 2026-09-15  #shard cy
+# anchor | file:line | kind
+cy_chunk.js@ggHash|js/debug/ai/carry/cy_chunk.js:4|f
+cy_chunk.js@carryId|js/debug/ai/carry/cy_chunk.js:14|f
+cy_chunk.js@HEAD|js/debug/ai/carry/cy_chunk.js:16|f
+cy_chunk.js@FOOT|js/debug/ai/carry/cy_chunk.js:17|f
+cy_chunk.js@carryChunks|js/debug/ai/carry/cy_chunk.js:21|f
+cy_chunk.js@push|js/debug/ai/carry/cy_chunk.js:31|f
+cy_chunk.js@carryJoin|js/debug/ai/carry/cy_chunk.js:58|f
+cy_class.js@classifyKey|js/debug/ai/carry/cy_class.js:26|f
+cy_class.js@splitPrefs|js/debug/ai/carry/cy_class.js:40|f
+cy_class.js@walk|js/debug/ai/carry/cy_class.js:43|f
+cy_class.js@classifyStore|js/debug/ai/carry/cy_class.js:55|f
+cy_import.js@_carryLanding|js/debug/ai/carry/cy_import.js:8|m
+cy_import.js@arm|js/debug/ai/carry/cy_import.js:41|f
+cy_import.js@tell|js/debug/ai/carry/cy_import.js:55|f
+cy_import.js@doRestore|js/debug/ai/carry/cy_import.js:110|f
+cy_panel.js@_carryPanel|js/debug/ai/carry/cy_panel.js:7|m
+cy_panel.js@paint|js/debug/ai/carry/cy_panel.js:39|f
+cy_post.js@b64|js/debug/ai/carry/cy_post.js:26|f
+cy_post.js@ggZip|js/debug/ai/carry/cy_post.js:35|f
+cy_post.js@ggSeal|js/debug/ai/carry/cy_post.js:46|f
+cy_post.js@_carryPost|js/debug/ai/carry/cy_post.js:59|m
+cy_post.js@say|js/debug/ai/carry/cy_post.js:61|f

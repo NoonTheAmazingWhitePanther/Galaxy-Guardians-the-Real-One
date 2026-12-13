@@ -1,0 +1,14 @@
+# GALAXY GUARDIANS SESSION LEDGER — append-only, never rewritten.
+# One line per session. A date may repeat; the session id may not.
+# date|sess|files|js|md|new|chg|del|docs|link
+2026-07-30|GG436|1074|149|507|0|0|0|357|https://github.com/NoonTheAmazingWhitePanther/GG436.zip
+2026-08-02|GG437|1201|225|396|76|14|0|381|https://github.com/NoonTheAmazingWhitePanther/GG437.zip
+2026-08-03|GG438|1609|399|408|149|34|0|393|-
+2026-08-06|GG442|1785|430|452|4|9|0|436|-
+2026-08-12|21012|1664|461|101|2|19|0|23|-
+2026-08-12|21015|1719|463|108|0|5|0|30|-
+2026-08-12|21016|1721|463|110|0|1|0|32|-
+2026-08-16|2026-08-16b|1757|472|124|0|10|0|43|-
+2026-08-18|2026-08-16c|1758|472|125|0|4|0|43|-
+2026-08-18|31000|1774|478|131|6|13|0|43|-
+2026-08-19|31002|1836|487|180|2|25|0|91|-

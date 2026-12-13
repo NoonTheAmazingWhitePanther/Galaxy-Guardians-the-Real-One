@@ -1,0 +1,273 @@
+{
+  "source": "js/entities/en_noon-titan.js",
+  "sourceSha": "5e77f7e4eddb",
+  "outDir": "js/entities/noon-titan",
+  "barrelHeader": [
+    1,
+    44
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// The seams are the Titan's own: what it IS (state), what happens TO it\n// (provoke, damage, banish), what it DOES (tick, siege, fire, shots), and how\n// it LOOKS. render alone was 104 lines and is the only member that draws.\n//\n// nt_consts.js holds every named number and all four shout tables in one\n// place — the file's own header says \"all named, none magic\", and a split\n// that scattered them would have quietly undone that.\n//\n// Assembled by descriptor, not Object.assign: shotCount and debugInfo are\n// getters. The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    45,
+    46,
+    123,
+    534,
+    538
+  ],
+  "dropNotes": {
+    "45": "the import block — re-declared in the parts that use each name",
+    "123": "the object opener — each part declares its own literal",
+    "534": "the object closer",
+    "538": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "nt_consts.js",
+      "role": "every named number, the siege model, the four shout tables and _pick. All named, none magic — kept in one place so that stays true",
+      "lines": [
+        [
+          48,
+          121
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// None of these is on the barrel.\nexport {\n  ORBIT_MULT, ORBIT_WOBBLE, SPEED_HUNT, SPEED_RAGE, TITAN_R, MAX_SHOTS, SHOT_R,\n  SHOT_SPEED, SHOT_LIFE_MS, FIRE_EVERY_MS, RAGE_EVERY_MS, FENCE_MULT, SHOUT_MS,\n  HP_MAX, RAGE_AT,\n  ARMOR_VREL, ENERGY_PER_HP, RESTITUTION, HIT_COOLDOWN_MS, MAX_IMPACTS, IMPACT_MS,\n  SHOUTS_HURT, SHOUTS_DYING, SHOUTS_PROVOKED, SHOUTS_RAGE, _pick,\n};"
+        }
+      ],
+      "exports": [
+        "ORBIT_MULT",
+        "ORBIT_WOBBLE",
+        "SPEED_HUNT",
+        "SPEED_RAGE",
+        "TITAN_R",
+        "MAX_SHOTS",
+        "SHOT_R",
+        "SHOT_SPEED",
+        "SHOT_LIFE_MS",
+        "FIRE_EVERY_MS",
+        "RAGE_EVERY_MS",
+        "FENCE_MULT",
+        "SHOUT_MS",
+        "HP_MAX",
+        "RAGE_AT",
+        "ARMOR_VREL",
+        "ENERGY_PER_HP",
+        "RESTITUTION",
+        "HIT_COOLDOWN_MS",
+        "MAX_IMPACTS",
+        "IMPACT_MS",
+        "SHOUTS_HURT",
+        "SHOUTS_DYING",
+        "SHOUTS_PROVOKED",
+        "SHOUTS_RAGE",
+        "_pick"
+      ],
+      "imports": []
+    },
+    {
+      "file": "nt_state.js",
+      "role": "what the Titan IS — position, phase, hp, shots, impacts, and the shot count read-out",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          124,
+          142
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "./nt_consts.js",
+          "names": [
+            "HP_MAX"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "nt_hurt.js",
+      "role": "what happens TO it — provoke, damage, banish, and the shouts each one picks",
+      "lines": [
+        {
+          "text": "export const HURT = {"
+        },
+        [
+          144,
+          209
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "HURT"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "./nt_consts.js",
+          "names": [
+            "SHOUT_MS",
+            "HP_MAX",
+            "RAGE_AT",
+            "TITAN_R",
+            "SHOUTS_PROVOKED",
+            "SHOUTS_RAGE",
+            "SHOUTS_HURT",
+            "SHOUTS_DYING",
+            "_pick"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "nt_tick.js",
+      "role": "what it DOES — the orbit tick, THE SIEGE (how a Titan is actually hurt), target picking, firing and the shots in flight",
+      "lines": [
+        {
+          "text": "export const TICK = {"
+        },
+        [
+          211,
+          419
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "TICK"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state",
+            "SUN",
+            "sunGravMult"
+          ]
+        },
+        {
+          "from": "./nt_consts.js",
+          "names": [
+            "ORBIT_MULT",
+            "ORBIT_WOBBLE",
+            "SPEED_HUNT",
+            "SPEED_RAGE",
+            "MAX_SHOTS",
+            "FIRE_EVERY_MS",
+            "RAGE_EVERY_MS",
+            "TITAN_R",
+            "ARMOR_VREL",
+            "ENERGY_PER_HP",
+            "RESTITUTION",
+            "HIT_COOLDOWN_MS",
+            "MAX_IMPACTS",
+            "IMPACT_MS",
+            "SHOT_SPEED",
+            "SHOT_R",
+            "SHOT_LIFE_MS",
+            "FENCE_MULT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "nt_render.js",
+      "role": "render and debugInfo — the only members that draw or report, and the only ones no tick depends on",
+      "lines": [
+        {
+          "text": "export const RENDER = {"
+        },
+        [
+          421,
+          533
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "RENDER"
+      ],
+      "imports": [
+        {
+          "from": "../../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "./nt_consts.js",
+          "names": [
+            "TITAN_R",
+            "SHOT_R",
+            "HP_MAX",
+            "IMPACT_MS",
+            "ARMOR_VREL"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./noon-titan/nt_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./noon-titan/nt_hurt.js",
+        "names": [
+          "HURT"
+        ]
+      },
+      {
+        "from": "./noon-titan/nt_tick.js",
+        "names": [
+          "TICK"
+        ]
+      },
+      {
+        "from": "./noon-titan/nt_render.js",
+        "names": [
+          "RENDER"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['STATE', STATE], ['HURT', HURT], ['TICK', TICK], ['RENDER', RENDER]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[NoonTitan] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const NoonTitan = _asm;",
+      "",
+      "@@RANGE 536 536"
+    ],
+    "default": {
+      "name": "NoonTitan",
+      "from": null
+    }
+  }
+}

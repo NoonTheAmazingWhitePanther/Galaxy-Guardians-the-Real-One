@@ -1,0 +1,79 @@
+#part 1/2  @(top)+1 … @drawHalo  (16 blocks)
+#file re_sun.js js/rendering/re_sun.js ed8171c7bb18d1e20c73f9eb30c9db55e7842ea2
+@(top)+1 L1-12
+> /**
+>  * js/rendering/re_sun.js
+>  * Prime Module: Sun, Solar Tentacles, and Solar Rays rendering.
+>  *
+>  * OPTIMIZATIONS (2026-06-13):
+>  * - Pre-rendered sun sphere to off-screen canvas (updated only when color changes)
+>  * - Reduced god rays: 6 -> 3
+>  * - Reduced granules: 28 -> 14
+>  * - Reduced flares: 12 -> 6
+>  * - Cached solar color calculations
+>  * - Combined multiple gradient operations where possible
+>  */
+@(top)+2 L18-20
+> // THE KNOB READERS MOVED (GG441) to sun/su_knobs.js — 400-line gate. The
+> // export below is unchanged, so every import site is untouched; nothing else
+> // in the tree referenced it anyway, which is why the move was free.
+@(top)+3 L27
+> // Pre-rendered sun cache
+@_getSunCache L50-53
+>   /**
+>    * Pre-render the sun sphere to an off-screen canvas.
+>    * Only re-renders when color or radius changes significantly.
+>    */
+@q L55-71
+>     // ═══ THE QUANTIZED KEY (Noon 2026-07-26) ═══════════════════════════════
+>     //
+>     // The key used to be the exact colour, and that made the cache a lie.
+>     // getSolarColors cycles the palette on a 1.67s loop; blue traverses
+>     // 110 -> 65 -> 235, roughly 1.4 units PER FRAME. So an exact key changed
+>     // every single frame and this "cache" rebuilt 21 radial gradients and 20
+>     // arc fills sixty times a second. That is what render.drawAll.sun's 2ms
+>     // actually was.
+>     //
+>     // (There was also a `|| now - _sunCacheTime > 100` clause. It looked like
+>     // the culprit and was not: an OR next to a key that already changed every
+>     // frame is dead code. Removing it alone would have changed nothing, which
+>     // is worth writing down — the obvious suspect was innocent.)
+>     //
+>     // Quantizing to 32 cuts the rebuild rate to ~7/sec, and the difference is
+>     // invisible: this is a soft yellow sphere under four halos, on a palette
+>     // whose whole excursion is 170 units of blue over 1.67 seconds.
+@q+1 L76
+>     // FIX: Reuse canvas instead of creating new one every time
+@q+2 L81-88
+>     // Re-render if colour or radius changed. THAT IS THE WHOLE CONDITION.
+>     //
+>     // There used to be `|| (now - _sunCacheTime) > 100` here, which forced a
+>     // rebuild of 21 gradients and 20 arc fills SIX TIMES A SECOND even when
+>     // nothing had changed — defeating the colour key sitting right next to it.
+>     // The key is already exact: getSolarColors is a pure function of t, so if
+>     // the key matches, the pixels would be identical. Time cannot invalidate
+>     // a cache whose inputs have not moved.
+@q+3 L91
+>       // Only resize if needed
+@q+4 L99-101
+>       // Draw with the QUANTIZED colour the key was built from. Baking the
+>       // exact colour under a quantized key means the cached pixels disagree
+>       // with the key that claims to describe them.
+@q+5 L105
+>       // Sphere gradient
+@q+6 L114
+>       // Granules (14 instead of 28)
+@q+7 L126
+>       // Sunspots (4)
+@q+8 L137
+>       // Specular highlight
+@q+9 L142
+>       // Rim glow
+@_sunCounts L157-161
+>   // THE COUNTS, STATED ONCE (GG441c). Three call sites used to build this by
+>   // hand and two of them forgot `tentacles`, which made the atlas key differ
+>   // per caller and rebake 2-3x per frame: 50fps -> 7fps on the POCO. There is
+>   // now exactly one expression, and callers pass it through rather than
+>   // assembling it.
+@drawHalo L176
+>     // Halos (4) — keep these, they're the sun's glow

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_step+1  (3 blocks)
+#file de_panel-arrange.js js/debug/de_panel-arrange.js bc6dd2859a6f9bb9473bc60828b562a8e97ea4c5
+@(top)+1 L1-2
+> // → de_panel-arrange.md#file
+> // @role: how a dragged panel comes to rest. ONE knob decides everything: panelGridSize 0 is free roam with overlaps allowed, above 0 snaps the grabbed point and plays Tetris out of any collision
+@settle+1 L55
+>       // → de_panel-arrange.md#settle
+@_step+1 L132
+>     // → de_panel-arrange.md#step

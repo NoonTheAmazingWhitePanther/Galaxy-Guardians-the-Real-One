@@ -1,0 +1,12 @@
+#date 2026-09-15  #shard hs
+# anchor | file:line | kind
+hs_panel.js@_f|js/debug/ai/history/hs_panel.js:21|f
+hs_panel.js@_mins|js/debug/ai/history/hs_panel.js:22|f
+hs_panel.js@_historyTap|js/debug/ai/history/hs_panel.js:37|m
+hs_panel.js@_hsSheet|js/debug/ai/history/hs_panel.js:39|m
+hs_panel.js@mkTab|js/debug/ai/history/hs_panel.js:57|f
+hs_panel.js@on|js/debug/ai/history/hs_panel.js:60|f
+hs_panel.js@paint|js/debug/ai/history/hs_panel.js:61|f
+hs_panel.js@mk|js/debug/ai/history/hs_panel.js:87|f
+hs_panel.js@_hsFill|js/debug/ai/history/hs_panel.js:105|m
+hs_panel.js@_hsRow|js/debug/ai/history/hs_panel.js:162|m

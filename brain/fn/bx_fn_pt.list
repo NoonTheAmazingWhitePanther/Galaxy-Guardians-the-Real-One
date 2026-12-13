@@ -1,0 +1,13 @@
+#root js/paint/
+pt_painting-button.js 9:init 18:update
+pt_painting-state.js 15:toggle 24:isAllowed 28:togglePauseWhilePainting 33:isBlockingPhysics 37:toggleSpray 42:cycleSpread 48:sprayRadius 49:sprayCount 52:status
+#root js/physics/tick/
+pt_coast.js 9:resolveCoastJumps 50:fn
+pt_gravity.js 22:resetGravityPathMix 27:gravityPathMix 34:prepGhostFar 68:applyGravity
+pt_integrate.js 10:updateCOM 32:integrateBody
+pt_loose.js 19:tickLoose
+pt_phase.js 11:phaseOpen 19:phaseOn 21:lap 28:skip 33:phaseClose
+pt_planes.js 7:mergePlanes
+pt_split.js 11:splitChangedBodies 34:staleIf 38:fn 47:compactDead
+pt_springs.js 8:solveSprings
+pt_view.js 7:bumpStamp 9:springView

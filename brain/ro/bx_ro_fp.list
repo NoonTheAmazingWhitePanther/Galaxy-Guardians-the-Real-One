@@ -1,0 +1,18 @@
+#date 2026-09-15  #version 1.013  #shard fp
+# module | role
+fp_actions.js|THE PIANO VERBS — one table from an action string to the thing it does, and one table from an action string to whether it is lit
+fp_board.js|THE KEYBOARD — one key per beat of the effective rate, the sticky board and its simulation-rate strip, drawn live every frame and clipped to its own section border
+fp_const.js|THE PIANO CONSTANTS — every fixed number the Piano draws by, gathered into one table so a layout change is a one-line edit
+fp_doc.js|THE SCROLL SURFACE — presets, configuration, statistics and legend, drawn once from the cached control layout inside one clipped translate
+fp_header.js|THE PIANO HEADER — three sticky rows: identity, the virtual refresh slider with its AUTO latch, and the stepped Hz knob
+fp_input.js|THE PIANO POINTER — one down/move/up trio over the shared hitboxes: the slider tracks, the keys paint, everything else fires only if the finger stayed still
+fp_layout.js|THE PIANO REFLOW — turns the current window width into a board shape, button grids and section columns; the only file that decides where anything sits
+fp_paint.js|THE PIANO BRUSHES — rounded rects, the two easings, the fade envelope and the chip painter, with no knowledge of what is being drawn
+fp_piano.js|THE PIANO OBJECT — the public surface and the one render pass that draws the window live, with no baked layer and no second canvas
+fp_port.js|THE SECTION PORT — one Piano section, drawn into a canvas the GUI
+fp_rects.js|THE PIANO HITBOXES — the single geometry source shared by the painter and the pointer, so a control can never be drawn in one place and tapped in another
+fp_screen.js|THE VIRTUAL REFRESH RATE — reads and writes the screenTargetFps knob, so the Piano can pretend the display runs at any rate from 5 up to the panel, or uncapped above it
+fp_state.js|THE PIANO STATE — one mutable record every part reads and writes, because an ES module binding cannot be reassigned from the file that imported it
+fp_stats.js|THE PIANO READOUT — classifies every key of the effective rate as drawn, deferred or unused, and assembles the numbers the STATISTICS panel prints. Presented is COUNTED by FpsCounter; Expected is the mask's arithmetic, printed beside it so the two can disagree
+fp_tabs.js|THE TAB STRIP — four Pianos on one window. Declares the tabs, their geometry and their hit rects, and draws the reader board for the three that have no controls
+fp_temporal.js|THE TEMPORAL MODEL — one key per beat of the effective rate, and the slots inside them; owns the pattern and both directions of its traffic with RenderPulse

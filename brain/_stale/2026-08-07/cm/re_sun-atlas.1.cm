@@ -1,0 +1,70 @@
+#part 1/4  @(top)+1 … @(top)+1  (1 blocks)
+#file re_sun-atlas.js js/rendering/re_sun-atlas.js 9f845605b6d901c8cb8c9663944b0938dd32505b
+@(top)+1 L1-67
+> /**
+>  * js/rendering/re_sun-atlas.js
+>  * ═══ THE SUN'S PHASE ATLASES — completing the bake (Noon, 2026-08-03) ════
+>  *
+>  * `re_sun-bake.js` baked the halo stack and the ambient wash in GG418. FOUR
+>  * FAMILIES WERE LEFT LIVE, and each one builds a fresh gradient AND a fresh
+>  * path PER ELEMENT, PER FRAME:
+>  *
+>  *   flares    re_sun.js:219   createLinearGradient + 2 quadraticCurveTo
+>  *   god rays  re_sun.js:244   createLinearGradient + 3-point path
+>  *   rays      re_sun.js:285   createLinearGradient + 4-point path
+>  *   tentacles re_sun.js:318   createLinearGradient + quadratic stroke
+>  *
+>  * `re_sun.js:37` already said so — "Each tentacle is its own
+>  * createLinearGradient plus a quadratic stroke" — written as a description and
+>  * left as a defect, with "(The real fix is baking one tentacle and stamping it
+>  * rotated — TODO.)" sitting beside it. This is that TODO.
+>  *
+>  * ═══ WHY A PHASE ATLAS AND NOT ONE SPRITE ════════════════════════════════
+>  *
+>  * The halo bake works because a halo does not change shape — its animation was
+>  * a ±5% breathe, which survives as a SCALE on the blit. These four do change
+>  * shape: flares flicker, rays rotate and pulse, god rays sweep, tentacles sway.
+>  * A single sprite cannot carry that.
+>  *
+>  * So bake N PHASE FRAMES of the WHOLE FAMILY and index into them. Three
+>  * consequences, and the third is the point:
+>  *
+>  *   1. `numRays` gradient builds collapse into ONE drawImage.
+>  *   2. The animation becomes an index — which is exactly what AnimOps holds,
+>  *      so the per-frame cost of the sun's decoration becomes a `+1`.
+>  *   3. THE ELEMENT COUNT STOPS MATTERING. Sixteen rays and four rays are the
+>  *      same blit against a different atlas. Noon: "unlimited amounts of
+>  *      tentacles and unlimited amount of sun rays."
+>  *
+>  * ═══ THE BYTE BUDGET, NOT A FRAME COUNT (§ DERIVE FROM A BYTE BUDGET) ════
+>  *
+>  * Frame counts are derived from `sunAtlasKB`, split across families by their
+>  * cost weight. Declaring "32 frames" would spend 8.4MB at 256px and 2.1MB at
+>  * 128px with no line of code saying so — and this is a 2GB device where the
+>  * phosphor accumulator was redesigned from 74MB to 8.8MB for exactly this
+>  * reason.
+>  *
+>  * ═══ WHY LOW RESOLUTION IS FREE HERE ═════════════════════════════════════
+>  *
+>  * God rays span radius × 18 and draw at globalAlpha 0.025. Baking that at full
+>  * world resolution would be ~2160px square per frame — absurd. But a soft
+>  * gradient wedge at 2.5% alpha has NO high-frequency content: there is nothing
+>  * in it for resolution to preserve. It bakes small and scales up for free.
+>  * The same is true of rays and flares to a lesser degree. Tentacles are the
+>  * exception — a bright white core on a thin stroke — so they get the highest
+>  * pixel density and the smallest span.
+>  *
+>  * ═══ TENTACLES ARE DIFFERENT AND ARE HANDLED DIFFERENTLY ═════════════════
+>  *
+>  * The other three families are deterministic functions of time: the whole ring
+>  * can be baked as one picture. Tentacles are STOCHASTIC — they spawn randomly,
+>  * live, decay and die, each with its own angle, length, width and phase. There
+>  * is no "the tentacle ring at phase k" to bake.
+>  *
+>  * So a tentacle is baked as ONE SHAPE in its own local frame, pointing along
+>  * +X from the origin, in S sway buckets. The live path picks the bucket from
+>  * the tentacle's own phase and blits it with rotate + scale + alpha. That is
+>  * still one drawImage per tentacle — but ZERO gradient builds and ZERO path
+>  * construction, which is the entire cost. Per-element cost stops depending on
+>  * anything but the blit.
+>  */

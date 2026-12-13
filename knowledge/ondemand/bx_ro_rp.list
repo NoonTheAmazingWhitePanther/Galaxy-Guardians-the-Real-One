@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard rp
+# module | role
+rp_adapt.js|THE ADAPT KEY — the piano played by measurement. It reads what the device is already managing and writes the matching pattern, so the cadence is the one you declared and not the one the load left you. Measures nothing new
+rp_auto-m1.js|AUTO M1 — the piano climbed ONE key at a time, up or down, with a deadband. ADAPT jumps to a whole pattern and can only land on the 8 a stride of 1..8 produces; M1 reaches everything in between
+rp_checkup.js|the shared cadence gate for the FPS Piano's automatic controllers — one clamped hz, one due() check, so ADAPT, M1 and RED cannot each invent their own clock
+rp_red.js|RED — the third adaptive mode and the only one that does not measure or average. It reads the keys the pulse ALREADY painted red and acts on them the same frame, where ADAPT and M1 decide on a 3-second clock

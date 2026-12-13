@@ -1,0 +1,214 @@
+{
+  "id": "fields",
+  "title": "FIELDS",
+  "position": {
+    "x": 16,
+    "y": 120
+  },
+  "refreshRate": 500,
+  "minimized": true,
+  "summaryVariable": "MapRule.stats.channels",
+  "summaryLabel": "Channels",
+  "lines": [
+    {
+      "type": "header",
+      "text": "FIELDS",
+      "value": "MapRule.stats.channels",
+      "color": "accent",
+      "bold": true
+    },
+    {
+      "type": "divider",
+      "text": "\u2014 the Map Rule census \u2014"
+    },
+    {
+      "type": "display",
+      "text": "renters",
+      "value": "MapRule.stats.renters"
+    },
+    {
+      "type": "display",
+      "text": "channels",
+      "value": "MapRule.stats.channels"
+    },
+    {
+      "type": "display",
+      "text": "cells",
+      "value": "MapRule.stats.cells"
+    },
+    {
+      "type": "display",
+      "text": "force hot",
+      "value": "MapRule.stats.forceHot"
+    },
+    {
+      "type": "divider",
+      "text": "\u2014 THE FIELD LEDGER (PRIME 2) \u2014"
+    },
+    {
+      "type": "display",
+      "text": "sleeping renters",
+      "value": "MapRule.stats.idle"
+    },
+    {
+      "type": "display",
+      "text": "field ms/tick",
+      "value": "MapRule.stats.fieldMs"
+    },
+    {
+      "type": "display",
+      "text": "top renter",
+      "value": "MapRule.stats.top"
+    },
+    {
+      "type": "display",
+      "text": "anchor moves",
+      "value": "MapRule.stats.anchorMoves"
+    },
+    {
+      "type": "divider",
+      "text": "full table: _MapRule.ledgerText() in devtools / Live Text"
+    },
+    {
+      "type": "divider",
+      "text": "\u2014 THE FIELD LADDER (turn from the ledger, \u00a722.2) \u2014"
+    },
+    {
+      "type": "buttons",
+      "text": "Body Res",
+      "variable": "ManualOverrides.fieldResBody.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Nova Res",
+      "variable": "ManualOverrides.fieldResNova.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Collision Res",
+      "variable": "ManualOverrides.fieldResColl.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Impact Res",
+      "variable": "ManualOverrides.fieldResImpact.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Force Res",
+      "variable": "ManualOverrides.fieldResForce.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Loose Res",
+      "variable": "ManualOverrides.fieldResLoose.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Plane Res",
+      "variable": "ManualOverrides.fieldResPlane.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "buttons",
+      "text": "Burn Res",
+      "variable": "ManualOverrides.fieldResBurn.value",
+      "buttons": [
+        "+",
+        "=",
+        "\u2212"
+      ],
+      "governor": {
+        "mode": "add",
+        "min": 0.25,
+        "max": 4,
+        "step": 0.25
+      }
+    },
+    {
+      "type": "display",
+      "text": "roster",
+      "value": "MapRule.stats.roster"
+    }
+  ],
+  "maxHeight": 300,
+  "background": null,
+  "description": "FIELDS \u2014 the Singular Map Rule census. One sun-centered lattice anchor; every concern is a separate renter: bodyFields, novaFields, collisionFields, impactField, forceField, burnMap. Shows renter count, channels used, lattice resolution (mapRuleRes), smoothing skip (mapRuleSkip), and per-renter write load. The Alignment Law lives here \u2014 if two renters disagree about the anchor, everything downstream shears. mapRuleOn is the master A/B for the whole machine. THE FIELD LADDER: per-renter resolution dials (fieldRes*, \u00d7 mapRuleRes) \u2014 turn them from the FIELD LEDGER's sorted table, never from suspicion (\u00a722.2). The ledger also counts the PAINT side (clear-and-repaint owners: burnMap, looseFields, planeFields via bodyFields' bracket).",
+  "page": "physics"
+}

@@ -1,0 +1,50 @@
+#part 2/5  @syncBenchVisibility+1 … @dbgClearTimer+6  (9 blocks)
+#file mn_boot.js js/main/mn_boot.js 458f2c12cd163b0a1268371ca0b135776f53377c
+@syncBenchVisibility+1 L186-187
+>   // THE WEIRD DICE — each tap rolls one evaluated random-evolution round
+>   // (3 random knobs, random math, group verdict). Gold while judging.
+@syncBenchVisibility+2 L200-208
+>   // AUTOMATIC — DEACTIVATED (Noon 2026-07-24). The handler used to call
+>   // AutoTuner.toggle() and rewrite the label. AutoTuner has no tick and
+>   // nothing in the main loop drives it, so the button engaged a flag that
+>   // no one read — it claimed to self-tune and did nothing. The element is
+>   // now the "Benchmark Not Available" notice (index.html) and binds no
+>   // gesture at all. AutoTuner itself is left intact and untouched; the
+>   // whole Benchmark + Automate Governor system is due a rebuild.
+>   //
+>   // if (autoBtn) { ...AutoTuner.toggle()... }   ← deliberately not wired.
+@syncBenchVisibility+3 L214-220
+>     // TAP = toggle debug on/off (unchanged). HOLD = toggle console/panel
+>     // mode — this used to be its own separate button (#gg-console-mode, a
+>     // real DOM element sitting in the dbg-sat fan's own screen region,
+>     // z-index 55, visible whenever debug was on). Removed; its job folds
+>     // into this button's long-press instead, same tap/hold pattern
+>     // aims-btn already uses. One fewer real DOM element sitting in front
+>     // of the canvas-drawn satellites in that area.
+@dbgClearTimer+1 L228-232
+>         // RULE: a long press can only change an ALREADY-active button's
+>         // secondary state — never a backdoor way to also turn something
+>         // on. Debug isn't on yet → this timer firing does nothing at
+>         // all; pointerup below still runs the normal tap (turns debug
+>         // on) since dbgHeld stays false.
+@dbgClearTimer+2 L275
+>   // Load best preferences for this device (signature-checked); falls back to Base.
+@dbgClearTimer+3 L278-284
+>   // ✅ Satellite buttons (dbg-sat / aims-sat / paint-sat) are no longer
+>   // HTML — they're canvas-drawn now (js/modules/ui/canvas-satellites.js),
+>   // per rules.md §8. All their wiring (tap/hold actions, including the
+>   // Pause-While-Painting redesign — PaintingState.isBlockingPhysics(),
+>   // never a one-shot pause) lives in that module's registry instead of
+>   // here. resetBrushOverrides is exposed on window.Sim below so that
+>   // registry's paint-sat-size entry has something real to call.
+@dbgClearTimer+4 L286-288
+>   // User preferences — load the saved customizations now that the panels
+>   // exist, then autosave every change in real time (GGPrefs.export() for the
+>   // readable file copy).
+@dbgClearTimer+5 L290-291
+>   // Saved positions just landed — clamp them into TODAY's viewport (the
+>   // save may be from a rotated/resized session; see resize() for the rule).
+@dbgClearTimer+6 L293-295
+>   // THE GUI GRID (styles.css #gg-grid): divide the ENTIRE screen into
+>   // --pad-size cells, exactly. CSS can't count; this can. Pitch is
+>   // cell + gap; counts are how many whole cells fit inside the safe frame.

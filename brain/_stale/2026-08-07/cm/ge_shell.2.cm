@@ -1,0 +1,54 @@
+#part 2/2  @init+4 … @_flip+1  (9 blocks)
+#file ge_shell.js js/ui/maps/gui-editor/ge_shell.js 27480c91cc7980b497459fe419daf4406ee82500
+@init+4 L96-102
+>     // Noon's words, verbatim, with the ninja — now the TOP strip, under the
+>     // title, pure text: it explains, it never eats a tap.
+>     // Noon's words, verbatim, with the ninja. It sat in the TOP band and cost
+>     // the grid 22px + a row for the privilege — but it is pure text with
+>     // pointer-events:none, so it never needed reserved band at all. It now
+>     // floats just above the control bar: it explains, it never eats a tap,
+>     // and it costs the grid nothing. RESERVE BAND FOR HIT-TARGETS, NOT INK.
+@init+5 L107-109
+>     // Noon's words, kept — but the second half NAMED the export button, and
+>     // that button is now in the menubar. A hint that points at a control which
+>     // no longer exists is worse than no hint, so the pointer follows the act.
+@mkBar+1 L131-137
+>     // ── THE LEAN BAR (Noon 2026-07-26) ──────────────────────────────────
+>     // 🥷 export, 📥 import and DEFAULT left the bar: export/import are now
+>     // Export ▸ / Import ▸ in the menubar, and DEFAULTS gained a scope pair
+>     // there (This Page / All Pages) the way CLEAN already had one. What stays
+>     // is what the menubar does NOT carry: page flip, the snapshot pair, and
+>     // the LIVE/BASE state. Five controls instead of eight, on a phone width
+>     // that was already at its limit.
+@paintLive+1 L158-162
+>     // ── THE MENUBAR (Noon 2026-07-26) — File · Edit · View · Preferences ·
+>     // School · Export · Import. Handlers passed in explicitly: anything NOT
+>     // in this object renders HELD (dim + ⋯) by §32's law, so the bar can
+>     // never claim a capability the engine doesn't have. Adding a handler
+>     // here is the only way an item goes live.
+@paintLive+2 L164-165
+>       // Save MEANS commit here — set the baseline CANCEL returns to. Plain
+>       // _save() would be a no-op: every edit already auto-saves.
+@paintLive+3 L184
+>     // Swipe left/right on the backdrop — like the other pages.
+@setOpen+1 L212-216
+>       // THE HOST LAW on the way OUT. The editor's port widget claimed the
+>       // PanelPort; its canvas is now hidden, and every panel it carried is
+>       // still flagged _ported — so the sky would skip them and they would
+>       // simply be GONE. Release on close; the materializer re-claims on its
+>       // next render if the live page holds a port.
+@_flip L221-229
+>   // ── Live knob values — a placed knob's number must be TRUE while the
+>   // editor is open (AUTO moves it under the governor's hand). Targeted
+>   // textContent updates every 500ms; never a re-render, so gestures, the
+>   // droplist and the sat ring are untouched.
+>   // ── THE REFRESH LAW's editor clock — with THE BATCH LAW: widgets sharing
+>   // a rate update as ONE batch, phase-locked to the epoch (the same law the
+>   // materializer's clock keeps — one timing law, two consumers). 25ms
+>   // granularity; targeted DOM writes only, never a re-render. Per-widget
+>   // try/catch: one broken reading must not starve its batchmates.
+@_flip+1 L237-240
+>   // ── Persistence — every change is saved; a layout is a promise kept ────
+>   // THE ORIENTATION LAW's live slot. Set at init, flipped by onViewportChange
+>   // and by NOTHING else — every read and write below goes through it, so the
+>   // whole editor is orientation-aware from one variable.

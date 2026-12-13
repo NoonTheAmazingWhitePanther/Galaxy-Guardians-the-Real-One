@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_beginGhostCapture  (6 blocks)
+#file qo_queue.js js/core/que-ops/qo_queue.js ff9911140b3f0f60272bf348f007c700e99208c0
+@(top)+1 L1-2
+> // → qo_queue.md#file
+> // @role: the queue itself — ghost capture, settle, discard, add. A part of QueOps behind the co_que-ops facade
+@(top)+2 L8
+> // → qo_queue.md#frame
+@(top)+3 L11
+> // → qo_queue.md#keymap
+@_discard L19
+> // → qo_queue.md#discard
+@_add+1 L38
+>   // → qo_queue.md#add
+@_beginGhostCapture L59
+> // → qo_queue.md#beginghostcapture

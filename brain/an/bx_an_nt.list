@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard nt
+# anchor | file:line | kind
+nt_consts.js@_pick|js/entities/noon-titan/nt_consts.js:48|f
+nt_hurt.js@provoke|js/entities/noon-titan/nt_hurt.js:8|m
+nt_hurt.js@damage|js/entities/noon-titan/nt_hurt.js:29|m
+nt_hurt.js@third|js/entities/noon-titan/nt_hurt.js:45|f
+nt_hurt.js@banish|js/entities/noon-titan/nt_hurt.js:53|m
+nt_render.js@render|js/entities/noon-titan/nt_render.js:8|m
+nt_render.js@debugInfo|js/entities/noon-titan/nt_render.js:98|m
+nt_state.js@shotCount|js/entities/noon-titan/nt_state.js:24|m
+nt_tick.js@tick|js/entities/noon-titan/nt_tick.js:8|m
+nt_tick.js@_tickSiege|js/entities/noon-titan/nt_tick.js:47|m
+nt_tick.js@_nearestLivePlanet|js/entities/noon-titan/nt_tick.js:112|m
+nt_tick.js@_fire|js/entities/noon-titan/nt_tick.js:125|m
+nt_tick.js@_tickShots|js/entities/noon-titan/nt_tick.js:141|m

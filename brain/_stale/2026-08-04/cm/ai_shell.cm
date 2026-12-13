@@ -1,0 +1,68 @@
+#part 1/1  @(top)+1 … @run+1  (19 blocks)
+#file ai_shell.js js/debug/ai/ai_shell.js 7862eb3dad1ce7589472e6d0d61f27df944ff233
+@(top)+1 L1-7
+> /**
+>  * ai_shell — the window itself: state, build, submit, dispatch
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L20-22
+>   // THE TODO LIST's state. _busy guards a single measurement; _running
+>   // guards the whole queue, so STOP can end a plan without killing the
+>   // command already in flight midway through its sampling window.
+@toggle L30
+>   // ── Lifecycle ──────────────────────────────────────────────────────────
+@open+1 L38-39
+>     // Focus is what hands the box to all three keyboards at once. Deferred a
+>     // beat so Android does not race the layout and scroll the page.
+@_build+1 L63
+>     // ── Title strip ──
+@mkBtn+1 L79-82
+>     // THE SHARE BUTTON GOES FIRST. It is the one that closes the loop —
+>     // everything else in this bar produces something a human then has to
+>     // carry somewhere. Kept as a field so _paintShare() can light it when a
+>     // recipe leaves a report waiting.
+@mkBtn+2 L86-88
+>     // MORE — the template picker. Second, because choosing what to measure
+>     // comes before sending what you measured, and those two buttons are the
+>     // whole loop this console exists to close.
+@mkBtn+3 L92-94
+>     // HISTORY — every run, kept and comparable. Turns red when a backup is
+>     // due, because localStorage is the only copy and a cleared browser takes
+>     // every reading this project has ever taken on the device.
+@mkBtn+4 L104
+>     // ── Transcript ──
+@mkBtn+5 L112-115
+>     // ── THE CHIP ROW — named intents, the way a chat bot offers examples.
+>     // These are the FIRST thing a newcomer (human or model) sees, and each
+>     // one runs visibly line by line, so tapping a chip is also a lesson in
+>     // the verbs underneath it.
+@mkBtn+6 L138
+>     // ── THE PIANO ROW — every key is a verb. Tapping types it. ──
+@mkBtn+7 L160
+>         // The key types its verb and leaves the caret ready for arguments.
+@mkBtn+8 L170-175
+>     // ── THE GAP SLIDER — how long the queue waits between commands ────────
+>     // A measurement taken immediately after the previous one ends is taken
+>     // while the engine is still recovering from it: buffers reallocating,
+>     // governors re-steering, a nova still on screen. The gap is the user's
+>     // control over how settled "settled" has to be. Persisted, because the
+>     // right value is a property of the DEVICE, not of the session.
+@paintGap+1 L203-206
+>     // ── Prompt — a TEXTAREA, so a whole TODO list can be pasted at once ───
+>     // in_virtual-keyboard.js `_field()` accepts TEXTAREA as readily as INPUT,
+>     // so all three keyboards still drive it. Enter RUNS; Shift+Enter makes a
+>     // new line; a multi-line paste becomes a queue on its own.
+@grow+1 L230-231
+>     // A pasted list should be VISIBLE before it runs — never auto-fire on
+>     // paste. The user reads what arrived, then presses RUN.
+@grow+2 L241
+>     // Taps inside the slab are the console's own — they must not spawn planets.
+@_submit L258
+>   // ── Transcript ─────────────────────────────────────────────────────────
+@_submit+1 L271
+>     // Only single commands earn a history slot; a pasted plan would flood it.
+@run+1 L294
+>   // ── Commands ───────────────────────────────────────────────────────────

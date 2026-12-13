@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gm_modes.js js/ui/maps/gui-mode/gm_modes.js 7477c7c9bd54e0cb1f547b590f739a87b8f8c060
+@(top)+1 L1-2
+> // → gm_modes.md#file
+> // @role: THE MODES — eleven dress codes, each self-contained. This is the file you edit to change what a mode looks like
+@(top)+2 L5
+> // → gm_modes.md#modes

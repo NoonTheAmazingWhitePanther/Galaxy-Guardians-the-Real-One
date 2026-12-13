@@ -1,0 +1,9 @@
+#root js/input/droplist/
+dl_camera.js 16:probe 18:fn 27:probe 29:fn 43:probe 45:state 46:fn 47:packOff 51:state 52:dialed 53:dial 54:enter 57:state 58:dialed 59:dial 60:enter 63:state 64:dialed 65:dial 66:enter 72:gotoProfile 75:mk 77:state 78:dialed 79:dial 80:enter 84:probe 87:state 88:fn 89:packOff
+dl_core.js 19:section 21:register 34:fn 40:list 48:bySection 60:connected 68:note 75:cycleMode 92:dialMode 104:dialedMode 110:dispatch 125:vec
+dl_debug.js 17:_dbgDial 21:_pendingIs 23:syncDebugDial 34:probe 40:state 41:fn 46:packOff 56:state 57:dialed 60:dial 61:enter 64:state 65:dialed 68:dial 69:enter
+dl_keys.js 20:probe 25:face 28:fn
+dl_painting.js 11:probe 13:state 14:fn
+dl_render-path.js 10:_rpNext 12:_rpSay 24:probe 27:state 28:face 30:fn 32:hold
+dl_stats.js 12:probe 15:fn 27:probe 29:state 30:fn 34:probe 37:label 38:fn 42:_lastRow 45:_allSources 52:_stepSource 60:probe 62:fn 66:probe 68:label 69:fn 76:probe 78:label 79:fn 93:probe 95:label 96:fn 105:probe 107:label 108:fn 117:probe 119:label 120:fn 127:probe 129:fn 137:probe 139:fn 144:probe 146:fn
+dl_system.js 24:_toPianoPage 45:_pianoTab 47:probe 49:state 50:fn 63:probe 65:state 66:fn 76:probe 79:state 80:fn 96:probe 98:state 99:fn 120:probe 122:state 123:fn 128:state 129:dialed 130:dial 131:enter 134:state 135:dialed 136:dial 137:enter 140:state 141:dialed 142:dial 143:enter 146:state 147:dialed 148:dial 149:enter 183:probe 210:probe 221:probe 228:probe 235:probe 236:state 237:fn 243:probe 245:face 246:hold 247:fn 252:probe 254:face 255:hold 256:fn 266:probe 268:state 269:fn

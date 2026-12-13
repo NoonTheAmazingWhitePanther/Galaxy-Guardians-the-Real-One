@@ -1,0 +1,6 @@
+#root js/debug/maps/ai-recipes/
+rc_battery.js 
+rc_check.js 
+rc_core.js 
+rc_load.js 
+rc_poco.js 

@@ -1,0 +1,17 @@
+#part 3/3  @geometryWarnings … @report  (3 blocks)
+#file co_scale.js js/core/co_scale.js ba68876ec1fc0be543e945ccba5e13373602e44b
+@geometryWarnings L245-252
+>   /**
+>    * Gameplay geometry that must move WITH SUN.radius. Reported, never applied:
+>    * six sites read SUN.radius and two are gameplay — the camera clamps to
+>    * ±radius×6 (ca_camera.js:54) and ph_tick.js treats it as the collision
+>    * surface. `SUN.burnRadius` is a separate constant and is NOT derived, so a
+>    * radius past it would put the burn zone inside the star. A scale file may
+>    * not silently retune gameplay; that is Noon's call and the POCO's vote.
+>    */
+@geometryWarnings+1 L259-261
+>     // The map anchor span, read from its knob rather than from MapRule —
+>     // ma_map-rule.js imports co_state and co_governor, so importing it back
+>     // here would close an import cycle for one number.
+@report L269
+>   /** One human-readable block. Panels, the console, and the report share it. */

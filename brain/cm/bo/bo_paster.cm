@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_birth+1  (4 blocks)
+#file bo_paster.js js/boot/bo_paster.js 6843023f7ba43729fd748e53884d0414ed0fd8ef
+@(top)+1 L1-2
+> // → bo_paster.md#file
+> // @role: THE PASTER — nothing comes into existence all at once. Existence is pasted one thing at a time on a path the engine chooses, because 22 panels arriving in one frame takes the budget from ~16ms to ~200ms
+@(top)+2 L5
+>   // → bo_paster.md#paster
+@tick+1 L96
+>     // → bo_paster.md#tick
+@_birth+1 L144
+>       // → bo_paster.md#birth

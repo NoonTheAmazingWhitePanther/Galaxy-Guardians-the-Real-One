@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file cv_smooth.js js/debug/ai/curve/cv_smooth.js 95125e9d0dccd4ec99a21bfb91e59150e15cf12b
+@(top)+1 L1-2
+> // → cv_smooth.md#file
+> // @role: cmd_smooth — the smooth command, the one verb here that is not a measurement

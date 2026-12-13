@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @absorb+1  (6 blocks)
+#file mr_renter.js js/core/maps/map-rule/mr_renter.js 424862a81f157a64a6022b388dc32b346b66adbd
+@(top)+1 L1-2
+> // → mr_renter.md#file
+> // @role: the Renter class — THE ALIGNMENT LAW. One shared anchor, one span, private bounds forbidden
+@Renter L7
+> // → mr_renter.md#renter
+@deposit+1 L107
+>     // → mr_renter.md#deposit
+@refresh+1 L145
+>     // → mr_renter.md#refresh
+@_smooth+1 L210
+>     // → mr_renter.md#smooth
+@absorb+1 L245
+>     // → mr_renter.md#absorb

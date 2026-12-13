@@ -1,0 +1,64 @@
+#part 3/4  @_viewRect … @run+4  (18 blocks)
+#file de_benchmark.js js/debug/de_benchmark.js 16fdcbd73345769ab67c83d2c0a59102888e5d2f
+@_viewRect L313-314
+>   // The visible world rectangle — screenToWorld over the canvas corners.
+>   // Zoom is inherent to the transform: whatever the camera shows IS the rect.
+@_spawnTo L325-328
+>   // Spawn up to `n` bodies, EVERY ONE inside the screen no matter the zoom.
+>   // Radius-inset so the whole blob is born visible; orbital velocity around
+>   // the Sun preserved so the scene lives, not just sits. Stops early at the
+>   // particle ceiling; returns the body count reached.
+@_measure L356-359
+>   // Direct wall-clock measurement — TIME-boxed, not frame-boxed: at low fps
+>   // a frame-counted window stretches to eternity and eats the whole session.
+>   // Warm ~120ms, then count whatever frames land inside ~380ms. Fully
+>   // isolated to the current config (the contamination fix stays).
+@_eligibleRotationKeys L372-375
+>   // ── The rotation ledger ─────────────────────────────────────────────────
+>   // Every eligible governor knob outside the core: real data entries, not
+>   // panel/config, not sentinels. This IS "the list" — enumerated live from
+>   // the engine, so new knobs join the rotation the day they're born.
+@tunableKeys L391-392
+>   // The full tunable space — core + rotation. The AutoTuner draws from this
+>   // so live tuning and benchmarking are ONE system with two clocks.
+@_rotationQueue L397-398
+>   // Queue = forgotten-first: never-tested knobs lead, then oldest coverage.
+>   // Read from the saved ledger (coverage: key → run number last tested).
+@_session L410-412
+>   // ── ONE SESSION — perfect the four machines at this planet count ────────
+>   // Returns the session record, or null if the deadline fired before the
+>   // AUTO base could even be read.
+@tick+1 L424-426
+>     // THE AUTOMATICS — core + this session's rotation knobs at AUTO,
+>     // the governor's own hand. (A stray manual on a rotation knob would
+>     // contaminate the base — hand it back before reading.)
+@tick+2 L436-439
+>     // THE MANUALS — one plan, rotated: session i starts the core sweep at
+>     // core knob i (round-robin), so when the 20s box cuts a sweep short,
+>     // the NEXT session leads with the knobs this one never reached. Then
+>     // this session's slice of the rotation (the forgotten variables).
+@tick+3 L453
+>           // Best = most frames; within 1fps of the best, richer wins.
+@tick+4 L468-469
+>           // The ledger: a rotation knob counts as TESTED only when its
+>           // sweep actually measured something.
+@tick+5 L475
+>     // THE VERDICT — compose the winners, measure together, manual vs auto.
+@tierCount L498
+>   // Compat for staged callers.
+@run L502-503
+>   // ── THE RUN — deadline-owned session climb ──────────────────────────────
+>   // mode ∈ WAKEUP (1 min) · MODERATION (3 min) · FULL (5 min).
+@run+1 L519-522
+>     // THE ONE MASTER DOOR (audit item 6). This was a raw assignment, which
+>     // flipped the flag WITHOUT ConsoleView.sync() — leaving the console's
+>     // 150ms refresh interval alive for the whole run. The benchmark asked
+>     // for a clean machine and did not get one.
+@run+2 L534
+>       // PURE FRAMES LAW: the whole run measures at skip = 0.
+@run+3 L537-538
+>       // THE ROTATION — forgotten-first queue from the saved ledger; each
+>       // session takes the next slice, so the whole list cycles across runs.
+@run+4 L559-560
+>         // 🔴 STOPPED — save nothing, apply nothing. The finally block hands
+>         // over a clean slate instead of restoring the pre-run scene.

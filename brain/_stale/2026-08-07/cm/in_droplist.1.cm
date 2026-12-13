@@ -1,0 +1,67 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file in_droplist.js js/input/in_droplist.js 08cb367fb1be72a872cc97c44db22f6f75ff223f
+@(top)+1 L1-64
+> /**
+>  * js/input/in_droplist.js
+>  * THE DROPLIST — every function a grid cell can hold. (Noon 2026-07-19)
+>  *
+>  * The GUI Editor (ma_html-gui-editor.js) lets an empty grid cell become a
+>  * widget by long-press → pick from this list. This file is that list: the
+>  * registry of ALL functions and available widget functions. It will be
+>  * FILLED over time — adding a widget is adding an entry, never editor code.
+>  *
+>  * THE CLUSTER MODEL (Noon's sizing law). A widget can be sized in powers of
+>  * two: 1×1 → 2×2 → 4×4. Every cell of the cluster is the SAME button acting
+>  * as ONE button — but each cell is its own hit pad. The PRIME cell (middle
+>  * if the span has one; otherwise first top-left) carries the prime function;
+>  * every other cell dispatches the prime function PLUS an iteration derived
+>  * from where it sits relative to prime — its compass direction — or a fixed
+>  * change the entry defines. The pan pad is the founding example: prime =
+>  * don't move; the cell above = move up; then clockwise, a full-size pad for
+>  * every direction. One unique function, iterated by geometry.
+>  *
+>  * ENTRY SHAPE:
+>  *   id       — unique key ('pan', 'zoom', …)
+>  *   name     — droplist label
+>  *   glyph    — what the cell face shows
+>  *   desc     — one honest sentence (the ℹ️ helper reads this too)
+>  *   kind     — 'toggle' (tap flips a state) | 'action' (tap fires once)
+>  *   state()  — for toggles: current on/off truth (visuals follow this)
+>  *   fn(role, ctx) — THE dispatch. role: 'prime' or a compass 'N','NE','E',
+>  *              'SE','S','SW','W','NW'. ctx: { strength } — 1 for a 2×2 ring,
+>  *              scaled up for outer rings of a 4×4 (farther cell, bigger
+>  *              iteration — distance IS the manual change).
+>  *   directional — true if compass roles mean something; false = every cell
+>  *              of the cluster fires prime (bigger button, same act).
+>  *
+>  * THE THREE KINDS RULE (Noon 2026-07-19c):
+>  *   1. TRIGGER — has on/off. It's a button, it's in this list.
+>  *   2. MODE GROUP — a trigger whose routes are themselves states (Debug's
+>  *      4 faces; Selection's box/polygon/pointer; InAims' 3 profiles).
+>  *      kind:'modes' + a modes[] array. As 1×1 the pack tap is its normal
+>  *      toggle; GROWN, each pad IS one mode — tap closes the last, opens
+>  *      the new (radio, exclusive). Every mode is ALSO auto-registered as
+>  *      its own separable child button ('debug.console' → "DEBUG — CONSOLE")
+>  *      placeable anywhere. Tapping a child whose mode is already active
+>  *      turns the whole pack off — the trigger law still rules.
+>  *   3. KNOB — a continuous manual. Different kind, different list (the
+>  *      Knob List, ma_knob-list.js).
+>  *
+>  * THE TWO-GESTURE LAW (Noon 2026-07-20e) — MANDATORY, engine-wide:
+>  *   EVERY GUI button has exactly two gestures.
+>  *   TAP  = the primary act: toggle on/off, +1/−1, fire.
+>  *   LONG = the MODE SWITCHER: cycles the button's style/mode, whatever it
+>  *          is — and it works EVEN WHEN THE PACK IS OFF. Dialing a mode
+>  *          never forces the pack on; it changes what the button will BE
+>  *          when tapped. The button's face always shows its dialed mode.
+>  *   For mode entries this needs two doors per mode:
+>  *     dialed() — is this the dialed mode, regardless of the pack's on/off
+>  *     dial()   — become the dialed mode WITHOUT engaging the pack
+>  *   (enter() remains the engaging door; cycleMode() below picks the right
+>  *   one by the pack's live state.)
+>  *
+>  * MODES ENTRY SHAPE (adds to the base shape):
+>  *   kind: 'modes'
+>  *   modes: [{ id, name, glyph, desc, state(), enter() }]
+>  *   packOff() — how the whole pack turns off (radio tap on active mode).
+>  */

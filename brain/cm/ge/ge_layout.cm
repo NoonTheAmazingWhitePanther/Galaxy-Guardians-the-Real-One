@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @taken+1  (5 blocks)
+#file ge_layout.js js/ui/maps/gui-editor/ge_layout.js d94a752729ba81026c84352120e8f81f0a95c733
+@(top)+1 L1-2
+> // → ge_layout.md#file
+> // @role: layout books — defaults, approve/revert, cleaning. A part of GuiEditor, assembled by the barrel
+@layoutFor L25
+>   // → ge_layout.md#layout
+@layoutFor+1 L34
+>     // → ge_layout.md#layoutfor
+@put+1 L58
+>     // → ge_layout.md#defaultlayout
+@taken+1 L111
+>     // → ge_layout.md#placekeyboard

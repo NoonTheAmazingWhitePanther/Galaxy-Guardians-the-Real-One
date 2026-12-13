@@ -1,0 +1,65 @@
+#part 1/2  @(top)+1 … @beginFrame+2  (6 blocks)
+#file de_vsync-probe.js js/debug/de_vsync-probe.js 6b5d6d82e79cb4e5193ba36a03071db2fe040576
+@(top)+1 L1-47
+> /**
+>  * js/debug/de_vsync-probe.js
+>  * THE VSYNC PROBE — where the frame actually goes.
+>  *
+>  * ── WHY THIS EXISTS (2026-07-18, Noon) ────────────────────────────────────
+>  * Every capture so far has said the same thing and been unable to prove it.
+>  * At 0 bodies: 17ms of JS inside an 83ms frame. At 28 bodies: 48ms of JS
+>  * inside a 233ms frame. JS grew by 8ms between two captures while the frame
+>  * grew by 150ms, so whatever sets the cadence, it is NOT the code we time.
+>  * `unmeasuredMs` names that hole but cannot say a single thing about its
+>  * shape, because it is one subtraction: frameMs minus probedMs. A number that
+>  * big and that blind is not a measurement, it is a shrug.
+>  *
+>  * The hole has exactly two possible shapes and they call for opposite fixes:
+>  *
+>  *   BEFORE US — the callback was DELIVERED LATE. rAF hands us `t`, the
+>  *   timestamp of the vsync the frame belongs to. If performance.now() at the
+>  *   top of the callback is already far past `t`, the browser knew about that
+>  *   vsync and could not get to us: the main thread was held by something
+>  *   outside our accounting — GC, a texture upload, a synchronous readback,
+>  *   another task. Nothing we do inside DrawAll can fix that. You fix it by
+>  *   allocating less or by not stalling the GPU pipeline.
+>  *
+>  *   AFTER US — we were called PROMPTLY at a vsync, finished early, and then
+>  *   the browser simply did not call again for another dozen vsyncs. That is
+>  *   the compositor refusing to schedule: it is still rasterizing and
+>  *   presenting the frame we handed it, and it will not ask for another until
+>  *   it is done. That is the raster wall, and you fix it by drawing less or
+>  *   by drawing smaller.
+>  *
+>  * Same 185ms in the export either way. Completely different work orders. So
+>  * measure both ends of the callback against the clock rAF itself gave us:
+>  *
+>  *      t(N-1) ────── entry ──[ our JS ]── exit ─────────── t(N) ──── entry
+>  *             lag ↗                            ↖ gap ↗          lag ↗
+>  *
+>  *   lagMs  = entry − t          → how late we were called for THIS vsync
+>  *   jsMs   = exit  − entry      → what we actually cost
+>  *   gapMs  = t(N)  − exit(N−1)  → dead air we did not fill and were not called in
+>  *
+>  * lag + js + gap reconstructs the period, so nothing hides. Whichever of lag
+>  * and gap is the big one is the answer, and it is the same question the
+>  * "is it raster" argument has been circling for three sessions.
+>  *
+>  * COST: two performance.now() calls and a handful of adds per frame. It must
+>  * be cheap enough to leave on, or it changes the thing it is measuring.
+>  */
+@(top)+2 L60
+>   // Ring buffers — raw, so the panel can draw a sparkline without re-deriving.
+@(top)+3 L67
+>   // EMAs for a steady readout, plus worst-case for the spikes that matter.
+@beginFrame L72
+>   /** Call FIRST THING inside the rAF callback, with rAF's own `t`. */
+@beginFrame+1 L78-80
+>     // How late were we for the vsync we were handed? rAF's `t` is the frame's
+>     // nominal time; anything past it is delay we did not cause and cannot see
+>     // from inside our own probes.
+@beginFrame+2 L83-86
+>     // Dead air: from the moment we stopped working last frame to the vsync
+>     // this frame belongs to. On a healthy 60Hz frame where we finish in 5ms,
+>     // this is ~11ms of legitimate idle. When it is 180ms, the browser had a
+>     // dozen vsyncs it could have called us on and chose not to.

@@ -1,0 +1,24 @@
+#part 2/2  @(top)+3 … @(top)+4  (2 blocks)
+#file ma_gui-materializer.js js/ui/maps/ma_gui-materializer.js 996128afae9fca48199a9250e6f848b2bab330cc
+@(top)+3 L69-75
+> /* ONE OBJECT, ASSEMBLED FROM PARTS.
+>  * 733 lines of DOM materialisation under one object.
+>  *
+>  * The runtime shape is unchanged: one object, one `this`. The export and
+>  * its path are untouched, so no consumer needs an edit. The assembler
+>  * refuses to start if two parts claim the same key.
+>  */
+@(top)+4 L86-98
+> // DESCRIPTORS ARE COPIED, NEVER READ.
+> //
+> // This was `Object.assign({}, ...PARTS)`. Object.assign INVOKES a getter and
+> // copies the RESULT, which does two silent things and one loud one:
+> //   - an accessor becomes a frozen data property, so it stops tracking state
+> //   - a getter reading `this._x` runs with `this` bound to its OWN part, not
+> //     to the assembled object, so it sees undefined
+> //   - and if that getter dereferences, module evaluation THROWS at boot
+> // de_work-wheel.js did throw: _driftF lives in ww_state.js and the getters
+> // that read it live in ww_knobs.js. Found 2026-08-02, GG438.
+> //
+> // getOwnPropertyDescriptors does not invoke anything, so the accessors stay
+> // accessors and resolve `this` against the finished object.

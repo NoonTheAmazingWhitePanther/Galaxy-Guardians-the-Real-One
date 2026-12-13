@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file rc_check.js js/debug/maps/ai-recipes/rc_check.js 2d5999681b6439cb4986249113b28573f5368d0b
+@(top)+1 L1-2
+> // → rc_check.md#file
+> // @role: THE CHECK — the one run that must happen before a zip is called complete. The gates run in Node and prove the code loads; THE CHECK runs on the device and proves what it costs
+@(top)+2 L10
+>       // → rc_check.md#check

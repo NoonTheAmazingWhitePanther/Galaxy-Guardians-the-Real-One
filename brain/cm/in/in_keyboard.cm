@@ -1,0 +1,31 @@
+#part 1/1  @(top)+1 … @disable+4  (14 blocks)
+#file in_keyboard.js js/input/in_keyboard.js 10696f256105dcbea52cd114101f02fc6854d81d
+@(top)+1 L1-2
+> // → in_keyboard.md#file
+> // @role: every keyboard listener, and the single source of truth for keys — held with timestamps, throttled hold tick, case-aware and combo-aware. The menubar Hotkeys tab reads these bindings LIVE rather than copying them
+@(top)+2 L10
+> // → in_keyboard.md#tick-ms
+@(top)+3 L16
+> // → in_keyboard.md#held
+@_norm L25
+> // → in_keyboard.md#norm
+@_call L43
+> // → in_keyboard.md#call
+@_tick L49
+> // → in_keyboard.md#tick
+@_onDown L70
+> // → in_keyboard.md#ondown
+@_onUp+1 L101
+>     // → in_keyboard.md#onup
+@_onUp+2 L110
+> // → in_keyboard.md#inkeyboard
+@bind+1 L115
+>     // → in_keyboard.md#bind
+@disable+1 L169
+> // → in_keyboard.md#pan-speed
+@disable+2 L203
+> // → in_keyboard.md#menu
+@disable+3 L218
+> // → in_keyboard.md#a
+@disable+4 L227
+> // → in_keyboard.md#mine

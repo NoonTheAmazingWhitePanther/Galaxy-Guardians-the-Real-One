@@ -1,0 +1,8 @@
+#part 3/3  @draw+4 … @draw+4  (1 blocks)
+#file re_dot-atlas.js js/rendering/re_dot-atlas.js 4671987e41bcf4a1b77a8f06a5dcdea5a0dde3aa
+@draw+4 L201-205
+> // THE READ DOOR. `warm` and the console need the bake ledger from outside the
+> // module graph, the same way `window._GravityField` and `window._PhysicsCounter`
+> // are already exposed. A check that cannot be READ cannot be automated
+> // (W.START.2) — and this one was the difference between a render reading and a
+> // render rumour.

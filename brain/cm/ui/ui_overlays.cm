@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @drawOrbitPreview+1  (4 blocks)
+#file ui_overlays.js js/ui/ui_overlays.js 9ae5e02408386600c07a43c5bc264db3d38c6b1f
+@(top)+1 L1-2
+> // → ui_overlays.md#file
+> // @role: the charge indicator, orbit preview, fps readout and spawn helpers — the overlays drawn above the world
+@updateFPS L17
+>   // → ui_overlays.md#overlaysmodule
+@spawnPlanet+1 L59
+>     // → ui_overlays.md#spawnplanet
+@drawOrbitPreview+1 L180
+>     // → ui_overlays.md#draworbitpreview

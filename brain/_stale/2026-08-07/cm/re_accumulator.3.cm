@@ -1,0 +1,54 @@
+#part 3/4  @beginFrame+4 … @setMode  (11 blocks)
+#file re_accumulator.js js/rendering/re_accumulator.js 55b2be31d29047efb5e006f3b35cdde69b3f2382
+@beginFrame+4 L239-242
+>     // In feedback the per-frame decay must stay tick-normalized too, or the
+>     // trail stretches at low fps / high speed exactly the way the ring's
+>     // window division prevents. d^tpf is the right compounding: one rendered
+>     // frame carrying tpf ticks should decay as tpf frames' worth.
+@beginFrame+5 L245-247
+>     // Redraw each prior complete frame onto the next stage, in sequence,
+>     // fading with age. Every layer is the real frame, full resolution —
+>     // exactly what it is, one drawImage call, nothing else done to it.
+@beginFrame+6 L257-266
+>       // CAMERA COMPENSATION (the "blit not 100% secure" fix): each prior
+>       // layer was drawn under ITS OWN camera. Compositing it raw meant its
+>       // content sat at STALE SCREEN positions — the sun (and every ghost)
+>       // visibly jumped whenever the camera panned or zoomed. Reproject each
+>       // layer by the camera delta instead, so phosphor stays glued to WORLD
+>       // positions. Derivation: a world point W lands in a layer drawn with
+>       // camera (c0, z0) at raw px p0 = dpr·((W−c0)·z0 + S/2); under the
+>       // current camera (c, z) it belongs at p = k·p0 + dpr·((c0−c)·z +
+>       // (S/2)(1−k)) with k = z/z0 — verified by arithmetic in the session
+>       // test. Identity fast-path when the camera hasn't moved.
+@beginFrame+7 L272-278
+>         // PURE PAN FAST PATH (2026-07-18): when the zoom hasn't changed, k is
+>         // exactly 1 and this is a translation, not a scale. Snapping it to
+>         // whole device pixels lets the compositor take a straight blit
+>         // instead of bilinear-resampling the entire full-screen layer. Costs
+>         // under a pixel of phosphor position — invisible on a blur — and it
+>         // matters most during a pan, which is precisely when every layer was
+>         // paying for resampling. Zoom still takes the exact sub-pixel path.
+@beginFrame+8 L291-296
+>     // SUN CLEAN ZONE: the sun's rays/halos/tentacles are ANIMATED — their
+>     // phosphor ghosts read as fog/dirt that pops, lingers, and never looks
+>     // clean. Softly repaint the background over the sun's neighborhood
+>     // AFTER compositing the priors and BEFORE the fresh scene draws: the
+>     // zone starts every frame clean, the sun redraws crisp, and the soft
+>     // skirt keeps body trails from hitting a hard circular wall.
+@beginFrame+9 L301-302
+>         // Baked skirt — see _cleanZoneSprite above. One scaled blit; the
+>         // per-frame gradient construction this replaced is gone.
+@beginFrame+10 L308-309
+>     // Record the camera this frame's scene is about to be drawn with —
+>     // it's what future compositing compensates against.
+@beginFrame+11 L311
+>     // Renderer draws fresh scene here
+@clear L323-324
+>   // Scene reset — just reset the count so ring treats itself as freshly init'd
+>   // Old content dies naturally as ring rotates over the next trailDepth frames
+@setTrailDepth+1 L335-337
+>     // In FEEDBACK the buffer count is always 2, so depth is just a decay
+>     // change — never reallocate two full-screen canvases for it. In RING the
+>     // count IS the depth, so a change means a real re-init.
+@setMode L341
+>   /** Switch phosphor strategy. Reallocates — the buffer count differs. */

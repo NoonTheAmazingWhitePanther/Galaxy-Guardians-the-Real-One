@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file mn_state.js js/main/mn_state.js f67e4fd9b3c11cf862ff28d310db638e0ddb19d7
+@(top)+1 L1-2
+> // → mn_state.md#file
+> // @role: the engine's mutable frame state in one named place. Nineteen module-level lets, thirteen shared across sections — shared module scope does not survive being moved, which is why F had to exist first

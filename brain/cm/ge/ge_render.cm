@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @clr+1  (4 blocks)
+#file ge_render.js js/ui/maps/gui-editor/ge_render.js 9b7150d3a78da946f251171d65bb0bb250f9bb23
+@(top)+1 L1-2
+> // → ge_render.md#file
+> // @role: painting the grid and its empty cells. A part of GuiEditor, assembled by the barrel
+@_render+1 L17
+>     // → ge_render.md#render
+@_makeEmptyCell+1 L51
+>     // → ge_render.md#makeemptycell
+@clr+1 L68
+>   // → ge_render.md#render

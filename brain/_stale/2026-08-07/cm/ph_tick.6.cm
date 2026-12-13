@@ -1,0 +1,67 @@
+#part 6/8  @tickBodies+7 … @tickBodies+27  (21 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@tickBodies+7 L679-683
+>     // Force grid: one read; cold field costs the loop nothing. GHOST HONESTY
+>     // (th_nova law): a ghost tick feels the field decayed to ITS tick —
+>     // bufferedAhead+1 ticks past the live decay state. One pow per substep;
+>     // fields decayed to nothing (deep ghosts) read as cold and skip the
+>     // absorb entirely.
+@tickBodies+8 L690
+>     // ── PHASE 1: Count alive (first substep only) ──
+@tickBodies+9 L700-702
+>       // Ghost far-cluster map — refreshed once per tick from the COMs the
+>       // previous tick left behind (fresher than any round-robin, and the N²
+>       // COM pass is trivial). No-op + flag-off on the live path.
+@tickBodies+10 L704
+>       // Sun map growth — live ticks only; ghosts read whatever is built.
+@tickBodies+11 L708
+>     // ── PHASE 2: Fused gravity + integration + burn ──
+@tickBodies+12 L713
+>       // OPTIMIZATION: Skip tweening bodies entirely
+@tickBodies+13 L716-721
+>       // Dormancy Stage 2 (off by default — see coastMultiplier's doc):
+>       // 0 = this body sits out this tick entirely (no force, no motion).
+>       // >1 = this is its catch-up tick — integrate with coastMult × dt,
+>       // folding in the ticks it sat out since the last real step. Called
+>       // exactly once per body per tick, here only — see the "computed
+>       // once" guarantee in the doc comment on coastMultiplier itself.
+@tickBodies+14 L725-727
+>       // Swept-collision arming (×12 tunneling fix): a catch-up step moves
+>       // K ticks of distance in one integration — record the launch COM so
+>       // the post-substep sweep can ray-check the jump it just made.
+@tickBodies+15 L741
+>         // 1. Gravity
+@tickBodies+16 L744
+>         // 1b. Force grid absorption (Map Rule command grid) — only while hot
+@tickBodies+17 L750
+>         // 2. Integration (inlined for speed)
+@tickBodies+18 L758
+>         // 3. Burn zone
+@tickBodies+19 L768-773
+>           // BUG FIX: was capped at min(1, ...) — two lines above a death
+>           // check of >= 2.0, which made that threshold unreachable. Heat
+>           // climbed to 1.0 and sat there forever; particles never melted
+>           // via this path. Cap raised past the new threshold, and the
+>           // rate is ~3x faster (hurry up): reaches 1.75 in well under a
+>           // second instead of never.
+@tickBodies+20 L785
+>     // ── PHASE 3: Springs ──
+@tickBodies+21 L789
+>       // OPTIMIZATION: Skip tweening bodies (no shape changes during tween)
+@tickBodies+22 L794-795
+>     // ── PHASE 3B: Burning particles emission ──
+>     // Emit loose particles from hot bodies (they're melting into the sun)
+@tickBodies+23 L803
+>     // ── PHASE 4: Inter-body collisions (last substep only) ──
+@tickBodies+24 L805-808
+>     // THE CHECK INTERVAL, passed in. Collisions run ONCE per tick at the
+>     // last substep, so the window a pair could have crossed unseen is the
+>     // whole scaledDt, not the substep dt. The tunnel-risk counter needs the
+>     // interval it is judging; without it, it reports UNKNOWN.
+@tickBodies+25 L813
+>   // ── POST-SUBSTEP: COM, split, filter ──
+@tickBodies+26 L816
+>     // OPTIMIZATION: Skip tweening bodies (position/rotation fixed)
+@tickBodies+27 L821-822
+>   // Map Rule: one delta-deposit per body per live tick (ghost ticks refused
+>   // inside — clones must never write the live maps).

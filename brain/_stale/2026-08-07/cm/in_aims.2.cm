@@ -1,0 +1,29 @@
+#part 2/2  @refresh … @debugDraw+1  (3 blocks)
+#file in_aims.js js/input/in_aims.js 901222e0b84dd160ad3208812f698610571c31ce
+@refresh L101-108
+>   /**
+>    * Refresh — aims-sat-refresh's action. Under the old bitmap design this
+>    * force-rebuilt a registration cache; under the current profile-driven
+>    * model there's no cache or resolution step to refresh at all — AIMS
+>    * routes every touch live, through whichever profile is active. Kept as
+>    * a confirmation no-op rather than invented new behaviour, so the
+>    * button still visibly does SOMETHING on tap rather than feeling dead.
+>    */
+@debugDraw L113-119
+>   /**
+>    * "Show Map" (aims-sat-showmap) — diagnostic overlay only, not what
+>    * AIMS actually resolves against anymore (there's no resolution step;
+>    * see the header comment). Still useful as a live view of the two
+>    * "virtual space" categories §8 defines — satellites and debug panels
+>    * — via AimsCast.allCandidates(), which is otherwise unused now.
+>    */
+@debugDraw+1 L123-131
+>     // Live visualization of the ACTUAL current cast candidates — every
+>     // satellite + panel cast() would consider right now — rather than a
+>     // rasterized snapshot of a pixel map that could silently go stale.
+>     //
+>     // FIX: dpr was hardcoded to 1 here — same bug class as the satellites
+>     // and overlays.js had (setTransform to raw device-pixel identity,
+>     // then drawing CSS-pixel-equivalent coordinates unscaled). Every rect
+>     // was landing squished toward the top-left corner instead of over
+>     // its actual candidate — the "blue rectangle near debug-btn" report.

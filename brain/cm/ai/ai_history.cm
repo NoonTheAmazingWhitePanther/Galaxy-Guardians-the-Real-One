@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_hiTodo+1  (3 blocks)
+#file ai_history.js js/debug/ai/ai_history.js b7b95d326f5d1618119f926d1dc18b65d2cfaaf1
+@(top)+1 L1-2
+> // → ai_history.md#file
+> // @role: THE HISTORY BUTTON — every run kept, sorted five ways, filtered by facets the bank itself reports so a dropdown can never offer a value with nothing behind it. THE COLUMN THAT MATTERS refuses to answer most often: WORKED and BROKE need twice the noise floor, everything else is UNKNOWN
+@cmd_history L17
+>   // → ai_history.md#history
+@_hiTodo+1 L171
+>       // → ai_history.md#hitodo

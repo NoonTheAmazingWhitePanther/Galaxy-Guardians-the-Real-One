@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file mr_impact-field.js js/core/maps/map-rule/mr_impact-field.js 26f5a84c84fc1344c5172b9725773271f37f643d
+@(top)+1 L1-2
+> // → mr_impact-field.md#file
+> // @role: ImpactField — the impulse record
+@(top)+2 L6
+> // → mr_impact-field.md#impactfield

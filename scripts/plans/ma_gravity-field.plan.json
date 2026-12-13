@@ -1,0 +1,301 @@
+{
+  "source": "js/physics/maps/dynamic/ma_gravity-field.js",
+  "sourceSha": "6f1af974d600",
+  "outDir": "js/physics/maps/dynamic/gravity-field",
+  "barrelHeader": [
+    1,
+    44
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// The seam this file already had is DEPOSIT vs GATHER — line 385 says so in\n// its own words: \"Gather-side API (hot path)\". The split just makes the two\n// sides separate files, so the hot path is a file you can open on its own\n// instead of a region inside 627 lines.\n//\n// ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. This object has six getters\n// — grid, near, splitR2, frontR2, scanRing and _cellBodiesLen — and several\n// read ManualOverrides live. Object.assign INVOKES a getter and copies the\n// RESULT, which would freeze `near` at whatever the knob said at boot and\n// keep answering with it. That is the failure that left de_work-wheel.js\n// throwing from 2026-07-31 to 2026-08-02.\n//\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and this export are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    67,
+    626
+  ],
+  "dropNotes": {
+    "46": "the import block — re-declared in the parts that use each name",
+    "67": "the object opener — each part declares its own literal",
+    "626": "the object closer"
+  },
+  "parts": [
+    {
+      "file": "gf_consts.js",
+      "role": "the softening, the base column count, the cell size, and the two scratch objects the deposit path reuses",
+      "lines": [
+        {
+          "text": "// Moved from ma_gravity-field.js. The declarations below are the SOURCE\n// LINES, not retyped: an earlier draft of this plan restated them as literal\n// text and quietly paraphrased three of the trailing comments. A text item is\n// not covered by the byte-identity check — only ranges are. Move, do not\n// retype.\n// None of these is on the barrel; they are internal to this folder."
+        },
+        [
+          52,
+          57
+        ],
+        [
+          59,
+          65
+        ],
+        {
+          "text": "\nexport { SOFT, BASE_COLS, CELL_PX, _v3, _seen, _mkFrame };"
+        }
+      ],
+      "exports": [
+        "SOFT",
+        "BASE_COLS",
+        "CELL_PX",
+        "_v3",
+        "_seen",
+        "_mkFrame"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gf_state.js",
+      "role": "the renters, the double-buffered frames, the occupancy arrays — every piece of state the field owns, and nothing that acts on it",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          68,
+          143
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "../../../../core/maps/ma_map-rule.js",
+          "names": [
+            "MapRule"
+          ]
+        },
+        {
+          "from": "./gf_consts.js",
+          "names": [
+            "CELL_PX",
+            "_mkFrame"
+          ]
+        },
+        {
+          "from": "../../../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gf_update.js",
+      "role": "update and the collision upkeep — the once-per-tick side that decides what the field is this frame",
+      "lines": [
+        {
+          "text": "export const UPDATE = {"
+        },
+        [
+          145,
+          244
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "UPDATE"
+      ],
+      "imports": [
+        {
+          "from": "../../../../core/co_config.js",
+          "names": [
+            "config"
+          ]
+        },
+        {
+          "from": "../../../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../../../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../../../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "../../../../core/maps/ma_map-rule.js",
+          "names": [
+            "MapRule"
+          ]
+        },
+        {
+          "from": "./gf_consts.js",
+          "names": [
+            "BASE_COLS"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gf_deposit.js",
+      "role": "the DEPOSIT side — _deposit and _buildSlice. What writes into the field",
+      "lines": [
+        {
+          "text": "export const DEPOSIT = {"
+        },
+        [
+          246,
+          383
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "DEPOSIT"
+      ],
+      "imports": [
+        {
+          "from": "../../../../core/co_config.js",
+          "names": [
+            "config"
+          ]
+        },
+        {
+          "from": "./gf_consts.js",
+          "names": [
+            "SOFT",
+            "_v3",
+            "_seen"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gf_gather.js",
+      "role": "the GATHER side — THE HOT PATH, called per particle from applyGravity. sampleInto, gatherNear, and the three radius getters that gate them",
+      "lines": [
+        {
+          "text": "export const GATHER = {"
+        },
+        [
+          385,
+          525
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "GATHER"
+      ],
+      "imports": [
+        {
+          "from": "../../../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./gf_consts.js",
+          "names": [
+            "SOFT"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gf_overlay.js",
+      "role": "drawOverlay — the only member that draws, and the only one no frame depends on",
+      "lines": [
+        {
+          "text": "export const OVERLAY = {"
+        },
+        [
+          527,
+          625
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "OVERLAY"
+      ],
+      "imports": [
+        {
+          "from": "../../../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./gravity-field/gf_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./gravity-field/gf_update.js",
+        "names": [
+          "UPDATE"
+        ]
+      },
+      {
+        "from": "./gravity-field/gf_deposit.js",
+        "names": [
+          "DEPOSIT"
+        ]
+      },
+      {
+        "from": "./gravity-field/gf_gather.js",
+        "names": [
+          "GATHER"
+        ]
+      },
+      {
+        "from": "./gravity-field/gf_overlay.js",
+        "names": [
+          "OVERLAY"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [",
+      "  ['STATE', STATE], ['UPDATE', UPDATE], ['DEPOSIT', DEPOSIT],",
+      "  ['GATHER', GATHER], ['OVERLAY', OVERLAY],",
+      "];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[GravityField] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const GravityField = _asm;"
+    ],
+    "default": null
+  },
+  "_fix_2026-08-03": "Dropped imports restored after the device boot failure; see scripts/check-dropped-imports.mjs."
+}

@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard su
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_su.list
+su_blit.js|js/rendering/sun/|43|c903|BLIT,default
+su_knobs.js|js/rendering/sun/|23|c54e|SunKnobs,default
+su_ring-frames.js|js/rendering/sun/|70|b1ed|RING_FRAMES,default
+su_tentacle-loop.js|js/rendering/sun/|99|e355|TENT_LOOP_TICKS,buildTentaclePopulation,tentacleSpan,drawTentacleFrame

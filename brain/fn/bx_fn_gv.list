@@ -1,0 +1,16 @@
+#root js/core/governor/
+gv_cache.js 7:enabled 15:reportFill 25:targetAhead 32:msBudget 36:label
+gv_class.js 6:Governor 54:max 61:max 65:multiply 72:divide 77:add 81:subtract 85:idle 94:resetToZero 100:_clampToRange 107:_step 178:value 182:label 191:pressure
+gv_defaults.js 
+gv_dynamic-max.js 8:_govBase 14:resolveDynamicMax
+gv_gain.js 90:SYNTHETIC 91:refold 113:active 114:MASTER 121:define 126:groups 127:members 129:gain 143:reset 144:resetAll 146:factor 162:apply 169:report
+gv_input.js 10:BASE 14:frameSkip 18:shouldProcess 30:fractionLabel 35:processedLabel 40:label
+gv_knobs.js 
+gv_overrides.js 15:_recordUndo 30:undo 37:clearUndo 39:residue 56:purgeResidue 84:manIsOpen 86:manSet 100:manReport 104:setMachine 119:promoteMachine 129:reset 141:resetAllVariables 173:base 177:isManual 181:_proxy 184:value 185:value 186:isManual 190:renderFrameSkipProxy 192:renderPathName
+gv_physics.js 15:feedChaos 19:step 23:substeps 30:timeScale 34:BASE 38:frameSkip 42:shouldTick 54:fractionLabel 59:tickedLabel 64:substepLabel 68:label 75:update
+gv_promote.js 24:promote 77:promoted
+gv_registry.js 28:openReadScope 29:closeReadScope 30:readScopeStats 33:register 40:has 43:clear 48:resolveVariable 75:reset
+gv_render-path.js 16:renderPath
+gv_render.js 12:BASE 16:feedChaos 25:tick 29:frameSkip 33:shouldRender 45:fractionLabel 50:renderedLabel 55:label
+gv_screen.js 38:tick 75:_eval 128:freeze 129:thaw 131:hz 133:targetFps 138:effectiveHz 146:bakeFrames 151:label 156:debugInfo
+gv_trail.js 7:enabled 8:glowDepth 9:glowFade 10:accumFeedback 14:label 16:debugInfo

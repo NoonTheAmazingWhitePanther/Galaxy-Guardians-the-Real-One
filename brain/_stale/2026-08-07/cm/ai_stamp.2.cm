@@ -1,0 +1,26 @@
+#part 2/2  @cmd_intent+1 … @cmd_intent+1  (1 blocks)
+#file ai_stamp.js js/debug/ai/ai_stamp.js 829e2ede21265437b7c4713757834157d2577520
+@cmd_intent+1 L192-214
+>   /**
+>    * `stamp` \u2014 THE STAMPER'S INPUT (Noon 2026-07-30).
+>    *
+>    * scripts/gen-stamp.mjs eats exactly one thing: the array from
+>    * MsProbe.exportAnchored(). This verb IS that array, printed where a thumb
+>    * can reach it \u2014 and, more useful, the REFUSAL LIST printed BEFORE the
+>    * stamper refuses, so a run that cannot be stamped is known here on the
+>    * device instead of later at the laptop.
+>    *
+>    * Three questions, in order:
+>    *   stampable    rows with a full window behind them
+>    *   refused      thin rows \u2014 n < WINDOW is not a measurement
+>    *   no address   probes with no ANCHOR row. The stamper cannot guess a
+>    *                file:line, and guessing is the one thing a comment
+>    *                written into source must never do.
+>    *
+>    * `stamp json` prints the raw array alone \u2014 save it as
+>    * brain/ms/ms_export.json and run the stamper against it.
+>    *
+>    * READ-ONLY. It never resets a probe: a verb that consumed the window
+>    * would blank whatever ran before it (\u00a7measurement must not consume
+>    * what it measures).
+>    */

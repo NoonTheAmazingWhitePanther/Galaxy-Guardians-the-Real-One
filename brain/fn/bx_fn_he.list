@@ -1,0 +1,6 @@
+#root js/debug/ai/hello/
+he_raw.js 36:_rawApply 53:_rawVerify 69:_rawUnclassified 81:_rawReport
+he_sweep.js 23:_sweepAtLoad 34:leg 93:_sweepReport
+#root js/heat/
+he_burning-system.js 10:getBodyHeat 15:updateBodyHeat 26:getBurnColor 41:shouldEmitMelt 45:getEmissionRate 50:getMeltTarget 76:isBurntDead 80:onBurnStart 88:wakeNearbyBodies 114:counts 124:burningBodies 125:hotBodies 126:criticalBodies
+he_thermal-system.js 42:ambientC 53:stepParticleHeat 64:meltFraction

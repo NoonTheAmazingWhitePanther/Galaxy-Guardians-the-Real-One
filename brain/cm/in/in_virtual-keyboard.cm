@@ -1,0 +1,21 @@
+#part 1/1  @R … @_intoField+1  (9 blocks)
+#file in_virtual-keyboard.js js/input/in_virtual-keyboard.js 14935ed0feeaa1238d1947ea1c155d6f2b7146a1
+@R L1-2
+> // → in_virtual-keyboard.md#file
+> // @role: a real keyboard made of individually placeable grid buttons. THE ONE DOOR: a virtual key dispatches a genuine KeyboardEvent on window, the exact target in_keyboard.js listens on — no private input path
+@R+1 L16
+> // → in_virtual-keyboard.md#specials
+@R+2 L34
+> // → in_virtual-keyboard.md#mods
+@R+3 L42
+> // → in_virtual-keyboard.md#keys
+@R+4 L68
+> // → in_virtual-keyboard.md#key-rows
+@R+5 L77
+> // → in_virtual-keyboard.md#key-order
+@R+6 L87
+>   // → in_virtual-keyboard.md#virtualkeyboard
+@press+1 L175
+>     // → in_virtual-keyboard.md#press
+@_intoField+1 L240
+>       // → in_virtual-keyboard.md#intofield

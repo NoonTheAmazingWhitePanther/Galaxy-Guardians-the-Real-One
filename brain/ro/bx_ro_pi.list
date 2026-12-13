@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard pi
+# module | role
+pi_core.js|THE PIANO ARITHMETIC — beat fit, even divisors and bucket shares, owned once for every Piano. No imports, no clocks, no state: a Piano brings its own numbers and this says what they are multiples of
+pi_input.js|THE INPUT PIANO — the pointer clock, kept apart from the draw clock and the sim clock. Records what the browser delivered and what InputGov let through, so a throttle cannot hide inside a healthy-looking event rate
+pi_physics.js|THE PHYSICS PIANO — the sim clock, kept apart from the draw clock. Records steps per frame and how many of them were actually computed, so a cache replay cannot read as a sim that is keeping up
+pi_texture.js|THE TEXTURE PIANO — the buffer clock. Records whether the state tween actually ran, whether the accumulator ring actually rotated, and what alpha was, because all three fail silently and none has ever been measured

@@ -1,0 +1,34 @@
+#date 2026-09-15  #shard ef
+# anchor | file:line | kind
+ef_ash-overlay.js@init|js/rendering/effects/ef_ash-overlay.js:28|m
+ef_ash-overlay.js@makeBlob|js/rendering/effects/ef_ash-overlay.js:31|f
+ef_ash-overlay.js@ensureDecals|js/rendering/effects/ef_ash-overlay.js:52|m
+ef_ash-overlay.js@_decalGeometry|js/rendering/effects/ef_ash-overlay.js:67|m
+ef_ash-overlay.js@draw|js/rendering/effects/ef_ash-overlay.js:87|m
+ef_body-glow-bake.js@_canvas|js/rendering/effects/ef_body-glow-bake.js:21|f
+ef_body-glow-bake.js@_burnLevel|js/rendering/effects/ef_body-glow-bake.js:41|m
+ef_body-glow-bake.js@_bakeBurn|js/rendering/effects/ef_body-glow-bake.js:45|m
+ef_body-glow-bake.js@drawBurn|js/rendering/effects/ef_body-glow-bake.js:63|m
+ef_body-glow-bake.js@_bakeAura|js/rendering/effects/ef_body-glow-bake.js:80|m
+ef_body-glow-bake.js@drawAura|js/rendering/effects/ef_body-glow-bake.js:98|m
+ef_body-glow-bake.js@_bakeFill|js/rendering/effects/ef_body-glow-bake.js:116|m
+ef_body-glow-bake.js@drawFill|js/rendering/effects/ef_body-glow-bake.js:134|m
+ef_body-glow-bake.js@debugInfo|js/rendering/effects/ef_body-glow-bake.js:159|m
+ef_burning-particles.js@emit|js/rendering/effects/ef_burning-particles.js:10|m
+ef_burning-particles.js@updateBurningPhysics|js/rendering/effects/ef_burning-particles.js:58|m
+ef_heat-sparkles.js@init|js/rendering/effects/ef_heat-sparkles.js:11|m
+ef_heat-sparkles.js@draw|js/rendering/effects/ef_heat-sparkles.js:38|m
+ef_nova.js@_nid|js/rendering/effects/ef_nova.js:14|f
+ef_nova.js@_mulberry|js/rendering/effects/ef_nova.js:17|f
+ef_nova.js@_easeOut|js/rendering/effects/ef_nova.js:24|f
+ef_nova.js@enabled|js/rendering/effects/ef_nova.js:38|m
+ef_nova.js@show|js/rendering/effects/ef_nova.js:39|m
+ef_nova.js@spawn|js/rendering/effects/ef_nova.js:41|m
+ef_nova.js@_debris|js/rendering/effects/ef_nova.js:66|m
+ef_nova.js@tickLife|js/rendering/effects/ef_nova.js:86|m
+ef_nova.js@_ensureAtlas|js/rendering/effects/ef_nova.js:104|m
+ef_nova.js@_seedStreaks|js/rendering/effects/ef_nova.js:135|m
+ef_nova.js@_queueBake|js/rendering/effects/ef_nova.js:151|m
+ef_nova.js@fn|js/rendering/effects/ef_nova.js:158|m
+ef_nova.js@_bakeFrame|js/rendering/effects/ef_nova.js:169|m
+ef_nova.js@draw|js/rendering/effects/ef_nova.js:223|m

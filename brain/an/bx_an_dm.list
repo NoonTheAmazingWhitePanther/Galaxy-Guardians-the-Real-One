@@ -1,0 +1,17 @@
+#date 2026-09-15  #shard dm
+# anchor | file:line | kind
+dm_classify.js@classify|js/core/dormancy/dm_classify.js:10|m
+dm_classify.js@markHot|js/core/dormancy/dm_classify.js:58|f
+dm_classify.js@_reset|js/core/dormancy/dm_classify.js:148|m
+dm_coast.js@stage2Enabled|js/core/dormancy/dm_coast.js:8|m
+dm_coast.js@coastK|js/core/dormancy/dm_coast.js:9|m
+dm_coast.js@coastMultiplier|js/core/dormancy/dm_coast.js:11|m
+dm_coast.js@resetCoastPhase|js/core/dormancy/dm_coast.js:28|m
+dm_geom.js@centroid|js/core/dormancy/dm_geom.js:10|f
+dm_geom.js@declaredRadius|js/core/dormancy/dm_geom.js:23|f
+dm_state.js@isCold|js/core/dormancy/dm_state.js:14|m
+dm_state.js@wakeTick|js/core/dormancy/dm_state.js:15|m
+dm_tick.js@tick|js/core/dormancy/dm_tick.js:8|m
+dm_tick.js@wake|js/core/dormancy/dm_tick.js:21|m
+dm_witness.js@drawWitness|js/core/dormancy/dm_witness.js:11|m
+dm_witness.js@debugInfo|js/core/dormancy/dm_witness.js:53|m

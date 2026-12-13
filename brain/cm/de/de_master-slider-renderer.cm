@@ -1,0 +1,18 @@
+#part 1/1  @(top)+1 … @isDragging+1  (8 blocks)
+#file de_master-slider-renderer.js js/debug/de_master-slider-renderer.js dfde0d8251eedd32bb797f39a84e94b395a8b875
+@(top)+1 L6
+> // → de_master-slider-renderer.md#thumb-h
+@(top)+2 L9
+> // → de_master-slider-renderer.md#fan-clearance-fallback
+@_rrPath L12
+> // → de_master-slider-renderer.md#rrpath
+@isActive L29
+>   // → de_master-slider-renderer.md#mastersliderrenderer
+@isActive+1 L34
+>       // → de_master-slider-renderer.md#isactive
+@computeBounds+1 L53
+>     // → de_master-slider-renderer.md#computebounds
+@render+1 L84
+>     // → de_master-slider-renderer.md#render
+@isDragging+1 L198
+> // → de_master-slider-renderer.md#file

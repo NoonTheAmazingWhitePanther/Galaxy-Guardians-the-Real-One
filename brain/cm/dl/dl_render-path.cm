@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @hold  (7 blocks)
+#file dl_render-path.js js/input/droplist/dl_render-path.js a9438b6bb6c259f4438d04648dcb1ce088d68b3e
+@(top)+1 L1-2
+> // → dl_render-path.md#file
+> // @role: the three-state render path cell, plus the say-what-changed helper that names the path out loud
+@_rpNext L6
+> // → dl_render-path.md#rpnext
+@_rpSay L8
+> // → dl_render-path.md#rpsay
+@probe L20
+>   // → dl_render-path.md#probe
+@state L23
+>   // → dl_render-path.md#state
+@fn L26
+>   // → dl_render-path.md#fn
+@hold L28
+>   // → dl_render-path.md#hold

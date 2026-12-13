@@ -1,0 +1,7 @@
+#part 2/2  @addParticle+8 … @addParticle+8  (1 blocks)
+#file ph_collisions.js js/physics/ph_collisions.js 916ef4a4d8d48164a6b97283cb213ff8dbe9d281
+@addParticle+8 L198-201
+>   // THE FLUSH, ONCE. Four add() calls per tick instead of one per particle
+>   // pair. `collisionsResolved` is not flushed here — it is a _LIVE_KEY that
+>   // feeds the AUTO substep governor every frame, debug open or not, and it
+>   // stays exactly where and how it was.

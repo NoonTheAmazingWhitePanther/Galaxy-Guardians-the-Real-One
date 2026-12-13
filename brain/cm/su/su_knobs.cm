@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @bake  (3 blocks)
+#file su_knobs.js js/rendering/sun/su_knobs.js c54e3c8c6e66b0810bceaebbdd135098440c3948
+@(top)+1 L1-2
+> // → su_knobs.md#file
+> // @role: the sun's knob readers, clamped at the read
+@(top)+2 L5
+> // → su_knobs.md#mo
+@bake L9
+>   // → su_knobs.md#sunknobs

@@ -1,0 +1,19 @@
+#date 2026-09-15  #shard fl
+# anchor | file:line | kind
+fl_model.js@laneOf|js/debug/flow/fl_model.js:109|f
+fl_model.js@addressOf|js/debug/flow/fl_model.js:122|f
+fl_model.js@childrenOf|js/debug/flow/fl_model.js:141|f
+fl_model.js@snapshot|js/debug/flow/fl_model.js:176|f
+fl_model.js@explain|js/debug/flow/fl_model.js:268|f
+fl_model.js@debugInfo|js/debug/flow/fl_model.js:283|m
+fl_port.js@sectionById|js/debug/flow/fl_port.js:31|f
+fl_port.js@_interval|js/debug/flow/fl_port.js:39|f
+fl_port.js@claim|js/debug/flow/fl_port.js:59|m
+fl_port.js@release|js/debug/flow/fl_port.js:75|m
+fl_port.js@hosted|js/debug/flow/fl_port.js:81|m
+fl_port.js@snapshot|js/debug/flow/fl_port.js:82|m
+fl_port.js@render|js/debug/flow/fl_port.js:93|m
+fl_port.js@_prep|js/debug/flow/fl_port.js:116|m
+fl_port.js@_paintVerdict|js/debug/flow/fl_port.js:127|m
+fl_port.js@_paintGraph|js/debug/flow/fl_port.js:159|m
+fl_port.js@debugInfo|js/debug/flow/fl_port.js:252|m

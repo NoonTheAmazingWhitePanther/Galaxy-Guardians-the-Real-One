@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file ma_gui-materializer.js js/ui/maps/ma_gui-materializer.js ef3e848af824d2fb7826764d65efbce62162844e
+@(top)+1 L1-2
+> // → ma_gui-materializer.md#file
+> // @role: THE MATERIALIZER — the editor's saved layouts rendered as real tappable HTML on the same grid tracks. THE FAILSAFE LAW: base buttons are never deleted, only hidden through the one Fade Law, so BASE can always revive them
+@(top)+2 L9
+> // → ma_gui-materializer.md#parts
+@(top)+3 L20
+> // → ma_gui-materializer.md#asm

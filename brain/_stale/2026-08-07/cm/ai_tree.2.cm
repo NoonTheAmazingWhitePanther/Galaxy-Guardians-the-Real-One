@@ -1,0 +1,42 @@
+#part 2/2  @cmd_ledger … @cmd_ledger+1  (2 blocks)
+#file ai_tree.js js/debug/ai/ai_tree.js d18fabfca232dbfed5f3a9856d505ded9e56aa63
+@cmd_ledger L99-114
+>   /**
+>    * Sample N animation frames and return the shape a report is built from.
+>    * Frame deltas are taken here rather than read off FpsCounter so the
+>    * window is exactly the one that was asked for, with no smoothing from a
+>    * meter that has its own averaging law.
+>    *
+>    * THE BACKGROUND LIE (Noon 2026-07-26). rAF does not tick while the app is
+>    * backgrounded — it PAUSES, then resumes with one delta spanning the whole
+>    * absence. A single 432-SECOND frame landed in a real A/B leg this way and
+>    * reported 0.5fps for a knob that was fine: p95 stayed at 33.40 while max
+>    * read 432749.70, which is the signature of one outlier rather than a slow
+>    * distribution. Any sample longer than a few vsyncs is not a frame, it is
+>    * a gap in attention, so it is DROPPED and counted — and if the document
+>    * goes hidden at all, the leg is void and says so instead of averaging a
+>    * lie into a verdict.
+>    */
+@cmd_ledger+1 L122-143
+>   /**
+>    * `smooth` — WHAT THE BLUR COSTS (Noon 2026-07-27).
+>    *
+>    * "Do we really need these?" is a measurement (§18), so here it is measured
+>    * instead of argued.
+>    *
+>    * READ-ONLY ON PURPOSE. ledger() zeroes every renter's win on the way out
+>    * ("since last read"). If this command consumed the window too, running one
+>    * would blank the other and both would quietly report a fraction of the
+>    * truth. This one only looks.
+>    *
+>    * Three questions, three columns:
+>    *   ms/run    what one blur pass costs when it fires
+>    *   ms/tick   the same cost amortised over skip — the frame's real bill
+>    *   %frame    that against 16.7ms, which is the number that decides it
+>    *
+>    * And the fourth thing, which is not about time: a renter declaring
+>    * smoothing 0 still gets a full `smoothed` and `_scratch` buffer it can
+>    * never write. That is listed separately in KB, because the moment those
+>    * are null instead, FieldGrid.sample2's `data || this.data` falls through
+>    * to the RAW grid — which is what a zero-smoothing renter always wanted.
+>    */

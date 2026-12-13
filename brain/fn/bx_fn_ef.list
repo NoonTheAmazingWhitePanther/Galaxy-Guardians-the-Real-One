@@ -1,0 +1,6 @@
+#root js/rendering/effects/
+ef_ash-overlay.js 28:init 31:makeBlob 52:ensureDecals 67:_decalGeometry 87:draw
+ef_body-glow-bake.js 21:_canvas 41:_burnLevel 45:_bakeBurn 63:drawBurn 80:_bakeAura 98:drawAura 116:_bakeFill 134:drawFill 159:debugInfo
+ef_burning-particles.js 10:emit 58:updateBurningPhysics
+ef_heat-sparkles.js 11:init 38:draw
+ef_nova.js 14:_nid 17:_mulberry 24:_easeOut 38:enabled 39:show 41:spawn 66:_debris 86:tickLife 104:_ensureAtlas 135:_seedStreaks 151:_queueBake 158:fn 169:_bakeFrame 223:draw

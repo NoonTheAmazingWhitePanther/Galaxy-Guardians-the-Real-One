@@ -1,0 +1,60 @@
+#part 1/2  @(top)+1 … @_closeSats  (14 blocks)
+#file ge_sats.js js/ui/maps/gui-editor/ge_sats.js ff81cf0fa7390a5a28abceecaa487ef158a1afe6
+@(top)+1 L1-7
+> /**
+>  * ge_sats — the satellite ring and its manual entry
+>  *
+>  * Part of GuiEditor. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L11
+> // Restored 2026-08-03 — used but never imported after a split; see scripts/check-free-names.mjs.
+@_openSats+1 L23-25
+>     // Locked = removing THIS widget would leave its permanent family with no
+>     // door on the page. A pack is locked when it's the only door; a child of
+>     // a permanent family is locked only when it's the last one standing.
+@_openSats+2 L37
+>     // Obstacles: every OTHER widget on the page — the ring must not cover them.
+@_openSats+3 L50-55
+>     // REMOVE (or the honest LOCK when it's the last permanent door) — and
+>     // \u2194 SPLIT on grown mode groups: explode into the separable children.
+>     // The ring also carries the TWO-GESTURE LAW's acts for a placed button
+>     // (in the editor, long-press itself belongs to arrangement): ⚡ fires
+>     // the tap act, 🔁 fires the long act — cycle the dialed mode, works
+>     // with the pack OFF.
+@_openSats+4 L60-67
+>     // ⤢ RESIZE — explicit, fits-aware. THE RATIO LAW (Noon 2026-07-21):
+>     // 🔗 RATIO ON — ⤢ cycles squares (1→2→4→1) as before. ⛓ RATIO OFF —
+>     // width and height are free: ↔ steps the width, ↕ steps the height,
+>     // each walking 1,2,3,… through every size that fits and wrapping. Any
+>     // w×h the grid can hold (1×2, 1×3, 2×7…). The 🔗/⛓ toggle itself rides
+>     // the ring, persisted. Debug is permanently 1×1 and earns none of it.
+>     // ⏱ REFRESH — live-value widgets (readings, the update stack, knobs)
+>     // dial their own rate here: 25→50→100→150→200→250→25. Missing = 100ms.
+@_openSats+5 L78-79
+>     // 📌 PIN — stamp this widget (its whole w×w block) at THIS cell on every
+>     // page. Debug is already everywhere by its own law, so it earns no pin.
+@_openSats+6 L81-83
+>     // 🧷 KEEP — pin the RING itself open: acts don't dismiss it and the
+>     // backdrop tap can't either, until ✕ closes it. Distinct from 🔒 (the
+>     // permanent-door "no"). ✕ only rides along once KEEP is engaged.
+@_openSats+7 L121-124
+>       // THE SAT MANUALS (Noon 2026-07-21) — hover titles are dead on a
+>       // phone, so the ring obeys the engine's own TWO-GESTURE LAW: TAP is
+>       // the act, LONG-PRESS is the manual — the same TITLE text, shown as
+>       // a readable bubble. Release after the manual does NOT fire the act.
+@reopen L136-137
+>         // THE KEEP LAW — while the ring is kept open, acts reopen it in place
+>         // instead of dismissing; only ✕ (satclose) truly closes.
+@reopen+1 L140
+>           // THE FADE LAW — lerp out first, THEN it is not there.
+@reopen+2 L165-166
+>           // The ring re-presents itself — the sizing tools it carries just
+>           // changed (⤢ ⇄ ↔/↕), and you should see that without a second hold.
+@reopen+3 L192
+>           // Lock: says no, visibly.
+@_closeSats L203-205
+>   // ── ⤢ RESIZE — explicit, fits-aware size cycling ──────────────────────
+>   // Is there ANY size other than the current one that fits here? (decides
+>   // whether the ⤢ satellite appears at all.)

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @implant  (3 blocks)
+#file mr_force-field.js js/core/maps/map-rule/mr_force-field.js 4596f6153f8e296c4ad5af99a9b7579f54754d6d
+@(top)+1 L1-2
+> // → mr_force-field.md#file
+> // @role: ForceField — the one absorption point. Every other renter's push lands here
+@(top)+2 L6
+> // → mr_force-field.md#ffscr
+@implant L18
+>   // → mr_force-field.md#forcefield

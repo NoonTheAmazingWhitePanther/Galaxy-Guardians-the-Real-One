@@ -1,0 +1,48 @@
+#part 2/2  @_tick+10 … @_tick+17  (8 blocks)
+#file qo_tick.js js/core/que-ops/qo_tick.js 445418737239bfcfc816257c2afaa87d8e0f9a6c
+@_tick+10 L128-130
+>   // Stale: the caller's own predicate says the result is no longer needed
+>   // (target despawned / off-screen / superseded). A throwing predicate
+>   // means the op's context is broken — toss, never run blind.
+@_tick+11 L143-153
+>   // ── THE FIT GATE ────────────────────────────────────────────────────
+>   // Would this op still fit under the beat? Decided on MEASURED cost, not
+>   // the declared one. HEAD-OF-LINE GUARANTEE: if nothing has run yet this
+>   // frame, the first op runs regardless. Without it a single op more
+>   // expensive than the whole budget would be deferred forever and its
+>   // queue would never drain — starvation dressed up as scheduling.
+>   // HEAD-OF-LINE applies to the PRE lane only. In the post lane the frame is
+>   // already drawn and vsync is close; forcing one oversized op through here
+>   // would spend the margin the pad exists to protect. Post is opportunistic —
+>   // if it does not fit, it waits for the next frame's pre lane, where the
+>   // guarantee still holds and starvation is still impossible.
+@_tick+12 L162
+>   // Per-subject cap
+@_tick+13 L178
+>   // Execute
+@_tick+14 L190-192
+>     // THE MEASUREMENT. Taken on every run, success or not — an op that
+>     // throws still burned the time, and a ledger that only learns from
+>     // happy paths under-predicts exactly when the frame is in trouble.
+@_tick+15 L216-226
+>   // ── THE DEFERRAL POLICY, applied once per frame ───────────────────────
+>   // One pass over what survived. Pressure ages an op; age promotes it, and
+>   // enough age removes it. This is the "removing what is no longer needed
+>   // due to the deferral" half of the job, done by rule instead of by a
+>   // hardcoded splice that only fired when the queue happened to be large.
+>   // ONE FRAME, ONE AGEING. The post lane rebuilds the queue — it must, or the
+>   // ops it just ran would still be sitting in it next frame — but it does NOT
+>   // re-run the policy. deferCount is a count of FRAMES an op lost, not of
+>   // openings; incrementing it twice per frame would halve the promote and
+>   // age-out intervals the moment the second lane was switched on, and the
+>   // knobs would silently mean something different than they say.
+@_tick+16 L253-254
+>     // Climb one step for every full boost interval survived. Never to 0 —
+>     // mandatory is earned at enqueue, never by waiting.
+@_tick+17 L262-267
+>   // ── THE OVERFLOW IS A DELETION, SO IT REPORTS (Noon 2026-07-28) ────────
+>   // This used to splice the tail away at a hardcoded 500/450 with no counter
+>   // and no warning: work vanished and every stat still read healthy. It is
+>   // now knobbed, counted, and it NEVER drops priority 0 — mandatory work is
+>   // not a candidate for overflow, by the same law that says gravity and the
+>   // draw pass may not be refused admission.

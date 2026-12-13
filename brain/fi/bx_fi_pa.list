@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard pa
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pa.list
+pa_panel-loader.js|js/debug/panels/|42|f55e|loadPanelConfigs

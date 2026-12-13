@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dl_painting.js js/input/droplist/dl_painting.js 6c345c371db7989b54b348b890e28750faf1ef73
+@(top)+1 L1-2
+> // → dl_painting.md#file
+> // @role: the painting cell

@@ -1,0 +1,19 @@
+#part 1/1  @(top)+1 … @census+1  (8 blocks)
+#file co_anim-ops.js js/core/co_anim-ops.js 2663b9e14b9b59324d9e5493522870e9968339f7
+@(top)+1 L1-2
+> // → co_anim-ops.md#file
+> // @role: THE ANIMATION QUEUE — the list that advances indices and computes NOTHING. Kept out of QueOps because budgeting a +1 costs more than the +1; register() throws on a function so it stays that way
+@(top)+2 L6
+> // → co_anim-ops.md#entries
+@_num+1 L16
+> // → co_anim-ops.md#mode-tick
+@_anchor L24
+> // → co_anim-ops.md#anchor
+@register L31
+>   // → co_anim-ops.md#animops
+@register+1 L45
+>     // → co_anim-ops.md#register
+@unregister+1 L71
+>     // → co_anim-ops.md#tick
+@census+1 L132
+>       // → co_anim-ops.md#census

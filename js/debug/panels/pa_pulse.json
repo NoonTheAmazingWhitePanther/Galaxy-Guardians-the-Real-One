@@ -1,0 +1,281 @@
+{
+ "id": "pulse",
+ "title": "RENDER PULSE",
+ "position": {
+  "x": 16,
+  "y": 470
+ },
+ "refreshRate": 500,
+ "minimized": true,
+ "summaryVariable": "RenderPulse.debugInfo.overrunPct",
+ "summaryLabel": "% late",
+ "lines": [
+  {
+   "type": "header",
+   "text": "RENDER PULSE",
+   "value": "data.hz",
+   "suffix": "hz",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 the heartbeat \u2014"
+  },
+  {
+   "type": "display",
+   "text": "grid",
+   "value": "data.intervalMs",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "display",
+   "value": "data.displayHz",
+   "suffix": "hz"
+  },
+  {
+   "type": "display",
+   "text": "match",
+   "value": "data.hzMode"
+  },
+  {
+   "type": "display",
+   "text": "ladder",
+   "value": "data.ladder"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 the verdict \u2014"
+  },
+  {
+   "type": "display",
+   "text": "frames",
+   "value": "data.frames"
+  },
+  {
+   "type": "display",
+   "text": "overruns",
+   "value": "data.overruns"
+  },
+  {
+   "type": "display",
+   "text": "late",
+   "value": "data.overrunPct",
+   "suffix": "%"
+  },
+  {
+   "type": "display",
+   "text": "slot overs",
+   "value": "data.slotOvers"
+  },
+  {
+   "type": "display",
+   "text": "slot over %",
+   "value": "data.slotOverPct"
+  },
+  {
+   "type": "display",
+   "text": "paints",
+   "value": "data.paints"
+  },
+  {
+   "type": "display",
+   "text": "worst",
+   "value": "data.worstMs",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "last blame",
+   "value": "data.lastBlame"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 blame ledger \u2014"
+  },
+  {
+   "type": "display",
+   "text": "physics",
+   "value": "data.blame.physics"
+  },
+  {
+   "type": "display",
+   "text": "queops",
+   "value": "data.blame.queops"
+  },
+  {
+   "type": "display",
+   "text": "data",
+   "value": "data.blame.data"
+  },
+  {
+   "type": "display",
+   "text": "render",
+   "value": "data.blame.render"
+  },
+  {
+   "type": "display",
+   "text": "debug",
+   "value": "data.blame.debug"
+  },
+  {
+   "type": "display",
+   "text": "other",
+   "value": "data.blame.other"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 the fps piano \u2014"
+  },
+  {
+   "type": "display",
+   "text": "keys drawn",
+   "value": "RenderPulse.pianoLabel"
+  },
+  {
+   "type": "display",
+   "text": "current key",
+   "value": "RenderPulse.currentKey"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 the draw is sacred \u2014"
+  },
+  {
+   "type": "display",
+   "text": "draw reserve",
+   "value": "RenderPulse.renderReserve"
+  },
+  {
+   "type": "display",
+   "text": "queops gets",
+   "value": "RenderPulse.queOpsCeiling"
+  },
+  {
+   "type": "buttons",
+   "text": "pulse hz",
+   "variable": "ManualOverrides.pulseHz.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 60,
+    "max": 480,
+    "steps": [
+     60,
+     120,
+     240,
+     360,
+     480
+    ]
+   }
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 ADAPT (GG442) \u2014"
+  },
+  {
+   "type": "display",
+   "text": "adapt",
+   "value": "_PulseAdapt.debugInfo.on"
+  },
+  {
+   "type": "display",
+   "text": "stride",
+   "value": "_PulseAdapt.stride"
+  },
+  {
+   "type": "display",
+   "text": "keys on",
+   "value": "_PulseAdapt.debugInfo.keysOn"
+  },
+  {
+   "type": "display",
+   "text": "window",
+   "value": "_PulseAdapt.window"
+  },
+  {
+   "type": "display",
+   "text": "last avg",
+   "value": "_PulseAdapt.debugInfo.last.avg"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 AUTO M1 (GG442) \u2014"
+  },
+  {
+   "type": "display",
+   "text": "m1",
+   "value": "_AutoM1.debugInfo.on"
+  },
+  {
+   "type": "display",
+   "text": "keys on / ceiling",
+   "value": "_AutoM1.keysOn",
+   "suffix": "_AutoM1.ceiling"
+  },
+  {
+   "type": "display",
+   "text": "last move",
+   "value": "_AutoM1.debugInfo.last.move"
+  },
+  {
+   "type": "display",
+   "text": "starve rate",
+   "value": "_AutoM1.debugInfo.last.rate"
+  },
+  {
+   "type": "display",
+   "text": "clean run",
+   "value": "_AutoM1.debugInfo.cleanRun"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 RED (GG442) \u2014"
+  },
+  {
+   "type": "display",
+   "text": "red",
+   "value": "_Red.debugInfo.on"
+  },
+  {
+   "type": "display",
+   "text": "keys on / held",
+   "value": "_Red.keysOn",
+   "suffix": "_Red.held"
+  },
+  {
+   "type": "display",
+   "text": "cut / filled",
+   "value": "_Red.debugInfo.cut",
+   "suffix": "_Red.debugInfo.filled"
+  },
+  {
+   "type": "display",
+   "text": "churn (shimmer)",
+   "value": "_Red.churn"
+  },
+  {
+   "type": "display",
+   "text": "last move",
+   "value": "_Red.debugInfo.lastMove"
+  },
+  {
+   "type": "display",
+   "text": "red spacing",
+   "value": "_Red.spacing"
+  },
+  {
+   "type": "display",
+   "text": "clean run / needed",
+   "value": "_Red.debugInfo.cleanRun",
+   "suffix": "_Red.spacing"
+  }
+ ],
+ "description": "RENDER PULSE \u2014 the fixed heartbeat of the frame. The presentation renders on a fixed grid: 16.6ms at the default 60, raisable on the ladder 120/240/360/480 via pulseHz. The beat is sacred \u2014 frame skipping was demoted to INSIDE the pulse window and can never skip the head render; QueOps receives exactly the time remaining to the next beat as its ceiling, so work that doesn't fit is delayed rather than allowed to push the beat. The verdict: every frame is bracketed into phases (physics, queops, data, render, debug, other), and any frame that overruns its window gets its heaviest phase BLAMED, counted and named in the ledger \u2014 that is how you declare what the problem is in between 16.6 and stabilize 60. Above the display's real Hz the extra beats cannot paint extra frames; they tighten the deadline and sharpen the blame window instead (4.17ms at 240). Time authority: excluded from benchmark rotation and the live Automatic.",
+ "page": "rendering"
+}

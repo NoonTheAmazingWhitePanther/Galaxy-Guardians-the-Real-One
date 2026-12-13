@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_eval+1  (4 blocks)
+#file gv_screen.js js/core/governor/gv_screen.js 4edd28da2fed62711fdbd153f37423db479536e0
+@(top)+1 L1-2
+> // → gv_screen.md#file
+> // @role: ScreenGov — detects the display's real refresh rate. THE target every other governor holds
+@(top)+2 L5
+> // → gv_screen.md#screengov
+@tick+1 L17
+>       // → gv_screen.md#tick
+@_eval+1 L36
+>     // → gv_screen.md#eval

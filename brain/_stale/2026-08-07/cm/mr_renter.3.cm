@@ -1,0 +1,60 @@
+#part 3/4  @refresh+1 … @absorb  (13 blocks)
+#file mr_renter.js js/core/maps/map-rule/mr_renter.js d1d0d15c9ae50cff1e364790dc13db4b54c8dd82
+@refresh+1 L226-232
+>     // ═══ THE IDLE LAW (Noon 2026-07-20h) — the zero-planet bleed, part 1.
+>     // Decay and smoothing were UNCONDITIONAL full-grid passes: cols×rows×
+>     // channels of work per tick even with zero planets and every cell zero.
+>     // An empty renter now does NOTHING. Empty = no tracked deposits AND no
+>     // untracked pulse energy. Pulse energy is scanned down at most once per
+>     // 60 ticks (early-exit scan; decay keeps running until truly zero,
+>     // then the renter sleeps).
+@refresh+2 L250
+>     // decay — pure function of elapsed ticks (ghost/stream honest)
+@refresh+3 L255-258
+>       // PER-CELL SLEEP: decay only inside the live box. Multiplying a zero by
+>       // a decay factor yields zero, so cells outside the box cannot change —
+>       // walking them was pure cost. Decay never MOVES energy, so unlike
+>       // smoothing it needs no halo and cannot grow the box.
+@refresh+4 L271-273
+>       // decayed channels drift from tracked deposit values on purpose — the
+>       // deposits are sources; decay is the field forgetting. Re-deposits
+>       // re-anchor them.
+@refresh+5 L278-280
+>     // smoothing — every `skip` ticks (registered; Skip Action Panels read us).
+>     // smoothing:0 renters never blur — their product is the RAW grid (gravity,
+>     // sun geometry) and blurring would corrupt exact math.
+@notePaint L290-295
+>   /**
+>    * PRIME 2 — THE PAINT SIDE OF THE LEDGER. The write laws (deposit/pulse)
+>    * are measured by their owners; PAINT-law owners (clear-and-repaint) do
+>    * their work OUTSIDE refresh(), so the ledger was blind to it. Owners
+>    * bracket their paint pass and report it here.
+>    */
+@_anyNonZero L298
+>   /** Early-exit emptiness scan — only runs while pulse energy is suspected. */
+@wipe L305
+>   /** Zero everything — grid, smoothed buffer, tracked deposits. Owner's reset. */
+@_smooth L313
+>   /** Box blur raw → smoothed, `smoothing` passes. Neighbor-summed averages. */
+@_smooth+1 L317-323
+>     // PER-CELL SLEEP: blur only the live box plus a halo. A box blur reads its
+>     // four neighbours, so each pass lets energy migrate one cell outward — the
+>     // halo must therefore be as deep as the number of passes, and the box is
+>     // GROWN by that same amount afterwards so the next tick covers where the
+>     // energy actually went. Get this wrong in the small direction and a thin
+>     // rind of stale field is left outside the box forever; the halo is the
+>     // whole correctness argument for this optimisation.
+@_smooth+2 L345-352
+>       // ⚠ RECT-LIMITED COPY, and the reason is subtle enough to state.
+>       // `this.smoothed.set(dst)` copied the WHOLE scratch buffer. That was
+>       // correct only while every pass wrote every cell. Now that passes write
+>       // just the rect, the rest of `_scratch` still holds whatever a previous
+>       // tick left there — under a DIFFERENT rect. A whole-buffer copy would
+>       // stamp that staleness over smoothed cells that are supposed to be zero,
+>       // and it would read as a field that remembers where planets used to be.
+>       // Copy the rect only; outside it, smoothed is already correct.
+@_smooth+3 L359-360
+>     // The blur just pushed energy into the halo, so the live box must now
+>     // include it. Conservative on purpose: too big only costs work.
+@absorb L364
+>   /** ABSORB one smoothed channel at world (x,y) — bilinear. */

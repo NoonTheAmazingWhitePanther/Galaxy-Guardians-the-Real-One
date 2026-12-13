@@ -1,0 +1,54 @@
+#part 3/5  @(top)+28 … @(top)+34  (7 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 8fd9f42299141a6a7146a459acf7d215090950c2
+@(top)+28 L194
+>   // ── NOVA EXPLOSIONS (2026-07-12, Noon's design) — physics always, visuals optional ──
+@(top)+29 L211
+>   // ── SPRING SOLVER (2026-07-12) ──
+@(top)+30 L216
+>   // GUI Governor — starve the sim to reserve the frame for the interface
+@(top)+31 L218-224
+>   // ── EXPORT HISTORY (2026-07-18, Noon) ───────────────────────────────────
+>   // CAPTURE LENGTH in ms — how long RECORD-then-export watches the sim, armed
+>   // at the press and running forward from it. 0 falls back to the full 3000.
+>   // Sample resolution is derived (duration / 60), so a 500ms run and a 3000ms
+>   // run both return ~60 points and stay directly comparable. Capped at 3000:
+>   // long enough to survive a GC pause, short enough that you can hold a planet
+>   // count steady across the whole window by hand.
+@(top)+32 L226-246
+>   // ── THE SUN (2026-07-18, Noon) ──────────────────────────────────────────
+>   // The sun was the most expensive thing on the screen and the only thing with
+>   // no knobs at all: halo alphas, 6 flares, 3 god rays, 18 tentacles, an 8-ray
+>   // fan and the palette were all literals buried in re_sun.js. You could not
+>   // turn down the one layer that was costing you the frame, which is the exact
+>   // opposite of what a tuning surface is for. Every one of these is now real,
+>   // persisted by PrefsStore, and reachable from the SUN page.
+>   // REGISTRY-VS-CALL-SITE (2026-07-26): was 1 while re_sun.js:29 passes a
+>   // fallback of 0. `get()` returns the CALLER's fallback whenever isManual is
+>   // false, so the engine ran 0 and the SUN panel — which reads
+>   // ManualOverrides.sunBake.value — displayed 1. The panel was lying about a
+>   // module that has never once baked successfully. 0 is the honest value until
+>   // _bake() is fixed or the module is deleted.
+>   // ── THE UNIFORM LATTICE (Noon 2026-07-27) ────────────────────────────
+>   // n×n for EVERY MapRule renter, before each renter's own resBias. This one
+>   // knob replaced eleven private cellSize constants; see THE UNIFORM LATTICE
+>   // in ma_map-rule.js for what it costs and who it helps.
+>   //
+>   // 64 ≈ 1.0 MB · 96 ≈ 2.3 MB · 128 ≈ 4.1 MB across all renters. Turning it
+>   // resizes every lattice on the next refresh and voids their deposits, so it
+>   // is a tuning dial, not a per-frame control. The POCO votes.
+@(top)+33 L249-257
+>   // ── THE RENDER PATH (Noon 2026-07-26 · three states 2026-07-27) ──────
+>   // 0 HARDWARE FULL · 1 SOFTWARE FULL · 2 SOFTWARE DIVIDED.
+>   // Names, descriptions and the out-of-range guard live in RENDER_PATHS
+>   // above — ONE table, so the knob, the button, the SURFACE panel and the
+>   // `pixels` shootout can never drift apart again (they had).
+>   //
+>   // None of them is "the fast one" — that is the entire point of having the
+>   // switch. Which wins depends on how many bodies are visible and whether the
+>   // driver charges per call or per pixel, and it is a MEASUREMENT (§18).
+@(top)+34 L267-271
+>   // REGISTRY-VS-CALL-SITE (2026-07-26): was 18 while re_sun.js:41 passes a
+>   // fallback of 6. 18 tentacle gradients per frame measured as the largest
+>   // single sun cost (-6.1fps) and the default was cut to 6 at the call site —
+>   // but the registry kept 18, so the SUN panel showed the number that was
+>   // fixed. 6 is what the engine actually runs.

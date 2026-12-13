@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard mx
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_mx.list
+mx_bake.js|js/debug/measure/|144|de21|CAP,HEADLINE_DEFAULT,headlineKey,bakeTitle,bakeSubtitle,bakeDesc,bakeStamp,bakeVerdict,bake,default
+mx_board.js|js/debug/measure/|98|8c25|PAINT_MS,Board,default
+mx_maps.js|js/debug/measure/|84|f796|MAP_KINDS,LOWER_WINS,blankRecord,shapeOf,nonFinite,default
+mx_pages.js|js/debug/measure/|235|50fe|PAGE_CAP_DEFAULT,CAP_MIN,CAP_MAX,CAP_STEP,clampCap,Pages,default
+mx_run.js|js/debug/measure/|262|709f|SAMPLE_MS,Run,default

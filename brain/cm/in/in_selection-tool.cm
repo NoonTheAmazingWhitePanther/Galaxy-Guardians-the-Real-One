@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @render+1  (4 blocks)
+#file in_selection-tool.js js/input/in_selection-tool.js 2142d93f0a474cac514ec472c36f0e86b1ab6d0a
+@(top)+1 L1-2
+> // → in_selection-tool.md#file
+> // @role: the selection tool — tap toggles it, hold cycles capture mode between box, polygon and pointer. Mode is independent of enabled, so a mode can be dialled in before the tool is ever turned on
+@(top)+2 L16
+>   // → in_selection-tool.md#selectiontool
+@handleUp+1 L128
+>       // → in_selection-tool.md#handleup
+@render+1 L232
+>     // → in_selection-tool.md#render

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @walk  (3 blocks)
+#file ai_tree.js js/debug/ai/ai_tree.js 36a2c7a5fd84ad84cd5c3577b688a2a8fa578ded
+@(top)+1 L1-2
+> // → ai_tree.md#file
+> // @role: MsProbe readings — the tree, the ledger, the coverage. A part of AiConsole, assembled by the barrel
+@cmd_coverage L19
+>   // → ai_tree.md#tree
+@walk L26
+>     // → ai_tree.md#cmd-coverage

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_state.js js/debug/fps-piano/fp_state.js 3057a48e5f4abae185d89c060a2075f238429556
+@(top)+1 L1-2
+> // → fp_state.md#file
+> // @role: THE PIANO STATE — one mutable record every part reads and writes, because an ES module binding cannot be reassigned from the file that imported it

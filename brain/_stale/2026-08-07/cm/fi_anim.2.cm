@@ -1,0 +1,6 @@
+#part 2/2  @T+12 … @T+12  (1 blocks)
+#file fi_anim.js js/debug/ai/fidelity/fi_anim.js 90d986f1628219737cfb73846f36b93f05dc65cd
+@T+12 L142-144
+>     // 10 — rebake thrash. A rebake per frame is the sunBake fault (\u00a743) again:
+>     //     two call sites stating one key differently. Catch it here rather
+>     //     than in a year of -11.5fps.

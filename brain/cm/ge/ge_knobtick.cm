@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file ge_knobtick.js js/ui/maps/gui-editor/ge_knobtick.js 07785d48b661bf484cddec7f5209219868f2afcb
+@(top)+1 L1-2
+> // → ge_knobtick.md#file
+> // @role: the knob batch ticker. A part of GuiEditor, assembled by the barrel
+@(top)+2 L5
+> // → ge_knobtick.md#knobtick

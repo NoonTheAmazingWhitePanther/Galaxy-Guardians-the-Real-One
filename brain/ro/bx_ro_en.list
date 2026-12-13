@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard en
+# module | role
+en_asteroids.js|the asteroid spawner and its physics — they drift sunward and damage planets. Spawn limits come from CONFIG.game rather than from here
+en_noon-titan.js|NOON, THE GALACTIC TITAN, the first enemy. LAW: provoked, never spawned — no timer brings him, only touching the star does, because an enemy on a clock teaches waiting and one on a consequence teaches cause. Never in state.bodies, so he adds ZERO gravity pairs

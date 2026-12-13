@@ -1,0 +1,17 @@
+#part 2/2  @(top)+7 … @(top)+8  (2 blocks)
+#file rc_poco.js js/debug/maps/ai-recipes/rc_poco.js a0d5b0f32ee314d522495d88cb3f1839741ff10e
+@(top)+7 L120-127
+>     // A drawImage of a cached sprite should be nanoseconds. 0.237ms means
+>     // it is not behaving like a blit. Candidates: oversized sprites
+>     // (billboardScale), fractional destination coords, per-call scaling
+>     // (bakeK != 1), and a non-GPU-resident source. billboardScale and
+>     // renderScale move the first and third. If NEITHER moves the per-call
+>     // cost, the source is not GPU-resident and that is a different fix.
+>     // Run AFTER the hull went lazy (2026-07-26) so this reads the blit
+>     // alone and not the hull work that used to sit above it.
+@(top)+8 L144-148
+>     // Three counts on purpose. The two paths scale DIFFERENTLY: drawImage is
+>     // charged per call, the pixel verse per pixel touched, so a single count
+>     // can make either look like the winner. The crossover - if there is one -
+>     // is the actual finding, and it is where the RENDER PATH button should
+>     // flip automatically once there is a number behind it.

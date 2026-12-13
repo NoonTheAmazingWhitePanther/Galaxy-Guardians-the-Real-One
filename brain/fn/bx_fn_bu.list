@@ -1,0 +1,2 @@
+#root js/buttons/
+bu_button-registry.js 10:register 19:healthy 25:startHold 41:endHold 56:cancelHold 63:dispatchHotkey 80:list 81:isHeld 82:allHeld

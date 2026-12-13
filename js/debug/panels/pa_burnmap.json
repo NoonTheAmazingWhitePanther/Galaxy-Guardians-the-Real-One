@@ -1,0 +1,115 @@
+{
+ "id": "burnmap",
+ "title": "BURN MAP",
+ "position": {
+  "x": 340,
+  "y": 140
+ },
+ "refreshRate": 100,
+ "minimized": true,
+ "summaryVariable": "BurningSystem.debugInfo.hotBodies",
+ "summaryLabel": "hot",
+ "lines": [
+  {
+   "type": "header",
+   "text": "BURN MAP",
+   "value": "SUN.burnRadius",
+   "color": "accent",
+   "bold": true,
+   "valueSuffix": "px"
+  },
+  {
+   "type": "divider",
+   "text": "─ sun heat source ─"
+  },
+  {
+   "type": "display",
+   "text": "Sun X",
+   "value": "SUN.x"
+  },
+  {
+   "type": "display",
+   "text": "Sun Y",
+   "value": "SUN.y"
+  },
+  {
+   "type": "knob",
+   "text": "Burn Radius",
+   "variable": "SUN.burnRadius",
+   "min": 50,
+   "max": 500,
+   "step": 10,
+   "integer": true,
+   "label": "px"
+  },
+  {
+   "type": "display",
+   "text": "Sun radius",
+   "value": "SUN.radius"
+  },
+  {
+   "type": "divider",
+   "text": "─ active burning ─"
+  },
+  {
+   "type": "display",
+   "text": "Warming bodies",
+   "value": "BurningSystem.debugInfo.burningBodies"
+  },
+  {
+   "type": "display",
+   "text": "Hot bodies (>0.5)",
+   "value": "BurningSystem.debugInfo.hotBodies"
+  },
+  {
+   "type": "display",
+   "text": "Critical (≥0.95)",
+   "value": "BurningSystem.debugInfo.criticalBodies"
+  },
+  {
+   "type": "divider",
+   "text": "─ visualization ─"
+  },
+  {
+   "type": "buttons",
+   "text": "Show Heat Map",
+   "variable": "BurnMap.debugVisible",
+   "buttons": [
+    "ON",
+    "OFF"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "Heat Map Opacity",
+   "variable": "BurnMap.debugOpacity",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.1
+   }
+  }
+ ],
+ "minimizedKnob": {
+  "variable": "SUN.burnRadius",
+  "min": 50,
+  "max": 500,
+  "step": 10,
+  "label": "",
+  "integer": true
+ },
+ "description": "BURN MAP — the sun's heat, written into the shared lattice as its own renter ('burnMap', one channel, 400px cells, PAINT law: no decay, repainted every tick). This panel and its overlay were both half-built and neither knew it: BurnMap.debugDraw() had existed since the original burn map and was never called by anything, because the panel that was supposed to drive it was never in the manifest — so the knobs it bound to were never written either. Both halves are joined now. SHOW HEAT MAP paints the heat lattice in world space, under the bodies, so heat reads as something the bodies are sitting IN rather than a film laid over them; it self-gates like GravityField's overlay, so the render path never has to know whether it's on. BURN RADIUS is the burn zone — there is no separate zone knob, because bodies.js has always used SUN.burnRadius as the zone and the old SUN.burnZoneRadius binding resolved to nothing. WARMING / HOT / CRITICAL are live counts off body heat (>0.1, >0.5, >=0.95) — critical is the queue Nova is about to come for. Resolver note: the old Sun X / Sun Y lines bound to 'SUN.x.toFixed(0)' — resolveVariable is a plain dot-walk, so that read SUN['x']['toFixed(0)'] and resolved to undefined. It is the only panel in the repo that ever tried it, which is itself the tell that it predates the resolver. They bind to SUN.x / SUN.y now; the renderer already formats numbers. Control note: the original Show Heat Map button declared governor mode 'toggle' — a mode that does not exist. Governor._step() has exactly two branches, 'mult' and everything-else, so 'toggle' fell through to an UNBOUNDED add with step defaulting to 1 and min/max at ±Infinity. Two ON presses put the flag at 2, and one OFF press only brought it back to 1 — still truthy, so the OFF button looked dead. The ON/OFF affordance is kept (it was the right affordance) and given the bounds it always needed: min 0, max 1, step 1. One press on, one press off.",
+ "page": "physics"
+}

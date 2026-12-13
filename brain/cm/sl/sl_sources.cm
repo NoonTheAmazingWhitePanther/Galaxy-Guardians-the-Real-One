@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @probeSources  (2 blocks)
+#file sl_sources.js js/debug/stats-lab/sl_sources.js bef5c35554a9cf0a819babc5a014bf34bff9c833
+@(top)+1 L1-2
+> // → sl_sources.md#file
+> // @role: what the source dropdown offers — probe sources, engine sources, the grouped menu, and the door a module registers a source through
+@probeSources L7
+>   // → sl_sources.md#sources

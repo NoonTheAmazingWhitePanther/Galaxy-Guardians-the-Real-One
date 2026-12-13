@@ -1,0 +1,57 @@
+#part 2/5  @interval+1 … @slotOf  (7 blocks)
+#file co_render-pulse.js js/core/co_render-pulse.js e3f7ee122053a8994bcf3c582592a591e0a593cb
+@interval+1 L88-101
+>   // ── THE FPS PIANO (2026-07-17, Noon) ─────────────────────────────────────
+>   // 60 keys — one per beat in a second. A key ON means that beat DRAWS; OFF
+>   // means the beat still happens and the system still does all its work
+>   // (physics, queops, cache, input) — only the blit to screen is withheld.
+>   //
+>   // This REPLACES fractional frame-skip for rendering. Bresenham skip was
+>   // already dead: main.js drew on `beatDue || govRender`, and beatDue is true
+>   // every beat, so the skip decision was computed and discarded. Worse, "skip
+>   // 1" or "skip 2" was a blind ratio — you could not say WHICH frames. The
+>   // piano is explicit: you declare the pattern, the pulse obeys it, and the
+>   // 1/60 iteration of physics and deltas is never touched.
+>   // FALLBACK SWITCH: true → main.js reverts to the legacy
+>   // `(beatDue || RenderGov.shouldRender())` gate. Kept so the old Bresenham
+>   // render-skip can be restored exactly if the piano ever misbehaves.
+@interval+2 L105-119
+>   // ── THE MASK REVISION (GG442) ────────────────────────────────────────────
+>   // Bumped on every write that CHANGES the mask. It exists so a LAYERED
+>   // controller can tell its own edit from somebody else's.
+>   //
+>   // RED subtracts from whatever mask it was handed and keeps a receipt of what
+>   // it took. That receipt is only meaningful against the base it was taken
+>   // from — the moment ADAPT rewrites all 60 keys or M1 steps one, the board
+>   // RED is holding a receipt for no longer exists, and restoring against the
+>   // NEW base would put back keys the new method deliberately turned off. So
+>   // RED watches this number and drops its receipt whenever a foreign write
+>   // lands, starting fresh from the new base rather than arguing with it.
+>   //
+>   // Only a real CHANGE counts. setKey(i, 0) on a key already off is not an
+>   // edit, and counting it would make RED release its receipt on every idle
+>   // frame in which anything touched the mask redundantly.
+@maskRev+1 L125-137
+>   // ── THE STARVATION LEDGER (2026-07-18, Noon) ─────────────────────────────
+>   // The playhead alone cannot show a skip. The slot comes from wall-clock
+>   // (`floor((t-_t0)/interval)`), but the piano only PAINTS on painted frames —
+>   // so at 15fps four beats elapse between drawings and the highlight lands
+>   // 0,4,8,12. That is aliasing, not disorder, and it hides the number that
+>   // actually matters: how many beats each painted frame is eating.
+>   //
+>   // So we record it. Every beat that passes without a blit is either
+>   //   · a key you turned OFF   — you chose this, it costs nothing, and
+>   //   · a key that was ON      — the beat was owed a frame and did not get one.
+>   // Only the second kind is a fault. Separating them is the whole point: it
+>   // tells "I declined to paint" apart from "I could not paint in time",
+>   // which is the difference between the 1/2 pattern and the 15fps floor.
+@beatsMissed L143
+>   /** Beats eaten by the most recent painted frame. 1 = perfect cadence. */
+@lastPaintedBeat L146-148
+>   /** The beat index that last reached the screen. ADAPT samples on its edges:
+>    *  beatsMissed is only rewritten by markRendered, so a reader that cannot
+>    *  tell a painted frame from a skipped one counts the same reading twice. */
+@starvedAge L151
+>   /** Beats since this key was last starved / last painted. Huge = never. */
+@slotOf L155
+>   /** Beat index → key 0..59. */

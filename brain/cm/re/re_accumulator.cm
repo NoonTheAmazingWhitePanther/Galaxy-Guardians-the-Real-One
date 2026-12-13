@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @_ringBytes+1  (7 blocks)
+#file re_accumulator.js js/rendering/re_accumulator.js 7cecc740ff17f4918779c16703f248c8770d75a1
+@(top)+1 L1-2
+> // → re_accumulator.md#file
+> // @role: THE RING — N offscreen canvases, oldest becomes the new stage under a power-curve fade. No clears anywhere, so pops are impossible and a stamp cannot outlive trailDepth. Memory fixed at init
+@(top)+2 L6
+> // → re_accumulator.md#min-layer-alpha
+@(top)+3 L9
+> // → re_accumulator.md#feedback-floor
+@_bg+1 L73
+>     // → re_accumulator.md#bg
+@beginFrame+1 L120
+>     // → re_accumulator.md#beginframe
+@setTrailDepth+1 L188
+>     // → re_accumulator.md#settraildepth
+@_ringBytes+1 L204
+>     // → re_accumulator.md#ringbytes

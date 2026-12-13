@@ -1,0 +1,11 @@
+#date 2026-09-15  #shard bu
+# anchor | file:line | kind
+bu_button-registry.js@register|js/buttons/bu_button-registry.js:10|m
+bu_button-registry.js@healthy|js/buttons/bu_button-registry.js:19|m
+bu_button-registry.js@startHold|js/buttons/bu_button-registry.js:25|m
+bu_button-registry.js@endHold|js/buttons/bu_button-registry.js:41|m
+bu_button-registry.js@cancelHold|js/buttons/bu_button-registry.js:56|m
+bu_button-registry.js@dispatchHotkey|js/buttons/bu_button-registry.js:63|m
+bu_button-registry.js@list|js/buttons/bu_button-registry.js:80|m
+bu_button-registry.js@isHeld|js/buttons/bu_button-registry.js:81|m
+bu_button-registry.js@allHeld|js/buttons/bu_button-registry.js:82|m

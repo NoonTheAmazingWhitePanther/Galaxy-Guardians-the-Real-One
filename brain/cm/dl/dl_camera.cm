@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @packOff+1  (4 blocks)
+#file dl_camera.js js/input/droplist/dl_camera.js 7729d4cc69259d1e91948929ba9c554f37774d99
+@(top)+1 L1-2
+> // → dl_camera.md#file
+> // @role: PAN PAD, ZOOM, SELECTION, and the IN AIMS profile pack — everything that moves or picks
+@(top)+2 L9
+> // → dl_camera.md#probe
+@fn+1 L29
+>     // → dl_camera.md#fn
+@packOff+1 L67
+> // → dl_camera.md#gotoprofile

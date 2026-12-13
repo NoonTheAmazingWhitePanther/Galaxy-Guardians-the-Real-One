@@ -1,0 +1,44 @@
+#part 3/6  @_aimChainUp+4 … @_bindGlobalEvents+2  (7 blocks)
+#file in_input.js js/input/in_input.js fa762c93aab8918ad0f85a37b947de4faef00c1b
+@_aimChainUp+4 L161-176
+> // Full state machine — six real states, each with its own meaning and its
+> // own rendering in main.js's _drawAimsBulb, not just "shown or not":
+> //   hidden      — nothing to confirm right now. Not drawn at all.
+> //   idle        — appeared, waiting. Soft breathing pulse.
+> //   held        — a real touch is on it right now. Bright, filled.
+> //   cancelling  — held, but the touch has slid OUTSIDE the bulb's own
+> //                 radius without releasing yet — standard "slide off to
+> //                 cancel" (same pattern Android's own ripple buttons use).
+> //                 Warns with a shift toward red BEFORE anything is
+> //                 decided — release now and nothing fires; slide back in
+> //                 and it's `held` again, still armed.
+> //   confirmed   — released while held (inside the radius) — the tap DID
+> //                 fire. Brief bright flash, then hides.
+> //   cancelled   — released while cancelling (outside the radius) — the
+> //                 tap did NOT fire. Brief red flash, distinct from
+> //                 confirmed, then hides.
+@_syncFinalPointer L194-199
+> // ── finalPointerX/Y sync ────────────────────────────────────────────────
+> // One function, called at the end of every pointer event and every
+> // aimsTick — never computed inline anywhere else. AIMS on → the aim;
+> // AIMS off → the real pointer. This IS the guarantee "it's always the
+> // same": every caller gets this exact same value, computed this exact
+> // same way, no matter which event path got them there.
+@aimsCaptured L223-225
+>   // Read by _drawAimCursor (main.js) for the blue/red state — true only
+>   // while a touch has cleared the charge delay and is actively driving
+>   // the aim right now, not merely while AIMS is enabled.
+@aimsPhase L228-230
+>   // Read by main.js's status readout — the third state aimsCaptured alone
+>   // can't distinguish: a touch can be down without being captured yet
+>   // (still charging). 'idle' | 'charging' | 'captured'.
+@bulbState L237
+>   // Read by main.js's _drawAimsBulb for full-state rendering.
+@_bindGlobalEvents+1 L246
+>     // POINTER DOWN
+@_bindGlobalEvents+2 L255-259
+>         // BULB — checked before anything else, including the normal
+>         // chain. A real hit here overrides everything for this one tap;
+>         // it does not start a new gesture of any other kind. Only
+>         // hittable while idle — mid-flash (confirmed/cancelled) is not a
+>         // live target, just a fading acknowledgment.

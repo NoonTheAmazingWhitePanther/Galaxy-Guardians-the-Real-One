@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @geometryWarnings+1  (7 blocks)
+#file co_scale.js js/core/co_scale.js b2f0e7904fdd92ffebda73405136063293a2992b
+@(top)+1 L1-2
+> // → co_scale.md#file
+> // @role: what one pixel IS — L metres per pixel, K kilograms per mass unit, T real seconds per engine second. Three constants and not two, because density is scale-invariant
+@(top)+2 L7
+> // → co_scale.md#real
+@(top)+3 L17
+> // → co_scale.md#classes
+@(top)+4 L28
+> // → co_scale.md#source-stamp
+@sources L37
+>   // → co_scale.md#scale
+@representable+1 L114
+>       // → co_scale.md#representable
+@geometryWarnings+1 L133
+>     // → co_scale.md#geometrywarnings

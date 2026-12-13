@@ -1,0 +1,42 @@
+# SuperHorsePirate · generated 2026-08-12
+# THE CASCADE ORDER. check-css-identity.mjs joins these, strips each
+# @gg-stamp block, and requires the result to equal styles.css byte for byte.
+#
+# SOME ADJACENT FILES SHARE AN UNCLOSED COMMENT. 01b_window.css ends with a
+# dangling `/* ====...` that only 02_reset-canvas.css's leading text closes —
+# a leftover of the original monolith split, section-title comments literally
+# spanning the cut. Discovered when 01c_legend.css was inserted between them:
+# the new file's own @gg-stamp closer prematurely closed the dangling comment,
+# and 02's real leading text became an orphan `*/` with no opener — 60 lines
+# of CSS silently went live as a "comment" and the file after it silently
+# broke, caught only by check-css-parse.mjs.
+#
+# NEW PARTS GO AT THE END OF THIS LIST unless proven safe against this seam —
+# check the tail of whatever file precedes the insertion point actually closes
+# its own comments before assuming order.txt is a flat, independent list.
+base/01_theme-vars.css
+base/01b_window.css
+base/02_reset-canvas.css
+bars/03_shared-bar.css
+bars/04_bar-position.css
+bars/05_interactive.css
+bars/05b_speed-bar.css
+bars/05c_zoom-bar.css
+grid/06a_pan-pad.css
+grid/06b_gui-grid.css
+buttons/06c_satellites.css
+buttons/06d_console-slider.css
+buttons/06e_sfill.css
+buttons/06f_selection-btn.css
+buttons/06g_aims-btn.css
+buttons/06h_longpress.css
+buttons/06i_painting-btn.css
+buttons/06j_info-mode.css
+buttons/06k_sat-note.css
+panels/07_config-modal.css
+panels/08_overlay.css
+responsive/09_fallbacks.css
+responsive/11_speed-zoom.css
+panels/12_debug-tabs.css
+buttons/13_button-feedback.css
+base/01c_legend.css

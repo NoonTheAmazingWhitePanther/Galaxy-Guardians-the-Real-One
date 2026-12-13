@@ -1,0 +1,47 @@
+#part 2/4  @(top)+12 … @(top)+19  (8 blocks)
+#file ma_ai-recipes.js js/debug/maps/ma_ai-recipes.js db116e02661d94717ffef915089c5d0e737024f7
+@(top)+12 L197
+>   // ── THE WIRING TEST — his "turn all knobs up and down" ─────────────────
+@(top)+13 L201-203
+>     // This is the best diagnostic in the book. A knob is a promise that
+>     // something downstream is listening. `sweep` measures each one instead
+>     // of trusting the panel that draws it.
+@(top)+14 L219
+>   // ── ROTATION ───────────────────────────────────────────────────────────
+@(top)+15 L229-231
+>   // ── THE LOAD LADDER (Noon 2026-07-26) ──────────────────────────────────
+>   // Everything measured so far was at ZERO BODIES. These are the recipes that
+>   // finally put soft bodies in a soft-body engine.
+@(top)+16 L235-239
+>     // Coverage at every rung, not just fps: physics.tick, drawAll.bodies and
+>     // drawAll.revert have read ~0.01ms all session because there was nothing
+>     // to simulate. Watching WHICH probe grows is the finding; the fps is the
+>     // symptom. Ordered ascending and never reset between rungs, so each rung
+>     // includes the last one's population and the curve is cumulative.
+@(top)+17 L281-283
+>     // Every one of these was measured as "NO MEASURABLE DIFFERENCE" at zero
+>     // bodies, which proved nothing: none of them execute without bodies. This
+>     // is the retest that makes those verdicts mean something.
+@(top)+18 L301-314
+>   // =====================================================================
+>   // THE POCO SESSION (2026-07-26) - the queued device tests, as taps.
+>   //
+>   // Everything below was already decided; none of it was RUN, because each
+>   // one meant typing a dozen commands into a phone-sized textarea while a
+>   // benchmark was live. That friction is why to_live-tests.md has a backlog
+>   // and why PRIME 2 was closed on evidence that turned out to be void. A
+>   // test that is hard to run is a test that gets reasoned about instead.
+>   //
+>   // ORDER MATTERS. Run 'honest-baseline' FIRST - every reading taken before
+>   // the residue purge was taken on a different engine than the one these
+>   // recipes measure, and comparing across that line is how the record got
+>   // contaminated the first time.
+>   // =====================================================================
+@(top)+19 L319-325
+>     // 55 knobs sat MANUAL, and two of them made whole subsystems report
+>     // zero: resGovFloor=1 turned the Resolution Governor's floor into its
+>     // own ceiling, and mapRuleOn=0 + gravGridOn=0 meant the map system was
+>     // OFF - so every `fieldMs 0` in the record measures a DISABLED engine.
+>     // `residue` prints the pinned list BEFORE the purge on purpose: that
+>     // list is the receipt explaining why older numbers disagree, and it
+>     // belongs with the reading rather than in the bin.

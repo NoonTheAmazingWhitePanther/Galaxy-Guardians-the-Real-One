@@ -1,0 +1,6 @@
+#root js/debug/export-config/
+ec_capture.js 23:captureMs 28:bodyCount 33:capture 49:sample 82:clearHistory 84:captureStats 88:sum 90:avgPh 95:frames 124:historyInfo
+ec_deliver.js 5:copy 7:announce 22:_fallbackCopy 41:isWebView 47:download 70:sheet 88:mk
+ec_num.js 4:_num
+ec_report.js 13:changed 23:manualKeys 29:runtime 62:device 73:snapshot 95:full 104:text
+ec_triggers.js 9:triggerCapture 10:triggerCapture 19:triggerSheet 20:triggerSheet 27:trigger 28:trigger 33:triggerFull 34:triggerFull 39:triggerDownload 40:triggerDownload 45:debugInfo

@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @n+1  (7 blocks)
+#file de_ai-plan.js js/debug/de_ai-plan.js 7243813e78d4e5e72876bc12123e870ac6d3d6f1
+@(top)+1 L1-2
+> // → de_ai-plan.md#file
+> // @role: THE PLAN RUNNER — decides BEFORE each step whether the world can make that step mean anything. A skipped step does not corrupt a run; a step that runs anyway does
+@(top)+2 L6
+> // → de_ai-plan.md#spec
+@begin L40
+>   // → de_ai-plan.md#plan
+@gate+1 L83
+>         // → de_ai-plan.md#gate
+@settle+1 L108
+>     // → de_ai-plan.md#settle
+@_check+1 L173
+>       // → de_ai-plan.md#check
+@n+1 L207
+>     // → de_ai-plan.md#report

@@ -1,0 +1,25 @@
+#part 2/2  @update+1 … @cancel  (4 blocks)
+#file de_trajectory-preview.js js/debug/de_trajectory-preview.js 40f25fa0ee2d2f9955dd79029888613c193bc05d
+@update+1 L134-137
+>         // The SAME legacy direct-sum loop every real ghost tick already
+>         // uses (ghostMode always takes this path, never the grid) — the
+>         // candidate is integrated with the exact formula its own real
+>         // future ticks will use the moment it exists.
+@getPathPoints L179
+>   /** Points for drawOrbitPreview — same {x,y} shape getPreviewPath used. */
+@commit L191-197
+>   /**
+>    * The planet is now real. Fold the already-computed path straight into
+>    * FutureCache's existing buffer — no invalidate(), nothing already built
+>    * is thrown away. Falls back to invalidate() itself whenever there's no
+>    * meaningfully-walked path to splice, so correctness never depends on
+>    * the caller having held long enough to preview.
+>    */
+@cancel L232-238
+>   /**
+>    * A hold ended WITHOUT spawning this candidate (it became a brush stroke
+>    * instead). Nothing was ever written into FutureCache before commit(),
+>    * so this is normally just local cleanup — the unsplice call is the
+>    * defensive net: harmless when there's nothing to remove, correct when
+>    * there is.
+>    */

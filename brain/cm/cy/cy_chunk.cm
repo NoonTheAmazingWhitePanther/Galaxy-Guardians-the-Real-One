@@ -1,0 +1,11 @@
+#part 1/1  @ggHash … @carryJoin  (4 blocks)
+#file cy_chunk.js js/debug/ai/carry/cy_chunk.js 234e0192b0650ca5b8f943a7d2f4a7bec6fd493c
+@ggHash L1-2
+> // → cy_chunk.md#file
+> // @role: THE CHUNKER — pure, no DOM, no clipboard, testable in Node. Numbered parts with a hash each, so a partial paste is DETECTED and never silently accepted
+@carryId L13
+> // → cy_chunk.md#carryid
+@carryChunks L20
+> // → cy_chunk.md#carrychunks
+@carryJoin L57
+> // → cy_chunk.md#carryjoin

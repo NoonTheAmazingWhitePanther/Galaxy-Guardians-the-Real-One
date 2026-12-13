@@ -1,0 +1,10 @@
+#part 3/3  @(top)+3 … @(top)+4  (2 blocks)
+#file ww_util.js js/debug/work-wheel/ww_util.js 0ff0841aa62d158486afd6e9e564f6c0112dbb09
+@(top)+3 L117-120
+> // THE FIT LADDER — atlas frame widths, device px. A host asks for a size; the
+> // wheel bakes at the first rung that covers it. Short on purpose: every rung
+> // is a full N-frame bake and a separate localStorage entry, so the ladder
+> // buys sharpness in a few coarse steps rather than one bake per pixel.
+@(top)+4 L123-124
+> // The rungs a law is allowed to stand on. The RGV snaps DOWN to one of these:
+> // a device that sustains 118 is a 90-device having a good week, not a 120.

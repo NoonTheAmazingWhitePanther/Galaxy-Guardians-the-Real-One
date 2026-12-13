@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard sp
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_sp.list
+sp_feed.js|js/debug/ai/split/|38|f62a|feedRow,progressLine
+sp_view.js|js/debug/ai/split/|93|8d94|SplitView,default

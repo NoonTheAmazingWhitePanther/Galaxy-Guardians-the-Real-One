@@ -1,0 +1,56 @@
+#part 5/6  @probe+1 … @_lastRow  (10 blocks)
+#file in_droplist.js js/input/in_droplist.js be38a2d1e4e30a2dd9313a0f7f4c14ac7ea2f91e
+@probe+1 L560-565
+> // THE PANEL PORT as a GRID CITIZEN (Noon 2026-07-28) — the answer to THE
+> // CROSSING. kind 'view', same law as the wheel: a SURFACE the editor and the
+> // materializer hand a canvas to (PanelPort.claim), not a tap-toggle. Inside
+> // it, real canvas panels are drawn by the same renderPanel() that draws them
+> // on the sky, fitted to the cell. HTML owns WHERE; canvas owns WHAT. When no
+> // cell holds it, PanelPort.release() returns every panel to the sky.
+@probe+2 L573-579
+> // THE CHECK LIST \u2014 the TODO trigger (Noon 2026-07-28). A tap opens a
+> // rectangle of framed rows: everything this session built and could not run.
+> // Tick one and it strikes through. The list lives INSIDE the running app on
+> // purpose \u2014 a checklist on another screen, in another app, on a phone where
+> // switching apps loses the running sim, is a checklist that does not get used.
+> // Refilled at every zip from ck_run-checks.json; the version string resets the
+> // ticks, because a tick against a previous build is not evidence about this one.
+@fn+6 L588-592
+> // ── LOADED and BATTERY (Noon 2026-07-26) ─────────────────────────────────
+> // Two live readouts. Both carry a face() (painted every sync pulse) and a
+> // hold() (the long press), so TAP answers in one line and LONG opens the
+> // card. Neither is a toggle — there is no state to flip, only a state to
+> // READ — so no state(); the face is the whole display.
+@fn+7 L611-620
+> // ── THE VIRTUAL KEYBOARD (Noon 2026-07-26) ───────────────────────────────
+> // Every key is its OWN placeable button — id 'key:a', 'key:enter', 'key:shift'
+> // … so a person lays out whatever keyboard they actually want, wherever they
+> // want it. ~90 entries, registered from the one table in in_virtual-keyboard.js
+> // so a key can never exist in the picker without existing in the wire.
+> //
+> // They are marked `isKey: true` and are FILTERED OUT of the TRIGGERS tab —
+> // ninety keys in a flat list would drown the twenty-odd real functions beside
+> // them. They live in the editor's KEYS tab instead, laid out as a keyboard,
+> // which is also the only shape in which a key list is actually readable.
+@face L635
+>     // Shift/caps-aware face, and modifiers light when armed.
+@fn L638-639
+>     // TAP through the generic path still works (press+release together), so a
+>     // key is never dead even if it lands on a widget that has no press/release.
+@fn+8 L646-649
+> // THE USER STATS READING (Noon 2026-07-22). A cell that jumps straight to the
+> // USER statistics page — where the user's own grouped/compared MsProbe
+> // equations live. Authoring a row (source dropdown, group, op) happens on
+> // that surface through StatsLab's API; this cell is the door to it.
+@fn+9 L658
+>       // Long-press cycle owns the faces; jump the graph book straight to USER.
+@fn+10 L665-668
+> // PRIME D — THE BAKE. Two cells: a master toggle (bake graphs vs live-draw)
+> // and the 30/60/120 harvest cycle whose label shows the resulting loop
+> // seconds (frames ÷ fps). The bake is lazy — flipping it on starts a harvest
+> // behind a "Loading…" veil; the wait is the low-end trade, paid once.
+@_lastRow L685-688
+> // ROW AUTHORING BY FINGER (PRIME B/D follow-up). The full dropdown editor is
+> // still TODO; these cells make authoring possible WITHOUT the console by
+> // stepping the row's fields one tap at a time. They act on the LAST row (the
+> // one you just added), which is the one you are building.

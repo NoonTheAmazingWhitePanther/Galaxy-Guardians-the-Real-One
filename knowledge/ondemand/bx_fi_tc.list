@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard tc
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_tc.list
+tc_probe.js|js/debug/ai/touch/|105|b035|jitterMs,classify,TouchProbe,default
+tc_routes.js|js/debug/ai/touch/|121|5bd1|TouchRoutes,default

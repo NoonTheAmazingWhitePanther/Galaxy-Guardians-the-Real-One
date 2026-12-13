@@ -1,0 +1,63 @@
+#part 1/2  @(top)+1 … @_step+1  (11 blocks)
+#file de_panel-arrange.js js/debug/de_panel-arrange.js b884445a7037cb3ffe6d015c61cd99158f794eb5
+@(top)+1 L1-27
+> /**
+>  * js/debug/de_panel-arrange.js
+>  *
+>  * PANEL ARRANGE — how a dragged debug panel comes to rest.
+>  *
+>  * One tunable decides the whole behaviour: ManualOverrides.panelGridSize
+>  * (the PANEL GRID panel / console row). No extra button, no mode toggle.
+>  *
+>  *   grid == 0  → FREE ROAM. Drop the panel exactly where you released it.
+>  *                No ejection, no overlap resolution — overlaps are ALLOWED.
+>  *                Only rule: it may not leave the screen entirely.
+>  *
+>  *   grid  > 0  → SNAP (default 8px). The point you GRABBED becomes the panel's
+>  *                anchor; on release that anchor snaps to the nearest dot. If the
+>  *                snapped rect COLLIDES with another panel, the panel plays its
+>  *                own little Tetris match: it is pushed to the closest exit of
+>  *                the panel below it with a 2px gap, biased toward the side the
+>  *                LAST POINTER MOVEMENT ANGLE came from, then re-checked against
+>  *                every other panel — iterating until it rests at the nearest
+>  *                spot that overlaps nothing. The move is EASED, not hard-set:
+>  *                the panel glides to its resting place over a few frames.
+>  *
+>  * The glide runs on its own rAF loop and only mutates panel.x / panel.y — the
+>  * real drawing still happens in the normal debug render pass, which picks up the
+>  * new position next frame. Framerate-independent enough for arranging; the ease
+>  * is a fixed per-frame fraction so it feels the same on any device.
+>  */
+@sample L44
+>   // ── Trajectory sampling — fed from in-debug handleMove during a drag ──────
+@_avgDir L52
+>   // Unit vector of the averaged recent motion, or null if it was basically still.
+@_overlap L69
+>   // Rects overlap once inflated by MIN_GAP (so "touching" already counts).
+@settle L77-80
+>   // ── Settle — called once on drag release ──────────────────────────────────
+>   // panel : the dropped panel
+>   // panels: every other arrangeable panel (to avoid)
+>   // grab  : { x, y } pointer offset INSIDE the panel captured at grab time
+@settle+1 L87-91
+>       // SNAP: the grabbed anchor (panel space) → nearest dot, then the Tetris
+>       // rule: if the snapped rect collides with anyone, push it to the closest
+>       // exit of the panel below with a 2px gap, biased toward the side the last
+>       // pointer movement angle came from — iterated against ALL panels until it
+>       // rests overlapping nothing.
+@settle+2 L99
+>     // FREE ROAM (g == 0): drop exactly where released — overlaps allowed.
+@settle+3 L101-104
+>     // Never let a panel leave the screen entirely. Screen edges are converted
+>     // to panel-space through the debug view transform (pan + zoom): when the
+>     // view is zoomed out or panned, the visible panel-space region shifts, and
+>     // a panel dropped near a zoomed/panned edge must not be yanked away.
+@_eject L121-124
+>   // The SNAP-mode Tetris rule. Push the rect out of every overlap: rest it
+>   // against what it ran into with a MIN_GAP (2px), on the side the trajectory
+>   // came from (fall back to least-penetration = closest exit), then re-check
+>   // against ALL panels — iterating until nothing overlaps or the pass cap hits.
+@_glide L157
+>   // ── Eased glide (its own rAF) ─────────────────────────────────────────────
+@_step+1 L178
+>     // Refresh the AIMS tap-map when a panel lands (cheap, only on arrival).

@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard dm
+# module | role
+dm_classify.js|classify — 166 lines, THE PREDICTION. Walks a body's cached future and decides whether the next ticks can be skipped
+dm_coast.js|THE COAST — a different question from classify: not whether a body is cold but how far ahead the engine may run before it must look again
+dm_geom.js|the fixed tunables, plus centroid and declaredRadius — how a body's position and extent are read before anything is predicted
+dm_state.js|what the system knows — the per-body states, the id index, the coast phase, and the two cheap read-outs the tick asks first
+dm_tick.js|tick and wake — the self-throttled scan, and the one door that puts a body back to work
+dm_witness.js|drawWitness and debugInfo — showing the work. Nothing in the tick path depends on either

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @bind+1  (3 blocks)
+#file in_hotkey-map.js js/input/in_hotkey-map.js 7fb0f66272e284270191aeae5855795949022ac9
+@(top)+1 L1-2
+> // → in_hotkey-map.md#file
+> // @role: keys bound to droplist actions — one implementation reached from two surfaces. It replaced a never-imported file that was a SECOND implementation of behaviour that already had live owners elsewhere
+@(top)+2 L7
+> // → in_hotkey-map.md#defaults
+@bind+1 L50
+>     // → in_hotkey-map.md#bind

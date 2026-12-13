@@ -1,0 +1,55 @@
+#part 3/3  @_shareFire+3 … @_paintShare  (6 blocks)
+#file ai_share.js js/debug/ai/ai_share.js 23c47aa6ac1308159d5faff19051dc723161994b
+@_shareFire+3 L242-276
+>     // ══ RUNG 2: THE FILE PICKER — AND WHY IT COMES BEFORE THE CLIPBOARD ══
+>     //
+>     // THE BUG THIS ORDERING FIXES (found on the POCO, 1.004). `caps` reported
+>     // `file picker ✓ yes` and the picker never opened. The reason was not the
+>     // API and not the WebView — IT WAS THIS FUNCTION'S OWN ORDER.
+>     //
+>     // `showSaveFilePicker()` requires TRANSIENT USER ACTIVATION: a real tap,
+>     // still fresh. The clipboard write used to run first, and **awaiting it
+>     // consumes the activation**. By the time the picker was called the gesture
+>     // was spent, so it threw and we fell through to a blind download — which
+>     // is the exact behaviour Noon reported.
+>     //
+>     // THE RULE THIS TEACHES, and it is general: **every API that needs a user
+>     // gesture must be called before the first `await` that does not need one.**
+>     // An activation is a budget, it is spent in order, and a fallback chain
+>     // written in order of preference is not automatically written in order of
+>     // permission.
+>     //
+>     // A PAGE CANNOT LEARN WHERE A DOWNLOAD WENT — no API, any browser, by
+>     // design. `download="name.txt"` suggests a FILENAME and says nothing about
+>     // a FOLDER. So the only honest way to know is for the USER to pick, and
+>     // when the picker works the question disappears entirely.
+>     // ── AND THE PICKER CAN LIE ABOUT EXISTING (measured, 1.005) ───────────
+>     // On this Android WebView `showSaveFilePicker` IS a function and calling
+>     // it throws AbortError INSTANTLY — no dialog, no chooser, nothing on
+>     // screen. The API is present and non-functional, which is the second and
+>     // sharper half of O.6h's trap: feature detection tells you a name is
+>     // bound, never that the thing behind it works.
+>     //
+>     // AbortError normally means "the user cancelled", and cancelling must stop
+>     // the chain — you do not download a file somebody just declined to save.
+>     // But a cancel that arrives in 40ms was not performed by a human. **The
+>     // ELAPSED TIME is what separates the two**, and without that test the
+>     // spurious abort killed every remaining rung and Noon got nothing at all:
+>     // no picker, no clipboard, no download, three times.
+@_shareFire+4 L297-298
+>           // Never offer it again on this device. A dialog that cannot open is
+>           // not a choice worth presenting once, let alone every time.
+@_shareFire+5 L312-313
+>     // ══ RUNG 3: CLIPBOARD ════════════════════════════════════════════════
+>     // Below the picker now, because it eats the activation the picker needs.
+@_shareFire+6 L317
+>     // ══ RUNG 4: THE ORDINARY DOWNLOAD, WITH DIRECTIONS ═══════════════════
+@_shareFire+7 L331-336
+>     // ── THE LAST RUNG: PUT IT ON THE SCREEN ───────────────────────────────
+>     // An in-app preview WebView can lack share AND clipboard AND downloads,
+>     // and at that point every automated path is gone. What CANNOT be taken
+>     // away is a text box with the text in it: select-all, long-press, share
+>     // by hand. A run that survived the device and then died in the delivery
+>     // is the worst outcome available, so there is always one more rung.
+@_paintShare L341
+>   /** Light the button when a recipe has left something waiting. */

@@ -1,0 +1,14 @@
+#part 4/4  @run+5 … @debugInfo+1  (4 blocks)
+#file de_benchmark.js js/debug/de_benchmark.js 16fdcbd73345769ab67c83d2c0a59102888e5d2f
+@run+5 L566
+>       // THE 1000-RULE SCORE: heaviest session that held the target.
+@run+6 L574-576
+>       // THE LEDGER, written forward: merge this run's tested rotation knobs
+>       // over the saved coverage, list what's still untested — the NEXT run
+>       // reads this and starts with the forgotten ones.
+@run+7 L603
+>         // Clean slate — like a fresh clear: new clean planets, no restore.
+@debugInfo+1 L648-650
+> // Expose for the button layer (hotkey 'b', satellite rebinds). window._Benchmark
+> // was referenced by bu_button-definitions.js and de_tetris-fan.js but NEVER
+> // assigned — those calls were optional-chained into nothing. (2026-07-17, Noon)

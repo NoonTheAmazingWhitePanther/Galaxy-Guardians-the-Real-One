@@ -1,0 +1,60 @@
+#part 1/2  @(top)+1 … @tier  (4 blocks)
+#file co_quality-ladder.js js/core/co_quality-ladder.js 1a5fff8b25b4ab5c70ecf2f4707817408a44f3c0
+@(top)+1 L1-25
+> /**
+>  * js/core/co_quality-ladder.js
+>  * QualityLadder — the accuracy-gated quality law, made executable.
+>  *
+>  * Every cheap stand-in for a real physical calculation (a precomputed Nova, a
+>  * tween-glided spring at rest, a replaced snapshot) carries an accuracy P in
+>  * [0,1]: how close the stand-in is to the truth. P decides whether we may show
+>  * it, and the bar depends on what we're CLAIMING to be:
+>  *
+>  *   P < 0.25            → REJECT       — too far off; compute it for real.
+>  *   0.25 ≤ P < 0.50     → TWEEN        — not truth, but a time-based tween may
+>  *                                        cover it while the real math rests/cools.
+>  *   0.50 ≤ P < 0.78     → ARCADE       — good enough to PLAY. An arcade game is
+>  *                                        honest here: it never claimed to be real.
+>  *   P ≥ 0.78            → SIMULATION    — trustworthy to STUDY. A simulation that
+>  *                                        showed less would be lying, because its
+>  *                                        whole promise is realness.
+>  *
+>  * The bar rises with the claim. Arcade is honest at 0.50; a simulation is a lie
+>  * below ~0.75. So the same stand-in is "good enough" or "a lie" depending only
+>  * on the mode the app is running in.
+>  *
+>  * P is not a vibe — `match()` defines it concretely from a predicted event vs
+>  * the actual one (position + time error against tolerances).
+>  */
+@(top)+2 L27-36
+> // ── THE RUNGS ─────────────────────────────────────────────────────────────
+> // Each constant is the FLOOR of the band it names. Read them as "P at or above
+> // this is <name>".
+> //
+> // NAMING FIX (2026-07-26): `TWEEN` used to be 0.50 — the same number as ARCADE
+> // — and its comment referred to a `TWEEN_FLOOR` that never existed. It was the
+> // tween band's CEILING wearing the band's name, which is exactly the kind of
+> // thing that reads fine until someone writes `p >= TWEEN` meaning "tweenable"
+> // and silently gets the arcade test instead. TWEEN is now the floor, like every
+> // other rung, and the two duplicate values are gone.
+@(top)+3 L42-59
+> /**
+>  * COMMIT (added 2026-07-26, Noon) — good enough to STOP CHECKING.
+>  *
+>  * The ladder above answers one question: may I SHOW this stand-in? Every rung
+>  * is about display, and being wrong is cosmetic — a slightly-off explosion.
+>  *
+>  * There is a second question the ladder never had a rung for: may I stop
+>  * TESTING for the event and just schedule it? Being wrong there is CAUSAL, not
+>  * cosmetic. Two bodies pass through each other. A nova fires where nothing hit.
+>  * The user finds out later, from a world that is quietly incorrect, which is
+>  * the one failure §13's corollary explicitly forbids.
+>  *
+>  * A strictly more dangerous decision needs a strictly higher bar, so COMMIT
+>  * sits above SIMULATION. 0.90 is deliberately not derived from anything — it is
+>  * a declared conservatism, and it should MOVE once there is a measurement to
+>  * move it with. What must not happen is a consumer quietly reusing SIMULATION
+>  * for this, because 0.78 was reasoned about display and has no authority here.
+>  */
+@tier L65
+>   /** The tier a given accuracy falls in. */

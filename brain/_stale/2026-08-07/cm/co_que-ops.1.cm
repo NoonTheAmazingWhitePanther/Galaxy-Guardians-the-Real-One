@@ -1,0 +1,63 @@
+#part 1/2  @(top)+1 … @resetLedger  (8 blocks)
+#file co_que-ops.js js/core/co_que-ops.js 8cee6dd87c6a7d8e2be0b4fc9746122f859e6ee3
+@(top)+1 L1-4
+> /**
+>  * js/core/co_que-ops.js
+>  * Time-sliced operation queue. Reads manual overrides from Governor system.
+>  */
+@(top)+2 L8-34
+> // ── THE FIT ENGINE (2026-07-18, Noon) ─────────────────────────────────────
+> // THE DEFECT: `op.cost` is DECLARED at enqueue and defaults to 1. It has never
+> // been measured. A 0.01ms op and a 15ms op both cost "1", so `queOpsBudget`
+> // counts OPERATIONS while pretending to budget WORK — and the frame-time gate
+> // beside it was a hardcoded `maxFrameTimeMs: 14`, a number unrelated to the
+> // beat it is supposed to protect.
+> //
+> // THE LAW: the queue admits ops until their MEASURED cost fills the beat minus
+> // a pad, and not one op further. Every op is timed as it runs; the timing
+> // feeds a per-key EMA; the EMA is what the next frame's admission decides on.
+> // The list therefore grows when ops turn out cheap and shrinks when they turn
+> // out dear, with no knob touched and nothing declared by hand.
+> //
+> //     budget = pulse.interval − pad        e.g. 16.67 − 1.66 = 15.01ms
+> //     admit while  spent + predict(op) <= budget
+> //
+> // THE PAD IS THE POINT. Filling a 16.67ms beat to 16.67ms means every
+> // estimation error is an overrun, and an overrun is a dropped frame. The pad
+> // buys the margin back: ops fit *under* the beat, the beat survives, and the
+> // same list is good again next frame and the frame after that.
+> //
+> // WHAT THIS CANNOT DO — say it plainly. QueOps only schedules DEFERRABLE work.
+> // Gravity (106ms at 94 bodies) and DrawAll are mandatory per-frame work that
+> // no admission controller may refuse; you cannot decline to simulate. This
+> // governs the slice it owns, honestly, and makes that slice's true cost
+> // legible to THE AUTOMATIC — which is exactly what a governor needs before it
+> // can aim at a destination instead of guessing at one.
+@(top)+3 L43-47
+> /* THE FACADE STAYS, THE WORK MOVES.
+>  * 678 lines of which 576 were module functions under a 100-line facade.
+>  * The object below is unchanged and so is its path, so all fourteen
+>  * consumers keep working; what moved is everything it points at.
+>  */
+@tickPost L49-51
+>   // ── THE SECOND OPENING (qo_lane.js, GG442) ─────────────────────────────
+>   // Called by mn_loop AFTER the blit. A no-op until `queOpsPostLane` is 1,
+>   // and a no-op on any frame that already overran its beat.
+@beginFrame L57-61
+>   // Begin/end ghost capture — see _ghostCapture comment above _add().
+>   // Shared frame-time ledger — see _frame comment above. Normally opened
+>   // automatically by tick() each frame; exposed as beginFrame() too in
+>   // case something ever needs its own sub-ledger (e.g. a phase that runs
+>   // before QueOps.tick() one day).
+@setFrameCeiling L63-65
+>   // THE PULSE'S DOOR (render-pulse.js): the heartbeat hands QueOps exactly
+>   // the time remaining to the next beat, every frame. Work that doesn't fit
+>   // is delayed — it is never allowed to push the beat.
+@costTable L70-74
+>   // ── THE COST TABLE — savable, comparable, the point of the exercise ─────
+>   // A learned table is only worth having if two of them can be put side by
+>   // side. Sorted by total ms burned: the top of this list IS the deferrable
+>   // work of the application, ranked by what it actually costs rather than by
+>   // what anyone declared. Ships in the config export.
+@resetLedger L84
+>   /** Wipe the learning — use when changing something that invalidates it. */

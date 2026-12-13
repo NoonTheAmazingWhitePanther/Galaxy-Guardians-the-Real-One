@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @playheadTick  (2 blocks)
+#file fc_query.js js/core/future-cache/fc_query.js 74bac7cdf29b9c9646a7baa082294da9ab8f5c40
+@(top)+1 L1-2
+> // → fc_query.md#file
+> // @role: what the cache can answer WITHOUT advancing — the read side, safe to call from anything that must not move the playhead
+@playheadTick L10
+>   // → fc_query.md#query

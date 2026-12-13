@@ -1,0 +1,35 @@
+#date 2026-09-15  #shard dn
+# anchor | file:line | kind
+dn_blobs.js@openResizeBlobs|js/input/debug/down/dn_blobs.js:7|f
+dn_blobs.js@onTap|js/input/debug/down/dn_blobs.js:11|m
+dn_blobs.js@toggle|js/input/debug/down/dn_blobs.js:24|m
+dn_blobs.js@onTap|js/input/debug/down/dn_blobs.js:25|m
+dn_blobs.js@onTap|js/input/debug/down/dn_blobs.js:29|m
+dn_chrome.js@chromeStage|js/input/debug/down/dn_chrome.js:8|f
+dn_claim.js@capture|js/input/debug/down/dn_claim.js:8|f
+dn_claim.js@block|js/input/debug/down/dn_claim.js:13|f
+dn_claim.js@consume|js/input/debug/down/dn_claim.js:18|f
+dn_claim.js@claim|js/input/debug/down/dn_claim.js:24|f
+dn_claim.js@claimHard|js/input/debug/down/dn_claim.js:30|f
+dn_claim.js@syncAims|js/input/debug/down/dn_claim.js:37|f
+dn_claim.js@beginPanelDrag|js/input/debug/down/dn_claim.js:41|f
+dn_controls.js@controlsStage|js/input/debug/down/dn_controls.js:9|f
+dn_controls.js@bodyStage|js/input/debug/down/dn_controls.js:16|f
+dn_extras.js@extrasStage|js/input/debug/down/dn_extras.js:7|f
+dn_global.js@workWheelStage|js/input/debug/down/dn_global.js:10|f
+dn_global.js@globalMasterStage|js/input/debug/down/dn_global.js:18|f
+dn_knobs.js@dpr|js/input/debug/down/dn_knobs.js:51|f
+dn_knobs.js@viewport|js/input/debug/down/dn_knobs.js:60|f
+dn_knobs.js@toCanvas|js/input/debug/down/dn_knobs.js:70|f
+dn_knobs.js@knobsStage|js/input/debug/down/dn_knobs.js:82|f
+dn_knobs.js@knobsMove|js/input/debug/down/dn_knobs.js:158|f
+dn_knobs.js@knobsUp|js/input/debug/down/dn_knobs.js:202|f
+dn_knobs.js@knobsCancel|js/input/debug/down/dn_knobs.js:222|f
+dn_marquee.js@allowed|js/input/debug/down/dn_marquee.js:11|f
+dn_marquee.js@marqueeClear|js/input/debug/down/dn_marquee.js:20|f
+dn_marquee.js@marqueeStage|js/input/debug/down/dn_marquee.js:27|f
+dn_master.js@resizeGripStage|js/input/debug/down/dn_master.js:10|f
+dn_master.js@knobDown|js/input/debug/down/dn_master.js:23|f
+dn_master.js@panelMasterStage|js/input/debug/down/dn_master.js:53|f
+dn_selection.js@inside|js/input/debug/down/dn_selection.js:8|f
+dn_selection.js@selectionStage|js/input/debug/down/dn_selection.js:11|f

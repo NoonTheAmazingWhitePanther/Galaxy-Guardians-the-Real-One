@@ -1,0 +1,8 @@
+#part 5/5  @(top)+46 … @(top)+46  (1 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 8fd9f42299141a6a7146a459acf7d215090950c2
+@(top)+46 L361-365
+>   // THE CARRY CEILING (GG443). Characters per clipboard part, header included.
+>   // Declared here rather than fixed in ai_carry.js because a number that
+>   // governs behaviour and cannot be set from the console is not a setting.
+>   // Conservative on purpose: too small costs a tap, too large costs a tail —
+>   // and a truncated paste looks exactly like a successful one.

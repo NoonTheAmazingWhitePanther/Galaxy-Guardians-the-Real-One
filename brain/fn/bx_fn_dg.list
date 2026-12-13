@@ -1,0 +1,5 @@
+#root js/rendering/debug-renderer/
+dg_data.js 12:_drawData 73:_fit 169:_iconBtn
+dg_master.js 6:renderMasterSlider
+dg_shell.js 10:drawRoundedRect 26:renderPanel 147:_drawPinnedTitleLine 155:lerp3 178:_drawChrome
+dg_util.js 3:_fitStr 14:makeCanvas

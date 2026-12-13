@@ -1,0 +1,59 @@
+#part 1/3  @(top)+1 … @_shadowTick+10  (11 blocks)
+#file fc_shadow.js js/core/future-cache/fc_shadow.js 2b28795b5f65a5007c916f6a613333a9829f6a30
+@(top)+1 L1-7
+> /**
+>  * fc_shadow — the shadow tick that runs ahead of the sim
+>  *
+>  * Part of FutureCache. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@_shadowTick+1 L24
+>       // ── THE WORKING SET: one persistent graph at the frontier ──
+@_shadowTick+2 L26-28
+>         // null ⟺ empty buffer. If entries somehow exist without a working
+>         // set (knob flipped mid-flight), they extend a frontier we can no
+>         // longer step — drop them and restart from live.
+@_shadowTick+3 L42
+>       // ── legacy flow: clone per tick from the frontier entry ──
+@_shadowTick+4 L61
+>     // ── swap live → ghost ──
+@_shadowTick+5 L78-93
+>     // ── THE UNWIND (2026-07-18) ───────────────────────────────────────────
+>     // Everything from here to the restore runs with LIVE STATE SWAPPED OUT.
+>     // If anything in it throws — one bad spring, one NaN, one split on a body
+>     // that just died — the old flow never reached the restore lines, and the
+>     // engine was left in a state that cannot recover on its own:
+>     //   · state.bodies still pointing at the ghost working set (the live world
+>     //     is GONE from state, replaced by a graph the renderer will happily
+>     //     draw and the player will happily push around)
+>     //   · GravityField.ghostMode stuck true — every live tick after this uses
+>     //     the legacy loop, silently, forever
+>     //   · _ghostCapture still open — every live QueOps.add() from that moment
+>     //     on gets funnelled into a dead capture array and NEVER RUNS
+>     //   · config.SUBSTEPS still at the dirty value
+>     // One throw, permanently degraded engine, no error visible past the first.
+>     // The finally makes the swap airtight: live state comes back no matter
+>     // what leaves this block.
+@_shadowTick+6 L100-107
+>       // ── Dirty-future resolution ──────────────────────────────────────────
+>       // Optionally run the ghost sim at FEWER substeps than live. 0 = exact:
+>       // the cached future is byte-for-byte what live would produce, so playback
+>       // stays perfect. >0 forces that substep count for the pre-compute only —
+>       // cheaper to cache, at the cost of the future (and thus played-back state)
+>       // becoming an approximation. That's the "_dirty" premise: drop the future's
+>       // resolution and it still responds about the same. Saved/restored around
+>       // this one synchronous call so live ticks are never affected.
+@_shadowTick+7 L118-119
+>       // capture the mutated result BEFORE restoring live. tickLoose/splits may
+>       // have REPLACED the arrays on state — carry the replacements back.
+@_shadowTick+8 L128
+>       // ── swap ghost → live ── (unconditional: this is the whole point)
+@_shadowTick+9 L140-144
+>     // A half-stepped working set is not a future — it's a lie about one. Throw
+>     // the buffer away (invalidate() nulls _ws, so the next pump re-seeds clean
+>     // from live) and store nothing. The frontier does NOT advance: no tick was
+>     // produced. Playback degrades to live physics for a few frames, which is
+>     // exactly the graceful path the valve was built for.
+@_shadowTick+10 L157
+>         // same structure generation — the cheap, common tick

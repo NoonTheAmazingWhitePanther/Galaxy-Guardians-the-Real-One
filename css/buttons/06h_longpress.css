@@ -1,0 +1,20 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 331-347
+@gg-stamp */
+/* Long-press mode-switch feedback — a brief gold pulse so a silent
+   long-press action (no icon/on-off change, just an internal mode
+   flip) is still felt. Shared by aims-btn (Trackpad/Joystick/Offset
+   cycle) and debug-btn (console/panel toggle, folded in from the
+   removed standalone mode button). See rules.md §8. */
+.mode-flash {
+    box-shadow: 0 0 18px rgba(255, 200, 80, 0.7), 0 4px 12px rgba(0,0,0,0.4);
+    border-color: rgba(255, 200, 80, 0.9);
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+#aims-btn.active {
+    background: rgba(30, 80, 50, 0.9);
+    border-color: rgba(130, 255, 160, 0.5);
+    color: rgba(130, 255, 160, 0.95);
+    box-shadow: 0 0 12px rgba(130, 255, 160, 0.2), 0 4px 12px rgba(0,0,0,0.4);
+}
+

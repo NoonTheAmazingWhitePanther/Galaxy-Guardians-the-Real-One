@@ -1,0 +1,21 @@
+#part 3/3  @present … @bench+1  (3 blocks)
+#file re_pixel-verse.js js/rendering/re_pixel-verse.js 06f545520e6e78005c9927c1e5cc7638f4ebc21d
+@present L245-252
+>   /**
+>    * Upload to a 2D context. Uploads the DIRTY RECTANGLE ONLY — putImageData's
+>    * dirty arguments exist exactly for this, and on mobile the upload is often
+>    * the dominant per-frame cost, charged by area.
+>    *
+>    * @returns {number} pixels uploaded — feed it to a probe; it is the number
+>    *                   that decides whether this technique is affordable.
+>    */
+@bench L261-266
+>   /**
+>    * THE MEASUREMENT THAT IS STILL OWED. putImageData cost is a browser and
+>    * driver property; it cannot be benchmarked off-device, and every CPU-side
+>    * figure in this header is worthless without it. Run on the POCO before
+>    * building anything that depends on this module.
+>    */
+@bench+1 L279-280
+>       // Linear in area means dirty rects pay off proportionally. A flat cost
+>       // means the upload has fixed overhead and batching matters more.

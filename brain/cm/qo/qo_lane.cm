@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_laneAdmits+1  (6 blocks)
+#file qo_lane.js js/core/que-ops/qo_lane.js 0ccc58e0b9afc0bc21cd1842a3925d2c310d3221
+@(top)+1 L1-2
+> // → qo_lane.md#file
+> // @role: THE TWO LANES OF ONE FRAME — a frame does not end at the blit. Draining the whole queue in front of the blit wastes the thread time the blit leaves behind
+@_postLaneOn L6
+> // → qo_lane.md#postlaneon
+@_postPad L9
+> // → qo_lane.md#postpad
+@_postBudgetMs L14
+> // → qo_lane.md#postbudgetms
+@_laneAdmits L25
+> // → qo_lane.md#laneadmits
+@_laneAdmits+1 L31
+> // → qo_lane.md#lane

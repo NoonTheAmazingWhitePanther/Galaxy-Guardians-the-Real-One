@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @init+1  (2 blocks)
+#file ef_heat-sparkles.js js/rendering/effects/ef_heat-sparkles.js 627f2a781abc395cd465c4d88076d369024c6038
+@(top)+1 L1-2
+> // → ef_heat-sparkles.md#file
+> // @role: white-noise sparkles on the sun-facing arc only, one draw call per planet, from heat 0.3 up
+@init+1 L22
+>     // → ef_heat-sparkles.md#init

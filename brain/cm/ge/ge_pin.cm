@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_unpinFromAll+1  (2 blocks)
+#file ge_pin.js js/ui/maps/gui-editor/ge_pin.js 673e54893c75c340b3a36ac4a264a49263e59554
+@(top)+1 L1-2
+> // → ge_pin.md#file
+> // @role: pinning a widget across every page. A part of GuiEditor, assembled by the barrel
+@_unpinFromAll+1 L46
+>   // → ge_pin.md#pin

@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard dn
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_dn.list
+dn_blobs.js|js/input/debug/down/|39|8216|openResizeBlobs
+dn_chrome.js|js/input/debug/down/|45|b47c|chromeStage
+dn_claim.js|js/input/debug/down/|60|a738|capture,block,consume,claim,claimHard,syncAims,beginPanelDrag
+dn_controls.js|js/input/debug/down/|27|98d4|controlsStage,bodyStage
+dn_extras.js|js/input/debug/down/|17|7c9e|extrasStage
+dn_global.js|js/input/debug/down/|24|4941|workWheelStage,globalMasterStage
+dn_knobs.js|js/input/debug/down/|228|863c|knobsStage,knobsMove,knobsUp,knobsCancel
+dn_marquee.js|js/input/debug/down/|50|b05c|marqueeClear,marqueeStage
+dn_master.js|js/input/debug/down/|83|01be|resizeGripStage,panelMasterStage
+dn_selection.js|js/input/debug/down/|43|d964|selectionStage

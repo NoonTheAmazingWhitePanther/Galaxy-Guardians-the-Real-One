@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_fps-piano.js js/debug/de_fps-piano.js 2e956128cd20093fd591252a7c827d75ec6a622c
+@(top)+1 L1-2
+> // → de_fps-piano.md#file
+> // @role: THE PIANO ROUTER — keeps the original path and export surface while the module itself lives in fps-piano/; this file adds no behaviour and holds no state

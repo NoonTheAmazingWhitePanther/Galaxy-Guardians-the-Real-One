@@ -1,0 +1,545 @@
+{
+  "source": "js/main/mn_boot.js",
+  "sourceSha": "a9f1afcfc105",
+  "outDir": "js/main/boot",
+  "barrelHeader": [
+    1,
+    52
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE shape — and THE PHASE EXTRACTION, a\n// technique used here for the first time (S.66).\n//\n// init() was 515 lines: not a collection of members but ONE function, which\n// no barrel technique reaches. So its body was cut into three phases at\n// depth-0 blank lines, and init() now calls them in order. The statements are\n// byte-identical; only their enclosing function changed.\n//\n// THE PRECONDITIONS, checked mechanically before the cut and true:\n//   1. NO LOCAL CROSSES A CUT. Every const/let/function declared inside init\n//      has its declaration and its LAST USE in the same phase. That was the\n//      thing that chose the cut points — 161 and 468 — not the section\n//      comments, which do not line up with the variable lifetimes.\n//   2. NO EARLY RETURN OR THROW at init's own depth. An early return would\n//      have stopped the whole boot; extracted, it would stop one phase and\n//      let the rest run. There are none.\n//   3. ORDER IS PRESERVED AND AWAITED. init had one top-level await, so the\n//      phases are async and each is awaited in sequence.\n//\n// If you add a local to one phase and read it in another, none of this holds\n// and nothing will warn you. Pass it, or move the reader.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    54,
+    568
+  ],
+  "dropNotes": {
+    "54": "init's signature — the barrel declares its own, calling the three phases",
+    "568": "init's closing brace"
+  },
+  "parts": [
+    {
+      "file": "bt_world.js",
+      "role": "PHASE ONE — config into state, the module wake-ups, OpsLedger dimensions and the StatsLab engine sources. Nothing here touches the DOM",
+      "lines": [
+        {
+          "text": "export async function bootWorld() {"
+        },
+        [
+          55,
+          161
+        ],
+        {
+          "text": "}"
+        }
+      ],
+      "exports": [
+        "bootWorld"
+      ],
+      "imports": [
+        {
+          "from": "../../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "../../config/cf_config-index.js",
+          "names": [
+            "CONFIG"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "PhysicsGov"
+          ]
+        },
+        {
+          "from": "../../core/co_que-ops.js",
+          "names": [
+            "QueOps"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../../debug/de_check-list.js",
+          "names": [
+            "CheckList"
+          ]
+        },
+        {
+          "from": "../../debug/de_console-view.js",
+          "names": [
+            "ConsoleView"
+          ]
+        },
+        {
+          "from": "../../debug/de_ops-ledger.js",
+          "names": [
+            "OpsLedger"
+          ]
+        },
+        {
+          "from": "../../debug/de_physics-counter.js",
+          "names": [
+            "PhysicsCounter"
+          ]
+        },
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../../debug/de_slider-atlas.js",
+          "names": [
+            "SliderAtlas"
+          ]
+        },
+        {
+          "from": "../../debug/de_stats-lab.js",
+          "names": [
+            "StatsLab"
+          ]
+        },
+        {
+          "from": "../../debug/de_stats.js",
+          "names": [
+            "Stats"
+          ]
+        },
+        {
+          "from": "../../debug/de_work-wheel.js",
+          "names": [
+            "WorkWheel"
+          ]
+        },
+        {
+          "from": "../../input/in_input.js",
+          "names": [
+            "InputModule"
+          ]
+        },
+        {
+          "from": "../../rendering/effects/ef_nova.js",
+          "names": [
+            "Nova"
+          ]
+        },
+        {
+          "from": "../../rendering/re_accumulator.js",
+          "names": [
+            "Accumulator"
+          ]
+        },
+        {
+          "from": "../../rendering/re_effects.js",
+          "names": [
+            "EffectsModule"
+          ]
+        },
+        {
+          "from": "../../ui/ui_config-menu.js",
+          "names": [
+            "ConfigMenuModule"
+          ]
+        },
+        {
+          "from": "../../ui/ui_selection-focus.js",
+          "names": [
+            "SelectionFocus"
+          ]
+        },
+        {
+          "from": "../../ui/ui_update-feed.js",
+          "names": [
+            "UpdateFeed"
+          ]
+        },
+        {
+          "from": "../../ui/ui_zoom-enhancer.js",
+          "names": [
+            "ZoomEnhancer"
+          ]
+        },
+        {
+          "from": "../mn_dom.js",
+          "names": [
+            "canvas",
+            "ctx",
+            "cursorEl",
+            "gravSlider",
+            "gravVal",
+            "pcountEl",
+            "slider",
+            "uiEl"
+          ]
+        },
+        {
+          "from": "../mn_state.js",
+          "names": [
+            "F"
+          ]
+        },
+        {
+          "from": "../mn_viewport.js",
+          "names": [
+            "resize"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "bt_buttons.js",
+      "role": "PHASE TWO — every DOM button and its wiring. The debug, bench, auto, aims, painting and selection buttons and the closures that sync them",
+      "lines": [
+        {
+          "text": "export async function bootButtons() {"
+        },
+        [
+          162,
+          468
+        ],
+        {
+          "text": "}"
+        }
+      ],
+      "exports": [
+        "bootButtons"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_prefs-store.js",
+          "names": [
+            "PrefsStore"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../../debug/de_auto-tuner.js",
+          "names": [
+            "AutoTuner"
+          ]
+        },
+        {
+          "from": "../../debug/de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "../../debug/de_console-view.js",
+          "names": [
+            "ConsoleView"
+          ]
+        },
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../../input/in_input.js",
+          "names": [
+            "InAims"
+          ]
+        },
+        {
+          "from": "../../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../../paint/pt_painting-button.js",
+          "names": [
+            "PaintingButton"
+          ]
+        },
+        {
+          "from": "../../paint/pt_painting-state.js",
+          "names": [
+            "PaintingState"
+          ]
+        },
+        {
+          "from": "../../ui/ui_update-feed.js",
+          "names": [
+            "UpdateFeed"
+          ]
+        },
+        {
+          "from": "../../ui/ui_warmup-flow.js",
+          "names": [
+            "WarmupFlow"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "bt_finish.js",
+      "role": "PHASE THREE — the AI console door, the spawn door, and everything that must happen after the buttons exist",
+      "lines": [
+        {
+          "text": "export async function bootFinish() {"
+        },
+        [
+          469,
+          567
+        ],
+        {
+          "text": "}"
+        }
+      ],
+      "exports": [
+        "bootFinish"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../../core/governors/go_tween-governor.js",
+          "names": [
+            "TweenGovernor"
+          ]
+        },
+        {
+          "from": "../../debug/de_ai-console.js",
+          "names": [
+            "AiConsole"
+          ]
+        },
+        {
+          "from": "../../debug/de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "../../debug/de_vsync-probe.js",
+          "names": [
+            "VsyncProbe"
+          ]
+        },
+        {
+          "from": "../../entities/en_noon-titan.js",
+          "names": [
+            "NoonTitan"
+          ]
+        },
+        {
+          "from": "../../heat/maps/dynamic/ma_burn-map.js",
+          "names": [
+            "BurnMap"
+          ]
+        },
+        {
+          "from": "../../input/in_input.js",
+          "names": [
+            "InputState"
+          ]
+        },
+        {
+          "from": "../../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../../paint/pt_painting-state.js",
+          "names": [
+            "PaintingState"
+          ]
+        },
+        {
+          "from": "../../physics/maps/dynamic/ma_gravity-field.js",
+          "names": [
+            "GravityField"
+          ]
+        },
+        {
+          "from": "../../rendering/re_dot-atlas-renderer.js",
+          "names": [
+            "DotAtlasRenderer"
+          ]
+        },
+        {
+          "from": "../../rendering/re_effects.js",
+          "names": [
+            "EffectsModule"
+          ]
+        },
+        {
+          "from": "../../rendering/re_sun-bake.js",
+          "names": [
+            "SunBake"
+          ]
+        },
+        {
+          "from": "../../ui/maps/ma_gui-materializer.js",
+          "names": [
+            "GuiMaterializer"
+          ]
+        },
+        {
+          "from": "../../ui/maps/ma_html-gui-editor.js",
+          "names": [
+            "GuiEditor"
+          ]
+        },
+        {
+          "from": "../../ui/maps/ma_html-gui-mode.js",
+          "names": [
+            "GuiModeMap"
+          ]
+        },
+        {
+          "from": "../../ui/ui_selection-focus.js",
+          "names": [
+            "SelectionFocus"
+          ]
+        },
+        {
+          "from": "../../ui/ui_update-feed.js",
+          "names": [
+            "UpdateFeed"
+          ]
+        },
+        {
+          "from": "../../ui/ui_zoom-enhancer.js",
+          "names": [
+            "ZoomEnhancer"
+          ]
+        },
+        {
+          "from": "../mn_state.js",
+          "names": [
+            "F"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "bt_reset.js",
+      "role": "resetGame and the metaverse-refresh door the red button reaches through",
+      "lines": [
+        [
+          570,
+          623
+        ]
+      ],
+      "exports": [
+        "resetGame"
+      ],
+      "imports": [
+        {
+          "from": "../../config/cf_config-index.js",
+          "names": [
+            "CONFIG"
+          ]
+        },
+        {
+          "from": "../../core/co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../../core/co_que-ops.js",
+          "names": [
+            "QueOps"
+          ]
+        },
+        {
+          "from": "../../core/co_state-cache.js",
+          "names": [
+            "StateCache"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../../input/in_input.js",
+          "names": [
+            "InAims"
+          ]
+        },
+        {
+          "from": "../../rendering/re_accumulator.js",
+          "names": [
+            "Accumulator"
+          ]
+        },
+        {
+          "from": "../mn_state.js",
+          "names": [
+            "F"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./boot/bt_world.js",
+        "names": [
+          "bootWorld"
+        ]
+      },
+      {
+        "from": "./boot/bt_buttons.js",
+        "names": [
+          "bootButtons"
+        ]
+      },
+      {
+        "from": "./boot/bt_finish.js",
+        "names": [
+          "bootFinish"
+        ]
+      }
+    ],
+    "body": [
+      "export async function init() {",
+      "  await bootWorld();     // config, modules, ledger, stat sources",
+      "  await bootButtons();   // the DOM buttons and their closures",
+      "  await bootFinish();    // the console door, the spawn door, the rest",
+      "}"
+    ],
+    "reexport": [
+      {
+        "from": "./boot/bt_reset.js",
+        "names": [
+          "resetGame"
+        ]
+      }
+    ],
+    "default": null
+  }
+}

@@ -1,0 +1,56 @@
+#part 10/11  @enabled+1 … @Governor+2  (11 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@enabled+1 L1036-1046
+>   // ── Automated cache-ahead depth ─────────────────────────────────────────
+>   // In AUTO the target isn't a fixed number — it walks itself between a floor
+>   // of 1 and a ceiling of 1000. FutureCache.pump() calls reportFill() once a
+>   // frame; under the CONVEYOR LAW (one produced per consumed, see pump) the
+>   // pressure signal is STARVATION ONLY — the shared frame ledger ran dry
+>   // mid-replacement. "Buffer not full yet" is the normal state of a fill and
+>   // no longer reads as overload (that misread used to collapse 1000→1 on
+>   // every boot). Depth is pure lookahead under the conveyor — halving it
+>   // relieves ledger pressure from growth, not steady-state cost. High end
+>   // settles near 1000, low end near 1 — same per-frame price either way.
+>   // Mirrors HARD_CAP in future-cache.js — keep the two 1000s in sync.
+@enabled+2 L1049-1054
+>   // QUALITY-FIRST START: begins at the CEILING, not a modest 60 — the
+>   // doctrine is "start at maximum, decrease to what the machine holds
+>   // stable". The AIMD below halves within a few pressured frames on a
+>   // weak device (1000→500→250→…, budget-capped at msBudget the whole
+>   // way, so the descent itself can't hurt a frame), while a strong
+>   // machine simply keeps what it was given from second one.
+@reportFill+1 L1058
+>     // Only self-tune in AUTO — a manual target is the user's explicit choice.
+@reportFill+2 L1061
+>       // Fell behind this frame → back off hard (multiplicative decrease).
+@reportFill+3 L1064
+>       // Kept up with room to spare → reach a little deeper (additive increase).
+@targetAhead L1069-1072
+>   // How many steps ahead to try to keep buffered — a ceiling, not a
+>   // guarantee. Caching stops the moment the time budget runs out, even if
+>   // this target hasn't been reached yet. MANUAL: the dialed-in value.
+>   // AUTO: the self-adapting depth above.
+@msBudget L1080-1081
+>   // Spare ms/frame allowed for cache-ahead work. Kept modest by default so
+>   // it never competes with the frame's actual required work.
+@_govBase L1094-1097
+> // ── Shared dynamic-max resolver ────────────────────────────────────────────
+> // Used anywhere a knob/slider/control needs to track a governor's live BASE
+> // (e.g. a frame-skip knob must always cap at the currently selected base).
+> // cfg.dynamicMaxSource picks which governor: 'render' (default), 'physics', or 'input'.
+@Governor L1109
+> // ── Governor Class (for debug panel buttons/sliders) ──────────────────────
+@Governor+1 L1111-1115
+>   // The ONLY modes _step() implements. 'cycle' is deliberately absent —
+>   // pa_planetbrush.json declares it for ColorPalette.current, which this
+>   // class has never been able to step and which the KnobList harvest also
+>   // excludes (it only takes ManualOverrides.*.value keys). Honestly out,
+>   // not quietly broken.
+@Governor+2 L1124-1130
+>     // THE SPEC CLASSES (audit item 11, Noon 2026-07-24). _step() tests for
+>     // exactly one non-default mode — 'mult' — and everything else falls
+>     // through to additive. So a spec that said 'multiply' got ADD, silently,
+>     // and pa_graphbake.json's frame knob stepped +2 through a value its own
+>     // consumer snaps to [30,60,120]: the ＋ moved 30 to 32, the snap put it
+>     // straight back, and the knob looked dead while behaving exactly as
+>     // written. A mode this class cannot honor must say so, once, loudly.

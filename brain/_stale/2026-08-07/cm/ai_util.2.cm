@@ -1,0 +1,43 @@
+#part 2/2  @(top)+3 … @originOf  (4 blocks)
+#file ai_util.js js/debug/ai/ai_util.js d46ba916e37f990eaf606eca59c7da576e834a4b
+@(top)+3 L68-87
+> // ═══ THE TIME BOX (Noon 2026-07-26) ══════════════════════════════════════
+> //
+> // `probe 300` used to mean 300 frames, full stop. Then the spawn door landed,
+> // 300 bodies took the POCO to 1fps, and 300 frames became FIVE MINUTES for a
+> // single leg. An `ab` at that load would have run twenty minutes.
+> //
+> // Two obvious fixes are both wrong on their own:
+> //
+> //   FEWER FRAMES  \u2014 one count cannot serve both ends. 30 frames is 0.67s at
+> //                   45fps, too short to see a p95 or a stall; at 1fps it is
+> //                   still 30 seconds.
+> //   MINIMUM FPS   \u2014 refuses to measure exactly when measuring matters most.
+> //                   1fps at 300 bodies IS the finding. Gating it away discards
+> //                   the most important data point of a load session.
+> //
+> // So: whichever comes FIRST, N frames or T milliseconds \u2014 and the result
+> // always says which limit ended it and how many frames it actually got. A
+> // thin sample is not forbidden, it is LABELLED. de_benchmark.js:356 already
+> // worked this way ("TIME-boxed, not frame-boxed"); the console simply never
+> // inherited the lesson.
+@(top)+4 L91-95
+> // THE DEVICE IS AN INSTRUMENT AND IT DRIFTS. Three identical substeps curves
+> // in GG434 returned pooled noise of ±1.80, ±4.74 and ±0.69ms — the last after
+> // letting the phone rest. A hot POCO resolves 9.5ms; a rested one resolves
+> // 1.4ms. That is a 6.9x swing in what the rig can see, invisible in any single
+> // run. Remember the best floor seen this session and say when we are far off it.
+@(top)+5 L98-101
+> // ── THE VERB TABLE — one row per command, and the ONLY place a command is
+> // declared. The piano keys, `help`, and the dispatcher all read this array,
+> // so adding a verb is adding a row and nothing else. `key` is the piano
+> // face; `use` is the signature; `desc` is the one honest sentence.
+@originOf L160-167
+> /**
+>  * THE ORIGIN, SAFELY. `location` is always defined in a browser and is NOT
+>  * defined in a headless check, and four separate files had started reading
+>  * `location.origin` bare. It cost nothing in production and it threw the
+>  * moment a verification harness tried to exercise the share payload — which
+>  * is exactly the sort of thing that should fail in a test rather than never
+>  * be testable at all.
+>  */

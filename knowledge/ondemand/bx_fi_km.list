@@ -1,0 +1,15 @@
+#date 2026-09-15  #version 1.013  #shard km
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_km.list
+km_catalog.js|js/debug/knob-master/|142|6ef1|KnobCatalog,default
+km_desc.js|js/debug/knob-master/|84|c9c1|KM_DESC,default
+km_input.js|js/debug/knob-master/|101|8356|KnobInput,default
+km_master.js|js/debug/knob-master/|234|2a88|GROUP_PREFIX,MASTER_MIN,MASTER_MAX,NEUTRAL,gainToFrac,fracToGain,ROOT,KnobMasters,default
+km_page.js|js/debug/knob-master/|340|f953|KnobPage,default
+km_pin.js|js/debug/knob-master/|98|8e58|KnobPins,default
+km_power.js|js/debug/knob-manual/|126|a50b|POWER
+km_probe.js|js/debug/knob-master/|110|73b0|KnobProbe,default
+km_select.js|js/debug/knob-master/|132|0e68|KnobSelect,default
+km_strip.js|js/debug/knob-master/|164|955e|KM_STRIP,default
+km_surface.js|js/debug/knob-manual/|61|c376|SURFACE
+km_systems.js|js/debug/knob-manual/|209|c41d|SYSTEMS

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file mr_loose-fields.js js/core/maps/map-rule/mr_loose-fields.js 81405b562924808c9f29721815592a3b6636ce7c
+@(top)+1 L1-2
+> // → mr_loose-fields.md#file
+> // @role: LooseFields — density census. THE PAINT LAW: cleared and repainted every live tick
+@(top)+2 L6
+> // → mr_loose-fields.md#loosefields

@@ -1,0 +1,39 @@
+#part 2/2  @_mutate … @debugInfo  (11 blocks)
+#file de_auto-tuner.js js/debug/de_auto-tuner.js 7ff4fa6a421a00b02c6c244d94c6d9c7936e0278
+@_mutate L199-203
+>   // ── THE WEIRD ENGINE — random mathematical unknowns, safely caged ───────
+>   // One mutation: a random op on the knob's current value. Toggles flip;
+>   // numerics take a log-uniform multiplier from the die's span, sometimes a
+>   // golden twist or an additive nudge — whatever it randomly wants. Always
+>   // finite, always positive, ints stay ints.
+@rollWeird L231-233
+>   // Roll one random evolution round with die i (1..3). Works with AUTOMATIC
+>   // on (queued into the loop) or off (one-shot: the loop runs just this
+>   // round — same delay, check-up, and group verdict — then stops itself).
+@_beginWeird L248-249
+>   // Build the round: exactly WEIRD_VARS random knobs, each with its own
+>   // random op, priors remembered for the group revert.
+@_rescue L277-279
+>   // ── QUICK FIX — the real-time experience law ────────────────────────────
+>   // Live fps cratered: apply the best-known wins from the Automatic List
+>   // immediately. Memory over exploration when frames are bleeding.
+@_enterPhase+1 L303
+>   // ── The loop — one rAF chain, one state machine ─────────────────────────
+@_step+1 L310-311
+>     // Suspend on contamination: a real benchmark owns the stage, and a
+>     // paused sim measures nothing. Windows restart clean on resume.
+@_step+2 L336
+>         // Frames bleeding? Quick fix from memory, skip exploring this round.
+@_step+3 L341-342
+>         // THE CONSTANT: every WEIRD_EVERYth Automatic round rolls a random
+>         // die by itself — the weird is part of the machine, not a guest.
+@_step+4 L351
+>           // nothing mutable rolled — fall through to a normal round
+@factoryReset L417-421
+>   // ── 🔴 FACTORY DEFAULTS — the red satellite's hand ──────────────────────
+>   // Restores the WHOLE governor table to factory: the Automatic stops, every
+>   // knob (all of them, no exceptions) goes back to AUTO, both vaults are
+>   // wiped (benchmark best-preferences AND the Automatic List), the Base
+>   // profile is reapplied, and the FutureCache is flushed clean.
+@debugInfo L445
+>   // ── Panel/console surface ────────────────────────────────────────────────

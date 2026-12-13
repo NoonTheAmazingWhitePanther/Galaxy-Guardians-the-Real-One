@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @bootFinish+1  (2 blocks)
+#file bt_finish.js js/main/boot/bt_finish.js 0eebb192efb67a25bf3191f0af5e5c572b569978
+@(top)+1 L1-2
+> // → bt_finish.md#file
+> // @role: PHASE THREE — the AI console door, the spawn door, and everything that must happen after the buttons exist
+@bootFinish+1 L31
+>   // → bt_finish.md#bootfinish

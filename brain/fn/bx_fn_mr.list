@@ -1,0 +1,10 @@
+#root js/core/maps/map-rule/
+mr_body-fields.js 17:_ensure 30:enabled 32:tick
+mr_collision-fields.js 8:renter 14:mark
+mr_force-field.js 10:renter 16:hot 17:coolOne 19:implant 26:absorbInto 30:ghostScale
+mr_impact-field.js 8:renter 14:pulse
+mr_loose-fields.js 8:renter 13:enabled 15:clear 22:mark
+mr_maprule.js 13:anchorSpan 15:latticeN 21:anchorWatch 33:ledger 66:ledgerText 75:refreshAll 108:declare 117:names 119:list 128:setResolution 130:scene 132:watchScene
+mr_nova-fields.js 10:renter 16:explode
+mr_plane-fields.js 7:renter 13:clear 19:mark 31:maskAt 37:hasPlane 41:otherPlanesAt
+mr_renter.js 8:Renter 35:_applyResolution 55:_bbEmpty 57:_bbReset 59:_bbTouch 67:_bbRect 77:chIndex 79:deposit 113:pulse 134:retire 143:refresh 192:notePaint 194:_anyNonZero 200:wipe 207:_smooth 241:absorb 249:absorb2

@@ -1,0 +1,41 @@
+#part 2/2  @taken+1 … @free+1  (7 blocks)
+#file ge_layout.js js/ui/maps/gui-editor/ge_layout.js e34a221414f088e69457cb4b614767ed1ab78848
+@taken+1 L165
+>     // Build the rows to lay: the true shape, or the flat order wrapped to fit.
+@_cleanInto L196-205
+>   // ── THE MENUBAR'S REAL ACTS (Noon 2026-07-26) ───────────────────────────
+>   //
+>   // CLEAN could not be `layouts[id] = {}`. layoutFor() re-seeds the DEFAULT
+>   // SET whenever a layout reads EMPTY — so a naive clean would be silently
+>   // undone on the very next read, and the page would come back full. Clean
+>   // therefore strips to the PERMANENT DOOR: _ensurePermanent seeds the debug
+>   // pack at THE fixed position (plus any other permanent pack), which leaves
+>   // the layout non-empty. It stays clean, and THE PERMANENT LAW is satisfied
+>   // by construction rather than by luck — you cannot clean away the only way
+>   // back into debug.
+@cleanPage L214
+>   /** This page only — back to bare permanence. */
+@cleanAll L227
+>   /** Every page. The act the toolbar was asked for. */
+@defaultsAll L239-246
+>   /**
+>    * EVERY page back to the seeded default set.
+>    *
+>    * The control bar's DEFAULT only ever fixed ONE page, and pages seeded
+>    * under an OLDER default keep it forever — so adopting a new default set
+>    * meant walking all eleven pages by hand, and nobody ever did. That is why
+>    * "DEFAULTS are still not saved really." This walks them.
+>    */
+@_familyCount L258-262
+>   // THE PERMANENT LAW — every page carries a DOOR for each permanent pack:
+>   // the pack itself OR any of its separated children ('debug.console' counts
+>   // for 'debug'). If none, seed the pack at the first free cell (top-left
+>   // scan). Inline overlap check — _fits() reads _pageLayout() and would
+>   // recurse.
+@free+1 L291-296
+>   // ── THE ROTATION DOOR (Noon 2026-07-26) ────────────────────────────────
+>   // ONE public entry point for "the viewport is not what it was". main.js
+>   // calls it after the settle loop; nothing else may. Returns true when the
+>   // ORIENTATION actually flipped (as opposed to a keyboard opening or a URL
+>   // bar collapsing), because that is the only case where the book changes
+>   // hands and callers may want to say so out loud.

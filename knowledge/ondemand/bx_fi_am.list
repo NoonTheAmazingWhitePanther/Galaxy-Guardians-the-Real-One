@@ -1,0 +1,10 @@
+#date 2026-09-15  #version 1.013  #shard am
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_am.list
+am_debug.js|js/input/maps/static/aims/|84|93a5|DEBUG
+am_layers.js|js/input/maps/static/aims/|12|75ea|LAYERS
+am_map.js|js/input/maps/static/aims/|58|9785|MAP,_map,_mapW,_mapH,_dirty,_screenW,_screenH
+am_pointer.js|js/input/maps/static/aims/|27|bccb|POINTER
+am_register.js|js/input/maps/static/aims/|67|e91a|REGISTER
+am_resolve.js|js/input/maps/static/aims/|74|0908|RESOLVE
+am_state.js|js/input/maps/static/aims/|120|c5d4|-

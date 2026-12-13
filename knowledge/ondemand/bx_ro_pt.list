@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard pt
+# module | role
+pt_coast.js|THE COAST CORRECTION — a dormant body advanced by more than one step may have tunnelled, so its jump is swept against every same-plane body and rewound to the first contact
+pt_gravity.js|THE FOUR GRAVITY PATHS — sun map or sun exact, then grid, ghost-far cluster or the legacy all-pairs fallback; every path counts itself so the mix is reportable
+pt_integrate.js|THE MOTION PASS — one call per body per substep: gravity, force field, the integrator and the sun burn, in a single walk of the particle list
+pt_loose.js|THE LOOSE MATTER TICK — heat, decay, sun and body gravity for every free particle, with a hard survivor cap so a debris storm cannot own the frame
+pt_painting-button.js|wires the PAINTING button's VISUAL SYNC only. It used to add its own click listener on top of main.js's pointerdown and fired twice per tap for a net no-op; the toggle now lives in exactly one place
+pt_painting-state.js|the global painting toggle and the spray brush — three spread levels cycled by long press, radii in CSS px, the same space as BRUSH_SPACING
+pt_phase.js|THE ONE CLOCK — every physics bracket opens and closes here, so the number of performance.now() calls per frame is a property of this file and not of the tick
+pt_planes.js|THE PLANE MERGE — a body off the main plane rejoins it only when no on-plane body is within its radius plus margin, or when it has tried often enough to be forced
+pt_split.js|THE AFTERMATH — bodies that lost a particle or broke a spring split now, the quiet ones split later through QueOps, and the dead are compacted out in place
+pt_springs.js|THE SPRING SOLVER — one pass per body over its springs, in the structure-of-arrays path or the object path, breaking anything past its break length
+pt_view.js|THE SPRING VIEW CACHE — one structure-of-arrays snapshot per body, rebuilt only when the spring or particle count moves, evicted by age

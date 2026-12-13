@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file ec_triggers.js js/debug/export-config/ec_triggers.js df7a534e788f90d254fbcefa199e08d5e3da849c
+@(top)+1 L1-2
+> // → ec_triggers.md#file
+> // @role: the knob-shaped doors — six setter pairs a panel writes to in order to fire an action, plus debugInfo
+@(top)+2 L7
+>   // → ec_triggers.md#triggers

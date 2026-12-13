@@ -1,0 +1,56 @@
+#part 3/6  @mainLoop+19 … @mainLoop+28  (10 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@mainLoop+19 L211-215
+>       // THE SHED STAYS. Real time is real time: a frame that banked five steps
+>       // and could afford one still throws four away, so the sim clock never
+>       // drifts from the wall clock. The fix is not to slow down — it is that
+>       // the four now leave through the tween instead of vanishing between two
+>       // drawn frames.
+@mainLoop+20 L221-223
+>         // 0 = nothing to hide. 1 = coasting at the ceiling, the tween is
+>         // drawing straight lines through curves and you should see it here
+>         // before you see it on screen.
+@mainLoop+21 L228-232
+>       // Remember how many fixed ticks actually ran — the renderer stamps the
+>       // body at each of these intermediate positions so fast motion (many
+>       // ticks between two draws) leaves a continuous phosphor streak instead
+>       // of gapped blobs. Independent of frame rate: it's a tick count, not a
+>       // frame count.
+@mainLoop+22 L235-236
+>       // Cycle meter — count what the accumulator actually drained (the 1000
+>       // law's ground truth) + the banked remainder still owed to physics.
+@mainLoop+23 L239-244
+>       // The conveyor pump (1:1 law) — one tick produced at the frontier for
+>       // every tick consumed this frame, so every logical tick is computed
+>       // exactly once, ever. Depth is pure lookahead, not per-frame cost.
+>       // Growth toward CacheGov.targetAhead happens only inside the spare-ms
+>       // budget; replacement itself is unconditional (ledger-valved). Gate/
+>       // probe label kept as 'cache.topUp' — same namespace, new engine.
+@mainLoop+24 L255
+>   // ✅ FIX: Use RenderGov from unified governor
+@mainLoop+25 L262-271
+>   // FIX ("Selection does not work on the physical canvas"): SelectionTool
+>   // was imported, toggled by selection-btn, and correctly received
+>   // handleDown/Move/Up — it really was capturing bodies — but update()
+>   // (drops dead bodies, recomputes the live tracking rect) and render()
+>   // (draws the marching-ants box / capture rings) were never called
+>   // anywhere in this file. Nothing was ever wrong with capture itself;
+>   // there was just nothing on screen to show it happened. update() runs
+>   // unconditionally every rAF, same treatment as DebugRouter.updateData()
+>   // just above — render() is screen-space and belongs in the draw block
+>   // below, gated by shouldRender() like everything else that draws.
+@mainLoop+26 L274-278
+>   // Pan/zoom hold-to-repeat for the selection panel's zoom box — real
+>   // elapsed seconds (rawDt, computed above), not the fixed physics
+>   // timestep, so the strength × delta-time movement feels the same
+>   // regardless of simulation speed. Self-gates: a no-op whenever nothing
+>   // is currently held.
+@mainLoop+27 L281-286
+>   // Auto show/pin (or hide/unpin) the real "selection" debug Panel to
+>   // match SelectionTool's live capture — see DebugRouter.syncSelectionPanel's
+>   // own header for why this can't live inside updateData() below. Ordered
+>   // AFTER SelectionTool.update() (needs this frame's resolved capture) and
+>   // BEFORE DebugRouter.updateData() (so a fresh pin's cached data is
+>   // refreshed this same frame, not one frame late).
+@mainLoop+28 L289
+>   // Data update — every rAF, unconditionally, before any drawing

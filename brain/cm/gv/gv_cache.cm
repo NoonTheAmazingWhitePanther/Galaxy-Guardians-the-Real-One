@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @reportFill+1  (3 blocks)
+#file gv_cache.js js/core/governor/gv_cache.js 7fe6b7df9b5c180330505c2eaa48aff50669df87
+@(top)+1 L1-2
+> // → gv_cache.md#file
+> // @role: CacheGov — how much spare frame time FutureCache may spend precomputing. A budget, not a skip gate
+@(top)+2 L5
+> // → gv_cache.md#cachegov
+@reportFill+1 L16
+>     // → gv_cache.md#reportfill

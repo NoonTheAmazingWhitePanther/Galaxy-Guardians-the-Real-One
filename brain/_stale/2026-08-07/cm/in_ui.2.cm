@@ -1,0 +1,22 @@
+#part 2/2  @_handlePanPadMoveRaw+1 … @_handlePanPadMoveRaw+8  (8 blocks)
+#file in_ui.js js/input/in_ui.js 30e1e4dd79f98eb87dc639a2c84f89817499bd64
+@_handlePanPadMoveRaw+1 L293
+> // Bind Pan Pad Down event specifically
+@_handlePanPadMoveRaw+2 L298-299
+>       // Toggle sticky lock on tap vs drag
+>       // If already locked and tapping pad — unlock
+@_handlePanPadMoveRaw+3 L309
+>       // Normal activation
+@_handlePanPadMoveRaw+4 L318
+>     // Tap detection — if finger lifted quickly on the pad, lock it
+@_handlePanPadMoveRaw+5 L321
+>         // Lock — sticky pan mode on
+@_handlePanPadMoveRaw+6 L330
+>   // Expose Pan Pad update for main loop
+@_handlePanPadMoveRaw+7 L337-339
+>     // Debug + panel mode → the pan pad pans the DEBUG VIEW (the panel layer),
+>     // not the camera. Direction matches the camera feel: push right = look
+>     // right = content slides left. Screen-px speed, independent of cam zoom.
+@_handlePanPadMoveRaw+8 L343-344
+>       // Panels moved on screen — refresh the AIMS tap-map, throttled while the
+>       // pad is held (final exact sync happens on pad release).

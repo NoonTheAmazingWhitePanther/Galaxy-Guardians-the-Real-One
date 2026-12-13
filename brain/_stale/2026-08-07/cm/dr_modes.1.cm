@@ -1,0 +1,57 @@
+#part 1/2  @(top)+1 … @setStatsMode+1  (13 blocks)
+#file dr_modes.js js/debug/router/dr_modes.js 1e7063b2ea704b9a60a0965b169a0fb0eff0f46c
+@(top)+1 L1-7
+> /**
+>  * dr_modes — master switch, console/stats/edit modes, page changes
+>  *
+>  * Part of DebugRouter. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@toggleAll+1 L22
+>     // Debug off closes the 4th face — same courtesy the other faces get.
+@toggleAll+2 L24-29
+>     // body.dbg-on / body.dbg-console used to gate .dbg-sat's CSS
+>     // display:none — satellites are canvas-drawn now (canvas-satellites.js
+>     // checks DebugRouter.masterEnabled/._consoleMode directly, no CSS
+>     // class involved), so these two toggles are vestigial as far as
+>     // satellites go. Left in place — harmless, and other code may still
+>     // read them — but not what visibility actually runs on anymore.
+@toggleAll+3 L34
+>     // Force all panels to redraw — pin button visibility changes with debug state
+@toggleAll+4 L36-38
+>     // NOTE: do NOT clear the master hit-box here. Debug-off with >=2 pinned is a
+>     // VALID active state (the tuning surface) — MasterSliderRenderer.isActive()
+>     // and the tuning-layer render path handle visibility/touch consistently.
+@toggleAll+5 L40-41
+>     // Debug toggled via ANY door (droplist packOff, red button, materializer)
+>     // must land the console DOM too — sync() reads masterEnabled and hides.
+@setConsoleMode L46-49
+>   // Enter/exit Live Text Debug console mode. Hiding panels also drops their
+>   // AIMS hit regions (the hit-map is built from visible panels), so taps fall
+>   // through to the sim behind the glass. Visibility is snapshotted so the exact
+>   // prior mix is restored on exit.
+@setConsoleMode+1 L55-57
+>     // The 4 action satellites (arrange/undo/grid/expand) are PANEL-mode tools —
+>     // hidden in console mode via body.dbg-console. Only the console/panel ray
+>     // stays visible in both debug modes.
+@setConsoleMode+2 L64-65
+>       // Console owns the UI now — the canvas master slider is illegal here.
+>       // Null its hit-box immediately (render won't run in console mode to do it).
+@setConsoleMode+3 L71-73
+>         // Fallback is NOT `true` anymore: a panel the Paster has not admitted
+>         // yet must stay un-pasted through a console-mode round trip, or the
+>         // reveal would silently complete itself behind the console.
+@setConsoleMode+4 L80-82
+>     // THE TWO THRONES fix (2026-07-21): the console's DOM follows THIS setter
+>     // now — every door (droplist pack, materializer pad, base button) lands
+>     // here, and the DOM lands with it. window handle: no import cycle.
+@setStatsMode L86-90
+>   // Enter/exit STATISTICS mode — the 3rd debug face. Like console mode it hides
+>   // the panels (snapshotting their visibility for exact restore) but instead of
+>   // a DOM overlay it draws its own canvas surface in drawAll (_drawStatsSurface).
+>   // Console and Statistics are mutually exclusive — the long-press cycle exits
+>   // one before entering the other — so their snapshots never overlap.
+@setStatsMode+1 L97-98
+>       // Hook for CSS to hide panel-mode-only chrome (the action satellites) in
+>       // stats mode, the way body.dbg-console does for console mode.

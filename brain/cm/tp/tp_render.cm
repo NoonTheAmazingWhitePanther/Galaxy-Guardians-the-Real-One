@@ -1,0 +1,28 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file tp_render.js js/debug/maps/ai-templates/tp_render.js 2f2d156889113c1d2156d0756bd4e5e69af57738
+@(top)+1 L2-26
+> /**
+>  * js/debug/maps/ai-templates/tp_render.js
+>  * ═══ TEST TEMPLATES — THE RENDER SECTION ═════════════════════════════════
+>  *
+>  * A TEMPLATE IS A RECIPE THAT DECLARES ITS OWN LIMITS.
+>  *
+>  * A recipe is a list of commands. A template is a list of commands plus three
+>  * things a recipe never carried:
+>  *
+>  *   needs    the PRECONDITIONS. Run it without these and the numbers are
+>  *            about a different engine. Named in the output before the run,
+>  *            because §nr_01 "NAME THE PRECONDITIONS IN THE OUTPUT" exists
+>  *            precisely so a reading cannot be quoted out of its conditions.
+>  *
+>  *   eye      WHAT NO COMMAND CAN DECIDE. Printed at the END of the run as
+>  *            open questions. These are the C.9.1 EYE items, and they are the
+>  *            slot the overseer layer plugs into later: today a human answers
+>  *            them, tomorrow a screenshot does. **The count must never reach
+>  *            zero** — a template claiming everything is machine-decidable has
+>  *            replaced verification with the appearance of it.
+>  *
+>  *   minutes  an HONEST estimate, so a queue of templates can say what it is
+>  *            about to cost before it starts spending a hot device's budget.
+>  *
+>  */

@@ -1,0 +1,21 @@
+#date 2026-09-15  #shard su
+# anchor | file:line | kind
+su_blit.js@blit|js/rendering/sun/su_blit.js:8|m
+su_knobs.js@_k|js/rendering/sun/su_knobs.js:7|f
+su_knobs.js@bake|js/rendering/sun/su_knobs.js:10|m
+su_knobs.js@glow|js/rendering/sun/su_knobs.js:11|m
+su_knobs.js@ambient|js/rendering/sun/su_knobs.js:12|m
+su_knobs.js@halos|js/rendering/sun/su_knobs.js:13|m
+su_knobs.js@flares|js/rendering/sun/su_knobs.js:14|m
+su_knobs.js@godRays|js/rendering/sun/su_knobs.js:15|m
+su_knobs.js@rays|js/rendering/sun/su_knobs.js:16|m
+su_knobs.js@tentacles|js/rendering/sun/su_knobs.js:17|m
+su_knobs.js@pulse|js/rendering/sun/su_knobs.js:18|m
+su_knobs.js@atlas|js/rendering/sun/su_knobs.js:19|m
+su_ring-frames.js@_draw_flares|js/rendering/sun/su_ring-frames.js:6|m
+su_ring-frames.js@_draw_godRays|js/rendering/sun/su_ring-frames.js:27|m
+su_ring-frames.js@_draw_rays|js/rendering/sun/su_ring-frames.js:43|m
+su_tentacle-loop.js@_rng|js/rendering/sun/su_tentacle-loop.js:15|f
+su_tentacle-loop.js@buildTentaclePopulation|js/rendering/sun/su_tentacle-loop.js:26|f
+su_tentacle-loop.js@tentacleSpan|js/rendering/sun/su_tentacle-loop.js:51|f
+su_tentacle-loop.js@drawTentacleFrame|js/rendering/sun/su_tentacle-loop.js:56|f

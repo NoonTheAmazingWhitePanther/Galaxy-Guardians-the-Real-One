@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file in_debug.js js/input/in_debug.js 5f3c3da655c68f1a3d5b1d95434b305245a0ac4b
+@(top)+1 L1-2
+> // → in_debug.md#file
+> // @role: THE BARREL for js/input/debug/. Routes pointer events to panels, their master sliders and every control type — hit-testing through the Panel class, so there is no panel-type branching
+@(top)+2 L9
+> // → in_debug.md#parts
+@(top)+3 L20
+> // → in_debug.md#asm

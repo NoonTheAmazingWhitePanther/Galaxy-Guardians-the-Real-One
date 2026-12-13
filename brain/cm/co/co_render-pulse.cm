@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @debugInfo+1  (7 blocks)
+#file co_render-pulse.js js/core/co_render-pulse.js 0df3e74e71481b56822bad7eb68ee6941751ee25
+@(top)+1 L1-2
+> // → co_render-pulse.md#file
+> // @role: THE FIXED BEAT and its blame ledger; ADAPT, M1 and RED live in render-pulse/. The beat is a DEADLINE — work inside the window may be skipped, the beat never
+@(top)+2 L6
+> // → co_render-pulse.md#hz-multipliers
+@hz+1 L34
+>     // → co_render-pulse.md#hz
+@beginFrame+1 L90
+>     // → co_render-pulse.md#beginframe
+@markRendered+1 L116
+>     // → co_render-pulse.md#markrendered
+@endFrame+1 L186
+>     // → co_render-pulse.md#endframe
+@debugInfo+1 L216
+>       // → co_render-pulse.md#debuginfo

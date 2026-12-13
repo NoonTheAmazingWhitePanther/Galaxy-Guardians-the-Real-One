@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @release+1  (5 blocks)
+#file ww_life.js js/debug/work-wheel/ww_life.js 1cb143c3810db03bea716f29499ea79eceee0775
+@(top)+1 L1-2
+> // → ww_life.md#file
+> // @role: claiming a host, preparing, releasing. A part of WorkWheel, assembled by the barrel
+@(top)+2 L4
+> // → ww_life.md#life
+@prepare+1 L38
+>       // → ww_life.md#prepare
+@claim+1 L78
+>     // → ww_life.md#claim
+@release+1 L93
+>     // → ww_life.md#release

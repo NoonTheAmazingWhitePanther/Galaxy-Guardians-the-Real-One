@@ -1,0 +1,9 @@
+rendering/   SYANIN 1.013   5 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+│   ├── rendering/
+│   │   ├── debug-renderer/
+│   │   ├── effects/
+│   │   ├── effects-module/
+│   │   ├── sun/

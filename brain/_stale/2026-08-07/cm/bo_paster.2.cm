@@ -1,0 +1,53 @@
+#part 2/2  @build … @dump  (16 blocks)
+#file bo_paster.js js/boot/bo_paster.js fed5e270fcfd14a07deee2bbd6d6c2c361badfa4
+@build L97-108
+>   /**
+>    * Build a list of things one at a time, YIELDING to the browser between
+>    * each so the main thread never holds a long block. Awaited by the caller
+>    * (DebugRouter.init) — everything downstream that needs the built objects
+>    * to exist still gets them, it just gets them without a stall.
+>    *
+>    *   bootMode INSTANT → one synchronous lump (the old way, kept for A/B)
+>    *   bootMode STAGED  → one per stepMs
+>    *   bootMode FRAMED  → one per rAF (default: 22 panels ≈ 22 frames ≈ 0.4s)
+>    *
+>    * Returns the array of build results, in order, with failures as null.
+>    */
+@build+1 L131
+>   // ── REVEAL PHASE: measured admission ────────────────────────────────────
+@arm L132
+>   /** Begin admitting a group. Idempotent — re-arming a live group is a no-op. */
+@step L150
+>   /** MANUAL mode (and the panel's ▶ button): admit exactly one, now. */
+@rush L162
+>   /** Admit everything left in the armed group immediately. */
+@tick L168-172
+>   /**
+>    * Drive from the rAF path — once per frame, unconditionally cheap.
+>    * This is also the frame-period sampler, so it must be called on EVERY
+>    * rendered frame while a reveal is live, not on a gate.
+>    */
+@tick+1 L174
+>     // sample the true frame period
+@tick+2 L183
+>     // Hold still while the frame settles into its new cost, THEN score.
+@tick+3 L194
+>     // ready → admit the next one when its mode says so
+@_next L206
+>   // ── internals ───────────────────────────────────────────────────────────
+@_birth+1 L225
+>       // Row is opened here, closed by _score() once the frame has settled.
+@_score L235
+>   /** Close the most recently opened ledger row with the settled frame cost. */
+@total L250
+>   // ── readout (bound by paster.json) ──────────────────────────────────────
+@worst L262
+>   /** The verdict: heaviest birth in the ledger. This is what we came for. */
+@doStep L272-276
+>   // ── ACTION VARIABLES ────────────────────────────────────────────────────
+>   // The engine has no "action" control type — a button binds to a VARIABLE.
+>   // Same idiom novaTest already uses: a write-only accessor that fires a verb
+>   // and reads back 0, so the '+' button is a trigger and the panel never
+>   // shows a stuck state.
+@dump L289
+>   /** Sorted price list — dump to console with the panel's LEDGER button. */

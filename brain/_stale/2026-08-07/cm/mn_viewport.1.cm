@@ -1,0 +1,58 @@
+#part 1/2  @(top)+1 … @even+3  (9 blocks)
+#file mn_viewport.js js/main/mn_viewport.js 00bc631e622262d60815f43a40d1c16fb0a0cc63
+@(top)+1 L1-7
+> /**
+>  * mn_viewport — the viewport: render scale, gui scale, resize, settle
+>  *
+>  * Moved out of main.js. Bodies are unchanged; the frame state they read
+>  * and write now lives in mn_state.js as F, which is what made the move
+>  * possible at all.
+>  */
+@renderScale+1 L24-26
+>   // AUTO is the Resolution Governor's rung (dynamic res, console-style).
+>   // The moment the knob is touched manually, isManual wins and the governor
+>   // idles — same authority contract as every other governor in the engine.
+@guiScale L31-35
+> // GUI RESOLUTION (2026-07-19, Noon) — the other half of the split, now a
+> // knob of its own. Scales the MAIN canvas: panels, console, WorkWheel,
+> // overlays, satellites. AUTO = 1.0 (native, crisp text). This is also the
+> // OUTPUT surface the world flips onto — the world cannot show more pixels
+> // than this surface has, so WORLD × GUI compose: gui 0.5 caps everything.
+@resize+1 L42-44
+>   // The cap is a ceiling on what the DEVICE offers; the scale is our control
+>   // on top of it. Multiply, never replace — 1.0 must stay bit-identical to the
+>   // old behaviour or every capture taken before today becomes uncomparable.
+@resize+2 L51-64
+>   // ── THE WORLD/UI SPLIT (2026-07-19, Noon: "do all of these") ─────────────
+>   // The ladder used to scale the MAIN canvas, so panels, console text and the
+>   // WorkWheel blurred down with the world — a readability tax on the exact
+>   // surface you use to diagnose the frame. But the draw order already
+>   // separates them: world → Accumulator stage → flip → overlays/panels/wheel
+>   // on the main ctx. So the split is one decision, made here:
+>   //
+>   //   MAIN CANVAS  → base × GUI SCALE.       AUTO 1.0 = crisp text, always.
+>   //   ACCUMULATOR  → base × WORLD SCALE.     The quadratic savings live here.
+>   //
+>   // The flip becomes the upscale point (stage → CSS dims through the main
+>   // transform). At rungs above 1.0 it's a DOWNSCALE — free supersampling AA
+>   // for the world with the UI untouched. This is the shipped-console shape:
+>   // scene at 50%, HUD native.
+@even L66-73
+>   // EVEN dimensions, deliberately not powers of two. A POT buffer would mean
+>   // rounding 720×1364 up to 1024×2048 — 2.1M pixels to draw 982k worth, more
+>   // than DOUBLE the fill cost, to satisfy a constraint no Canvas2D backend has
+>   // had since NPOT textures became universal. POT still earns its keep on
+>   // ATLASES (fixed power-of-two cells tile and sub-rect cleanly, and mip
+>   // generation wants it) — it just must not be paid on the framebuffer.
+>   // Even alignment is the part that is actually worth having: it keeps the
+>   // buffer on 2×2 block boundaries and avoids a half-pixel seam at 0.25/0.75.
+@even+1 L78-81
+>   // The TRANSFORM absorbs the density, so every draw call in the engine keeps
+>   // speaking CSS pixels and nothing downstream needs to know this happened.
+>   // CameraModule stays in CSS units for the same reason: layout, hit-testing
+>   // and the "visible ⟺ touchable" law must not move when resolution does.
+@even+2 L84-85
+>   // UI/debug modules convert CSS→device against the MAIN canvas — the GUI
+>   // density, not the world's. AUTO gui 1.0 is what keeps their text sharp.
+@even+3 L89
+>   // Only the world rides the ladder.

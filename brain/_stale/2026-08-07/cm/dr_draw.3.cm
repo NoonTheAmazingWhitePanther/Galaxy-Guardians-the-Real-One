@@ -1,0 +1,16 @@
+#part 3/3  @_drawUserStats … @fmt+3  (4 blocks)
+#file dr_draw.js js/debug/router/dr_draw.js 4633aea3aa16d58ad0dee91c339fb2fa01bda596
+@_drawUserStats L284-289
+>   // THE USER STATISTICS SURFACE (Noon 2026-07-22). Renders StatsLab's rows:
+>   // each an equation the user built from the source dropdown — a live number,
+>   // its group bucket, and a sparkline of its own short history. Empty state
+>   // points at the door (long-press to add a row via the editor). Read-only
+>   // here; authoring happens through StatsLab's API (wired to the GUI editor's
+>   // droplist and the ✚ affordance — see de_stats-lab.js).
+@fmt+1 L336
+>       // The big answer, right-aligned.
+@fmt+2 L342-343
+>       // The chart — drawn by its type (PRIME A). line|columns|rows|pie all
+>       // read the same row view; the type is the row's own field.
+@fmt+3 L353
+>   // A panel's current on-screen rect in panel-space (actual drawn size).

@@ -1,0 +1,12 @@
+#date 2026-09-15  #version 1.013  #shard gm
+# module | role
+gm_descriptions.js|DESCRIPTIONS — the info button's knowledge, keyed by ELEMENT ID, not by mode. What each control on the page is for. A mode may override an entry per id
+gm_groups.js|the three element groups — the right column, the bench cluster, and CORE_KEEP, the one-pager spine no mode may hide
+gm_keyframes.js|KEYFRAMES_CSS — injected once at init, referenced by name from a mode's dress code
+gm_map.js|GuiModeMap — the live state and everything that applies a dress code to the page
+gm_modes.js|THE MODES — eleven dress codes, each self-contained. This is the file you edit to change what a mode looks like
+gm_paint.js|keeping widget states and paint in step. A part of GuiMaterializer, assembled by the barrel
+gm_shell.js|the materializer itself — live flag, init, page resolution. A part of GuiMaterializer, assembled by the barrel
+gm_tick.js|the beat — tick, render, frame, and the view sub-tick. A part of GuiMaterializer, assembled by the barrel
+gm_util.js|the materializer's shared constants and helpers, lifted verbatim
+gm_widgets.js|materialising each widget kind into real tappable DOM — 266 lines, the largest part. Triggers fire, mode pads radio, knobs turn

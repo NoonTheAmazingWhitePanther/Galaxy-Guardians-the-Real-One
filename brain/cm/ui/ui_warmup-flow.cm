@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_cleanSlate+1  (4 blocks)
+#file ui_warmup-flow.js js/ui/ui_warmup-flow.js 45952952b161cf10dff2ce14ff186b57c0307a65
+@(top)+1 L1-2
+> // → ui_warmup-flow.md#file
+> // @role: THE DAILY PHYSICAL — the boot warm-up offer and its three staged depths. Yes clears the slate first, every button and satellite off, so the measurement sees the sim and not the UI
+@(top)+2 L12
+> // → ui_warmup-flow.md#warmupflow
+@start+1 L21
+>     // → ui_warmup-flow.md#start
+@_cleanSlate+1 L56
+>     // → ui_warmup-flow.md#cleanslate

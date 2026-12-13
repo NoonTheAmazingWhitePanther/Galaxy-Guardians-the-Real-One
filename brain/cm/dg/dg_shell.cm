@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_drawChrome+1  (5 blocks)
+#file dg_shell.js js/rendering/debug-renderer/dg_shell.js 43c0621ff261db568557e8af130b02cf01b61521
+@(top)+1 L1-2
+> // → dg_shell.md#file
+> // @role: the panel shell — renderPanel, the pinned title line, and the chrome. Everything that draws the box the data sits in
+@renderPanel+1 L35
+>     // → dg_shell.md#renderpanel
+@_drawPinnedTitleLine L145
+>   // → dg_shell.md#shell
+@_drawPinnedTitleLine+1 L151
+>     // → dg_shell.md#drawpinnedtitleline
+@_drawChrome+1 L184
+>     // → dg_shell.md#drawchrome

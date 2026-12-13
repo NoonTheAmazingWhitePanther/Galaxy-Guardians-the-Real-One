@@ -1,0 +1,52 @@
+#part 2/3  @handleDown+14 … @handleDown+31  (18 blocks)
+#file id_down.js js/input/debug/id_down.js a6cddb9c97259db3f86faeb67fa3490de5d601e7
+@handleDown+14 L251-252
+>           // Slice 1: channel knobs are visual — consume the tap so it doesn't
+>           // start a panel drag. (Individual channel drag comes next.)
+@handleDown+15 L265-267
+>             // Ratio knob — scales all channels together, preserving ratio.
+>             // Baseline is captured now so scaling past a channel's max is
+>             // remembered and restored when the master comes back down.
+@handleDown+16 L297
+>       // ── 3. Check panel controls ─────────────────────────────────────
+@handleDown+17 L302
+>       // ── Minimize button ──────────────────────────────────────────────
+@handleDown+18 L311
+>       // ── Pin button ───────────────────────────────────────────────────
+@handleDown+19 L320
+>       // ── ℹ Info — flip this panel to/from its second page ─────────────
+@handleDown+20 L328
+>       // ── Second-page icon row: copy / font−  / font+ ───────────────────
+@handleDown+21 L338
+>       // ── Maximize button ─ grow to the nearest neighbours, never overlap ─
+@handleDown+22 L346-347
+>       // ── 🖌 Edit — open this panel's edit blobs (opened AND minimized each
+>       //    edit their own state: the actions act on the current form) ──────
+@handleDown+23 L357
+>       // ── ⤓ Shrink to bar ──────────────────────────────────────────────
+@handleDown+24 L366
+>       // ── Section header tap — collapse/expand ─────────────────────────
+@handleDown+25 L375
+>       // ── Control hit → delegate to panel ─────────────────────────────
+@handleDown+26 L391
+>       // ── 4. Panel body hit → title bar drags, body scrolls ──────────────
+@handleDown+27 L395-401
+>         // Minimized panels: entire panel is title bar — always draggable
+>         // Expanded panels: only the top TITLE_BAR_H px is the drag handle
+>         // GRAPH panels: the whole rectangle. Their body is a chart, not
+>         // scrollable content, so there is nothing under the finger to steal
+>         // the gesture — and a 28px strip is a fiddly grab on a phone. This is
+>         // also what gives a graph a tap path: handleUp sees a drag that never
+>         // started and reads it as a tap (→ cycle chart type).
+@handleDown+28 L405
+>           // Drag to move
+@handleDown+29 L414-416
+>           // Arrange: the grab point becomes the panel's anchor. Record the
+>           // offset inside the panel, cancel any in-flight glide on it, and start
+>           // a fresh trajectory sample buffer for the free-form eject direction.
+@handleDown+30 L423-425
+>           // Snap guides — visual only, rebuilt once from every OTHER panel's
+>           // current bounds. Shown from the first 4px of real movement, same
+>           // threshold as _dragStarted below, via DEBUG_STATE.dragGuide.
+@handleDown+31 L434
+>         // Body area — always scroll (even if not currently scrollable, safe no-op)

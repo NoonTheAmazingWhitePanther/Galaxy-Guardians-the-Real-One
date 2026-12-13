@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cn_reset-button.js js/debug/controls/cn_reset-button.js 84fee00c7272d3bb55ed5f1e21df66b9bfd5cac7
+@(top)+1 L1-2
+> // → cn_reset-button.md#file
+> // @role: ResetButtonControl — the single full-width red button
+@(top)+2 L6
+> // → cn_reset-button.md#resetbuttoncontrol

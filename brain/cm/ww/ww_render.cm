@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_renderAnchored+1  (4 blocks)
+#file ww_render.js js/debug/work-wheel/ww_render.js c58960eb08ce9c675c39ae1d254622d109ea741c
+@(top)+1 L1-2
+> // → ww_render.md#file
+> // @role: painting the wheel, hosted or anchored. Two wheels drawn the same size in the same place: see one and the pipeline is clean, see two and it is not
+@render+1 L12
+>     // → ww_render.md#render
+@_renderHosted+1 L41
+>     // → ww_render.md#renderhosted
+@_renderAnchored+1 L69
+>     // → ww_render.md#renderanchored

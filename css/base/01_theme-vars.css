@@ -1,0 +1,31 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 1-28
+@gg-stamp */
+/* ========================================
+1. THEME VARIABLES (Dynamic via JS Config)
+======================================== */
+:root {
+    --grid-gap: 6px;
+    --grid-cols: 7;   /* recomputed by main.js resize() — screen / cell, exact */
+    --grid-rows: 13;
+
+    --glass-blur: 10px;
+    --glass-bg: rgba(8, 8, 18, 0.88);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --text-color: rgba(240, 245, 255, 0.92);
+    --accent-color: rgba(130, 210, 255, 0.9);
+    --font-family: "Space Mono", ui-monospace, monospace;
+    --slider-width: 124px;
+    --slider-height: 32px;
+    --ui-bg: var(--glass-bg);
+    --ui-border: var(--glass-border);
+    --ui-text: var(--text-color);
+    --ui-accent: var(--accent-color);
+    --ui-font: var(--font-family);
+    --ui-pad: 6px 10px;
+    --ui-radius: 10px;
+    --safe: 16px;
+    --pad-size: 44px;
+}
+
+/* ========================================

@@ -1,0 +1,68 @@
+#part 2/4  @_applyResolution … @refresh  (10 blocks)
+#file mr_renter.js js/core/maps/map-rule/mr_renter.js d1d0d15c9ae50cff1e364790dc13db4b54c8dd82
+@_applyResolution L61-93
+>   /**
+>    * ══ THE UNIFORM LATTICE (Noon 2026-07-27) ══════════════════════════════
+>    *
+>    * n comes from ONE dial now, not from eleven private cellSize declarations.
+>    * Every renter is the same n×n over the same span, so cell (c,r) is the
+>    * identical patch of world in every map — one index computation instead of
+>    * eleven, and gravityCollision's "same lattice pitch → segment == weight-map
+>    * segment" stops being a comment someone has to keep true by hand.
+>    *
+>    * cellSize INVERTS: it was the declaration and n was derived; now n is the
+>    * declaration and cellSize is derived (span / n). Anything reading .cellSize
+>    * still gets the true pitch, it is simply no longer the thing anyone sets.
+>    *
+>    * The audit that drove it: sunGravMap ran 256² and bodyFields 125², together
+>    * 82% of every channel-cell in the system, and neither could be reached by
+>    * THE FIELD LADDER because neither declared a resKnob. Uniform n reaches all
+>    * eleven with one knob.
+>    *
+>    * WHAT THIS COSTS, stated plainly: at n=96 the big maps fall hard (sunGravMap
+>    * 65,536 → 9,216 cells) and the small ones RISE — burnMap 900 → 9,216, and
+>    * nova/loose/plane roughly double. Net is still down (~292k → ~194k
+>    * channel-cells, ~3.5 MB → ~2.3 MB), but it is a trade, not a free win, and
+>    * the POCO arbitrates. resBias remains the per-renter escape hatch for any
+>    * map that genuinely cannot live at the shared rung.
+>    *
+>    * Uniform geometry is also the PREREQUISITE for the tile pool: cold cells can
+>    * only be pooled and evicted across renters if every tile is the same shape.
+>    *
+>    * THE SPAN GUARD: the early-out used to test `m` alone, so a change to
+>    * sunMapSpan resized nothing — the lattice kept the old world rectangle
+>    * until some unrelated resolution change happened to knock it loose. n and
+>    * span are both in the test now.
+>    */
+@_bbEmpty L114
+>   /** Empty when inverted — nothing has been written since the last sleep. */
+@_bbReset L117
+>   /** Reset to inverted. Only ever called when the grid is genuinely zeroed. */
+@_bbTouch L120
+>   /** Grow the box to include a cell (or a cell range). Never shrinks. */
+@_bbRect L129-133
+>   /**
+>    * The box grown by `pad` cells and clamped to the grid. Smoothing needs a
+>    * halo: a box blur reads its neighbours, so energy migrates outward one
+>    * cell per pass and the pass after must cover where it landed.
+>    */
+@deposit L146-150
+>   /**
+>    * THE DELTA LAW. Report an id's current position + channel values; the
+>    * engine writes only what changed: same cell → value diffs; moved cell →
+>    * full remove old / add new. `vals` length must equal channels length.
+>    */
+@deposit+1 L179-180
+>     // BOTH cells: the vacated one still needs decay/smoothing to carry its
+>     // subtraction outward, so the box must keep covering it.
+@pulse L186-191
+>   /**
+>    * THE PULSE LAW — the second write law. Deposits are for persistent ids;
+>    * pulses are fire-and-forget splats (impacts, novas, force commands) that
+>    * MUST have decay on their channel, or they never leave. Linear falloff
+>    * over `radius` px. Untracked on purpose — decay is their retirement.
+>    */
+@retire L213
+>   /** Remove an id's deposit entirely (death, absorption, despawn). */
+@refresh L223
+>   /** Tick-indexed decay + skip-cadenced smoothing. Call once per LIVE tick. */

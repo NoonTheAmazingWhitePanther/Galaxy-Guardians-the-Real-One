@@ -1,0 +1,65 @@
+#part 2/2  @claim … @pointerDown  (17 blocks)
+#file ma_panel-port.js js/ui/maps/ma_panel-port.js f5da97ba8e639200d00263fe1d1d3ab40fde331f
+@claim L94-100
+>   /**
+>    * A grid cell hosts the port by handing it a canvas.
+>    * @param {HTMLCanvasElement} canvas
+>    * @param {number} cssW  css pixels
+>    * @param {number} cssH  css pixels
+>    * @param {string[]} ids panel ids to carry; empty = all visible
+>    */
+@claim+1 L107-109
+>     // THE DPR LAW — the port is a UI surface, so it takes the UI density,
+>     // never DEBUG_STATE.dpr (which is the WORLD's resolution rung and has
+>     // already cropped one buffer it had no business touching, GG433 S.2).
+@release L118
+>   /** No cell holds the port any more — every member goes back to the sky. */
+@_router L126
+>   // ─────────────────────────────────────────────────────── membership
+@_markHeld L138-142
+>   /**
+>    * THE ONE HOME LAW at the frame level. A panel carried by the port is
+>    * flagged, and the sky's draw loop skips flagged panels. Two surfaces
+>    * drawing one panel is the exact bug class O.4 exists to prevent.
+>    */
+@setMembers L151
+>   /** Change what the port carries without re-claiming the canvas. */
+@_sizeOf L161
+>   // ────────────────────────────────────────────────────────── geometry
+@_box L172-175
+>   /**
+>    * THE FIT — the same arithmetic as in_ui::_panelViewFit, aimed at the
+>    * cell rect instead of at the window. Returns the box in panel space.
+>    */
+@_arrangeGrid L189-195
+>   /**
+>    * THE ARRANGE — 'grid' packs members into rows that fit the port's aspect
+>    * instead of honouring wherever they were dropped on the sky. It writes
+>    * p.x/p.y, so it is a real move: leave the port and they stay arranged.
+>    * That is deliberate. A tidy-up the user can see is worth more than one
+>    * that silently reverts.
+>    */
+@_arrangeGrid+1 L199
+>     // one pass to learn the natural width, then wrap at sqrt of the area
+@_arrangeGrid+2 L214
+>   // ──────────────────────────────────────────────────────────── render
+@render L216-220
+>   /**
+>    * Called once per RENDERED frame from the render path in main.js, for the
+>    * same reason the wheel is: a widget repainted on a 100ms interval is a
+>    * widget measuring the interval instead of the engine.
+>    */
+@_renderInner+1 L247
+>     // centre the box in the port
+@_renderInner+2 L262
+>   // ───────────────────────────────────────────────────────────── input
+@toPanelSpace L264
+>   /** DOM client point → panel space. Null when the port is not hosted. */
+@pick L275
+>   /** Topmost member under a panel-space point, with its layout. */
+@pointerDown L287-291
+>   /**
+>    * The port forwards a pointer to the panel under it, in panel space, so
+>    * every existing control — sliders, knobs, sections, pins — works with no
+>    * change at all. THE ONE DOOR (§35): the panel's own handlers, unchanged.
+>    */

@@ -1,0 +1,30 @@
+#part 2/2  @accept … @match  (4 blocks)
+#file co_quality-ladder.js js/core/co_quality-ladder.js 1a5fff8b25b4ab5c70ecf2f4707817408a44f3c0
+@accept L74-81
+>   /**
+>    * May we SHOW the cheap stand-in at accuracy p, given the mode we claim?
+>    * - 'arcade'     accepts anything playable (≥ ARCADE).
+>    * - 'simulation' demands study-grade (≥ SIMULATION) — it must not lie.
+>    * - 'commit'     is NOT a display mode. It answers a different question and
+>    *                is here so that a caller who means "may I stop checking?"
+>    *                cannot express it as `accept(p, 'simulation')` by accident.
+>    */
+@committable L88-94
+>   /**
+>    * May we stop testing for this event and schedule it instead?
+>    *
+>    * Separate method rather than a mode string, because this is the call that
+>    * removes a safety check and it should be greppable. Every site that skips
+>    * work on a prediction must be findable in one search.
+>    */
+@tweenable L97
+>   /** May the [0.25,0.50) band be drawn as a time-based tween (never as truth)? */
+@match L100-107
+>   /**
+>    * Concrete accuracy P for a PREDICTED event vs the ACTUAL one. Position and
+>    * time each contribute an error normalised by its tolerance; P is 1 minus the
+>    * worse of the two, clamped. So a prediction dead-on in both → P=1; off by a
+>    * full tolerance in either → P≈0.
+>    *
+>    * predicted/actual: { x, y, t }.  tol: { pos, time } in world units / ms.
+>    */

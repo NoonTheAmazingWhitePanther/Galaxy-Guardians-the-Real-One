@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @computeLayout+1  (4 blocks)
+#file de_graph-panel.js js/debug/de_graph-panel.js 041173c8ca6d20ba39d48b149c7576ef725b5c06
+@(top)+1 L1-2
+> // → de_graph-panel.md#file
+> // @role: a StatsLab reading wearing the Panel's body. The fork was settled as INHERIT, so drag, viewZoom, pin, minimize, marquee and group sizing all come for free and unchanged
+@GraphPanel+1 L12
+>     // → de_graph-panel.md#constructor
+@refreshView L36
+>   // → de_graph-panel.md#graphpanel
+@computeLayout+1 L91
+>       // → de_graph-panel.md#computelayout

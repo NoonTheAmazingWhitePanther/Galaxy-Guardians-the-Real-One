@@ -1,0 +1,6 @@
+#part 2/2  @cmd_carry+5 … @cmd_carry+5  (1 blocks)
+#file ai_carry.js js/debug/ai/ai_carry.js 8e40bf76215890cf0851a6e5a15848718e8c21db
+@cmd_carry+5 L125-127
+>       // Reuse the share channel's payload builder verbatim. Two builders would
+>       // drift, and a carried transcript that differs from a shared one is a
+>       // second artefact nobody asked for.

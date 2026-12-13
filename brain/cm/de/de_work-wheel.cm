@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file de_work-wheel.js js/debug/de_work-wheel.js 3b4ee8e5c75f3c8a78e9048f60ba2d999e223572
+@(top)+1 L1-2
+> // → de_work-wheel.md#file
+> // @role: THE BARREL for js/debug/work-wheel/. Two wheels, one stepped per rendered frame and one by wall clock. Seeing one wheel is clean, seeing two is wrong — no averaging window that could lie
+@(top)+2 L12
+> // → de_work-wheel.md#parts
+@(top)+3 L23
+> // → de_work-wheel.md#asm

@@ -1,0 +1,25 @@
+#part 2/2  @(top)+7 … @(top)+7  (1 blocks)
+#file ms_maps.js js/core/ms-probe/ms_maps.js f35651bf73003beaabe65f6a725256c18f5d9a82
+@(top)+7 L76-97
+>   /**
+>    * ═══ §46 THE ANCHOR (Noon 2026-07-30) ════════════════════════════════════
+>    *
+>    * A label is a NAME. An anchor is an ADDRESS. `render.drawAll.sun` says what
+>    * the number is about; `re_renderer.js@DrawAll` says where to go and read it.
+>    *
+>    * DECLARED, not inferred — for the same reason NEST is declared above. A
+>    * namespace is not a location: 31 of these 62 labels are recorded inside
+>    * main.js@mainLoop and 15 inside re_renderer.js@DrawAll, so nothing in the
+>    * label string could ever have implied the file. Every row below was
+>    * derived from its actual call site and re-derived twice after two anchor
+>    * bugs: locals matched as symbols (`const alpha =` claimed 26 labels), then
+>    * nested callbacks did (`fn: () =>` at ph_tick.js:837 claimed 4).
+>    *
+>    * This is the SHARED key. brain/bx_anchors.list, brain/cm/*.cm and
+>    * brain/ms/* all address by `file@symbol`, so "why is this 96" and "what
+>    * does this cost" resolve at ONE address instead of two vocabularies.
+>    *
+>    * A label with no row is not an error — it is an unanchored probe, and
+>    * unanchoredCount() reports how many, the same way coverage() reports
+>    * unaccounted time. Invisible is the only kind that cannot be fixed.
+>    */

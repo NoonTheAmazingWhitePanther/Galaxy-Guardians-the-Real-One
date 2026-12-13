@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @sampleInto  (2 blocks)
+#file gf_gather.js js/physics/maps/dynamic/gravity-field/gf_gather.js 138711a13ada6b57beb61ec9a1af9cd10b0c9368
+@(top)+1 L1-2
+> // → gf_gather.md#file
+> // @role: the GATHER side — THE HOT PATH, called per particle from applyGravity. sampleInto, gatherNear, and the three radius getters that gate them
+@sampleInto L7
+>   // → gf_gather.md#gather

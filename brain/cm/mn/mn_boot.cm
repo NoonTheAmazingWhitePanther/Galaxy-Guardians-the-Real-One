@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file mn_boot.js js/main/mn_boot.js cd942dbbca89d9813af6fc07ddcb0a7529dc40c4
+@(top)+1 L1-2
+> // → mn_boot.md#file
+> // @role: one-shot startup and the reset path. Bodies unchanged from main.js; the frame state they touch now lives in mn_state.js as F
+@(top)+2 L49
+> // → mn_boot.md#init

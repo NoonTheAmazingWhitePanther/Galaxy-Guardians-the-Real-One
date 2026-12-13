@@ -1,0 +1,35 @@
+#part 1/4  @(top)+1 … @Renter+3  (5 blocks)
+#file mr_renter.js js/core/maps/map-rule/mr_renter.js d1d0d15c9ae50cff1e364790dc13db4b54c8dd82
+@(top)+1 L1-5
+> /**
+>  * js/core/maps/map-rule/mr_renter.js
+>  * the Renter class — THE ALIGNMENT LAW. One shared anchor, one span, private bounds forbidden
+>  * Split from js/core/maps/ma_map-rule.js (42-411) by scripts/split-file.mjs.
+>  */
+@Renter L11-15
+> // ═══ THE ALIGNMENT LAW (Noon, 2026-07-12) ═══
+> // Every renter covers the SAME world rectangle — one shared anchor, sun-
+> // centered, one span. Resolution and buffer may differ per renter; world
+> // coordinates may not. The same X,Y is the same place on every grid, always.
+> // A renter must never own private bounds.
+@Renter+1 L25-27
+>     // ═══ PRIME 2 — THE FIELD LADDER: a renter may name a ManualOverrides
+>     // knob; refreshAll folds it into resBias each tick (× the contract's own
+>     // bias). Gravity's renters name none — they keep their gravGridCols dial.
+@Renter+2 L31
+>     // span comes from THE ALIGNMENT LAW — the shared anchor, never private
+@Renter+3 L39-52
+>     // ═══ PRIME 2 — THE FIELD LEDGER + THE IDLE LAW (Noon 2026-07-20h) ═══
+>     // ═══ PER-CELL SLEEP (Noon 2026-07-26) — the live bounding box ═══════
+>     // THE IDLE LAW below sleeps a renter only when it is ENTIRELY empty. One
+>     // planet woke the whole lattice: decay walked every cell of every channel
+>     // every tick, and _smooth() box-blurred cols×rows×channels — at res 0.25
+>     // that measured ~1,012,000 float ops per SECOND across the eleven renters
+>     // with a single body in the world, nearly all of it averaging zero with
+>     // zero to get zero.
+>     //
+>     // The fix is a conservative live box: the smallest rectangle known to
+>     // contain every non-zero cell. Writes expand it; decay and smoothing walk
+>     // only it. It may be too big (costs a little work) but never too small
+>     // (would strand un-decayed data), so every expansion is generous and the
+>     // box only ever shrinks on a full wipe or sleep.

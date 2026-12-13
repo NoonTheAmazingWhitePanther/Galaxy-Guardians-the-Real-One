@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @_rebuildAimsMap  (9 blocks)
+#file dr_layout.js js/debug/router/dr_layout.js 8cf5d6b0516fe9d5e5b6e36b4e944b2bd94fd0a1
+@(top)+1 L1-7
+> /**
+>  * dr_layout — layout history, undo/redo, ratios, resets
+>  *
+>  * Part of DebugRouter. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@snapshotLayout+1 L24
+>     // truncate redo tail, push, cap at 60
+@undo L59-61
+>   // 👓 satellite: THREE different clicks — the full ratio scale of panels AND
+>   // console cycles ×1 → ×2 → ×3 → ×1. Panels resize through psOverall (the
+>   // one sizing surface); the console follows via ConsoleView.setScale.
+@expandAll L95-102
+>   // ⛶ satellite: open every visible panel to its MAXIMUM size — un-minimize,
+>   // clear any grip-shrunk user sizes (back to natural full layout), and open
+>   // all collapsed sections. A REAL TOGGLE: if everything visible is already
+>   // expanded (nothing minimized/shrunk), the same tap instead minimizes
+>   // every visible panel back down. FIX ("does not minimize on the second
+>   // tap"): this used to be one-way — expand-only, no matter how many times
+>   // you tapped it. Checked fresh each call (not a stored flag) so a manual
+>   // change to one panel in between doesn't leave the toggle out of sync.
+@expandAll+1 L116-122
+>         // contentScale is user sizing too (2026-07-18). Dropping _userW/_userMinW
+>         // while leaving it set is what made "fit to size" only half-work on a
+>         // minimized panel: the RECT snapped back to minimum, but the minimized
+>         // layout derives its size from the CONTENT (computeLayout multiplies
+>         // DEBUG_STATE.scale by contentScale), so oversized inner knobs/rows held
+>         // the box open at whatever the last drag left behind. Reset all four
+>         // together or none of them.
+@resetAllToProfile L135-138
+>   // ── Satellite-button actions ────────────────────────────────────────────
+>   // Rebuild the AIMS hit-map after panels change. The real, working call is
+>   // window._InAims.syncDebugPanels() — NOT the onDebugToggle() used elsewhere,
+>   // which doesn't exist on InAims and silently no-ops.
+@resetAllToProfile+1 L149
+>       // else: no profile → leave at AUTO (the failsafe defaults)
+@toggleGridSnap L157-159
+>   // Free Roam ⇄ Snap to Grid (⊞ button). Toggles the dot-grid pitch between 0
+>   // (free-form) and the last non-zero pitch (default 48). PANEL GRID still tunes
+>   // the exact pitch; this is the quick on/off.
+@_rebuildAimsMap L169-177
+>   // Tetris arrange (▦ button). Shuffles the visible panels and shelf-packs them
+>   // into the visible region converted through the debug view transform — so a
+>   // zoomed-out view gives the packer MORE panel-space real estate to work with.
+>   // Panels that won't fit are minimized (Tetris compaction); if a shelf still
+>   // can't hold one, it overflows DOWNWARD past the bottom edge instead of being
+>   // clamped back onto an already-placed panel (overflow is reachable with the
+>   // pan pad). NOTHING ever overlaps: placement is pure shelf geometry — each
+>   // panel starts after the previous one + GAP, each shelf below the tallest of
+>   // the shelf above + GAP.

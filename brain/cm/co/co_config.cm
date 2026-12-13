@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file co_config.js js/core/co_config.js 6fe125a3a2f9297fd19327db8d47ec0f9d217908
+@(top)+1 L1-2
+> // → co_config.md#file
+> // @role: the centralised configuration constants, plus THE READ DOOR that puts them on window — a check that cannot be READ cannot be automated
+@(top)+2 L5
+>   // → co_config.md#config

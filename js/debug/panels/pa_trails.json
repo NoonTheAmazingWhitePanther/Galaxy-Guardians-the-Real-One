@@ -1,0 +1,138 @@
+{
+ "id": "trails",
+ "title": "TRAILS",
+ "position": {
+  "x": 159,
+  "y": 240
+ },
+ "refreshRate": 200,
+ "summaryVariable": "TrailGov.debugInfo.count",
+ "summaryLabel": "Trail length",
+ "lines": [
+  {
+   "type": "divider",
+   "text": "— dreamy trails —"
+  },
+  {
+   "type": "profileButtons",
+   "profileTarget": "trails",
+   "buttons": [
+    {
+     "label": "Long",
+     "profile": "LONG"
+    },
+    {
+     "label": "Norm",
+     "profile": "NORMAL"
+    },
+    {
+     "label": "Short",
+     "profile": "SHORT"
+    },
+    {
+     "label": "Ease",
+     "profile": "EASE"
+    },
+    {
+     "label": "AUTO",
+     "profile": null
+    }
+   ]
+  },
+  {
+   "type": "divider",
+   "text": "— look —"
+  },
+  {
+   "type": "buttons",
+   "text": "Enabled",
+   "variable": "ManualOverrides.trailEnabled.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— buffer —"
+  },
+  {
+   "type": "buttons",
+   "text": "Glow Depth",
+   "variable": "ManualOverrides.trailGlowDepth.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 2,
+    "max": 16,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "Glow Fade",
+   "variable": "ManualOverrides.trailGlowFade.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.04,
+    "max": 0.95,
+    "step": 0.02
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "Accum Mode",
+   "variable": "ManualOverrides.accumMode.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 1,
+    "min": 0,
+    "max": 1
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— live —"
+  },
+  {
+   "type": "display",
+   "text": "trail",
+   "value": "TrailGov.label"
+  },
+  {
+   "type": "display",
+   "text": "mode",
+   "value": "TrailGov.debugInfo.mode"
+  },
+  {
+   "type": "display",
+   "text": "prime",
+   "value": "Accumulator.debugInfo.primeRes"
+  }
+ ],
+ "minimized": true,
+ "maxHeight": 320,
+ "background": null,
+ "description": "TRAILS — THE WYSIWYG TRAIL LAW (2026-07-21): the trail IS the phosphor — the accumulator's faded past frames, the exact pixels the game drew. The old stamp system (one arc+fill draw per stamp, ~7 draw calls per planet) is deleted. Editing the trail = editing the phosphor: Glow Depth (persistence window in physics ticks, free at any length in FEEDBACK mode, now up to 64), Glow Fade (higher lingers longer, up to 0.98), Accum Mode (FEEDBACK vs RING — the POCO's A/B). trailEnabled is the master A/B: off composites the ghost at zero alpha.",
+ "page": "rendering"
+}

@@ -1,0 +1,9 @@
+#root js/debug/work-wheel/
+ww_card.js 7:_syncCard 27:_buildCard 47:arm 52:disarm 68:_drawCard
+ww_input.js 6:onDown 34:onUp 43:hostTap
+ww_knobs.js 25:period 27:driftF 29:driftDeg 31:verdict 33:modeName 35:lawName 37:offerName 39:doAdopt 41:doAdopt 43:doSync 45:doSync
+ww_life.js 8:buzzing 10:_wantFw 19:prepare 59:_install 69:claim 89:release 100:hosted 102:adopt 122:_in
+ww_measure.js 6:_bakeFrame 52:_measure
+ww_render.js 6:render 33:_renderHosted 62:_renderAnchored 94:_paintWheel 124:_blit 141:_anchor
+ww_state.js 
+ww_util.js 

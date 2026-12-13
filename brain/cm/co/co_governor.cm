@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file co_governor.js js/core/co_governor.js 2055723438cc634e17a52e67789e989e8ac84361
+@(top)+1 L1-2
+> // → co_governor.md#file
+> // @role: THE BARREL and nothing else — 66 import sites depend on this path and this export set. Knobs are gv_knobs.js; the object that owns them is gv_overrides.js

@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_permanentIds+1  (6 blocks)
+#file ge_util.js js/ui/maps/gui-editor/ge_util.js 262436de76623ef28f6ce24bf3efa87519f26577
+@(top)+1 L1-2
+> // → ge_util.md#file
+> // @role: the editor's shared constants and helpers, lifted verbatim. A part of GuiEditor, assembled by the barrel
+@_orientOf L15
+> // → ge_util.md#orientof
+@_migrateToOrientedBooks L22
+> // → ge_util.md#migratetoorientedbooks
+@_migrateToOrientedBooks+1 L40
+> // → ge_util.md#view-ms-default
+@_permanentIds L44
+> // → ge_util.md#permanentids
+@_permanentIds+1 L47
+> // → ge_util.md#pages

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @solveSprings+1  (2 blocks)
+#file pt_springs.js js/physics/tick/pt_springs.js 454bd3a37003205f7e8b20d3dddd4a0b34ffc91f
+@(top)+1 L1-2
+> // → pt_springs.md#file
+> // @role: THE SPRING SOLVER — one pass per body over its springs, in the structure-of-arrays path or the object path, breaking anything past its break length
+@solveSprings+1 L14
+>   // → pt_springs.md#solvesprings

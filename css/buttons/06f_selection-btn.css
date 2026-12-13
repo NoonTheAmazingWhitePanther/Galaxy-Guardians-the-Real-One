@@ -1,0 +1,36 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 274-306
+@gg-stamp */
+/* SELECTION TOOL BUTTON — top of the AIMS/Painting/Selection trio (was the
+   bottom one; reordered per direction: Selection → Aims → Painting,
+   top-to-bottom). Takes the exact slot the aims-btn used to occupy — same
+   formula, same 6px gap below pan-pad (pan-pad ends y=104, this starts
+   y=110). No satellites, so no fan-clearance literal needed here. */
+#selection-btn {
+    /* grid placement — rightmost column; the mode map may move this */
+    grid-column: -2;
+    grid-row: 3;
+
+    width: var(--pad-size); height: var(--pad-size);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; line-height: 1;
+    cursor: pointer;
+    touch-action: none; user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s, background 0.1s, border-color 0.2s;
+    padding: 0; margin: 0;
+    color: rgba(255,255,255,0.6);
+}
+#selection-btn:active { transform: scale(0.92); }
+#selection-btn.active {
+    background: rgba(90, 70, 20, 0.9);
+    border-color: rgba(255, 200, 80, 0.7);
+    color: rgba(255, 200, 80, 0.95);
+    box-shadow: 0 0 12px rgba(255, 200, 80, 0.25), 0 4px 12px rgba(0,0,0,0.4);
+}
+

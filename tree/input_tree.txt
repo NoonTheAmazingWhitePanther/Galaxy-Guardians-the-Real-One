@@ -1,0 +1,12 @@
+input/   SYANIN 1.013   8 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+│   ├── input/
+│   │   ├── debug/
+│   │   │   ├── down/
+│   │   ├── droplist/
+│   │   ├── input/
+│   │   ├── maps/
+│   │   │   └── static/
+│   │   │       ├── aims/

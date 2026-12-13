@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @_bake+1  (7 blocks)
+#file re_sun-atlas.js js/rendering/re_sun-atlas.js 630eaa8685a00ced3788ba569b69747b4088afc8
+@(top)+1 L1-2
+> // → re_sun-atlas.md#file
+> // @role: the sun's four PHASE atlases — flares, god rays, rays, tentacles. A phase atlas and not one sprite because these change SHAPE, where the halo only breathed and survived as a scale on the blit
+@(top)+2 L16
+> // → re_sun-atlas.md#families
+@maxDestPx L30
+> // → re_sun-atlas.md#maxdestpx
+@_framesFor L41
+> // → re_sun-atlas.md#framesfor
+@_keyOf+1 L71
+>     // → re_sun-atlas.md#keyof
+@ensureFromKnobs+1 L83
+>     // → re_sun-atlas.md#ensurefromknobs
+@_bake+1 L116
+>     // → re_sun-atlas.md#bake

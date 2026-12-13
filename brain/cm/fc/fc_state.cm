@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_entryBytes+1  (2 blocks)
+#file fc_state.js js/core/future-cache/fc_state.js 3ddb06b7745851a155d00ec7239af32e72a8724c
+@(top)+1 L1-2
+> // → fc_state.md#file
+> // @role: the ring buffer and every counter kept about it. A part of FutureCache, assembled by the barrel
+@_entryBytes+1 L56
+>     // → fc_state.md#entrybytes

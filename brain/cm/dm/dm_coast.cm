@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @coastMultiplier+1  (3 blocks)
+#file dm_coast.js js/core/dormancy/dm_coast.js 957f2284107719f5805028133be90225bfbcdccb
+@(top)+1 L1-2
+> // → dm_coast.md#file
+> // @role: THE COAST — a different question from classify: not whether a body is cold but how far ahead the engine may run before it must look again
+@stage2Enabled L7
+>   // → dm_coast.md#coast
+@coastMultiplier+1 L16
+>     // → dm_coast.md#coastmultiplier

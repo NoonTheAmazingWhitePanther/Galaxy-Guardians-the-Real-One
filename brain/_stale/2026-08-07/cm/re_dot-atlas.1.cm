@@ -1,0 +1,61 @@
+#part 1/3  @(top)+1 … @initCache+1  (5 blocks)
+#file re_dot-atlas.js js/rendering/re_dot-atlas.js 4671987e41bcf4a1b77a8f06a5dcdea5a0dde3aa
+@(top)+1 L1-28
+> /**
+>  * js/rendering/re_dot-atlas.js
+>  * Billboard render-to-texture — the standard imposter technique.
+>  *
+>  * REPLACES the old stability-heuristic cache (hasChanged / needsCheckUp /
+>  * isCached / fade in-out). That model tracked staleness INDIRECTLY by
+>  * sampling for changes, and had a structural hole: any state that bypassed
+>  * DotAtlas.draw entirely (e.g. burning bypassing the cache) also bypassed
+>  * the change-detection that would have invalidated it — so on return to a
+>  * cacheable state, it showed whatever sprite was sitting there from before,
+>  * ignoring everything that happened in between. Two rounds of patching that
+>  * heuristic kept finding new holes of the same shape.
+>  *
+>  * THIS MODEL instead separates two concerns that don't need to be coupled:
+>  *   1. The BLIT — draw one quad (drawImage) onto the main canvas. Happens
+>  *      every single frame, unconditionally. Cheap.
+>  *   2. The REFRESH — redraw the billboard's offscreen content via the real
+>  *      drawNormalFn. Happens on a cadence: every frame while heat > 0.05
+>  *      (actively dynamic — burning, melting, color-shifting), otherwise at
+>  *      most every REFRESH_COLD_MS.
+>  *
+>  * There is no "isCached" flag to get stuck. Worst case the billboard is
+>  * REFRESH_COLD_MS old — then it self-heals on its own next refresh,
+>  * guaranteed, every time, with no separate bypass path required.
+>  *
+>  * The offscreen render is still the REAL drawNormalFn, redirected — same
+>  * "real snapshot" principle as before, just on a much simpler schedule.
+>  */
+@(top)+2 L37-41
+>   // ── Screen-space LOD ("the soldier") ────────────────────────────────────
+>   // Below this on-screen radius (px), a body's cold cadence starts easing
+>   // off — you're too far away or too zoomed out to tell it apart from a
+>   // slightly-stale one. Never applies to hot bodies: an actively burning
+>   // one must not visibly stutter regardless of how small it's drawn.
+@(top)+3 L50-66
+>   // ── THE BAKE LEDGER (GG439) ─────────────────────────────────────────────
+>   // `warm` used to certify the GRAVITY GRID and nothing else, so a
+>   // measurement could open while every body was still baking its first
+>   // billboard. Across GG439's seven-load sweep `dotatlas.draw` swung SIX
+>   // TIMES — 2.77 to 17.20 ms/frame — with no relation to body count, and
+>   // `render.drawAll.bodies` posted spreads of 113%, 118%, 147%, 188%. Those
+>   // are not engine numbers; they are a bake in progress, averaged.
+>   //
+>   // Counted, never timed: two integers bumped in refresh() and read from
+>   // outside. `firstEver` is the one that matters — a body's FIRST bake is
+>   // the expensive one, and once every live body owns a billboard the cost
+>   // drops to the cold cadence and stays there. `total` is kept beside it so
+>   // a reader can see the cadence still running rather than assume it stopped.
+>   //
+>   // `lastFirstAt` makes the settle test a QUIET WINDOW rather than a target
+>   // count: nobody outside knows how many bodies are due, but everyone can
+>   // see how long since the last one. See ai_ops.js cmd_warm.
+@initCache L73-75
+>   /**
+>    * Initialize billboard cache for a body.
+>    */
+@initCache+1 L77
+>     // GATE: Don't cache dead/burnt planets (heat >= 2.0 — disintegrating)

@@ -1,0 +1,9 @@
+#part 2/2  @drawHalos … @drawHalos  (1 blocks)
+#file re_sun-bake.js js/rendering/re_sun-bake.js abf64ce4698b3f574abe3e010140a2e78a2cc76e
+@drawHalos L130-135
+>   /**
+>    * Blit the halo stack. `pulse` reproduces the old per-halo breathing as a
+>    * scale on the sprite — the original varied each halo by ±5% on its own
+>    * phase; one shared pulse is visually indistinguishable at this alpha and
+>    * costs a multiply instead of four gradient builds.
+>    */

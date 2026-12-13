@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @draw+1  (3 blocks)
+#file re_dot-atlas-renderer.js js/rendering/re_dot-atlas-renderer.js beba6ac61ba8952f9bc19edaa0a8427289a87edb
+@(top)+1 L1-2
+> // → re_dot-atlas-renderer.md#file
+> // @role: the billboard call site — every body draws through DotAtlas.draw. There is NO bypass path: the old burn bypass skipped refresh-tracking too, which is how stale sprites came back
+@(top)+2 L10
+> // → re_dot-atlas-renderer.md#density-rungs
+@draw+1 L37
+>       // → re_dot-atlas-renderer.md#draw

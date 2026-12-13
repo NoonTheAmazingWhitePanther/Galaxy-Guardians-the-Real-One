@@ -1,0 +1,56 @@
+#part 2/3  @onTap+1 … @handleMove+1  (14 blocks)
+#file ui_canvas-satellites.js js/ui/ui_canvas-satellites.js 19b80c7df53da58da126c438d66e6f1656cfdaf3
+@onTap+1 L134-135
+>   // 🔴 FACTORY — restores factory defaults for the WHOLE governor table:
+>   // every knob → AUTO, both vaults wiped, Base profile, caches flushed.
+@onTap+2 L140
+>   // ── aims — aims-btn's ring (right edge, walks counter-clockwise) ─────
+@onHold+1 L156
+>   // ── paint — painting-btn's ring (right edge, walks counter-clockwise) ─
+@onTap+3 L171
+> // ── Gesture state ───────────────────────────────────────────────────────
+@_visibleSats+1 L179-188
+>     // Defensive isolation: _visibleSats() backs BOTH render() and
+>     // _hitTest() — one satellite's isActive()/pos() throwing here used
+>     // to be uncaught, which would abort the WHOLE loop partway through,
+>     // silently taking every other satellite down with it (none render,
+>     // none respond to taps) while leaving everything else in the app
+>     // (panels, HTML buttons) completely unaffected, since they don't
+>     // route through this function at all. That fully explains "only
+>     // console/panels work." Logged clearly instead of swallowed, so if
+>     // this is what's actually happening, the next console screenshot
+>     // will show exactly which satellite and why.
+@_hitTest+1 L201-206
+>   // REVERSE order: satellites render in registry order, so later entries
+>   // draw ON TOP of earlier ones wherever they overlap (aims + paint fans
+>   // could historically overlap; SunSpread makes overlap impossible by
+>   // construction, but back-to-front stays correct and costs nothing).
+>   // The tap must go to whatever is visibly on top, so hit-test iterates
+>   // back-to-front. Visible ⟺ touchable, even in overlaps.
+@getRect L217-219
+>   /** Live rect for one satellite by id, or null if not currently visible.
+>    *  Needed by anything that used to anchor off the old DOM element's
+>    *  getBoundingClientRect() (e.g. tetris-fan.js off dbg-closeall). */
+@familyBottom L227-231
+>   /** Lowest bottom edge (screen px) of a family's satellites, from the
+>    *  SunSpread layout — visibility-INDEPENDENT, since consumers like the
+>    *  master slider reserve the space whether or not the fan is currently
+>    *  shown (same contract the old fixed clearance constant had). Null if
+>    *  the family has no satellites. */
+@candidates L243
+>   /** Live list of visible satellites, in AimsCast's candidate shape. */
+@fireTap L253
+>   /** Fire a satellite's tap action directly — no DOM element involved. */
+@fireTap+1 L255-258
+>     // THE RULE (2026-07-17, Noon): every button has a tap AND a long hold.
+>     // Order: a user-bound action wins, then the built-in, and if NEITHER
+>     // exists the gesture is named out loud and offered a job — never a
+>     // silent no-op.
+@handleDown+1 L268
+>     // Overlays own input while open — they draw above everything.
+@handleDown+2 L283-284
+>     // The hold timer is ALWAYS armed now — a satellite with no onHold gets
+>     // the rebind offer instead of nothing happening at all.
+@handleMove+1 L300-301
+>     // No drag behaviour on satellites — just claim the event while a
+>     // satellite is held, so it doesn't fall through to camera/world.

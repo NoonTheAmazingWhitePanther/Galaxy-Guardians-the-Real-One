@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @expandAll+1  (4 blocks)
+#file dr_layout.js js/debug/router/dr_layout.js b7a2dbf522aea31653a7d7de07b378db70ae58bb
+@(top)+1 L1-2
+> // → dr_layout.md#file
+> // @role: layout history, undo/redo, ratios, resets. A part of DebugRouter, assembled by the barrel
+@snapshotLayout+1 L19
+>     // → dr_layout.md#snapshotlayout
+@undo L54
+>   // → dr_layout.md#layout
+@expandAll+1 L100
+>         // → dr_layout.md#expandall

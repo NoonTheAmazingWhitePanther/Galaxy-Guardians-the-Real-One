@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_panel-master.js js/debug/de_panel-master.js 24b5932eb591140b4f7d51257d12ce4af57a73b7
+@(top)+1 L1-2
+> // → de_panel-master.md#file
+> // @role: THE BARREL for js/debug/panel-master/. render is the only member that draws; hitTest and getBounds read the SAME constants from pm_metrics so the slider can never drag where it is not drawn

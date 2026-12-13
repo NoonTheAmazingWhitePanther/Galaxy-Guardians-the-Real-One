@@ -1,0 +1,64 @@
+#part 3/3  @_drawChrome+3 … @_iconBtn+4  (21 blocks)
+#file re_debug-renderer.js js/rendering/re_debug-renderer.js 6864df1ae951aacf73461f5ef50adf2137d2be46
+@_drawChrome+3 L318-320
+>     // Amber "tuner" border — the golden rectangle. RULE: it appears ONLY outside
+>     // debug (the tuning surface). Inside debug every panel uses the neutral
+>     // border, so nothing panel-related is gold while debug is on.
+@_drawChrome+4 L329-333
+>     // Golden TITLE line moved OUT of this cached chrome layer — see
+>     // renderPanel's live draw call (_drawPinnedTitleLine) just after the
+>     // chrome blit. It now animates (gold ⇄ white flip), and this canvas is
+>     // only rebuilt on pin/resize/minimize changes (panel._chromeDirty), so
+>     // an animated element baked in here would freeze between those events.
+@_drawChrome+5 L335
+>     // Title bar — drag handle highlight + buttons (expanded only)
+@_drawChrome+6 L341
+>       // Drag handle dots — three dots centred, subtle
+@_drawChrome+7 L350
+>     // Resize grip ⊿ bottom-right corner — always shown
+@_drawData+1 L361-364
+>     // ── GRAPH PANEL (PRIME B) — the body is a chart, not a readout list.
+>     // Title band + live number + group bucket, then the chart drawn by its
+>     // type (PRIME A). Everything else (chrome, pin strand, selection) is the
+>     // base panel path, untouched.
+@_drawData+2 L375
+>       // the live number, right-aligned on the title row
+@_drawData+3 L384
+>       // the chart fills the rest
+@_drawData+4 L389-392
+>         // PRIME D — baked playback if the switch is on, else live draw. The
+>         // per-frame animator sweeps the chart across a moving window of its
+>         // own history so the loop shows the reading MOVING; GraphBake stays
+>         // blind to StatCharts via this callback (no import cycle).
+@_drawData+5 L395
+>           // a window of the history that advances with t — the animation
+@_drawData+6 L412-415
+>     // ── SECOND PAGE — the description owns the rectangle ────────────────
+>     // Title redrawn (page one's title band left with the lines), then the
+>     // icon row and ONE blit of the pre-rendered description canvas. No
+>     // per-line layout, no measureText — the text was drawn exactly once.
+@_fit L434-435
+>     // One-liner guarantee: canvas never wraps, so overflow = overlap. Clip any
+>     // string to its available width with an ellipsis instead.
+@_fit+1 L458-459
+>         // ── THE HEADER BAND: title left (larger, accent), icons live to its
+>         // right (drawn by chrome/icon pass), separator underneath. ──
+@_fit+2 L466
+>         // separator — the band's shelf
+@_fit+3 L492
+>         // value first (right) so the label knows how much room is left
+@_fit+4 L510
+>     // 2px scroll indicator — clamped so it never exits panel bounds
+@_fit+5 L527-530
+>     // ── Icons drawn LAST — always on top of all text ─────────────────────
+>     // Left → right: 🖌 edit · ⤓ shrink · ▼ minimize · 📌 pin · ⛶ maximize.
+>     // Geometry comes from headerIcons() — the SAME function panel.hitTest
+>     // uses, so visible ⟺ touchable by construction. Doubled + spaced.
+@_iconBtn+1 L553
+>     // ℹ — the second page. Lit while the description is showing.
+@_iconBtn+2 L556
+>     // Pin button
+@_iconBtn+3 L565
+>     // Minimize button (left of the pin) — opaque bg so text doesn't bleed through
+@_iconBtn+4 L576
+>     // Maximize button (rightmost) — grow as far as the neighbours allow

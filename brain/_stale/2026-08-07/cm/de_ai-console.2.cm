@@ -1,0 +1,55 @@
+#part 2/2  @(top)+2 … @(top)+5  (4 blocks)
+#file de_ai-console.js js/debug/de_ai-console.js 2680833ccd5622b4a5832d492d4d648a166c6436
+@(top)+2 L47-71
+> // ═══ THE TIME BOX (Noon 2026-07-26) ══════════════════════════════════════
+> //
+> // `probe 300` used to mean 300 frames, full stop. Then the spawn door landed,
+> // 300 bodies took the POCO to 1fps, and 300 frames became FIVE MINUTES for a
+> // single leg. An `ab` at that load would have run twenty minutes.
+> //
+> // Two obvious fixes are both wrong on their own:
+> //
+> //   FEWER FRAMES  \u2014 one count cannot serve both ends. 30 frames is 0.67s at
+> //                   45fps, too short to see a p95 or a stall; at 1fps it is
+> //                   still 30 seconds.
+> //   MINIMUM FPS   \u2014 refuses to measure exactly when measuring matters most.
+> //                   1fps at 300 bodies IS the finding. Gating it away discards
+> //                   the most important data point of a load session.
+> //
+> // So: whichever comes FIRST, N frames or T milliseconds \u2014 and the result
+> // always says which limit ended it and how many frames it actually got. A
+> // thin sample is not forbidden, it is LABELLED. de_benchmark.js:356 already
+> // worked this way ("TIME-boxed, not frame-boxed"); the console simply never
+> // inherited the lesson.
+> // THE DEVICE IS AN INSTRUMENT AND IT DRIFTS. Three identical substeps curves
+> // in GG434 returned pooled noise of ±1.80, ±4.74 and ±0.69ms — the last after
+> // letting the phone rest. A hot POCO resolves 9.5ms; a rested one resolves
+> // 1.4ms. That is a 6.9x swing in what the rig can see, invisible in any single
+> // run. Remember the best floor seen this session and say when we are far off it.
+@(top)+3 L73-76
+> // ── THE VERB TABLE — one row per command, and the ONLY place a command is
+> // declared. The piano keys, `help`, and the dispatcher all read this array,
+> // so adding a verb is adding a row and nothing else. `key` is the piano
+> // face; `use` is the signature; `desc` is the one honest sentence.
+@(top)+4 L100-106
+> /* ONE OBJECT, ASSEMBLED FROM PARTS.
+>  * The console was 2,475 lines and 72 members in one file.
+>  *
+>  * The runtime shape is unchanged: one object, one `this`. The export and
+>  * its path are untouched, so no consumer needs an edit. The assembler
+>  * refuses to start if two parts claim the same key.
+>  */
+@(top)+5 L117-129
+> // DESCRIPTORS ARE COPIED, NEVER READ.
+> //
+> // This was `Object.assign({}, ...PARTS)`. Object.assign INVOKES a getter and
+> // copies the RESULT, which does two silent things and one loud one:
+> //   - an accessor becomes a frozen data property, so it stops tracking state
+> //   - a getter reading `this._x` runs with `this` bound to its OWN part, not
+> //     to the assembled object, so it sees undefined
+> //   - and if that getter dereferences, module evaluation THROWS at boot
+> // de_work-wheel.js did throw: _driftF lives in ww_state.js and the getters
+> // that read it live in ww_knobs.js. Found 2026-08-02, GG438.
+> //
+> // getOwnPropertyDescriptors does not invoke anything, so the accessors stay
+> // accessors and resolve `this` against the finished object.

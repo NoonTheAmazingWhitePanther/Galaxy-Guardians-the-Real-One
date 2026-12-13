@@ -1,0 +1,62 @@
+#part 1/2  @(top)+1 … @graphData  (6 blocks)
+#file de_graph-panel.js js/debug/de_graph-panel.js abd4013e10c268aed70000f21caf0be9aa2ba639
+@(top)+1 L1-43
+> /**
+>  * js/debug/de_graph-panel.js
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * GRAPHPANEL — a StatsLab reading, wearing the Panel's body. (PRIME B,
+>  * Noon 2026-07-22)
+>  *
+>  * The fork was settled: INHERIT. A GraphPanel IS a Panel, so every spatial
+>  * verb the panel system already owns comes for free and unchanged —
+>  *   · drag point-to-point            (in_ui panel drag)
+>  *   · viewZoom in/out                (the panel viewZoom, vz in the renderer)
+>  *   · pin / minimize / shrink / max  (Panel.pin/toggleMinimize/shrink/…)
+>  *   · marquee "select all"           (it lives in this.panels; selectInRect
+>  *                                     sees it like any panel)
+>  *   · group-under-one-roof + sizing  (selectionAction row/col/pin/…, and
+>  *                                     selectionGrip proportional resize —
+>  *                                     "a group or a single sizes the same"
+>  *                                     was ALWAYS the panel law; inheriting
+>  *                                     is how we get it, not rebuild it)
+>  *
+>  * WHAT A GRAPHPANEL ADDS, AND ONLY THIS:
+>  *   1. It is BORN FROM A ROW. `rowId` binds it to a StatsLab row; its live
+>  *      number/series/packs come from StatsLab.read(rowId) each frame. The
+>  *      row is the data; the panel is the rectangle and the chrome.
+>  *   2. computeLayout returns a PLAIN RECT. No lines, no controls — the body
+>  *      is a chart, not a list of readouts. Width/height obey the SAME
+>  *      _userW/_userH the panel drag-resize writes, so resizing works with
+>  *      zero new code; only the defaults differ (a chart wants area, not a
+>  *      text column).
+>  *   3. Its body is drawn by StatCharts (PRIME A) via the renderer's isGraph
+>  *      branch — line | columns | rows | pie, the row's own chartType.
+>  *   4. Long-press cycles the chart type (Two-Gesture Law) through
+>  *      StatsLab.cycleChart.
+>  *
+>  * Everything else — the cached chrome canvas, the pinned title strand, the
+>  * selection band, panel-trail persistence of geometry — is the base class,
+>  * untouched. This file is deliberately small: inheriting means most of the
+>  * work is NOT here.
+>  *
+>  * PRIME D (the bake) will hang off this: a GraphPanel is the discrete object
+>  * whose inner animation gets harvested into an atlas. Left as a seam
+>  * (`baked`, `_atlas`) so D drops in without reshaping B.
+>  * ─────────────────────────────────────────────────────────────────────────
+>  */
+@GraphPanel+1 L53-57
+>     // Synthesize a panel config from the row. No lines/controls — a graph
+>     // has no readout rows; the body is the chart. The page comes from the ROW:
+>     // authored readings default to 'user', while readings migrated from the
+>     // old STATISTICS face carry their original page (rendering / physics /
+>     // cycles / updates) and so appear as ordinary panels there.
+@GraphPanel+2 L72-74
+>     // A chart wants area. Seed a rectangle bigger than a text panel's default
+>     // the first time; after that the user's drag-resize (_userW/_userH) rules,
+>     // exactly as for any panel.
+@GraphPanel+3 L78
+>     // PRIME D seam — untouched by B, filled by the bake.
+@refreshView L85
+>   /** The live reading — pulled fresh; the renderer and title both read this. */
+@graphData L91
+>   /** Full row snapshot (chartType, color, packs, series) for the chart draw. */

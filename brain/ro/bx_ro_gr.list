@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard gr
+# module | role
+gr_plan.js|the GROW profiles and the argument parser — what "best quality" MEANS as a number, and
+gr_search.js|the measured search — floor, baseline, per-knob probe, joint verify. Part of grow

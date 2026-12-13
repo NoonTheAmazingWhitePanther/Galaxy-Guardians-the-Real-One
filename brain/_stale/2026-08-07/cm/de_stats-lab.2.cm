@@ -1,0 +1,22 @@
+#part 2/2  @(top)+2 … @(top)+2  (1 blocks)
+#file de_stats-lab.js js/debug/de_stats-lab.js 4635c7a408375e0b0748e7f29bb5d0f1d265c6cc
+@(top)+2 L54-72
+> // THE BARREL (nr_03 S.64), OBJECT shape (S.66).
+> //
+> // THE REBINDING put persistence with the rows. `_rows` is a module-scope
+> // `let`, rebound in clearRows (line 240) and again in load (line 414), and an
+> // ES module binding is read-only across files — so its declaration and both
+> // writers share sl_rows.js. That file exports TWO objects, ROWS and PERSIST,
+> // so the barrel can assemble them in the original member order — persistence
+> // came last in the source and comes last here. Everything else only READS _rows, and reads cross
+> // freely.
+> //
+> // migrateFixedStats is 73 lines that exist to run ONCE, turning the old fixed
+> // Stats rings into authored rows. It gets its own file so it can be deleted
+> // as one file the day the migration is done.
+> //
+> // Assembled by descriptor, not Object.assign. The barrel THROWS AT BOOT if
+> // two parts claim the same key.
+> //
+> // This path and both exports are unchanged, so every import site was
+> // untouched.

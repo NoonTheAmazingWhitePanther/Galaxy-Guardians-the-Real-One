@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file nt_consts.js js/entities/noon-titan/nt_consts.js 4087f4bd0cecace75be384266840fb911030f3a8
+@(top)+1 L1-2
+> // → nt_consts.md#file
+> // @role: every named number, the siege model, the four shout tables and _pick. All named, none magic — kept in one place so that stays true
+@(top)+2 L19
+> // → nt_consts.md#armor-vrel

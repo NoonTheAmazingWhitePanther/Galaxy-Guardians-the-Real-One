@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @T+1  (6 blocks)
+#file ai_fidelity.js js/debug/ai/ai_fidelity.js 9a7ea4355f47d6a38dc0287b6b73bef297abea19
+@(top)+1 L1-2
+> // → ai_fidelity.md#file
+> // @role: THE FIDELITY METER, and the test that proves it is telling the truth. To let a user choose their physics you must first SHOW them what they have — the sun's gravity has been read from an interpolated map for ~92% of particles for weeks
+@(top)+2 L5
+> // → ai_fidelity.md#expect-keys
+@(top)+3 L22
+> // → ai_fidelity.md#gone-keys
+@cmd_fidelity L32
+>   // → ai_fidelity.md#fidelity
+@_fidRegister+1 L54
+>     // → ai_fidelity.md#fidregister
+@T+1 L136
+>     // → ai_fidelity.md#fidtest

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @isDue  (2 blocks)
+#file pn_refresh.js js/debug/panel/pn_refresh.js 514fba4eef525bc6c29fe4e86f049c847c5c0455
+@(top)+1 L1-2
+> // → pn_refresh.md#file
+> // @role: the per-widget refresh clock — isDue is a pure check, markRendered is the only thing that advances it
+@isDue L10
+>   // → pn_refresh.md#refresh

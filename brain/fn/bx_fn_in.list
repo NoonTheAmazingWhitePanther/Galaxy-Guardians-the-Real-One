@@ -1,0 +1,15 @@
+#root js/input/
+in_aims.js 19:enabled 21:profile 22:mode 23:cycleProfile 30:toggleShowMap 35:init 42:enable 48:disable 53:syncDebugPanels 54:onResize 56:refresh 60:debugDraw
+in_buttons.js 10:handleDown 29:handleUp 44:handleCancel
+in_camera.js 10:init 37:handleDown 49:handleMove 58:handleUp 66:handleWheel
+in_config-menu.js 6:init 10:handleDown
+in_debug.js 
+in_droplist.js 
+in_hotkey-map.js 25:load 32:save 36:reset 38:list 44:idFor 45:keyFor 47:bind 58:unbind 65:dispatch
+in_input.js 
+in_key-health.js 16:probe 18:noteThrow 28:clear 30:_kb 31:_br 32:_hm 34:claims 37:same 45:state 70:isProbed 80:why 112:colorOf 114:tally 127:audit
+in_keyboard.js 26:_norm 28:_activeCombo 38:_caseKey 44:_call 50:_tick 71:_onDown 89:_onUp 113:bind 119:list 125:collisions 135:unbind 139:isHeld 140:heldMs 141:pressure 143:heldKeys 144:activeCombo 145:enabled 147:enable 158:disable
+in_planet.js 12:_ov 24:init 30:handleDown 46:handleMove 73:handleUp 90:_plantBrush 108:_plantOne 133:_spawnPlanet
+in_selection-tool.js 26:sunIncluded 29:compressionAllowed 32:icon 36:active 40:toggle 46:cycleMode 53:_clearCapture 62:handleDown 96:handleMove 118:handleUp 136:_pointerPick 151:_pointInPolygon 161:_boundsOf 171:update 183:_resolveLive 196:render
+in_ui.js 19:init 24:_bindDOMEvents 88:_spTrackPos 97:_zmTrackPos 108:_panelZoomMode 112:_applyViewZoom 130:_panelZoomBy 131:_panelViewFit 159:_panelZoomTrack 167:_updateSpeedUI 181:handleDown 194:handleMove 206:handleUp 217:_handlePanPadMove 230:_handlePanPadUp 243:_handlePanPadMoveRaw
+in_virtual-keyboard.js 4:R 92:onCommit 98:hotkeyFor 106:ids 107:def 109:label 116:isOn 123:_upper 128:ascii 135:_mk 147:_field 161:press 184:release 195:_clearSticky 197:_edit 209:commit 220:_intoField

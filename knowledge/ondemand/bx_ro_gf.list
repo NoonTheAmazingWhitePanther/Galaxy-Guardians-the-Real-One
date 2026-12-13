@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard gf
+# module | role
+gf_consts.js|the softening, the base column count, the cell size, and the two scratch objects the deposit path reuses
+gf_deposit.js|the DEPOSIT side — _deposit and _buildSlice. What writes into the field
+gf_gather.js|the GATHER side — THE HOT PATH, called per particle from applyGravity. sampleInto, gatherNear, and the three radius getters that gate them
+gf_overlay.js|drawOverlay — the only member that draws, and the only one no frame depends on
+gf_state.js|the renters, the double-buffered frames, the occupancy arrays — every piece of state the field owns, and nothing that acts on it
+gf_update.js|update and the collision upkeep — the once-per-tick side that decides what the field is this frame

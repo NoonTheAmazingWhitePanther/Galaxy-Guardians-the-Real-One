@@ -1,0 +1,57 @@
+#part 1/6  @(top)+1 … @_aimChainDown  (5 blocks)
+#file in_input.js js/input/in_input.js fa762c93aab8918ad0f85a37b947de4faef00c1b
+@(top)+1 L1-22
+> /**
+>  * js/input/in_input.js
+>  * The Input Router. Unified pointer events with priority chain.
+>  *
+>  * REFACTOR (2026-06-19):
+>  * - Removed _bindKeyboard() — all keyboard handling lives in in-keyboard.js
+>  * - InKeyboard.enable() called on init (always on for now)
+>  *
+>  * REFACTOR (AIMS, this pass): retired the deferred-retry model (try real
+>  * touch, defer one frame to AIMS only on a miss). AIMS is now a strict
+>  * either/or, not a fallback — see rules.md §8:
+>  *   - InAims OFF: every touch is normal, exactly as if AIMS didn't exist.
+>  *   - InAims ON: every touch drives the ACTIVE PROFILE (aims-profiles.js
+>  *     — Trackpad/Joystick/Offset), which updates a persistent aim point
+>  *     (Aims.aim.x/y), and a synthesized event fires AT THE AIM instead of
+>  *     the raw finger — into the same "virtual space" chain (debug panels,
+>  *     canvas satellites, world/canvas), never into HTML buttons/bars,
+>  *     which keep their own direct listeners regardless of AIMS state.
+>  * "Just a different configuration of what's firing" — same downstream
+>  * code either way, only the coordinates (and which subset of the chain
+>  * is reachable) differ.
+>  */
+@(top)+2 L47-55
+>   // ── The one canonical "where the effective click/drag is right now" ──
+>   // AIMS on: the aim (Aims.aim.x/y — wherever the active profile placed
+>   // it). AIMS off: the real pointer (mouseX/mouseY), exactly as if AIMS
+>   // never existed. ONE value, computed the SAME way every single time
+>   // (InputModule's own internal _syncFinalPointer, called at the end of
+>   // every pointer event and every aimsTick — see rules.md §8) — so
+>   // nothing in this codebase has to decide for itself which coordinate
+>   // is "the real one" and risk getting it wrong in one spot but not
+>   // another. "The pointer never misses, and it's always the same."
+@_aimShim L59-66
+> // A synthesized event carrying the AIM's position instead of the real
+> // finger's — everything the "virtual space" chain reads (clientX/Y,
+> // pointerId, preventDefault/stopPropagation/stopImmediatePropagation).
+> // No `target` — the three handlers this chain actually calls (InDebug,
+> // CanvasSatellites, SelectionTool/InPlanet) all hit-test off coordinates,
+> // never off e.target (that was the whole lesson from the earlier Proxy
+> // attempt — the handlers that DO read e.target, InButtons/InUI/
+> // InConfigMenu, are exactly the ones excluded from this chain, see below).
+@preventDefault+1 L71-74
+>     // Lets a handler that's called from BOTH the real first-pass chain and
+>     // this synthesized aim chain (in-debug.js's marquee-arm, currently)
+>     // tell which one it's looking at — see rules.md §8 / in-debug.js for
+>     // why that distinction matters.
+@_aimChainDown L79-85
+> // The AIM-eligible subset — "virtual space" only, per rules.md §8. Never
+> // InButtons/InConfigMenu/InUI/InCamera: those are HTML-DOM/camera-drag
+> // specific, and HTML buttons already have their own direct listeners
+> // that fire independently, on the REAL touch location, regardless of
+> // AIMS. Routing the aim into InButtons here (e.g. via elementFromPoint
+> // happening to land on debug-btn) would be the exact "HTML buttons are a
+> // no-go for AIMS" violation §8 exists to prevent.

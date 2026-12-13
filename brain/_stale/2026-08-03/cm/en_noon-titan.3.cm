@@ -1,0 +1,67 @@
+#part 3/3  @_tickSiege … @render+6  (19 blocks)
+#file en_noon-titan.js js/entities/en_noon-titan.js 98bada75c957758b409204a65976dfe955ef9d72
+@_tickSiege L256-262
+>   /**
+>    * THE SIEGE — planets hitting the Titan.
+>    *
+>    * Gated on proximity first, so the expensive part (a centre-of-mass
+>    * velocity solve over a soft body's particles) runs only for a body
+>    * actually touching him. At rest that is zero bodies and zero cost.
+>    */
+@_tickSiege+1 L281-282
+>       // Centre-of-mass velocity of the soft body. Exact, not tracked —
+>       // computed from the particles that actually carry the momentum.
+@_tickSiege+2 L293
+>       // Relative velocity, and the part of it that is closing on him.
+@_tickSiege+3 L301-302
+>       // THE ARMOUR THRESHOLD. Below it, he is unbothered and says so by
+>       // simply not caring — the planet still bounces.
+@_tickSiege+4 L309-310
+>       // THE BOUNCE. He is infinite mass here — declared Fake, see the
+>       // constants block. Reflect the closing component off the normal.
+@_tickSiege+5 L319
+>         // Lift it clear so the next frame is not another contact.
+@_tickSiege+6 L323-325
+>       // THE READOUT — the teaching surface. A student who sees the number
+>       // double when they halve the approach learns the square law from the
+>       // game rather than from a lesson.
+@_fire L351-358
+>   /**
+>    * A LEAD SOLUTION, NOT A HOMING SHOT. He aims where the planet will be
+>    * if it keeps doing what it is doing — which is exactly the assumption
+>    * that fails when the planet is accelerating hard (nr_02 D.12, the same
+>    * two-state problem the tween coast has). He misses honestly. A homing
+>    * shot would always hit, and a first enemy that never misses teaches
+>    * nothing about orbits.
+>    */
+@_tickShots+1 L385
+>       // Sun gravity ONLY — the declared simplification. See the header.
+@_tickShots+2 L396
+>       // Death: the star eats it, the fence eats it, or time does.
+@_tickShots+3 L402-403
+>       // Contact — linear scan, which is correct at MAX_SHOTS 12 and would
+>       // not be at 200. If the cap ever rises, this reads the grid instead.
+@_tickShots+4 L421
+>   // ── Render ────────────────────────────────────────────────────────────
+@render L422-426
+>   /**
+>    * Drawn in CSS screen space via worldToScreen — the same convention
+>    * SelectionTool.render uses, so it rides whatever transform the world
+>    * layer already established. Display only; he is never a hit target.
+>    */
+@render+1 L435
+>     // Shots first, so the titan reads on top of his own fire.
+@render+2 L449-450
+>     // THE ECLIPSE BODY — a dark disc that reads as a silhouette against
+>     // the star, with a corona rim. Cheap: two arcs and one gradient.
+@render+3 L466
+>     // THE EYES — two slits. The only thing that says he is looking at you.
+@render+4 L474-475
+>     // HEALTH — only once he has taken any. A full bar on an untouched
+>     // enemy is chrome; a bar that appears is information.
+@render+5 L484-486
+>     // THE IMPACT READOUTS — energy and closing speed, at the point of
+>     // contact. This is the education surface: the number is the physics,
+>     // not a score. A bounce that did nothing says so in grey.
+@render+6 L509
+>     // THE SHOUT.

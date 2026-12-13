@@ -1,0 +1,43 @@
+#part 3/3  @register+3 … @rows  (12 blocks)
+#file co_anim-ops.js js/core/co_anim-ops.js eac1f2d5fb22476f9f58de060f9e6644d4e17860
+@register+3 L160-161
+>     // A rebake can shrink the frame count under a live phase. Clamp rather
+>     // than let the owner blit past the end of its own atlas.
+@setWarm L167-171
+>   /**
+>    * The owner reports its atlas ready (or gone). This is the ONLY thing that
+>    * moves an entry between COLD and WARM, and it is a report about the atlas,
+>    * never a request — an entry does not get to declare itself warm.
+>    */
+@unregister+1 L185-189
+>   /**
+>    * THE TICK. Two adds, one floor, one modulo, per entry. Nothing else may
+>    * ever appear in this loop — if it needs a branch on world state, it is not
+>    * an animation.
+>    */
+@unregister+2 L193-195
+>     // A MODE CHANGE MUST NOT MOVE ANYTHING. Re-anchor every clock origin to the
+>     // phase the entry is already showing, so the switch itself is invisible and
+>     // the only difference the A/B can show is the one being tested.
+@unregister+3 L213-215
+>           // CLOCK mode subtracts whole cycles out of a phase derived from t0,
+>           // so t0 has to follow or the very next tick recomputes the phase it
+>           // just wrapped and the animation freezes at the loop point.
+@unregister+4 L230-233
+>   /**
+>    * Begin a non-looping sequence again. Baked sequences are almost always used
+>    * more than once, so ending has to be recoverable rather than terminal.
+>    */
+@isDone L242
+>   /** Has a non-looping sequence reached its end? Always false while looping. */
+@index L245
+>   /** Read an index without holding the entry. Returns 0 for anything absent. */
+@isWarm L248
+>   /** Is this element playing back, or still computing? */
+@census L251
+>   // ── THE CENSUS — the cold/warm readout, and the reason this exists ───────
+@census+1 L267-268
+>       // A queue that is 100% warm is a scene that computes none of its own
+>       // decoration. That number is the target and it is currently far from it.
+@rows L281
+>   /** Panel rows — flat, so the registry pattern (O.5) earns each one a row. */

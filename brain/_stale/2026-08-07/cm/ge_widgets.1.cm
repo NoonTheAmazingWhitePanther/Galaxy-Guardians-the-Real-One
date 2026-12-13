@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @_wireWidget+3  (14 blocks)
+#file ge_widgets.js js/ui/maps/gui-editor/ge_widgets.js 3738362f0634a062725e49b0583a1010d2dac1d1
+@(top)+1 L1-7
+> /**
+>  * ge_widgets — building and wiring every widget kind
+>  *
+>  * Part of GuiEditor. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L13
+> // Restored 2026-08-03 — used but never imported after a split; see scripts/check-free-names.mjs.
+@_makeWidget+1 L62-63
+>     // THE EXIT GLOW (Noon 2026-07-20b): the debug door always glows in the
+>     // editor — the user must always see the way out of the GUI layout.
+@_makeWidget+2 L65-67
+>     // Every sub-cell: the SAME button, its own hit pad. For a grown MODE
+>     // GROUP (kind:'modes', W×H>1) each pad IS one mode — tap closes the last,
+>     // opens the new (radio). Otherwise: the compass Cluster Law as before.
+@_makeWidget+3 L85
+>         // THE FACE LAW — a mode pack's prime pad wears its DIALED mode's glyph.
+@_makeViewWidget L100-104
+>   // ── A placed READING or the UPDATE STACK — THE SEAMLESS LAW (Noon
+>   // 2026-07-21): a view widget's connected cells are ONE surface. No pad
+>   // grid, no inner borders — one continuous rect, text flowing across the
+>   // whole footprint at whatever w×h the user chose. Read-only: tap does
+>   // nothing but pulse; the ring (move/resize/pin/remove) still works.
+@_makeWheelWidget L121-126
+>   // ── THE WORK WHEEL, hosted in the editor (Noon 2026-07-24). Same host
+>   // canvas as the live materializer: claim() hands the wheel this cell's
+>   // surface and it paints there every rendered frame. The editor's job is
+>   // arrangement — _wireWidget gives move / size / the sat ring; the wheel's
+>   // own render() does the drawing. Plain tap does nothing here (the wheel is
+>   // a meter, not a toggle) beyond the pulse _wireWidget already runs.
+@fillView L150-152
+>   // THE ONE VIEW PAINTER — editor and materializer both dress a view widget
+>   // here (one visual law, two consumers, same as the geometry). Rebuilds the
+>   // inner content; cheap enough for a 300–500ms refresh cadence.
+@esc L172-175
+>     // Names come from panel JSON `text` and land in innerHTML. The UPDATE
+>     // branch above already escapes its lines; this one didn't, and one
+>     // harvested reading is live proof it matters — pa_burnmap.json's
+>     // "Hot bodies (>0.5)". Same escape, both branches, one law.
+@esc+1 L177
+>     // Value type scales with the footprint — a 2×7 board earns a big number.
+@_makeKnobWidget L186-188
+>   // ── A placed KNOB — fixed exactly where the Map says. Three zones,
+>   // easy operation: \u2212 | name+value (tap = AUTO) | +. Stepping and AUTO go
+>   // through KnobList's Governor — the panels' own hand, no second law.
+@_wireWidget+1 L230-231
+>       // Long-press arms MOVE. Tap fires. Everything else (resize, remove,
+>       // pin…) lives on the ring — one predictable model, no hidden stages.
+@_wireWidget+2 L241-243
+>           // LIVE DROP FEEDBACK — the wrap says, before you let go, whether
+>           // this cell will take it. Green ring = lands here; red = blocked,
+>           // it'll snap back. No more guessing why a move "didn't work".
+@_wireWidget+3 L259-260
+>           // THE SAT RING — long press, released in the same place: the widget
+>           // stays put and presents its satellites (SunSpread clock law).

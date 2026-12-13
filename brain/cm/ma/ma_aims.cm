@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_aims.js js/input/maps/static/ma_aims.js 6ffe99fe69d6f5cda6ccb08cba9cc62598c4bb91
+@(top)+1 L1-2
+> // → ma_aims.md#file
+> // @role: AIMS — the pixel-bitmap engine is NO LONGER in the live input path; the profiles are. Left in place and not deleted because the parts still genuinely used share this object, chiefly _aim.x/y, the one authoritative aim position

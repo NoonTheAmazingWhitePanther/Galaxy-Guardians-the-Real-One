@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard pn
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pn.list
+pn_build.js|js/debug/panel/|372|2cb4|BUILD
+pn_data.js|js/debug/panel/|36|dc4e|DATA
+pn_flags.js|js/debug/panel/|5|9cbc|ALLOW_INLINE_NUDGE
+pn_hit.js|js/debug/panel/|95|0603|HIT
+pn_layout.js|js/debug/panel/|129|5680|LAYOUT
+pn_mixer.js|js/debug/panel/|64|7beb|MIXER
+pn_parse.js|js/debug/panel/|113|065c|PARSE
+pn_pointer.js|js/debug/panel/|206|5d53|POINTER
+pn_refresh.js|js/debug/panel/|24|514f|REFRESH
+pn_state.js|js/debug/panel/|58|d3d7|STATE
+pn_summary.js|js/debug/panel/|61|28fd|SUMMARY

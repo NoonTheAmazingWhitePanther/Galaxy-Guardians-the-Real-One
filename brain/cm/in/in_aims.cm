@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @debugDraw+1  (4 blocks)
+#file in_aims.js js/input/in_aims.js d17317ef10ebc57b3fbd83f6665bed11ec8d4f8f
+@(top)+1 L1-2
+> // → in_aims.md#file
+> // @role: the AIMS binding layer — synthesized events go into the SAME chain a real touch uses, so nothing downstream can tell an aim-driven event from a real one. Only the coordinates differ
+@(top)+2 L8
+> // → in_aims.md#canvas
+@(top)+3 L15
+> // → in_aims.md#inaims
+@debugDraw+1 L61
+>     // → in_aims.md#debugdraw

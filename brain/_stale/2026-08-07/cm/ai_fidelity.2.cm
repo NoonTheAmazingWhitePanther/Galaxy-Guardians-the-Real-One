@@ -1,0 +1,63 @@
+#part 2/3  @_fidRegister … @INV+1  (17 blocks)
+#file ai_fidelity.js js/debug/ai/ai_fidelity.js 0dd1a8c938499d54e5eeb8a19dcd82f4ec849a99
+@_fidRegister L97
+>   // ── THE REGISTER ───────────────────────────────────────────────────────
+@_fidRegister+1 L111-112
+>     // ── SUN GRAVITY ──────────────────────────────────────────────────────
+>     // One road per particle: the precomputed map cell, or the analytic sqrt.
+@_fidRegister+2 L119
+>     // ── PLANET FIELD · WHICH ROAD ────────────────────────────────────────
+@_fidRegister+3 L132-135
+>     // ── PLANET FIELD · HOW MUCH IS EXACT ─────────────────────────────────
+>     // The denominator is the work an all-pairs solver would have done over
+>     // the same particles: every particle against every OTHER body. That is
+>     // the honest comparison and it is why this number is so small.
+@_fidRegister+4 L145-148
+>     // ── SPRINGS ──────────────────────────────────────────────────────────
+>     // springFastLen is a real fidelity knob hiding in plain sight: a
+>     // sqrt-free length law, exact at rest and at its first derivative,
+>     // degrading under strain. Off by default and it never said so.
+@_fidRegister+5 L155
+>     // ── COLLISIONS ───────────────────────────────────────────────────────
+@_fidRegister+6 L166
+>     // ── INTEGRATION ──────────────────────────────────────────────────────
+@_fidRegister+7 L170-173
+>     // ── THE HOLES, NAMED ─────────────────────────────────────────────────
+>     // These have no counter, so they get no number. Naming them is the
+>     // point: a register that lists only what it can measure reads as if the
+>     // measured set were the whole engine.
+@_fidRaw L192
+>   // ── RAW ────────────────────────────────────────────────────────────────
+@_fidTest L202-213
+>   // ═══ THE SELF-TEST ══════════════════════════════════════════════════════
+>   //
+>   // THE LAW THIS SERVES (O.6b, declared GG440): a knob or a counter that
+>   // ships without a bot test is a claim nobody checked. Running this is also
+>   // the only proof that the AI console itself still works — a suite that
+>   // passes is a bot that ran.
+>   //
+>   // Three verdicts, never two. PASS and FAIL are cheap; UNKNOWN is the one
+>   // that matters, because it is what an honest instrument says when it was
+>   // not given enough to decide. A test that collapses UNKNOWN into PASS is
+>   // the empty-set green tick, and it has shipped in this repository three
+>   // times in one day.
+@T+1 L222
+>     // 1 — THE READ DOOR
+@T+2 L228
+>     // 2 — THE INSTALL CHECK. Old keys present means the unzip did not land.
+@T+3 L234
+>     // 3 — THE SURFACE. Named list, not enumeration. See EXPECT_KEYS.
+@T+4 L239-240
+>     // 4 — THE REGISTRY SYMMETRY (O.5). Every counter earns a panel row by
+>     //     existing, which only holds if every key has a label.
+@T+5 L245
+>     // 5 — THE GATE
+@T+6 L252-253
+>     // 6 — IS ANYTHING MOVING? A zero counter on a live world is the same
+>     //     empty set as a missing one, and must not read as a pass.
+@INV+1 L263-267
+>     // 7 — THE CONSERVATION LAWS. This is the real value of the suite.
+>     //     applyGravity picks exactly ONE sun road and exactly ONE planet
+>     //     road per particle per substep, so each family must sum to
+>     //     particlesIntegrated. A path added without a counter shows up here
+>     //     and nowhere else.

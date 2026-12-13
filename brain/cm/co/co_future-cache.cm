@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file co_future-cache.js js/core/co_future-cache.js aee825e546a136e97b691ce1e85cb5efaeb59f2c
+@(top)+1 L1-2
+> // → co_future-cache.md#file
+> // @role: THE BARREL for js/core/future-cache/. Physics computed ahead and replayed byte-identical — correct only while nothing mutates bodies between the playhead and the frontier
+@(top)+2 L11
+> // → co_future-cache.md#parts
+@(top)+3 L22
+> // → co_future-cache.md#asm

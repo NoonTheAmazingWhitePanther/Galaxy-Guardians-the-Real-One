@@ -1,0 +1,6 @@
+#root js/input/debug/
+id_down.js 17:handleDown 57:_marqueeClear 61:_openResizeBlobs
+id_move.js 15:handleMove
+id_state.js 12:_toPanel 76:init 89:_activePanels 95:_handleWheel 108:_releaseAll
+id_up.js 15:handleUp
+id_util.js 

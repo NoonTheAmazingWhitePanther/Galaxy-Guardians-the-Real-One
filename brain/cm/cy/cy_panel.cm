@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_carryPanel  (2 blocks)
+#file cy_panel.js js/debug/ai/carry/cy_panel.js daa6ea7a7b6c877356003f15d5459f92c748ca47
+@(top)+1 L1-2
+> // → cy_panel.md#file
+> // @role: THE CARRY PANEL — COPY 1/5, tap, COPY 2/5, until the payload is out. THE BUTTON ADVANCES ONLY IF THE COPY ACTUALLY SUCCEEDED; advancing on tap would let a blocked clipboard finish looking complete
+@_carryPanel L6
+>   // → cy_panel.md#carry-panel

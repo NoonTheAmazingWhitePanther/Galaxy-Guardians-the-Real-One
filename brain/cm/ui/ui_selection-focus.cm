@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @render+1  (3 blocks)
+#file ui_selection-focus.js js/ui/ui_selection-focus.js 2dc6cae5af1f39fd7b849462dd6a7441c1ef3780
+@(top)+1 L1-2
+> // → ui_selection-focus.md#file
+> // @role: SELECTION FOCUS — the blur mask. It replaced a magnifier welded to hard screen centre, which under the default camera looked stuck to the Sun and was the second un-aimable box on screen during a selection
+@mode L29
+>   // → ui_selection-focus.md#selectionfocus
+@render+1 L46
+>     // → ui_selection-focus.md#render

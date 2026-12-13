@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file de_knob-manual.js js/debug/de_knob-manual.js a6ebe86bced29c5b3d6d734cff00f8aecb1e46d8
+@(top)+1 L1-2
+> // → de_knob-manual.md#file
+> // @role: THE BARREL for js/debug/knob-manual/. A comment says WHAT a knob is; the Manual says what dragging it DOES, at LOW, HIGH and AUTO. HONESTY LAW: a dead knob gets no Manual until it is wired
+@(top)+2 L8
+> // → de_knob-manual.md#m

@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard bt
+# module | role
+bt_buttons.js|PHASE TWO — every DOM button and its wiring. The debug, bench, auto, aims, painting and selection buttons and the closures that sync them
+bt_finish.js|PHASE THREE — the AI console door, the spawn door, and everything that must happen after the buttons exist
+bt_reset.js|resetGame and the metaverse-refresh door the red button reaches through
+bt_world.js|PHASE ONE — config into state, the module wake-ups, OpsLedger dimensions and the StatsLab engine sources. Nothing here touches the DOM

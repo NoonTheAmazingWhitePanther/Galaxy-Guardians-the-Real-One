@@ -1,0 +1,215 @@
+{
+  "source": "js/rendering/re_debug-renderer.js",
+  "sourceSha": "d7fb14d0ec1a",
+  "outDir": "js/rendering/debug-renderer",
+  "barrelHeader": [
+    1,
+    25
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// The seam is PANEL vs DATA. _drawData alone was 227 lines — a third of the\n// file — and it is the only part that knows about controls, stat charts and\n// baked graph atlases. Everything else draws the box the data sits in.\n//\n// Assembled by descriptor, not Object.assign: this object has no getters\n// today, but the assembly is the same everywhere so that adding one later\n// cannot silently flatten it. The barrel THROWS AT BOOT on a duplicate key.\n//\n// This path and this export are unchanged, so every import site was untouched.",
+  "dropLines": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    51,
+    591
+  ],
+  "dropNotes": {
+    "17": "the import block — re-declared in the parts that use each name",
+    "51": "the object opener — each part declares its own literal",
+    "591": "the object closer"
+  },
+  "parts": [
+    {
+      "file": "dg_util.js",
+      "role": "_fitStr and makeCanvas — the two module-level helpers. _fitStr is the twin of the per-line _fit nested inside _drawData, kept outside it because graph titles need it there",
+      "lines": [
+        [
+          27,
+          49
+        ],
+        {
+          "text": "\nexport { _fitStr, makeCanvas };"
+        }
+      ],
+      "exports": [
+        "_fitStr",
+        "makeCanvas"
+      ],
+      "imports": []
+    },
+    {
+      "file": "dg_shell.js",
+      "role": "the panel shell — renderPanel, the pinned title line, and the chrome. Everything that draws the box the data sits in",
+      "lines": [
+        {
+          "text": "export const SHELL = {"
+        },
+        [
+          53,
+          359
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "SHELL"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../../debug/de_panel-master.js",
+          "names": [
+            "PanelMasterSlider"
+          ]
+        },
+        {
+          "from": "../../debug/de_selection-panel-extras.js",
+          "names": [
+            "SelectionPanelExtras"
+          ]
+        },
+        {
+          "from": "./dg_util.js",
+          "names": [
+            "makeCanvas"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dg_data.js",
+      "role": "_drawData — 227 lines, the only member that knows about controls, stat charts and baked graph atlases",
+      "lines": [
+        {
+          "text": "export const DATA = {"
+        },
+        [
+          360,
+          586
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "DATA"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_controls.js",
+          "names": [
+            "ControlRenderer"
+          ]
+        },
+        {
+          "from": "../../debug/de_panel-style.js",
+          "names": [
+            "headerIcons"
+          ]
+        },
+        {
+          "from": "../../debug/de_panel-info.js",
+          "names": [
+            "PanelInfo"
+          ]
+        },
+        {
+          "from": "../../debug/de_stat-charts.js",
+          "names": [
+            "StatCharts"
+          ]
+        },
+        {
+          "from": "../../debug/de_graph-bake.js",
+          "names": [
+            "GraphBake"
+          ]
+        },
+        {
+          "from": "./dg_util.js",
+          "names": [
+            "_fitStr"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dg_master.js",
+      "role": "renderMasterSlider — one member, one delegation",
+      "lines": [
+        {
+          "text": "export const MASTER = {"
+        },
+        [
+          588,
+          590
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MASTER"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_master-slider-renderer.js",
+          "names": [
+            "MasterSliderRenderer"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./debug-renderer/dg_shell.js",
+        "names": [
+          "SHELL"
+        ]
+      },
+      {
+        "from": "./debug-renderer/dg_data.js",
+        "names": [
+          "DATA"
+        ]
+      },
+      {
+        "from": "./debug-renderer/dg_master.js",
+        "names": [
+          "MASTER"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['SHELL', SHELL], ['DATA', DATA], ['MASTER', MASTER]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[DebugRenderer] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const DebugRenderer = _asm;"
+    ],
+    "default": null
+  }
+}

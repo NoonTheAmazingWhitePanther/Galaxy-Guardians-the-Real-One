@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file mn_dom.js js/main/mn_dom.js 6cd0346d41e5d47c99df132f7086f82c0f18fe7c
+@(top)+1 L1-2
+> // → mn_dom.md#file
+> // @role: the page handles and the render-scale ladder, lifted verbatim. Plain consts four sections read — the second thing blocking main.js from being split

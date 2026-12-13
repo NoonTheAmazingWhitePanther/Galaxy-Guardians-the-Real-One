@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_measure  (3 blocks)
+#file ww_measure.js js/debug/work-wheel/ww_measure.js c15286b273ba6362dc065c0bd333403d3d56fffa
+@(top)+1 L1-2
+> // → ww_measure.md#file
+> // @role: baking a frame and measuring the drift — the split between the rendered-frame wheel and the wall-clock wheel IS the dropped frame
+@_bakeFrame+1 L19
+>     // → ww_measure.md#bakeframe
+@_measure L50
+>   // → ww_measure.md#measure

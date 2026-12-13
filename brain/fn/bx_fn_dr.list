@@ -1,0 +1,11 @@
+#root js/debug/router/
+dr_arrange.js 6:arrangeTetris 11:toPanelX 12:toPanelY 32:size 67:arrangeToggle
+dr_data.js 23:_getDataForPanel 48:updateData 88:syncGraphPanels 114:syncSelectionPanel
+dr_dock.js 6:shrinkToBar 13:_dockShrunk 38:maximizePanel 68:collectInto 100:closeAllDock 104:_packMinimized
+dr_draw.js 17:drawAll 32:_drawAllInner 81:_ants 170:_drawKnobSurface 187:_drawStatsSurface 243:_drawUserStats 272:fmt
+dr_faces.js 60:pageNumber 66:faceOfPage 71:pageOf 75:isFace 82:faceFromFlags
+dr_layout.js 13:snapshotLayout 26:_applyLayout 40:undoLayout 47:redoLayout 56:undo 65:clampAllToViewport 78:cycleRatio 88:expandAll 109:resetAll 113:resetAllToProfile 129:toggleGridSnap 137:_rebuildAimsMap
+dr_modes.js 13:setMaster 19:toggleAll 46:setFace 60:setFaceName 110:gotoPage 111:pageNumber 112:pages 114:setKnobsMode 122:_hidePanels 128:_restorePanels 139:setConsoleMode 142:setStatsMode 145:setGuiEditMode 148:_armReveal 167:_applyPage 175:onPageChange 185:repaste
+dr_selection.js 7:_panelRect 18:selectInRect 29:selectionBand 35:_selectionIcons 52:selectionGrip 58:selectedPanels 64:selectionAction 96:selectionBBox
+dr_shell.js 78:_consoleMode 79:_consoleMode 81:_statsMode 82:_statsMode 84:_guiEditMode 85:_guiEditMode 87:_knobsMode 100:init
+dr_util.js 

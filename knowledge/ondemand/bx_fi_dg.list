@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard dg
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_dg.list
+dg_data.js|js/rendering/debug-renderer/|212|3f4a|DATA
+dg_master.js|js/rendering/debug-renderer/|10|ae9d|MASTER
+dg_shell.js|js/rendering/debug-renderer/|234|1f75|SHELL
+dg_util.js|js/rendering/debug-renderer/|26|e46e|_fitStr,makeCanvas

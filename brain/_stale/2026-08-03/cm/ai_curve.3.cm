@@ -1,0 +1,20 @@
+#part 3/3  @cmd_curve+4 … @_floorCheck+1  (5 blocks)
+#file ai_curve.js js/debug/ai/ai_curve.js ae59b58bcbb5e82001768cc49b9732db9a4b7e3e
+@cmd_curve+4 L423-424
+>       // PREFLIGHT. Learn what the device can resolve BEFORE committing 480
+>       // frames to a question it cannot answer at this temperature.
+@cmd_curve+5 L448-452
+>         // STOP WHEN THE ANSWER CAN NO LONGER CHANGE. Heat is the binding
+>         // resource: GG434 watched one list take the floor from ±1.02 to ±6.18ms
+>         // in ~45s of measuring, and the curve that spent it had been decided
+>         // after two rounds. Sampling past a settled decision does not refine
+>         // it — it burns the budget of the NEXT measurement.
+@cmd_curve+6 L466-469
+>       // NOT DECIDING IS AN ANSWER TOO. If every round is spent and the interval
+>       // still straddles the threshold, the run has learned something real: this
+>       // question is not answerable at this floor. Say what WOULD answer it,
+>       // rather than printing a shrug.
+@cmd_floor L487
+>   /** Pooled stats over whatever rounds have landed so far. */
+@_floorCheck+1 L524
+>   /** Is this device fit to measure? Ten seconds to find out. */

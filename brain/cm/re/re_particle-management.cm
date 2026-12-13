@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @renderParticles  (3 blocks)
+#file re_particle-management.js js/rendering/re_particle-management.js 2e3250e50a4f7c0c205d3835474d54369651a386
+@(top)+1 L1-2
+> // → re_particle-management.md#file
+> // @role: THE PARTICLE CONTRACT — loop once, decide fate, batch by style, never mutate. Physics owns state; render is read-only
+@batchArcs L6
+> // → re_particle-management.md#batcharcs
+@renderParticles L17
+> // → re_particle-management.md#renderparticles

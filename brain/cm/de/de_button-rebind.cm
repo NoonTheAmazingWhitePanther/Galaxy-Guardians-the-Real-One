@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @font+1  (5 blocks)
+#file de_button-rebind.js js/debug/de_button-rebind.js e55065663104cea50a75b5154c4d7e216dc5bd75
+@(top)+1 L1-2
+> // → de_button-rebind.md#file
+> // @role: THE REBIND OFFER — every button owes a TAP and a LONG HOLD; one that owes neither opens this instead of silently doing nothing. Every option in the picker is a real function verified to exist
+@(top)+2 L8
+> // → de_button-rebind.md#actions
+@_save+1 L45
+> // → de_button-rebind.md#ui
+@resolve L60
+>   // → de_button-rebind.md#buttonrebind
+@font+1 L119
+>       // → de_button-rebind.md#render

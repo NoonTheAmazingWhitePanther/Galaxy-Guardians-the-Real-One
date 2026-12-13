@@ -1,0 +1,22 @@
+#part 2/2  @(top)+2 … @(top)+3  (2 blocks)
+#file in_droplist.js js/input/in_droplist.js 08cb367fb1be72a872cc97c44db22f6f75ff223f
+@(top)+2 L66-82
+> // THE BARREL (nr_03 S.64), CALL shape (S.66).
+> //
+> // This file was 800 lines of which ~590 were `InDroplist.register({...})`
+> // STATEMENTS, not declarations — the fourth shape, found by propose-plan.mjs
+> // and not by anyone reading. A declaration scanner sees nothing here.
+> //
+> // THE ORDER IS LOAD-BEARING. Registration order is picker order, so the parts
+> // are imported below in exactly the order the calls appeared. Reordering these
+> // imports reorders the droplist on the device. It is not an import list you
+> // may tidy alphabetically.
+> //
+> // Each part imports InDroplist from dl_core.js and calls register at module
+> // evaluation, exactly as before. dl_core.js declares the object and nothing
+> // else, so it can be imported by every pack without a cycle.
+> //
+> // This path and both exports are unchanged, so all 13 import sites were
+> // untouched.
+@(top)+3 L86
+> // ORDER IS PICKER ORDER. Do not sort these.

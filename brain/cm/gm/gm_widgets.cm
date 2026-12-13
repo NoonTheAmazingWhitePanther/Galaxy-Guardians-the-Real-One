@@ -1,0 +1,21 @@
+#part 1/1  @(top)+1 … @_portWidget+1  (9 blocks)
+#file gm_widgets.js js/ui/maps/gui-materializer/gm_widgets.js ab938183a9f11809d98ab8ea13c160c7ffeebe59
+@(top)+1 L1-2
+> // → gm_widgets.md#file
+> // @role: materialising each widget kind into real tappable DOM — 266 lines, the largest part. Triggers fire, mode pads radio, knobs turn
+@_buttonWidget+1 L43
+>     // → gm_widgets.md#buttonwidget
+@_keyWidget L80
+>   // → gm_widgets.md#widgets
+@_keyWidget+1 L91
+>     // → gm_widgets.md#keywidget
+@mk+1 L154
+>     // → gm_widgets.md#knobwidget
+@step+1 L160
+>         // → gm_widgets.md#step
+@_viewWidget+1 L209
+>     // → gm_widgets.md#viewwidget
+@_wheelWidget+1 L226
+>     // → gm_widgets.md#wheelwidget
+@_portWidget+1 L255
+>     // → gm_widgets.md#portwidget

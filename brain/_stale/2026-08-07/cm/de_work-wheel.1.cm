@@ -1,0 +1,111 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file de_work-wheel.js js/debug/de_work-wheel.js 178fa9cd14508cb33daefc8b7a2b581f7965b71e
+@(top)+1 L1-108
+> /**
+>  * js/debug/de_work-wheel.js
+>  * THE WORK WHEEL — see one wheel, the pipeline is clean. See two, it isn't.
+>  *
+>  * THE IDEA (Noon, 2026-07-14):
+>  *   Bake a wheel into an N-frame atlas. Draw it twice, same size, same place.
+>  *   Wheel A steps ONE atlas frame per RENDERED FRAME.
+>  *   Wheel B steps by WALL-CLOCK TIME, at the law's hz.
+>  *   If the engine truly presents hz clean frames a second, A and B are the
+>  *   same wheel and you see ONE. The instant a frame is late, dropped, or
+>  *   doubled, A falls behind B and the marker splits.
+>  *
+>  *     Seeing one = one.
+>  *     Seeing two = wrong.
+>  *
+>  *   No numbers, no averaging, no smoothing window that can lie to you. The
+>  *   frame counter and the clock are two independent witnesses, and the wheel
+>  *   is just their disagreement, drawn.
+>  *
+>  * PHASE — THE PART THAT HAS TO BE EXACT
+>  *   Both wheels are born from the SAME instant and the SAME `now`. On sync:
+>  *   t0 = now, n = 0. On that very frame A = 0 and
+>  *   B = round((now - t0) / period) = 0. They start on frame ZERO, together —
+>  *   not on the second frame. One rAF later at now = t0 + period: A = 1,
+>  *   B = round(period/period) = 1. Still together.
+>  *
+>  *   round(), not floor(): floor biases B a half-frame LATE and would show a
+>  *   permanent hairline split on a perfectly healthy engine.
+>  *
+>  *   B reads the SAME `now` the frame is being rendered with — never a fresh
+>  *   performance.now(), which would fold this module's own draw cost into the
+>  *   measurement and slander a clean pipeline.
+>  *
+>  * ── THE AVERAGED MAXIMUM (Noon, 2026-07-14) ────────────────────────────────
+>  *
+>  *   60 is only the DEFAULT law, not the truth. If the device is holding a
+>  *   constant higher rate, testing it against 60 is testing it against a lie:
+>  *   the wheel would sit perfectly still and tell you nothing, because a 120Hz
+>  *   engine passes a 60Hz exam with both eyes shut.
+>  *
+>  *   So the wheel measures the RGV — the REAL GOOD VALID FPS. Not the screen's
+>  *   nominal Hz (a spec sheet is not a promise) and not the instantaneous fps
+>  *   (a number that changes faster than you can read it). It is the highest
+>  *   rate the device actually REACHES AND SUSTAINS: the median rendered frame
+>  *   rate over a rolling window, accepted only when it has been CONSTANT — low
+>  *   spread, no stalls — for holdSec straight. That is a rate you can write a
+>  *   law on. Anything jittery is not a maximum, it is a coincidence.
+>  *
+>  *   When the RGV lands a clear rung above the current law, the wheel BUZZES.
+>  *   Tap it, and the Captain's card grows in from the left:
+>  *
+>  *     "Hi Captain. Your Screen plays a constant higher refresh rate.
+>  *      Hold the ⚙️ to match the refresh rate."
+>  *
+>  *   Hold the ⚙️ and a NEW atlas is baked at the new maximum — frames = hz, so
+>  *   the wheel still turns exactly once per second and the exam is now written
+>  *   at the device's real level. Atlases are baked ON DEMAND and cached, never
+>  *   pre-baked for every rung: 480 frames of wheel for a device that can't hold
+>  *   480 is 480 frames of wasted boot.
+>  *
+>  * THE ATLAS
+>  *   A GRID, not a row — 480 frames × 108px in one row is a 51,840px canvas,
+>  *   past every browser's texture limit. cols = ceil(sqrt(N)).
+>  *   Deliberately ASYMMETRIC — one bold marker spoke, no rotational symmetry —
+>  *   so N frames is a full, unambiguous 360°. A symmetric 6-spoke wheel would
+>  *   alias every N/6 frames and read "in sync" while a sixth of a turn behind.
+>  *
+>  * ── THE HOST LAW (Noon 2026-07-24) ─────────────────────────────────────────
+>  *
+>  *   The wheel used to anchor itself to #debug-btn's bounding rect. Under THE
+>  *   ONE WAY that button is a hidden safety reserve — .gg-hidden is opacity 0,
+>  *   and an element at opacity 0 STILL HAS A RECT. So the wheel was pinned to
+>  *   the ghost of a button nobody can see: a fixed 36px instrument floating at
+>  *   coordinates with nothing behind them, in no grid, at no size the layout
+>  *   ever agreed to. It did not fit because it was never given a place to fit.
+>  *
+>  *   So the wheel becomes a GRID CITIZEN. A GUI-editor cell can hold `wheel`
+>  *   like it holds any trigger, knob or reading: place it, move it, size it,
+>  *   pin it to every page, remove it. The cell hands the wheel a <canvas> —
+>  *   claim() — and from that moment the wheel paints THERE, at THAT size.
+>  *
+>  *   Two laws survive the move untouched, and they are the reason this is a
+>  *   claim() rather than a rewrite:
+>  *
+>  *   1. WHEEL A STILL STEPS ON THE RENDERED FRAME. The host is a surface, not
+>  *      a clock. render() is still called once per rendered frame from the
+>  *      render path in main.js, and it still advances A there and only there.
+>  *      A widget repainted by a 100ms interval — the way every other live
+>  *      widget in the grid is refreshed — would be a wheel measuring the
+>  *      interval instead of the engine. The witness does not get an easier
+>  *      job because it moved house.
+>  *   2. UNHOSTED, IT FALLS BACK. No cell holding it → the old anchor path,
+>  *      unchanged. The instrument never silently disappears.
+>  *
+>  *   THE FIT: hosted, the wheel is drawn to the cell it was given — 1×1, 2×2,
+>  *   2×7, whatever the layout says — and the ATLAS IS RE-BAKED to match, snapped
+>  *   up a short ladder of frame widths so a resize costs at most one bake and
+>  *   is cached forever after. Upscaling a 108px atlas into a 4×4 cell would be
+>  *   a blurred instrument, and a blurred marker is exactly the thing this
+>  *   module exists to read precisely.
+>  *
+>  *   THE CARD IS HTML NOW. It was canvas-drawn on the main surface, which sits
+>  *   BELOW the live GUI layer — as a grid citizen the wheel has opaque widgets
+>  *   as neighbours, and a canvas card would grow out from the left edge and
+>  *   slide straight underneath them. One card, in the layer the wheel now
+>  *   lives in. The ⚙️ is a real element holding a real press, so the ⚙️ hit-box
+>  *   (_gearBox) and its canvas hit-test are gone with it.
+>  */

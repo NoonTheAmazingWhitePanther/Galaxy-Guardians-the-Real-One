@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard go
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_go.list
+go_governor-profiles.js|js/core/governors/|111|285a|GovernorProfiles,default
+go_gui-governor.js|js/core/governors/|38|69ab|GuiGovernor,default
+go_master-governor.js|js/core/governors/|76|d67f|MasterGovernor,default
+go_resolution-governor.js|js/core/governors/|121|f77b|ResolutionGov,default
+go_tween-governor.js|js/core/governors/|64|4756|TweenGovernor

@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @_ageBoost  (7 blocks)
+#file qo_cost.js js/core/que-ops/qo_cost.js 683c23fb8d42b216960721ac7e9370615aa716a7
+@(top)+1 L1-2
+> // → qo_cost.md#file
+> // @role: the cost ledger and the knob readers it obeys — measured milliseconds, never operation counts
+@_costKey L11
+> // → qo_cost.md#costkey
+@_predictMs L19
+> // → qo_cost.md#predictms
+@_fitBudgetMs L36
+> // → qo_cost.md#fitbudgetms
+@_msOnly L44
+> // → qo_cost.md#msonly
+@_queueCap L47
+> // → qo_cost.md#queuecap
+@_ageBoost L50
+> // → qo_cost.md#ageboost

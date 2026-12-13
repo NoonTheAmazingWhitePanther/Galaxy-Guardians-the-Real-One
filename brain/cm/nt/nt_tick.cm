@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_tickShots+1  (5 blocks)
+#file nt_tick.js js/entities/noon-titan/nt_tick.js 5e8dfc55b793716c201850b8611eec9a7860b057
+@(top)+1 L1-2
+> // → nt_tick.md#file
+> // @role: what it DOES — the orbit tick, THE SIEGE (how a Titan is actually hurt), target picking, firing and the shots in flight
+@tick L7
+>   // → nt_tick.md#tick
+@tick+1 L14
+>     // → nt_tick.md#tick
+@_tickSiege+1 L65
+>       // → nt_tick.md#ticksiege
+@_tickShots+1 L151
+>       // → nt_tick.md#tickshots

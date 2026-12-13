@@ -1,0 +1,56 @@
+#part 4/5  @markRendered+3 … @endFrame+2  (12 blocks)
+#file co_render-pulse.js js/core/co_render-pulse.js e3f7ee122053a8994bcf3c582592a591e0a593cb
+@markRendered+3 L264-281
+>   // ── THE CEILING IS A LAW, NOT A KNOB (2026-07-18, Noon) ──────────────────
+>   // This used to read `ManualOverrides.get('queOpsBudget', 12)`, which was a
+>   // UNIT COLLISION: queOpsBudget is OPS PER FRAME everywhere else it is used
+>   // — the benchmark ladder marches it [64,128,256,512,1024], the governor
+>   // profiles set 256/128/32, and co_que-ops.js compares it against an op
+>   // COUNT as maxOpsPerFrame. Here it was being spent as MILLISECONDS. The 12
+>   // fallback held only while the knob stayed AUTO; the moment it went manual,
+>   // or any governor profile loaded, this Math.min() was handed 32/128/256
+>   // *milliseconds* and stopped clamping anything at all. QueOps took the whole
+>   // spare share again — the 15fps floor, rebuilt by a profile change.
+>   //
+>   // So it is hard-proofed. User experience is ALWAYS maximum fps: the draw is
+>   // sacred, and no knob, profile, or tuner may bid the beat away. The ceiling
+>   // is not something the system is allowed to have an opinion about.
+>   //
+>   // What stays tunable is what happens ABOVE the floor, not below it — see
+>   // the render chain (Raw · Equalized · Compressed). The knob enhances; it
+>   // can never endanger.
+@renderReserve L284
+>   /** ms reserved for the draw this beat — measured, clamped to sanity. */
+@queOpsCeiling L289
+>   /** What QueOps may spend: the true leftover, under a hard-proofed ceiling. */
+@queOpsCeiling+1 L295-302
+>   // ── HEADROOM — the unsaturated progress metric (2026-07-18, Noon) ────────
+>   // At a locked beat, fps SATURATES: once the pulse holds, 60 is 60 and the
+>   // number stops moving no matter how much better the engine gets. Every
+>   // further improvement shows up HERE instead — as ms the beat did not need.
+>   // That is what makes "100 full cycles → 160 full cycles at the same fps"
+>   // measurable: same frame rate, more valid work landing inside the same
+>   // window. Headroom is the meter the governor is actually optimizing once
+>   // the frame rate has nothing left to say.
+@spareMs L306
+>   /** Unclaimed ms in this beat, after draw + physics + QueOps have bid. */
+@spareAvg L314
+>   /** Smoothed headroom — what a quality dial should read, never the raw value. */
+@headroomPct L317
+>   /** Headroom as a fraction of the whole beat: 0 = saturated, 1 = idle. */
+@budgetLeft L323
+>   // Time left inside the current pulse window — the raw remainder.
+@mark L330
+>   // ── Phase marks — cheap brackets, one now() each ─────────────────────────
+@mark+1 L337-341
+>   // Rolling per-phase averages. The blame ledger only records the WORST phase
+>   // of frames that overran, which answers "what spiked" but not "where does the
+>   // time live". When 90% of every frame is unaccounted for, the second question
+>   // is the only one that matters — and `other` (everything between the last
+>   // mark and endFrame) is where an un-bracketed cost hides.
+@endFrame+1 L357-358
+>     // Learn what the draw actually costs on THIS device, so the reserve is
+>     // truth rather than a guess. Only frames that really drew teach it.
+@endFrame+2 L361-362
+>     // Learn the headroom the same way: what the beat did NOT need. Measured
+>     // at frame end, where the remainder is real rather than predicted.

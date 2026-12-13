@@ -1,0 +1,34 @@
+#date 2026-09-15  #shard cn
+# anchor | file:line | kind
+cn_button.js@render|js/debug/controls/cn_button.js:9|m
+cn_button.js@hitTest|js/debug/controls/cn_button.js:47|m
+cn_button.js@getBounds|js/debug/controls/cn_button.js:58|m
+cn_checkbox.js@render|js/debug/controls/cn_checkbox.js:8|m
+cn_checkbox.js@hitTest|js/debug/controls/cn_checkbox.js:43|m
+cn_checkbox.js@getBounds|js/debug/controls/cn_checkbox.js:51|m
+cn_color.js@render|js/debug/controls/cn_color.js:9|m
+cn_color.js@hitTest|js/debug/controls/cn_color.js:65|m
+cn_color.js@getBounds|js/debug/controls/cn_color.js:91|m
+cn_color.js@_defaultPalette|js/debug/controls/cn_color.js:99|m
+cn_dropdown.js@render|js/debug/controls/cn_dropdown.js:9|m
+cn_dropdown.js@hitTest|js/debug/controls/cn_dropdown.js:75|m
+cn_dropdown.js@getBounds|js/debug/controls/cn_dropdown.js:95|m
+cn_dropdown.js@_getLabel|js/debug/controls/cn_dropdown.js:101|m
+cn_dropdown.js@_getValue|js/debug/controls/cn_dropdown.js:107|m
+cn_knob.js@render|js/debug/controls/cn_knob.js:10|m
+cn_knob.js@hitTest|js/debug/controls/cn_knob.js:48|m
+cn_knob.js@getBounds|js/debug/controls/cn_knob.js:58|m
+cn_metrics.js@knobR|js/debug/controls/cn_metrics.js:12|f
+cn_metrics.js@drawRoundedRect|js/debug/controls/cn_metrics.js:21|f
+cn_renderer.js@render|js/debug/controls/cn_renderer.js:15|m
+cn_renderer.js@hitTest|js/debug/controls/cn_renderer.js:29|m
+cn_renderer.js@getBounds|js/debug/controls/cn_renderer.js:43|m
+cn_reset-button.js@render|js/debug/controls/cn_reset-button.js:8|m
+cn_reset-button.js@hitTest|js/debug/controls/cn_reset-button.js:36|m
+cn_reset-button.js@getBounds|js/debug/controls/cn_reset-button.js:44|m
+cn_slider.js@render|js/debug/controls/cn_slider.js:9|m
+cn_slider.js@hitTest|js/debug/controls/cn_slider.js:50|m
+cn_slider.js@getBounds|js/debug/controls/cn_slider.js:70|m
+cn_wide-button.js@render|js/debug/controls/cn_wide-button.js:11|m
+cn_wide-button.js@hitTest|js/debug/controls/cn_wide-button.js:57|m
+cn_wide-button.js@getBounds|js/debug/controls/cn_wide-button.js:73|m

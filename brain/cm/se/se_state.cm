@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file se_state.js js/debug/selection-extras/se_state.js b855fbfd26eac762a6b512de30e0be7cb79d56d4
+@(top)+1 L1-2
+> // → se_state.md#file
+> // @role: what the eye is showing and where it is looking — the view state, fit, reset, and the held-direction bookkeeping

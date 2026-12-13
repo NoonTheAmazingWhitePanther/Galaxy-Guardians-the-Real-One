@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file gv_render.js js/core/governor/gv_render.js 7fad202562e13607ea34112b67f92ced0cb5c166
+@(top)+1 L1-2
+> // → gv_render.md#file
+> // @role: RenderGov — the draw-skip gate, based against the detected screen rate

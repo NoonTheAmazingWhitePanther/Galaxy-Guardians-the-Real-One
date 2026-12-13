@@ -1,0 +1,63 @@
+#part 1/3  @(top)+1 … @(top)+2  (2 blocks)
+#file co_anim-ops.js js/core/co_anim-ops.js eac1f2d5fb22476f9f58de060f9e6644d4e17860
+@(top)+1 L1-49
+> /**
+>  * js/core/co_anim-ops.js
+>  * ═══ THE ANIMATION QUEUE (Noon, 2026-08-03) ══════════════════════════════
+>  *
+>  *   "Physics is not playing. Physics is working. Should also be differed.
+>  *    Two different QueOps lists — one is without a calculation at all, just
+>  *    +1 for the frame. The other QueOps tick can be anything, meaning it
+>  *    works."
+>  *
+>  * THIS IS THE FIRST LIST. It advances indices. It computes nothing.
+>  *
+>  * ═══ WHY IT IS NOT PART OF QueOps ════════════════════════════════════════
+>  *
+>  * `QueOps` was rebuilt in GG422 to budget MEASURED MILLISECONDS: every op is
+>  * timed, the timing feeds a per-key EMA, and the EMA decides admission for the
+>  * next frame. That machinery is correct and it is expensive relative to the
+>  * thing it would be scheduling here. **Budgeting a `+1` costs more than the
+>  * `+1`.** Worse, mixing the two makes playback and computation indistinguishable
+>  * in the ledger, so nobody can say what fraction of a frame was which.
+>  *
+>  * ═══ THE GUARANTEE, AND WHY IT IS ENFORCED IN CODE ═══════════════════════
+>  *
+>  * An entry here holds NUMBERS ONLY. `register()` throws on a function, and that
+>  * is deliberate: O.6d's trap is that one "mostly animation but sometimes
+>  * recalculates" entry destroys the queue's whole value, because a cost that is
+>  * predictable *except sometimes* is not a predictable cost. A law that lives in
+>  * a comment gets broken by the next person in a hurry. This one lives in a
+>  * `throw`.
+>  *
+>  * What the guarantee buys:
+>  *   - cost is exactly N × (two adds, one floor, one modulo). No variance.
+>  *   - it cannot overrun, so it needs no budget, no pad and no admission.
+>  *   - it can run at a different rate than physics — the decoupling that
+>  *     `docs/research/rs_01` SKIP 1.02 argued for, made concrete.
+>  *   - it can be handed somewhere else entirely. A table walk is what cheap
+>  *     silicon does well, and that is the whole of Noon's "the entire GUI is
+>  *     now handled by a chip".
+>  *
+>  * ═══ COLD AND WARM — THE PART THAT PAYS FOR ITSELF IMMEDIATELY ═══════════
+>  *
+>  * An entry registers COLD and becomes WARM when its owner reports an atlas
+>  * ready. **COLD means the element is still computing live; WARM means it is
+>  * playing back.** So the census is not decoration — it is a direct readout of
+>  * how much of the scene is still paying construction cost, which is exactly the
+>  * cold-vs-warm question that could not be asked before.
+>  *
+>  * A COLD entry still advances. That matters: when the atlas lands mid-run the
+>  * phase is already where it should be and nothing jumps.
+>  */
+@(top)+2 L53-62
+> // ── THE ENTRY ─────────────────────────────────────────────────────────────
+> // Plain fields, no methods, no closures. An entry that could hold behaviour is
+> // an entry someone will eventually put behaviour in.
+> //
+> //   phase   float, advanced by `step` every tick
+> //   frames  how many frames the owner's atlas holds
+> //   step    frames advanced per tick — fractional is fine and is how two
+> //           families animating at different rates share one queue
+> //   warm    false until the owner reports its atlas ready
+> //

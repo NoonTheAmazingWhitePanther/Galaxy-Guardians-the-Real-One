@@ -1,0 +1,63 @@
+#part 2/2  @beginFrame+3 … @series  (10 blocks)
+#file de_vsync-probe.js js/debug/de_vsync-probe.js 6b5d6d82e79cb4e5193ba36a03071db2fe040576
+@beginFrame+3 L97
+>       // _js[i] is filled by endFrame() — same slot, written a few ms later.
+@endFrame L110
+>   /** Call LAST THING in the rAF callback, after every draw has been issued. */
+@endFrame+1 L117
+>     // The slot beginFrame just advanced past — keep js aligned with its frame.
+@endFrame+2 L125-149
+>   // ═══ THE CONTENTION PROBE (Noon 2026-07-26) ══════════════════════════════
+>   //
+>   // MsProbe can only see INSIDE the rAF callback. At the end of the tuning
+>   // session `js` was 4.71ms of a 22.9ms frame — the profiler had perfect
+>   // coverage of 20% of the truth, and `lag` (8.54ms) had become the single
+>   // largest component with no instrument pointed at it at all.
+>   //
+>   // `lag` is entry − t: how late we were called for the vsync we were handed.
+>   // Two very different things produce it, and they want opposite fixes:
+>   //
+>   //   OURS    — something else ran on the main thread first. Event handlers,
+>   //             timers, promise callbacks, style/layout recalc triggered by
+>   //             our own DOM writes. Fixable by moving our code.
+>   //   THEIRS  — the thread was free and the browser dispatched us late:
+>   //             compositor still finishing, GPU still draining, a
+>   //             backdrop-filter readback blocking the frame's commit. NOT
+>   //             fixable by moving our code, and this session proved it is
+>   //             real — stripping three blurs cut lag from 9.71 to 5.05.
+>   //
+>   // A MessageChannel message posts a macrotask that runs the moment the main
+>   // thread is free. So: post one at frame exit and time its delivery. Arrives
+>   // in ~0ms → thread was idle → the lag is THEIRS. Arrives late → thread was
+>   // busy → the lag is OURS, and the delay is how much.
+>   //
+>   // One postMessage per frame, and the ambiguity is gone.
+@_pingContention+1 L167-168
+>     // Only ONE outstanding ping. A queued backlog would measure the queue
+>     // rather than the thread, which is the mistake this probe exists to avoid.
+@bands L173-180
+>   /**
+>    * bands() — the WHOLE frame in numbers that sum to the period.
+>    *
+>    * `js` is the part MsProbe covers. `lag` and `gap` are the part it cannot
+>    * see, and together they were 80% of the frame. `contention` splits lag
+>    * into ours vs theirs. Printed beside the MsProbe tree, this stops the tree
+>    * from being mistaken for the frame.
+>    */
+@verdict L210-213
+>   /**
+>    * THE VERDICT. Not a hint — the whole point of the probe. Whichever of lag
+>    * and gap owns the frame owns the problem, and they have different owners.
+>    */
+@verdict+1 L218-223
+>     // IDLE IS NOT A WALL. On a healthy 60Hz frame that costs 5ms of JS, 11ms
+>     // of gap is the machine waiting politely for the next vsync — that is
+>     // two thirds of the period sitting in `gap` and it means nothing is
+>     // wrong. A gap only accuses anybody once the period itself has stretched
+>     // past a refresh, so measure against the display before reading blame
+>     // into the shares at all.
+@debugInfo+1 L243-244
+>       // Whole vsyncs per delivered frame, against the refresh ScreenGov found.
+>       // 1.0 is perfect. 13 means twelve refreshes went by unpainted.
+@series L256
+>   /** Raw ring for the export — oldest→newest, so the capture can carry shape. */

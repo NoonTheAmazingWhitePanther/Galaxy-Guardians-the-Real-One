@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard at
+# module | role
+at_consts.js|its own vault key, the phase timings, the rescue thresholds, and THE WEIRD's ranges and safety law
+at_reset.js|factoryReset and debugInfo — putting every knob back, and the read-only window on what the tuner thinks
+at_state.js|the live state, the ledger, load/save to its own vault, and start/stop/toggle
+at_step.js|_step — the state machine. Cooldown, settle, measure, then keep or revert; plus the rescue that fires when it has dug a hole
+at_trial.js|picking a knob, proposing a candidate from its ladder, and putting it back if the trial failed
+at_weird.js|THE WEIRD — random evolution, on purpose. Three variables at a time, which is the safety law, not a tuning choice

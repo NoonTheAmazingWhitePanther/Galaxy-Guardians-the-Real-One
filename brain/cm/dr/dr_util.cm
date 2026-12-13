@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dr_util.js js/debug/router/dr_util.js de5ffe25d3fd76cfc9b2d5f140508f88bbcf7daf
+@(top)+1 L1-2
+> // → dr_util.md#file
+> // @role: the router's shared constants and helpers, lifted verbatim. A part of DebugRouter, assembled by the barrel

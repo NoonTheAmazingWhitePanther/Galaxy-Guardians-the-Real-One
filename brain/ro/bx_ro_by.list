@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard by
+# module | role
+by_codec.js|THE BYTE CODEC — a whole session's state as one short string that survives a copy-paste box.
+by_map.js|THE BYTE MAP — the legend a K1 or D1 string needs to be read by anything that is not this build. Emitted once per fingerprint, owned by Noon, and self-measuring so its cost is a device figure and never desk arithmetic

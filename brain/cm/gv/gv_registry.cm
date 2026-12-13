@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @resolveVariable+1  (2 blocks)
+#file gv_registry.js js/core/governor/gv_registry.js 2fa9ba05b4eec66801180453b98053eadabd2265
+@(top)+1 L1-2
+> // → gv_registry.md#file
+> // @role: the module registry and resolveVariable — a dotted path to a get/set pair
+@resolveVariable+1 L42
+>   // → gv_registry.md#resolvevariable

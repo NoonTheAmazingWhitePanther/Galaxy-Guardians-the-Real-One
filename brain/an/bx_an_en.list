@@ -1,0 +1,4 @@
+#date 2026-09-15  #shard en
+# anchor | file:line | kind
+en_asteroids.js@tick|js/entities/en_asteroids.js:8|m
+en_asteroids.js@spawnAsteroid|js/entities/en_asteroids.js:59|m

@@ -1,0 +1,4 @@
+#root js/input/input/
+ii_chain.js 13:_aimShim 16:preventDefault 22:_aimChainDown 30:_aimChainMove 38:_aimChainUp 48:_syncFinalPointer
+ii_module.js 39:_bulbDist 43:_showBulb 48:_hideBulb 53:init 65:aimsCaptured 67:aimsPhase 73:bulbState 80:_bindGlobalEvents 173:handleGlobalUp 232:aimsTick
+ii_state.js 

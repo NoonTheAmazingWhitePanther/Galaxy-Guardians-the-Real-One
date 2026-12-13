@@ -1,0 +1,17 @@
+#date 2026-09-15  #version 1.013  #shard ge
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ge.list
+ge_band.js|js/ui/maps/gui-editor/|54|8114|BAND_DEFAULT,guiBand,default
+ge_debugpos.js|js/ui/maps/gui-editor/|34|0c8a|debugpos
+ge_drop.js|js/ui/maps/gui-editor/|285|a617|drop
+ge_fit.js|js/ui/maps/gui-editor/|108|17f0|fit
+ge_grid.js|js/ui/maps/gui-editor/|111|5b9e|grid
+ge_io.js|js/ui/maps/gui-editor/|108|d5b3|io
+ge_knobtick.js|js/ui/maps/gui-editor/|70|0778|knobtick
+ge_layout.js|js/ui/maps/gui-editor/|259|91a9|layout
+ge_pin.js|js/ui/maps/gui-editor/|48|673e|pin
+ge_render.js|js/ui/maps/gui-editor/|78|526e|render
+ge_sats.js|js/ui/maps/gui-editor/|202|6503|sats
+ge_shell.js|js/ui/maps/gui-editor/|197|e502|shell
+ge_util.js|js/ui/maps/gui-editor/|56|c414|LS_KEY,_orientOf,K_LAYOUTS,K_DEBUGPOS,K_COLS,MIGRATED_KEY,_migrateToOrientedBooks,LONG_MS,SIZES,VIEW_MS_DEFAULT,VIEW_MS_MIN,VIEW_RATES,_permanentIds,PAGES,_cellKey
+ge_widgets.js|js/ui/maps/gui-editor/|246|7baf|widgets

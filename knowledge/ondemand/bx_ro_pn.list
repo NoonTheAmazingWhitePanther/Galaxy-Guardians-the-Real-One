@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard pn
+# module | role
+pn_build.js|buildLines — ONE method, 407 lines. The largest single body in the panel and the next thing to decompose
+pn_data.js|getData and _resolveValue — reading a value out of a path or a literal
+pn_flags.js|Panel's module-scope flags
+pn_hit.js|hitTest — the other consumer of the same geometry (S.33). Reads layout, never recomputes it
+pn_layout.js|computeLayout — geometry by arithmetic, one pass, no drawing
+pn_mixer.js|the minimized mixer channels and the ratio knob that scales them together
+pn_parse.js|_parseLines — the panel JSON row spec becomes live control objects
+pn_pointer.js|pointer down/move/up and the slider write — the two-gesture surface
+pn_refresh.js|the per-widget refresh clock — isDue is a pure check, markRendered is the only thing that advances it
+pn_state.js|panel state — sections, scroll, pin, minimize, and the manual-change hook
+pn_summary.js|the five summary accessors, plus which profile set a row drives

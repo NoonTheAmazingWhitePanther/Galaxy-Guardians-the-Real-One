@@ -1,0 +1,6 @@
+#root js/entities/noon-titan/
+nt_consts.js 48:_pick
+nt_hurt.js 8:provoke 29:damage 45:third 53:banish
+nt_render.js 8:render 98:debugInfo
+nt_state.js 24:shotCount
+nt_tick.js 8:tick 47:_tickSiege 112:_nearestLivePlanet 125:_fire 141:_tickShots

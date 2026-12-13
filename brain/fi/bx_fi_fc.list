@@ -1,0 +1,10 @@
+#date 2026-09-15  #version 1.013  #shard fc
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_fc.list
+fc_pack.js|js/core/future-cache/|89|e6aa|pack
+fc_play.js|js/core/future-cache/|93|c2ed|play
+fc_query.js|js/core/future-cache/|60|74ba|query
+fc_shadow.js|js/core/future-cache/|171|4405|shadow
+fc_splice.js|js/core/future-cache/|46|a793|splice
+fc_state.js|js/core/future-cache/|64|3ddb|state
+fc_util.js|js/core/future-cache/|40|ca34|HARD_CAP,WRAP_MAX,cloneBodies,cloneLoose,cloneAsteroids,PSTRIDE

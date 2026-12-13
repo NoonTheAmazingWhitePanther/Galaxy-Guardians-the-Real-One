@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @render  (3 blocks)
+#file ui_selection-focus.js js/ui/ui_selection-focus.js a5f9b663f83ac13569b4307ecd57a8ba1ef67f58
+@(top)+1 L1-47
+> /**
+>  * js/ui/ui_selection-focus.js
+>  * SELECTION FOCUS — the blur mask. (Noon, GG433)
+>  *
+>  * WHAT THIS REPLACES. `ui_planet-inspector.js` drew a 110px magnifier at a
+>  * HARD SCREEN CENTRE — `dx = (W - box) / 2`, recomputed every frame and
+>  * never moved. The Sun renders at screen centre under the default camera,
+>  * so the box looked welded to the star. It was also the SECOND magnifier
+>  * on screen during a selection: `de_selection-panel-extras.js` already
+>  * carries one, anchored to the SELECTION panel, with pan/zoom/eye/fit.
+>  * Two boxes showing the same crop, one of them un-aimable. That one is
+>  * cut; the panel box stays and is now the only magnifier in the selection
+>  * path (the third, `ui_zoom-enhancer.js`, is AIMS-only and untouched).
+>  *
+>  * WHAT THIS IS. The focus effect the centre box was accidentally giving —
+>  * made deliberate and aimed at the thing you actually selected. Everything
+>  * outside the captured bodies is dimmed, and optionally blurred; the
+>  * captured bodies stay sharp and lit. Nothing is magnified. Display-only:
+>  * it never intercepts input.
+>  *
+>  * THE COST, NAMED (§18 — an item that claims a cost says how it was
+>  * measured, or says plainly that it was not). NOT YET MEASURED ON THE
+>  * POCO. What is known by construction:
+>  *
+>  *   mode 1 VEIL — one small fill + N small gradient punches at 1/4 device
+>  *     resolution, then ONE full-screen blit. Roughly one full-screen fill
+>  *     per frame, which is the exact unit PRIME 2 says to be careful with.
+>  *   mode 2 BLUR — VEIL plus one downscale read of the main canvas to 1/8
+>  *     and one full-screen blit back. Roughly THREE full-screen touches.
+>  *
+>  * `ctx.filter = 'blur(Npx)'` is deliberately NOT used. `backdrop-filter`
+>  * is already one of the four measured fps walls on the POCO; a real
+>  * gaussian is the same family of cost. The downscale/upscale here is a
+>  * bilinear fake — it is cheaper, and at 1/8 it reads as a blur anyway.
+>  *
+>  * BOTH MODES PAY ONLY DURING A SELECTION. There is no selection in normal
+>  * play, so this is not a standing frame cost — it is the price of the
+>  * inspect gesture. That is why it ships at VEIL and not off: the cheap
+>  * mode is affordable exactly because it is conditional. If the POCO
+>  * disagrees, `selectionFocus 0` is one tap and the table wins.
+>  *
+>  * ONE MASK, BOTH MODES. The mask offscreen is built once per frame at
+>  * 1/MASK_SCALE and used twice — as the alpha that keeps the blurred copy
+>  * outside the holes (`destination-in`), and as the coloured veil itself.
+>  * Its 4× upscale is also where the soft edge comes from, for free; there
+>  * is no second feathering pass.
+>  */
+@mode L74
+>   /** 0 = off · 1 = veil · 2 = veil + blur. Ships at 1. */
+@render L79-84
+>   /**
+>    * Call once per rendered frame with the MAIN ctx, BEFORE the panels /
+>    * wheel / satellites / selection overlay are drawn — the mask covers the
+>    * WORLD, never a UI surface. Raw device space is established internally.
+>    * Self-gates on a live capture; no-op otherwise.
+>    */

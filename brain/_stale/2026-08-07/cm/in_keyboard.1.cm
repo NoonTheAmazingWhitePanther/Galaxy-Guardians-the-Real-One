@@ -1,0 +1,68 @@
+#part 1/2  @(top)+1 … @disable+2  (17 blocks)
+#file in_keyboard.js js/input/in_keyboard.js 9244963fe126b0d2b50ba4cf14def3aa6b43e351
+@(top)+1 L1-13
+> /**
+>  * js/input/in_keyboard.js
+>  * All keyboard listeners. Single source of truth for keyboard input.
+>  *
+>  * DESIGN:
+>  * - Tracks held keys with timestamps
+>  * - Throttled tick at TICK_MS for hold actions (~30fps)
+>  * - Tap = press+release under TAP_MS
+>  * - Case-aware: 'a' vs 'A' (shift or CapsLock)
+>  * - Combo-aware: 'ctrl+z', 'w+a', 'ctrl+shift+z'
+>  * - enable() / disable() cleanly bind and unbind everything
+>  * - Always enabled for now — input.module.js calls enable() on init
+>  */
+@(top)+2 L21
+> // ── Constants ──────────────────────────────────────────────────────────────
+@(top)+3 L27
+> // ── Internal State ─────────────────────────────────────────────────────────
+@_norm L36
+> // ── Helpers ────────────────────────────────────────────────────────────────
+@_call L54-61
+> // ── THE SAFE CALL (Noon 2026-07-26) ────────────────────────────────────────
+> // Every handler invocation goes through here. Two jobs, one wrapper:
+> //   1. A throwing binding must not take the key event down with it. These call
+> //      sites were BARE — one bad handler in _onDown meant the key never
+> //      entered `held` and preventDefault never ran, so a single broken binding
+> //      could break panning for every other key.
+> //   2. A throw is EVIDENCE, so it is recorded against the key and that key
+> //      turns YELLOW in the keyboard and the Hotkeys table.
+@_tick L67
+> // ── Tick ───────────────────────────────────────────────────────────────────
+@_tick+1 L73
+>   // Full combo match first
+@_tick+2 L80
+>   // Individual held keys
+@_onDown L90
+> // ── Raw Listeners ──────────────────────────────────────────────────────────
+@_onDown+1 L94-100
+>   // Check if this is a button hotkey first
+>   // THE HOTKEY MAP first — keys bind to DROPLIST ACTIONS now (in_hotkey-map.js).
+>   // Same position ButtonRegistry.dispatchHotkey held, so a bound key is
+>   // consumed here and never also reaches a pan binding. ButtonRegistry stays
+>   // in the chain below: it is still the runtime home for anything that
+>   // registers a hotkey directly, it is simply no longer pre-populated by a
+>   // parallel definitions file.
+@_onUp+1 L128
+>     // Priority: cased key ('A') → combo ('ctrl+z') → plain ('a')
+@_onUp+2 L137
+> // ── Public API ─────────────────────────────────────────────────────────────
+@bind+1 L142-143
+>     // A declared probe is what lets a key go YELLOW instead of a confident
+>     // BLUE when the thing the handler reaches for isn't there (§32's law).
+@list L147-152
+>   /**
+>    * Every binding, for the menubar's Hotkeys tab (Noon 2026-07-26). Read from
+>    * the LIVE map, never a hand-written list — a hotkey table that is
+>    * maintained separately from the bindings is a table that will lie, and it
+>    * will lie about exactly the thing you opened it to check.
+>    */
+@collisions L159
+>   /** Which keys are shadowed by a ButtonRegistry hotkey right now. */
+@disable+1 L204-205
+> // ── Bindings ───────────────────────────────────────────────────────────────
+> // Camera zoom
+@disable+2 L216
+> // Camera reset — zoom AND position back to origin.

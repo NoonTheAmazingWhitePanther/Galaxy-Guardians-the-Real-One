@@ -1,0 +1,73 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file re_pixel-verse.js js/rendering/re_pixel-verse.js 06f545520e6e78005c9927c1e5cc7638f4ebc21d
+@(top)+1 L1-70
+> /**
+>  * js/rendering/re_pixel-verse.js
+>  * THE PIXEL VERSE — the canvas as pixel data, owned in JS (Noon 2026-07-26).
+>  *
+>  * ═══ WHAT THIS IS ═════════════════════════════════════════════════════════
+>  *
+>  * A pixel buffer this engine OWNS, writes into directly, and uploads once per
+>  * frame. Bodies are stamped as pixels rather than drawn as paths; novas,
+>  * particles and trails become per-pixel operations; deformation happens in
+>  * pixel space. It is the PS1-era technique — that console had no FPU and did
+>  * everything through byte tables and blits — brought to Canvas2D.
+>  *
+>  * ═══ THE ONE RULE: NEVER READ BACK ════════════════════════════════════════
+>  *
+>  * `getImageData()` is a GPU→CPU readback. It stalls the pipeline and costs tens
+>  * of milliseconds on a phone. This module NEVER calls it. The buffer is
+>  * authored in JS, lives in JS, and travels one way — CPU→GPU via putImageData.
+>  * If you ever find yourself wanting to read the canvas back, the answer is to
+>  * keep the information on this side instead.
+>  *
+>  * ═══ MEASURED, NOT ASSUMED (§18) ══════════════════════════════════════════
+>  *
+>  * Every design choice below came from a benchmark, and two of them contradicted
+>  * the obvious approach. Figures are desktop x86 Node on a 360×800 buffer; a
+>  * POCO C71 in Chrome runs roughly 4–8× slower, so read them as ratios.
+>  *
+>  *   1M bytes, saturating +20:
+>  *     32-bit word copy .................. 0.49 ms   ← 5× faster than any byte path
+>  *     1-operand LUT ..................... 2.32 ms
+>  *     Uint8ClampedArray native .......... 2.37 ms
+>  *     2-operand LUT (64 KB) ............. 2.65 ms   ← SLOWER; exceeds L1
+>  *     Math.min explicit ................. 3.19 ms   ← slowest; the branch costs
+>  *
+>  *   one 64×64 stamp:
+>  *     .set() row copy ................... 0.0686 ms ← 15× faster than a manual loop
+>  *     manual 32-bit loop ................ 1.0050 ms
+>  *     alpha blend, per byte ............. 1.9264 ms ← 28× the opaque path
+>  *
+>  * What that dictates:
+>  *
+>  * • **Whole pixels, not channels.** A `Uint32Array` view moves one RGBA pixel
+>  *   per operation. Drop to the `Uint8ClampedArray` view only when the maths is
+>  *   genuinely per-channel.
+>  * • **`.set()` with `subarray()` is the primitive.** It reaches native memmove.
+>  *   A hand-written copy loop is fifteen times worse and looks more careful.
+>  * • **One-operand LUTs are worth having; two-operand ones are not.** 256 bytes
+>  *   sits in L1 forever and ties with native arithmetic while doing arbitrarily
+>  *   complex work — gamma, palette, colour grading, burn curves. 64 KB does not
+>  *   fit and loses to the arithmetic it was meant to replace. Noon's instinct
+>  *   about byte tables is right; it holds at 256 entries and stops at 65,536.
+>  * • **Uint8ClampedArray saturates on assignment.** `dst[i] = a + b` clamps to
+>  *   0..255 with no branch and no table. Free, and faster than `Math.min`.
+>  *
+>  * ═══ THE BUDGET, STATED HONESTLY ══════════════════════════════════════════
+>  *
+>  * At 0.0686 ms per 64×64 opaque stamp, 300 bodies would cost ~20 ms on DESKTOP
+>  * — already over a 60fps frame before the upload. This technique does not scale
+>  * to unbounded body counts, and pretending otherwise would waste a week.
+>  *
+>  * It scales to what is VISIBLE. Frustum culling bounds the stamp count, and
+>  * dirty rectangles bound the upload. At ~30 visible bodies the CPU side is ~2 ms
+>  * desktop / ~8–16 ms POCO, plus the upload. That is 30fps-comfortable and
+>  * 60fps-marginal on the target device — which is a real answer, and the reason
+>  * `present()` takes a dirty rect rather than uploading the whole buffer.
+>  *
+>  * **Not yet measured on hardware.** `putImageData` cost is a browser/driver
+>  * property that cannot be benchmarked in Node, and on mobile it is often the
+>  * dominant term. `bench()` below exists to get that number on the POCO before
+>  * anything depends on it.
+>  */

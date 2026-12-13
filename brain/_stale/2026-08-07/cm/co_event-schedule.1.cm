@@ -1,0 +1,64 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file co_event-schedule.js js/core/co_event-schedule.js 5b7e4763bc60173d04b25a55d2e4c629184dbf72
+@(top)+1 L1-61
+> /**
+>  * js/core/co_event-schedule.js
+>  * THE EVENT SCHEDULE — predict once, schedule, stop checking (Noon 2026-07-26).
+>  *
+>  * ═══ THE IDEA ═════════════════════════════════════════════════════════════
+>  *
+>  * Collisions are currently DETECTED, not predicted: `interBodyCollisions()`
+>  * walks every pair every last substep — N(N-1)/2, which is 44,850 pair tests
+>  * per tick at 300 bodies — asking "are you touching yet?" of two bodies that
+>  * will not touch for another four hundred ticks.
+>  *
+>  * The insight is that a sufficiently good prediction changes the QUESTION. Once
+>  * we know a pair will meet at tick T, there is nothing left to ask until tick
+>  * T. The check is not made cheaper; it is made unnecessary. So the pair sleeps,
+>  * and a scheduled record wakes it one tick early.
+>  *
+>  * ═══ WHY THIS IS NOT FutureCache ══════════════════════════════════════════
+>  *
+>  * FutureCache predicts STATE: a packed snapshot per tick, exact, discarded
+>  * wholesale the moment the body graph changes. Expensive and unforgiving.
+>  *
+>  * This predicts EVENTS: one small record per predicted meeting, tolerant, and
+>  * individually invalidated. They compose rather than compete — FutureCache is
+>  * already integrating the future, so events can be read OUT of it for free
+>  * instead of being predicted separately.
+>  *
+>  * ═══ THE UNIT LAW — the tick is the record, the ms is the view ════════════
+>  *
+>  * There are three clocks in this engine and only two of them are invariant:
+>  *
+>  *   sim ticks      causal truth                              invariant
+>  *   real seconds   what the physics MEANS (co_scale.js)      invariant
+>  *   wall ms        what the user waits, what we budget       NOT invariant
+>  *
+>  * A prediction is STORED in ticks. Wall-clock ms is DERIVED at the moment a
+>  * decision needs it. Storing the ms instead would look natural — "collision in
+>  * 40 ms" is how you would say it out loud — and would silently void every
+>  * prediction the instant `physicsTimeScale` changed, which is precisely when
+>  * this system is doing the most work. At x12 the same tick is twelve times
+>  * nearer in wall time. That is a re-derivation, not an invalidation.
+>  *
+>  * ═══ WHAT WILL BREAK IT ═══════════════════════════════════════════════════
+>  *
+>  * N-body perturbation. A prediction between A and B holds only while nothing
+>  * else touches either. Let a third body deflect one and the schedule fires on
+>  * an event that no longer happens, or misses one that now does — silent drift,
+>  * which §13's corollary forbids outright.
+>  *
+>  * The guard is the map system's per-cell sleep (ma_map-rule.js, 2026-07-26).
+>  * A prediction owns a CORRIDOR of cells between the pair's present positions
+>  * and their meeting point. While no new mass enters those cells, the prediction
+>  * stands. That is an O(corridor) occupancy test rather than an O(N²) pair loop,
+>  * against a lattice that is already awake for other reasons.
+>  *
+>  * **Corridor invalidation is NOT built here.** It is the piece that needs a
+>  * POCO reading first — whether this beats 44,850 cheap early-outs depends
+>  * entirely on how many pairs sit in proximity at once, and that is a
+>  * measurement, not an opinion (§18). This module holds the record, the
+>  * schedule, and the wake; it does not yet remove any check. Nothing in the
+>  * physics path depends on it, so it cannot cause a regression while it waits.
+>  */

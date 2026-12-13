@@ -1,0 +1,56 @@
+#part 1/2  @(top)+1 … @walk+1  (4 blocks)
+#file ai_tree.js js/debug/ai/ai_tree.js d18fabfca232dbfed5f3a9856d505ded9e56aa63
+@(top)+1 L1-7
+> /**
+>  * ai_tree — MsProbe readings: the tree, the ledger, the coverage
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@cmd_coverage L24-57
+>   /**
+>    * `avg` \u2014 THE HELD AVERAGE, IN REPEATS (Noon 2026-07-30, third cut).
+>    *
+>    *   avg [sec=10] [settle=3] [repeats=6]
+>    *
+>    * WHY REPEATS AND NOT A LONGER HOLD. A single 60-second mean and six
+>    * 10-second means have the same expected value and tell you completely
+>    * different things. The long one cannot distinguish "this costs 22ms" from
+>    * "this costs 6ms except when it costs 300ms", because both average to the
+>    * same place. The ms-140 run is exactly that shape: render.drawAll.bodies
+>    * averaged 22.753 with a max of 1215.2, and no single mean can say whether
+>    * that is a steady cost or a rare catastrophe smeared across the window.
+>    *
+>    * Six sub-means CAN say it. If they agree, the number is constant and you
+>    * may reason with it. If they scatter, the mean is an artefact of where the
+>    * window happened to fall and the honest report is the scatter.
+>    *
+>    *   STEADY    spread < 15% of the mean \u2014 trustworthy
+>    *   DRIFT     first third and last third differ by > 10% \u2014 the engine is
+>    *             changing under the measurement (thermal, cache, dormancy).
+>    *             A mean over a drift is a number that was never true.
+>    *   SPIKY     scattered without a trend \u2014 the mean is an average of
+>    *             unlike things
+>    *
+>    * THE QUANTUM. performance.now() is clamped on this device (measured, not
+>    * assumed \u2014 see below). A probe whose mean is under the quantum was never
+>    * timed: its mean is (hits \u00d7 quantum)/n, a duty cycle wearing a duration's
+>    * units. Those rows are marked and never stamped.
+>    *
+>    * TWO DELAYS. settle = engine live but unmeasured, so a fresh spawn's
+>    * allocation is not counted as steady-state. rest (cmd_rest) is a different
+>    * thing entirely: the engine FROZEN to cool the device, which belongs
+>    * between tests.
+>    */
+@walk L64-71
+>     // FULL LABEL at every level. The first version printed only the last dot
+>     // segment, which rendered queops.tick, physics.tick and dormancy.tick as
+>     // three identical rows called "tick" \u2014 indistinguishable, and two of them
+>     // looked like duplicates of a bug that did not exist.
+>     // THE ROW SHOWS ITS OWN ARITHMETIC. mean = kids + self, exactly, because
+>     // all three are lifetime-ms over the SAME call count. avg rides alongside
+>     // as the window reading; where avg and mean disagree the probe has
+>     // drifted, and that gap is free information, not an inconsistency.
+@walk+1 L98
+>   // ── MEASUREMENT ────────────────────────────────────────────────────────

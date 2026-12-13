@@ -1,0 +1,68 @@
+#part 3/3  @_buildSlice+4 … @drawOverlay+7  (21 blocks)
+#file ma_gravity-field.js js/physics/maps/dynamic/ma_gravity-field.js 7286d0d321171440744a112853419a0982929a53
+@_buildSlice+4 L343-347
+>     // Smooth force splitting (Ewald-style): every body's force is divided by
+>     // TRUE DISTANCE into a smooth far part f·S(d) (lives in the field, safe to
+>     // interpolate) and an exact near part f·(1−S(d)) (added per body at
+>     // gather). Because S depends only on distance, the two passes always sum
+>     // to the exact force — no exclusion-set mismatch at cell boundaries.
+@_buildSlice+5 L385-387
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // Gather-side API (hot path — called per particle from applyGravity)
+>   // ═══════════════════════════════════════════════════════════════════════
+@sampleInto L389-392
+>   /**
+>    * Far field at (x,y) → out {x,y} force per unit mass.
+>    * false → point outside front window → caller uses the legacy loop.
+>    */
+@near L415
+>   /** Near knob (cells). */
+@splitR2 L418
+>   /** Split outer radius in WORLD units — near knob × the smaller cell side. */
+@frontR2 L424
+>   /** The split radius the CURRENT front frame was built with (gather side). */
+@gatherNear L427-435
+>   /**
+>    * Near correction at (px,py) → out {x,y}, force per unit mass, ADDED to the
+>    * field sample. For every occupied cell in the scan ring this SUBTRACTS the
+>    * aggregate's split share exactly as the sample blended it (same 4 corners,
+>    * same weights, same S) and ADDS exact per-body forces — surgically
+>    * replacing the coarse near-cell terms. Cancels bilinear interpolation
+>    * error AND center-of-mass aggregation error where they are largest.
+>    * `pBody` is skipped in the exact pass, so near self-gravity nets to zero.
+>    */
+@gatherNear+1 L445
+>     // the 4 sample corners in FRONT-frame geometry (mirror of sampleInto)
+@gatherNear+2 L472
+>         // 1) exact per-body forces (full weight)
+@gatherNear+3 L485
+>         // 2) subtract the aggregate's split share as the sample blended it
+@gatherNear+4 L490
+>         // corner 00
+@_subShare L500
+>   /** One corner's share of an aggregate's split term (subtracted from out). */
+@scanRing L517-520
+>   /**
+>    * How many LIVE-grid cells around the particle's cell the gather must scan
+>    * so every body within frontR2 is found (COM can sit anywhere in its cell).
+>    */
+@drawOverlay L527-529
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // Weight-map overlay — world space, debug only, called inside shouldRender
+>   // ═══════════════════════════════════════════════════════════════════════
+@drawOverlay+1 L538
+>     // faint lattice — the FULL shared anchor now (the Alignment Law, visible)
+@drawOverlay+2 L552
+>     // the built window — where the far field actually lives right now
+@drawOverlay+3 L560-562
+>     // occupied cells: heat by mass share + COM dot + segment text.
+>     // The segment's text reads: mass · ⚡hard · ∙soft — HOW MUCH gravity,
+>     // and HOW MUCH collision is happening in this box right now.
+@drawOverlay+4 L587
+>             // center of mass — the WHERE of this box's gravity
+@drawOverlay+5 L595
+>           // collision heat: red segment border, brighter with more impact
+@drawOverlay+6 L603
+>           // the segment's text: HOW MUCH · ⚡hard · ∙soft
+@drawOverlay+7 L615
+>     // dominant body — the current "sun role"

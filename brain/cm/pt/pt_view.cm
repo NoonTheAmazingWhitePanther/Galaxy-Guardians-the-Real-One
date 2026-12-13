@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @springView+1  (2 blocks)
+#file pt_view.js js/physics/tick/pt_view.js cdc6cb869a4abbed96ff267f6c255a3d104ef7ee
+@(top)+1 L1-2
+> // → pt_view.md#file
+> // @role: THE SPRING VIEW CACHE — one structure-of-arrays snapshot per body, rebuilt only when the spring or particle count moves, evicted by age
+@springView+1 L18
+>     // → pt_view.md#springview

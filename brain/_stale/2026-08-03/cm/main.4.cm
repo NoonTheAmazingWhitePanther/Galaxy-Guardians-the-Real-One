@@ -1,0 +1,55 @@
+#part 4/6  @mainLoop+22 … @mainLoop+31  (10 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@mainLoop+22 L409-414
+>       // The conveyor pump (1:1 law) — one tick produced at the frontier for
+>       // every tick consumed this frame, so every logical tick is computed
+>       // exactly once, ever. Depth is pure lookahead, not per-frame cost.
+>       // Growth toward CacheGov.targetAhead happens only inside the spare-ms
+>       // budget; replacement itself is unconditional (ledger-valved). Gate/
+>       // probe label kept as 'cache.topUp' — same namespace, new engine.
+@mainLoop+23 L425
+>   // ✅ FIX: Use RenderGov from unified governor
+@mainLoop+24 L432-441
+>   // FIX ("Selection does not work on the physical canvas"): SelectionTool
+>   // was imported, toggled by selection-btn, and correctly received
+>   // handleDown/Move/Up — it really was capturing bodies — but update()
+>   // (drops dead bodies, recomputes the live tracking rect) and render()
+>   // (draws the marching-ants box / capture rings) were never called
+>   // anywhere in this file. Nothing was ever wrong with capture itself;
+>   // there was just nothing on screen to show it happened. update() runs
+>   // unconditionally every rAF, same treatment as DebugRouter.updateData()
+>   // just above — render() is screen-space and belongs in the draw block
+>   // below, gated by shouldRender() like everything else that draws.
+@mainLoop+25 L444-448
+>   // Pan/zoom hold-to-repeat for the selection panel's zoom box — real
+>   // elapsed seconds (rawDt, computed above), not the fixed physics
+>   // timestep, so the strength × delta-time movement feels the same
+>   // regardless of simulation speed. Self-gates: a no-op whenever nothing
+>   // is currently held.
+@mainLoop+26 L451-456
+>   // Auto show/pin (or hide/unpin) the real "selection" debug Panel to
+>   // match SelectionTool's live capture — see DebugRouter.syncSelectionPanel's
+>   // own header for why this can't live inside updateData() below. Ordered
+>   // AFTER SelectionTool.update() (needs this frame's resolved capture) and
+>   // BEFORE DebugRouter.updateData() (so a fresh pin's cached data is
+>   // refreshed this same frame, not one frame late).
+@mainLoop+27 L459
+>   // Data update — every rAF, unconditionally, before any drawing
+@mainLoop+28 L463-465
+>   // Debug panels — inside shouldRender per your architecture rule.
+>   // GuiGovernor.shouldRenderCanvas() throttles the whole CANVAS block in HALT
+>   // so the DOM console + input keep the frame; it's a no-op in every other mode.
+@mainLoop+29 L467-475
+>   // THE BEAT IS SACRED: the head (frame, bodies, first trail segment)
+>   // renders on every pulse boundary no matter what RenderGov's skip says —
+>   // skipping now only lives INSIDE the pulse (deferred ops, decorations).
+>   // GuiGovernor HALT stays sovereign: a deliberate user hold outranks the law.
+>   // THE PIANO IS THE AUTHORITY (2026-07-17, Noon): shouldDraw() = a beat passed
+>   // AND key[beat % 60] is on. The old `|| _govRender` made RenderGov's frame
+>   // skip DEAD CODE — beatDue is true every beat, so the OR always won and the
+>   // skip decision was computed then discarded. Skip for rendering is now
+>   // declared explicitly on the piano; physics keeps its own 1/60 iteration.
+@mainLoop+30 L483
+>     // physics-page graph metrics (the STATISTICS 'physics' page reads these)
+@mainLoop+31 L486
+>     // The 66ms breakdown — where the live physics tick actually spends its time.

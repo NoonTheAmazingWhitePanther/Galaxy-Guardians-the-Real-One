@@ -1,0 +1,37 @@
+#part 2/8  @solveSprings+9 … @prepGhostFar+2  (4 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@solveSprings+9 L206
+>   // counter hoisted out of the loop — one call per body, not per spring
+@solveSprings+10 L215-225
+> // ── GHOST FAR-CLUSTER MAP (Noon, 2026-07-11) ──────────────────────────────
+> // The grid's own far/near law, applied to the ghost sim. Ghost mode can't
+> // ride the live grid (stale-field rule), so its legacy loop paid exact
+> // O(particles × bodies) gravity — 5–20× a live tick, which is what detonated
+> // frames whenever the conveyor produced. Instead: once per ghost tick,
+> // collapse every FAR planet pair to a COM-level force ("their offset like a
+> // gravity map" — a cluster map, N² body pairs, trivial at any sane N) and
+> // keep only NEAR planets (rA + rB + cacheFarDist px) in the exact
+> // per-particle loop — collisions and wakes stay byte-honest exactly where
+> // Dormancy's classifier watches them. Bounded approximation, same premise
+> // as cacheDirtySubsteps, knob-gated (cacheFarCluster, default ON).
+@prepGhostFar+1 L264-271
+> // ── THE GRAVITY PATH MIX (Noon 2026-07-28) ────────────────────────────────
+> // applyGravity has FOUR exits whose costs differ by more than an order of
+> // magnitude, and the phase timer has never been able to say which one ran.
+> // These are plain module locals: `++` on a number, ~free, called per particle.
+> // They are flushed into PhysicsCounter ONCE per tick. A PhysicsCounter.add()
+> // per particle would be 150,000 gated function calls a frame to measure a
+> // function that costs less than that — §42, the instrument may not consume
+> // what it measures.
+@prepGhostFar+2 L274-284
+> // ── THE CHECK SPLIT (W.FIDELITY step 1, GG440) ────────────────────────────
+> // The three sites that used to feed one `gravityChecks` key, separated. They
+> // join the mix locals rather than sitting beside them, because they answer
+> // the same question one level down: the mix says which ROAD a particle took,
+> // these say how many EXACT body evaluations that road then paid for.
+> //
+> // They were PhysicsCounter.add() calls PER PARTICLE — two of them on the grid
+> // road, 9,288 particles a tick at 140 bodies, so ~18,500 gated calls a frame
+> // to measure a function the same rules forbid bracketing (§42). Now `++` on a
+> // local, flushed with the rest. THIS MAKES GRAVITY SLIGHTLY CHEAPER and the
+> // before/after belongs to whoever next reads physics.tick.gravity.

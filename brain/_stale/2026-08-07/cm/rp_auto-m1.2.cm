@@ -1,0 +1,56 @@
+#part 2/3  @(top)+2 … @lastSample  (5 blocks)
+#file rp_auto-m1.js js/core/render-pulse/rp_auto-m1.js 2e52018581df1deceb8cff4a328c09b144d39509
+@(top)+2 L92-120
+> // ── THE WINDOW OF 1 CANNOT SEE THE DEADBAND (found by check-auto-m1.mjs) ──
+> // The declared window set contains 1, and a single painted frame yields a
+> // starvation count that is an INTEGER: 0, 1, 2. It can never be 0.5. But M1's
+> // down-threshold sits exactly at 1.0, so a phase that draws a window of 1 and
+> // happens to catch the starved frame of a healthy 0.5 device reads 1.0 and
+> // steps down — and the deadband, the entire mechanism that makes it "stay",
+> // is unreachable at n=1. Four phases of a steady 0.5 device held, held, held,
+> // then dropped a key the moment a 1-window came up.
+> //
+> // The window stays as declared. What changes is that a PHASE and a DECISION
+> // are no longer the same thing: counts accumulate across phases and a verdict
+> // is only reached once at least MIN_PAINTS frames are behind it. A 1-window
+> // still contributes its reading — it just does not get to rule alone.
+> //
+> // MIN_PAINTS WAS 3 AND 3 WAS NOT ENOUGH. Three samples of a coin that lands
+> // starved half the time come up all-starved 12.5% of the time, and no amount
+> // of sampling cleverness changes that — only more samples do. Measured across
+> // 1,800 verdicts on a steady rate-0.5 device:
+> //
+> //     MIN_PAINTS 3   0.39% of verdicts stepped when they should have held
+> //                    and EVERY ONE of them came from a window of 1.
+> //                    Windows 3, 5, 7, 10: 0 spurious steps in 1,785.
+> //     MIN_PAINTS 5   0.00% in 1,800, at a cost of 1.54 phases per verdict
+> //                    instead of 1.00 — so a small window now waits for a
+> //                    second phase before it is allowed to rule.
+> //
+> // Five is the number because M1 is the PATIENT controller. Waiting an extra
+> // 3 seconds to avoid a step the deadband exists to prevent is the trade this
+> // mode was built to make; RED is the one that exists for the other answer.
+@(top)+3 L131-144
+> // ── THE RANDOM WINDOW DID NOT RANDOMISE THE POSITION ──────────────────────
+> // Drawing the window SIZE at random breaks aliasing against a periodic cost —
+> // that was the point. But sampling always began at the FIRST paint after the
+> // phase boundary, so the POSITION was never random at all: a phase that drew a
+> // window of 1 measured one deterministic paint, and three such phases in a row
+> // measured the same point in the workload's cycle three times.
+> //
+> // check-auto-m1.mjs caught it as a 3-in-80 deadband failure: a steady 0.5
+> // device reported {window 1, paints 3, starved 3, rate 1.0} and stepped down.
+> // Every accumulated sample had landed on the same side of the alternation.
+> //
+> // So the head of each phase is skipped by a small random amount. It costs one
+> // integer and it is what makes the accumulated samples of a MIN_PAINTS carry
+> // genuinely independent, rather than three readings of one phase angle.
+@_ceiling L152-155
+> /**
+>  * How many of the 60 slots the DISPLAY can actually paint. All of them at the
+>  * matched rung; half at 2x; an eighth at 8x. See the ceiling note above.
+>  */
+@_slots L162
+> /** Indices currently on / off. Two 60-loops, run once per phase, not per frame. */
+@lastSample L191
+>   /** The evidence behind the last move. Null until the first phase closes. */

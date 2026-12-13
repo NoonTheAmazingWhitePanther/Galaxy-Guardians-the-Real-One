@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @pump+1  (4 blocks)
+#file fc_shadow.js js/core/future-cache/fc_shadow.js 440562fcf4a958fbf29878fbc8e812a860570f4a
+@(top)+1 L1-2
+> // → fc_shadow.md#file
+> // @role: the shadow tick that runs ahead of the sim, on spare frame budget. Never lets the frontier fall behind or overlap itself
+@_shadowTick+1 L19
+>       // → fc_shadow.md#shadowtick
+@_shadowTick+2 L136
+>   // → fc_shadow.md#shadow
+@pump+1 L147
+>     // → fc_shadow.md#pump

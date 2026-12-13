@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_paintItem+1  (6 blocks)
+#file am_state.js js/input/maps/static/aims/am_state.js c5d4ae73eb33955aad8c3448652cf4cf607ac590
+@(top)+1 L1-2
+> // → am_state.md#file
+> // @role: the constants, the item registry, the numeric-id index, the live aim, and the two paint helpers. Everything module-scope that rebuild() does not write
+@(top)+2 L7
+> // → am_state.md#max-depth
+@(top)+3 L17
+> // → am_state.md#items
+@(top)+4 L26
+> // → am_state.md#aim
+@_getOrCreateNumericId L75
+> // → am_state.md#getorcreatenumericid
+@_paintItem+1 L97
+>   // → am_state.md#paintitem

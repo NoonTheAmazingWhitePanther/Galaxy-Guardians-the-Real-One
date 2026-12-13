@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard bt
+# anchor | file:line | kind
+bt_buttons.js@bootButtons|js/main/boot/bt_buttons.js:17|f
+bt_buttons.js@renderBenchInfo|js/main/boot/bt_buttons.js:23|f
+bt_buttons.js@syncBenchVisibility|js/main/boot/bt_buttons.js:34|f
+bt_buttons.js@dbgClearTimer|js/main/boot/bt_buttons.js:61|f
+bt_buttons.js@aimsClearTimer|js/main/boot/bt_buttons.js:144|f
+bt_buttons.js@aimsSyncTitle|js/main/boot/bt_buttons.js:145|f
+bt_buttons.js@selClearTimer|js/main/boot/bt_buttons.js:193|f
+bt_buttons.js@selSync|js/main/boot/bt_buttons.js:194|f
+bt_buttons.js@selResetOthers|js/main/boot/bt_buttons.js:198|f
+bt_finish.js@bootFinish|js/main/boot/bt_finish.js:31|f
+bt_reset.js@resetGame|js/main/boot/bt_reset.js:12|f
+bt_world.js@bootWorld|js/main/boot/bt_world.js:30|f
+bt_world.js@_planetBucket|js/main/boot/bt_world.js:82|f

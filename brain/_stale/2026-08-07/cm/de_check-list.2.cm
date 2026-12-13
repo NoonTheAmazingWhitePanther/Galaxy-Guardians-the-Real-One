@@ -1,0 +1,30 @@
+#part 2/2  @buildPlan … @getDebugInfo  (5 blocks)
+#file de_check-list.js js/debug/de_check-list.js 6a00d5101593aa4cb199b3231ae3f21d3853ee9c
+@buildPlan L286-298
+>   // ── SEND TO AI BOT ─────────────────────────────────────────────────────
+>   //
+>   // Builds a runnable plan from every UNTICKED item a machine can actually
+>   // decide, and hands it to the AI console's input box.
+>   //
+>   // It does NOT auto-fire, and that is deliberate: the console's own law is
+>   // that a pasted list must be VISIBLE before it runs. An automation that
+>   // bypasses the read step is an automation that runs the wrong plan quietly.
+>   //
+>   // Items marked `auto: false` are LEFT OUT ON PURPOSE. No command proves a
+>   // panel is visible in a cell, or that a ghost trail has no kink. Pretending
+>   // otherwise would be the worst thing this feature could do: a green tick
+>   // that means nothing. The plan says so in its own header.
+@markAuto L328-333
+>   /**
+>    * The hook a future `checks` console verb would call to tick from a result.
+>    * Present and working, but NOTHING CALLS IT YET \u2014 the console cannot yet tie
+>    * its own output back to a check id. Declared for next session so the shape
+>    * is fixed before anything depends on it.
+>    */
+@sendToAi+1 L347
+>       // AiConsole.open() builds the root on first call and focuses _input.
+@sendToAi+2 L357-358
+>         // Last resort: the clipboard. The plan still reaches the console, it
+>         // just costs one paste. Better than losing it.
+@getDebugInfo L385
+>   /** For the droplist chip and any panel row that wants the score. */

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @series+1  (3 blocks)
+#file sl_read.js js/debug/stats-lab/sl_read.js a6680683aa80c9eef570a2b40c3b728122ea0d87
+@(top)+1 L1-2
+> // → sl_read.md#file
+> // @role: reading a row live — one row, all rows, the sparkline series, the chart cycle, and the human description
+@read L9
+>   // → sl_read.md#read
+@series+1 L50
+>     // → sl_read.md#series

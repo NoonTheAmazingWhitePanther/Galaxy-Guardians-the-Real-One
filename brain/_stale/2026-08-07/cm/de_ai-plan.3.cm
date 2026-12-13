@@ -1,0 +1,36 @@
+#part 3/3  @settle+5 … @n+2  (9 blocks)
+#file de_ai-plan.js js/debug/de_ai-plan.js be7c89ec7afff6df1bd435a90e57739308c4fdd0
+@settle+5 L241-243
+>       // The device RECOVERS. Latching a degradation warning to the end of the
+>       // run told GG434 that step 7 was coarse when step 7 measured ±1.15ms,
+>       // better than the step that triggered the warning.
+@skip L248
+>   /** Record a step the console refused to run. */
+@threw L258
+>   /** Record a step that threw. */
+@_world L269
+>   // ── world inspection ────────────────────────────────────────────────────
+@_check+1 L286-290
+>       // ASLEEP IS NOT BROKEN. OFF / EMPTY / SMALL are consistent states: the
+>       // legacy loop is genuinely the cheaper path down there and every reading
+>       // taken in them is comparable to every other. WARMUP is the poison — a
+>       // rebuild in flight, gravity quietly on all-pairs, and no result line
+>       // that would ever mention it.
+@_check+2 L306
+>   // ── the product ─────────────────────────────────────────────────────────
+@report L307-311
+>   /**
+>    * ONE LINE PER STEP, and a trust footer. A partial run stays usable because
+>    * every reading carries the conditions it was taken under, so you know which
+>    * rows to stand behind instead of discarding the lot.
+>    */
+@n+1 L330
+>     // Cascade: name each failure and everything it cost.
+@n+2 L352-358
+>     /* B13 \u2014 AN ASSUMPTION MUST NOT LEAVE THE ROOM DRESSED AS A MEASUREMENT.
+>      * assume() already recorded every gate opened by hand, and the array was
+>      * already correct. It simply never reached the page, so a run that had
+>      * been TOLD it had bodies read exactly like a run that had been checked
+>      * for them. The whole point of this planner is that it names its
+>      * preconditions in the output (\u00a740); a precondition asserted rather than
+>      * verified is the one most worth naming. */

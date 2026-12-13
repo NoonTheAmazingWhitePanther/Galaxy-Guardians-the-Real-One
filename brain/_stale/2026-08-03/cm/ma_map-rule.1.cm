@@ -1,0 +1,52 @@
+#part 1/6  @(top)+1 … @Renter+2  (4 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@(top)+1 L1-37
+> /**
+>  * js/core/maps/ma_map-rule.js
+>  * THE SINGULAR MAP RULE (Noon's design, 2026-07-12).
+>  *
+>  * One lattice law for every spatial map. A renter declares a CONTRACT —
+>  * channels, cellSize, resolution, smoothing, skip cadence, per-channel decay —
+>  * and the engine provides the grid, the update law, and the read API. No map
+>  * owns private cell math ever again.
+>  *
+>  * THE UPDATE LAW — delta-deposit (+1/−1, "iteration without the for loop"):
+>  * nothing ever rebuilds the world. Each tracked id remembers what it deposited
+>  * and where; when it moves or its values change, the engine subtracts the old
+>  * deposit and adds the new one. Two cell writes per changed body, zero for
+>  * unchanged ones. The grid is kinematic by increments.
+>  *
+>  * THE ABSORPTION LAW: planets (and paint, and panels, and the benchmark)
+>  * ABSORB the smoothed fields — they never resolve contacts from them.
+>  * Contact resolution and the spring mesh stay pairwise-exact, always; fields
+>  * carry awareness, styling, and far influence. ~Real, never mush.
+>  *
+>  * SMOOTHING: each renter owns a second buffer; every `skip` ticks the raw
+>  * deposits are box-blurred into it ("averaged, smoothed and summed" — each
+>  * cell from its neighbors, so the one next to it is exactly one increment of
+>  * work). Reads absorb the SMOOTHED buffer; raw stays exact for delta math.
+>  *
+>  * DECAY: per-channel, indexed by TICK, never wall-clock — so any consumer
+>  * living in the future (ghost sim, cached streams) evaluates the field at
+>  * ITS tick honestly.
+>  *
+>  * SCENES: declared sub-rectangles of the world ("little scenes") that the
+>  * benchmark can watch — averaged channel readings over the rect, live, to
+>  * observe the real-time teamwork of nearby cells.
+>  *
+>  * GHOST GUARD: deposits are refused while GravityField.ghostMode is on —
+>  * ghost bodies are clones living in the future; letting them deposit would
+>  * corrupt the live maps.
+>  */
+@Renter L42-46
+> // ═══ THE ALIGNMENT LAW (Noon, 2026-07-12) ═══
+> // Every renter covers the SAME world rectangle — one shared anchor, sun-
+> // centered, one span. Resolution and buffer may differ per renter; world
+> // coordinates may not. The same X,Y is the same place on every grid, always.
+> // A renter must never own private bounds.
+@Renter+1 L56-58
+>     // ═══ PRIME 2 — THE FIELD LADDER: a renter may name a ManualOverrides
+>     // knob; refreshAll folds it into resBias each tick (× the contract's own
+>     // bias). Gravity's renters name none — they keep their gravGridCols dial.
+@Renter+2 L62
+>     // span comes from THE ALIGNMENT LAW — the shared anchor, never private

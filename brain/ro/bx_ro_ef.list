@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard ef
+# module | role
+ef_ash-overlay.js|the fire/ash decal for burning bodies — TEXTURE-BASED, not per-particle. A unique fillStyle per particle cannot batch, and it still read flat; a decal does neither
+ef_body-glow-bake.js|the burn sequence and the aura as sprites. Hot bodies bypass every bake — REFRESH_HOT_MS is 0 — so a burning body was constructing two radial gradients per body per frame
+ef_burning-particles.js|loose particles emitted from burning planets, drifting toward the heat source. Emission starts at heat 0.5 and scales with it; burnt matter stays burnt
+ef_heat-sparkles.js|white-noise sparkles on the sun-facing arc only, one draw call per planet, from heat 0.3 up
+ef_nova.js|NOVA EXPLOSIONS. THE LAW: physics always, visuals optional. A nova at novaShow 0 still burns, still pushes, still spawns real debris — the visual is a garnish on truth

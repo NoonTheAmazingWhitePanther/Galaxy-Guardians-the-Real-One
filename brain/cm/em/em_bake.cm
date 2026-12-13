@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file em_bake.js js/rendering/effects-module/em_bake.js 3c2d1a85ba388714bc9cb479d72ff80879477e41
+@(top)+1 L1-2
+> // → em_bake.md#file
+> // @role: _bakeStarField and the three sprite makers — 81 lines of bake, then dot, glow and cross
+@(top)+2 L15
+>     // → em_bake.md#bakestarfield

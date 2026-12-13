@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @handleDown+1  (3 blocks)
+#file in_camera.js js/input/in_camera.js 2c9a938b5e999df10a8407ae18027afe9ed11df2
+@(top)+1 L1-2
+> // → in_camera.md#file
+> // @role: camera pan, wheel zoom and pinch zoom. Keyboard camera bindings are NOT here — they live in in_keyboard.js, which is the single source for keys
+@init+1 L11
+>     // → in_camera.md#init
+@handleDown+1 L38
+>     // → in_camera.md#handledown

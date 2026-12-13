@@ -1,0 +1,54 @@
+#part 3/4  @stage2Enabled … @resetCoastPhase  (4 blocks)
+#file co_dormancy.js js/core/co_dormancy.js 715eb4603a69c02b28b350458cccf63090a97b47
+@stage2Enabled L299-313
+>   // ── Stage 2 — coarser cadence for provably-coasting bodies ─────────────
+>   // ON by default (2026-07-11, Noon's call) — the prime-goal lever. This is
+>   // the one piece in this whole pass that changes what gets COMPUTED, not
+>   // just what gets drawn or how often it's presented. Everything before this
+>   // (billboard cadence, frustum cull, the QueOps ledger) was presentation-
+>   // only or a pure bug fix; this is a genuine physics approximation, so it
+>   // stays measurable: set the knob to 0 to A/B any run against full cadence.
+>   //
+>   // NOTE on the fallback argument (2026-07-18): ManualOverrides.get(key, auto)
+>   // returns the CALLER's `auto` whenever isManual is false — the registry
+>   // entry in co_governor.js is the panel/AUTO seed, NOT what this call reads.
+>   // So the second argument here IS the effective default, and it must match
+>   // co_governor.js:151 (value: 1) or the knob lies. It read 0 from 07-11 to
+>   // 07-18, which means every benchmark run in that window measured Stage 2
+>   // OFF regardless of what the panel showed.
+@coastMultiplier L317-342
+>   /**
+>    * Stage 2 decision for one body, for THIS tick. Call EXACTLY ONCE per
+>    * body per real tick, from tickBodies() only (never from rendering or
+>    * overlay code) — it mutates a phase counter and must fire exactly once
+>    * per logical tick, the same "computed once, replayed exact" guarantee
+>    * the rest of FutureCache already relies on for flashes/queueOps. Since
+>    * tickBodies() itself only ever runs once per logical tick (live XOR
+>    * ghost, never both — QueOps.beginGhostCapture enforces the same rule
+>    * for side effects), that guarantee carries over here for free.
+>    *
+>    * id-keyed against _byId, not array index — safe even if a body died and
+>    * the array shifted since the last classify() scan. A body classify()
+>    * doesn't know about (or has aged out of _byId) just reads as "not
+>    * found" and runs at full cadence — the always-safe default.
+>    *
+>    * Returns:
+>    *   1 = normal full-cadence step (hot, unclassified, near wake, or off)
+>    *   0 = skip this tick entirely — no force, no motion, position holds
+>    *   K = catch-up step — integrate with K×dt, folding in the skipped ticks
+>    *
+>    * This is REAL physics run at a coarser timestep for a body Dormancy has
+>    * already proven has no predicted event in the whole cached horizon —
+>    * not skipped physics, and not an unbounded approximation. Cached
+>    * [bounded]: the error is bounded by exactly that same "no predicted
+>    * event" guarantee. Not claimed bit-identical to full-cadence output.
+>    */
+@coastMultiplier+1 L348-353
+>     // Wake margin — never coast within 4 ticks of the predicted event,
+>     // even if the periodic scan (every SCAN_INTERVAL_MS) is a little
+>     // stale. refTick is the tick actually being computed right now,
+>     // whether that's happening live or ahead of time in the ghost pass —
+>     // FutureCache.frontierTick tracks the playhead when nothing is
+>     // buffered ahead, and the ghost frontier when it is.
+@resetCoastPhase L365
+>   /** Reset a body's coast phase — call on anything that teleports/respawns it. */

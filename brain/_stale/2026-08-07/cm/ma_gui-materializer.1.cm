@@ -1,0 +1,64 @@
+#part 1/2  @(top)+1 … @(top)+2  (2 blocks)
+#file ma_gui-materializer.js js/ui/maps/ma_gui-materializer.js 996128afae9fca48199a9250e6f848b2bab330cc
+@(top)+1 L1-33
+> /**
+>  * js/ui/maps/ma_gui-materializer.js — THE MATERIALIZER (Noon 2026-07-20).
+>  *
+>  * The GUI Editor's layouts, ALIVE. Whatever page the current mode maps to
+>  * is rendered as real, tappable HTML widgets on the same grid tracks the
+>  * editor shows — triggers fire, mode-group pads radio, knobs turn. The
+>  * data model and dispatch doors were built for this; this file is only
+>  * the runtime placement pass.
+>  *
+>  * THE FAILSAFE LAW (Noon 2026-07-20): the base HTML buttons are NEVER
+>  * deleted. Going LIVE hides them through the one Fade Law
+>  * (.gg-tween/.gg-hidden) — visibility and activity off, element intact.
+>  * BASE revives them the same way. And if the materializer EVER throws
+>  * during a render, it revives the base buttons itself and stands down —
+>  * the engine must never be left buttonless. The switch persists
+>  * (localStorage 'gg-gui-live-v1') and defaults to BASE: nothing changes
+>  * until Noon flips it in the editor's control bar.
+>  *
+>  * MODE → PAGE: GuiModeMap's mode is the truth. Debug faces map to the
+>  * three debug pages; PAINTING and SELECTION (by SelectionTool.mode) to
+>  * theirs; NORMAL elevates to an InAims page when AIMS is engaged (aims
+>  * coexists with everything — it only claims the page when nothing more
+>  * specific owns it). STARTUP / LOADING / BENCHMARK / RESET /
+>  * FACTORY_DEFAULTS / GUI_EDIT: the materializer stands down entirely —
+>  * those moments belong to their own choreography (and in GUI_EDIT, to
+>  * the editor itself).
+>  *
+>  * GEOMETRY: none of its own. GuiEditor._measure()/_cellPx() are THE
+>  * frame (the Exact Frame law) — one geometry, two consumers.
+>  *
+>  * Widgets here are lean twins of the editor's: same visual law, taps
+>  * only — no drag, no sizing, no sat ring. Editing happens in the editor.
+>  */
+@(top)+2 L36-62
+> // ── THE TWIN LAW (Noon 2026-07-26) ────────────────────────────────────────
+> // A base HTML control hides exactly when a GRID TWIN covering its function is
+> // present ON THE CURRENT PAGE — derived, never a hardcoded list.
+> //
+> // This was a flat array of six ids hidden whenever LIVE was on, with no
+> // reference to any layout, and it had the failure backwards:
+> //
+> //   Remove the 'pan' twin from a page and #pan-pad STAYED HIDDEN, because
+> //   the array did not care whether a twin existed. The page then had no pan
+> //   control at all — not the grid's, not the base one. Deleting a widget
+> //   deleted the FUNCTION, on every page that had shed its twin. Same for
+> //   selection, aims, painting and info.
+> //
+> //   And in a STAND_DOWN mode (STARTUP, LOADING, BENCHMARK, RESET,
+> //   FACTORY_DEFAULTS, GUI_EDIT) _resolvePage() returns null, so the grid
+> //   clears — but the bases stayed hidden too, because LIVE was still true.
+> //   Neither layer was present. BENCHMARK and RESET ran with no GUI at all.
+> //
+> // Derived visibility fixes both directions at once: a base is hidden ONLY
+> // while something else is genuinely doing its job, and it comes straight
+> // back the moment that stops being true. The function is never homeless.
+> //
+> // zoom-bar joins the map to close a stated-but-unenforced law: _defaultLayout
+> // says "no 'zoom' twin — a grid duplicate would be two hands on one camera",
+> // yet 'zoom' is a placeable droplist entry and zoom-bar was never hidden. The
+> // duplicate the comment forbids was one tap away. Now placing a zoom twin
+> // stands the bar down, and removing it brings the bar back.

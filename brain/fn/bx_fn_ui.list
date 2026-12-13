@@ -1,0 +1,13 @@
+#root js/ui/
+ui_bake.js 15:layer 44:drop 47:report 59:resetCounters
+ui_canvas-satellites.js 17:_cssVars 25:_anchors 38:_obstacles 52:_resolveLayout 75:isActive 76:onTap 78:isActive 79:onTap 80:onHold 82:isActive 83:onTap 85:isActive 86:onTap 88:isActive 89:onTap 91:isActive 92:onTap 95:isActive 96:onTap 98:isActive 99:onTap 101:isActive 102:onTap 104:isActive 105:isOn 106:onTap 107:onHold 110:isActive 111:isOn 112:onTap 114:isActive 115:isOn 116:onTap 117:onHold 119:isActive 120:onTap 126:_visibleSats 143:_hitTest 156:getRect 163:familyBottom 174:candidates 183:fireTap 193:handleDown 223:handleMove 233:handleUp 246:render
+ui_config-menu.js 7:init 95:toggle 106:save 111:saveSettings 117:loadSettings 127:updateMetrics 132:setTxt
+ui_overlays.js 19:updateFPS 31:drawFPS 36:updateCount 42:spawnPlanet 74:drawCharge 99:getOrbitalSpeed 103:getOrbitalPeriod 108:getSpawnVelocity 114:computeChargeRadius 121:drawOrbitPreview
+ui_selection-focus.js 14:_clamp 21:init 30:mode 34:render 130:debugInfo
+ui_session-clock.js 10:now 11:load 12:save 19:init 30:touch 43:minutes 45:_beat 58:reset 60:_show
+ui_sun-spread.js 9:slotAngle 15:place 27:collides 36:slotAt 44:tryPlace
+ui_update-feed.js 24:stackMax 25:fontPx 26:slideMs 27:holdMs 28:fadeMs 31:_oneLine 48:lineH 50:rows 56:_consoleMode 61:_topPx 71:_ensure 80:_restyle 89:_place 99:_retire 113:push 115:system 116:user 117:error 118:warn 120:_push 157:count 159:history 160:levelColor 162:clear 166:debugInfo
+ui_update-pop.js 21:BlobCard 81:mount 104:collapse 117:step 145:_draw 175:_roundedRectPoints 210:pop 215:ask 222:choose 230:_ensureHost 242:_spawn 249:_run 252:loop 264:_next 282:onChoose 284:settle 298:onCardTap 302:settle 328:_oneLine
+ui_warmup-flow.js 17:start 52:_cleanSlate
+ui_webview-warn.js 8:init
+ui_zoom-enhancer.js 19:init 39:toggle 45:render

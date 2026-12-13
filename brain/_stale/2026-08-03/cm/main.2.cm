@@ -1,0 +1,55 @@
+#part 2/6  @mainLoop+4 … @mainLoop+14  (11 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@mainLoop+4 L224-227
+>   // THE RENDER PULSE — the frame's heartbeat opens first: is a beat due,
+>   // and how much of this pulse window remains? QueOps gets exactly that
+>   // remainder as its ceiling — work that doesn't fit is delayed, never
+>   // allowed to push the beat.
+@mainLoop+5 L237
+>   // Feed FPS counter every frame — before any frame-skip logic
+@mainLoop+6 L239-240
+>   // §27: five governor ticks, one bracket — each is sub-splinter cheap; the
+>   // bracket keeps the tree summing. If this row ever grows fat, split it.
+@mainLoop+7 L249-250
+>     // MEASUREMENT is unconditional (counting must see every frame); the
+>     // DOM WRITE is a paint and paints only inside shouldRender — stash it.
+@mainLoop+8 L265
+>   // ✅ FIX: Use PhysicsGov from unified governor
+@mainLoop+9 L274-275
+>   // GUI Governor: 0 rate = held (skip all physics work → no ticks, no cache
+>   // top-up, no snapshots, no dormancy), <1 = slow-motion. See gui-governor.js.
+@mainLoop+10 L279-286
+>     // Bank real elapsed time, scaled by the speed multiplier. Clamp the frame
+>     // delta first so a long stall (tab switch, GC hitch) can't inject a huge
+>     // backlog — only pathological frames are affected; normal frames bank their
+>     // exact real time. physSpeed scales the banking RATE, so simulation speed is
+>     // a function of real wall-clock time only, never of frame rate.
+>     // PhysicsGov.timeScale (2026-07-17) is the panel-driven multiplier ON TOP of
+>     // physSpeed — the "Time Scale" knob, a Time Authority. Default 1× = no-op;
+>     // 0.25× = bullet-time, 4× = fast-forward. It was inert before this line.
+@mainLoop+11 L291-294
+>     // Physics tick-skip governor — Bresenham-style, same math as RenderGov.
+>     // Skipping here only means "don't drain the accumulator this frame":
+>     // realDt keeps banking above regardless, so no simulation time is ever
+>     // lost — it's caught up in a bigger batch on the next allowed tick.
+@mainLoop+12 L296-306
+>       // Fixed-timestep drain. Each tick advances the sim by exactly
+>       // currentPhysicsStep (a constant), so how far the sim moves this frame is
+>       // decided ONLY by how much real time the accumulator banked above — the
+>       // frame rate is irrelevant. 30fps runs more catch-up ticks per frame,
+>       // 144fps runs fewer, but ticks-per-real-second (and therefore speed) is
+>       // identical, and physics frame-skip just banks time for a bigger batch
+>       // here. The remainder (< one step) is ALWAYS carried to the next frame.
+>       //
+>       // The cap below is a pure spiral-of-death guard — NOT a speed knob. It's
+>       // large enough that any sane fps/speed drains fully beneath it; only a
+>       // genuine overload or multi-second stall can ever reach it.
+@mainLoop+13 L309-311
+>       // Gravity grid: deposit the weight map + advance the sliced far-field
+>       // build ONCE per rAF, before the substeps. Bodies move sub-cell within
+>       // one frame, so every substep this frame gathers from coherent geometry.
+@mainLoop+14 L325-328
+>           // Cache hit — this tick's state was pre-computed ahead of time and
+>           // is byte-for-byte identical to a live tick. Snapshot BEFORE the
+>           // swap, same convention physicsTick() uses (pre-tick state, so
+>           // StateCache's interpolation buffer stays consistent either way).

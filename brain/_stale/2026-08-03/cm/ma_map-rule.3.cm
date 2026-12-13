@@ -1,0 +1,66 @@
+#part 3/6  @deposit … @_smooth+1  (15 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@deposit L177-181
+>   /**
+>    * THE DELTA LAW. Report an id's current position + channel values; the
+>    * engine writes only what changed: same cell → value diffs; moved cell →
+>    * full remove old / add new. `vals` length must equal channels length.
+>    */
+@deposit+1 L210-211
+>     // BOTH cells: the vacated one still needs decay/smoothing to carry its
+>     // subtraction outward, so the box must keep covering it.
+@pulse L217-222
+>   /**
+>    * THE PULSE LAW — the second write law. Deposits are for persistent ids;
+>    * pulses are fire-and-forget splats (impacts, novas, force commands) that
+>    * MUST have decay on their channel, or they never leave. Linear falloff
+>    * over `radius` px. Untracked on purpose — decay is their retirement.
+>    */
+@retire L244
+>   /** Remove an id's deposit entirely (death, absorption, despawn). */
+@refresh L254
+>   /** Tick-indexed decay + skip-cadenced smoothing. Call once per LIVE tick. */
+@refresh+1 L257-263
+>     // ═══ THE IDLE LAW (Noon 2026-07-20h) — the zero-planet bleed, part 1.
+>     // Decay and smoothing were UNCONDITIONAL full-grid passes: cols×rows×
+>     // channels of work per tick even with zero planets and every cell zero.
+>     // An empty renter now does NOTHING. Empty = no tracked deposits AND no
+>     // untracked pulse energy. Pulse energy is scanned down at most once per
+>     // 60 ticks (early-exit scan; decay keeps running until truly zero,
+>     // then the renter sleeps).
+@refresh+2 L281
+>     // decay — pure function of elapsed ticks (ghost/stream honest)
+@refresh+3 L286-289
+>       // PER-CELL SLEEP: decay only inside the live box. Multiplying a zero by
+>       // a decay factor yields zero, so cells outside the box cannot change —
+>       // walking them was pure cost. Decay never MOVES energy, so unlike
+>       // smoothing it needs no halo and cannot grow the box.
+@refresh+4 L302-304
+>       // decayed channels drift from tracked deposit values on purpose — the
+>       // deposits are sources; decay is the field forgetting. Re-deposits
+>       // re-anchor them.
+@refresh+5 L309-311
+>     // smoothing — every `skip` ticks (registered; Skip Action Panels read us).
+>     // smoothing:0 renters never blur — their product is the RAW grid (gravity,
+>     // sun geometry) and blurring would corrupt exact math.
+@notePaint L321-326
+>   /**
+>    * PRIME 2 — THE PAINT SIDE OF THE LEDGER. The write laws (deposit/pulse)
+>    * are measured by their owners; PAINT-law owners (clear-and-repaint) do
+>    * their work OUTSIDE refresh(), so the ledger was blind to it. Owners
+>    * bracket their paint pass and report it here.
+>    */
+@_anyNonZero L329
+>   /** Early-exit emptiness scan — only runs while pulse energy is suspected. */
+@wipe L336
+>   /** Zero everything — grid, smoothed buffer, tracked deposits. Owner's reset. */
+@_smooth L344
+>   /** Box blur raw → smoothed, `smoothing` passes. Neighbor-summed averages. */
+@_smooth+1 L348-354
+>     // PER-CELL SLEEP: blur only the live box plus a halo. A box blur reads its
+>     // four neighbours, so each pass lets energy migrate one cell outward — the
+>     // halo must therefore be as deep as the number of passes, and the box is
+>     // GROWN by that same amount afterwards so the next tick covers where the
+>     // energy actually went. Get this wrong in the small direction and a thin
+>     // rind of stale field is left outside the box forever; the halo is the
+>     // whole correctness argument for this optimisation.

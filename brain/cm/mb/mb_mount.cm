@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_toggle+1  (4 blocks)
+#file mb_mount.js js/ui/maps/menubar/mb_mount.js 8793dfc9556eb2212e4be4d33780ba813804f88d
+@(top)+1 L1-2
+> // → mb_mount.md#file
+> // @role: mount, the injected CSS, open/close/toggle, and the tab strip repaint
+@mount L6
+>   // → mb_mount.md#mount
+@mount+1 L39
+>     // → mb_mount.md#mount
+@_toggle+1 L73
+>     // → mb_mount.md#toggle

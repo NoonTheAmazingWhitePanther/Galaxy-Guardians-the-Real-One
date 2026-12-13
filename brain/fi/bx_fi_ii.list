@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard ii
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ii.list
+ii_chain.js|js/input/input/|59|e7e0|_aimShim,_aimChainDown,_aimChainMove,_aimChainUp,_syncFinalPointer
+ii_module.js|js/input/input/|250|82e6|InputModule
+ii_state.js|js/input/input/|14|78da|InputState

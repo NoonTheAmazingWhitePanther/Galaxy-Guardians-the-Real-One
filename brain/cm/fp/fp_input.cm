@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_input.js js/debug/fps-piano/fp_input.js b57cf5743ac652dc048e30f336f02e16f61e2c0c
+@(top)+1 L1-2
+> // → fp_input.md#file
+> // @role: THE PIANO POINTER — one down/move/up trio over the shared hitboxes: the slider tracks, the keys paint, everything else fires only if the finger stayed still

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_tplRun+1  (3 blocks)
+#file ai_templates.js js/debug/ai/ai_templates.js 1c933e1a0b398de924f5d67c2d32b21b5bd66795
+@(top)+1 L1-2
+> // → ai_templates.md#file
+> // @role: THE MORE BUTTON — pick tests, queue them, run them, share them. A queue is the chosen scripts concatenated into the SAME _runList a pasted plan uses: no second runner, no special path, and STOP still works
+@(top)+2 L6
+> // → ai_templates.md#rest-after-min
+@_tplRun+1 L92
+>     // → ai_templates.md#tplrun

@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @sendToAi+1  (6 blocks)
+#file de_check-list.js js/debug/de_check-list.js b3c519f278aa8872e6ebc881a1a07e8e5e684faf
+@(top)+1 L1-2
+> // → de_check-list.md#file
+> // @role: THE CHECK LIST — the session's owed checks, inside the running app rather than in a .md on another screen. Switching apps on a phone means losing the running simulation, so the list came to the game
+@_load L14
+>   // → de_check-list.md#checklist
+@_load+1 L21
+>       // → de_check-list.md#load
+@_render+1 L109
+>     // → de_check-list.md#render
+@_row+1 L175
+>     // → de_check-list.md#row
+@sendToAi+1 L277
+>       // → de_check-list.md#sendtoai

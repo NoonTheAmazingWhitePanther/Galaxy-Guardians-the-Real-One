@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard ca
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ca.list
+ca_camera.js|js/camera/|67|f62f|CameraModule

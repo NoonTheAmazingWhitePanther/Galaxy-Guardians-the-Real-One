@@ -1,0 +1,21 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · lifted from de_memos.js — injected once behind the _styled flag
+@gg-stamp */
+#gg-console .memo-pin{
+  margin-left:6px; opacity:.35; cursor:pointer; font-size:11px;
+  padding:0 4px; user-select:none;
+}
+#gg-console .memo-pin.has{ opacity:1; }
+#gg-console .memo-pin.open{ opacity:1; text-shadow:0 0 4px currentColor; }
+#gg-console .memo-wrap{ padding:4px 6px 6px 6px; }
+#gg-console .memo-wrap textarea{
+  width:100%; box-sizing:border-box; min-height:46px; resize:vertical;
+  font:inherit; font-size:11px; line-height:1.35;
+  color:inherit; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.18); border-radius:4px;
+  padding:4px 5px; outline:none;
+}
+#gg-console .memo-wrap textarea:focus{ border-color:rgba(255,255,255,.42); }
+#gg-console .memo-wrap .memo-hint{
+  font-size:9px; opacity:.4; padding-top:2px; letter-spacing:.02em;
+}

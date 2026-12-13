@@ -1,0 +1,132 @@
+# tokenRouter.txt — Galaxy Guardians
+# READ ME FIRST, EVERY SESSION. STATE THE LEVEL OUT LOUD BEFORE ANYTHING ELSE.
+#
+# Format:  <path>  <level>
+# Level meanings live in AiTokenSetup/TokenSpendingRules.md
+# Level governs PROSE ONLY. Tables, code, numbers and listings are exempt.
+#
+# ---------------------------------------------------------------------------
+# THE PRIME — DISCHARGED 2026-08-03 (GG440). HISTORY, NOT AN INSTRUCTION.
+# ---------------------------------------------------------------------------
+#
+# THE REFACTOR WAS THE PRIME, declared 2026-08-02 by Noon. It is complete.
+#
+#     node scripts/split-ledger.mjs   ->   0 waiting, 0 split, 5 fenced, exit 0
+#
+# The condition O.14 set was "stands until the ledger exits zero". It exits
+# zero and has since GG438. This block stayed above the boot line for two
+# sessions after it was satisfied, which is exactly the rot O.14's own Trap
+# names: a prime that lives in prose is forgotten. It lives here now as a
+# record of a finished thing.
+#
+# Noon's reason, kept because the reason outlives the task:
+#   "this is the next step of the evolution of the project where without it
+#    the project seems false."
+#
+# 248 modules -> 374. The five fences below are DECISIONS, not omissions, and
+# Noon's ruling 2026-08-03: THE FENCES STAY FENCED UNTIL THEY GROW.
+#
+# ---------------------------------------------------------------------------
+# THE FIVE BIGGEST FILES — DECLARED AT EVERY SESSION OPENER (Noon, GG440)
+# ---------------------------------------------------------------------------
+#
+# Every session states the five largest files in the repository before doing
+# anything else, so Noon can see whether a split refactor is owed without
+# having to ask. The command is one line and it is not optional:
+#
+#     find js -name "*.js" | xargs wc -l | sort -rn | sed -n '2,6p'
+#
+# AT GG440 CLOSE — all five are the five fences; nothing unfenced is close.
+# Sixth is re_accumulator.js at 399, one line under the gate.
+#
+#     976  js/physics/ph_tick.js          fenced   (946 -> 976 this session)
+#     651  js/debug/de_benchmark.js       fenced   slated for recreation
+#     559  js/input/debug/id_down.js      fenced   one method
+#     451  js/main/mn_loop.js             fenced   one function, IS the budget
+#     419  js/debug/panel/pn_build.js     fenced   one loop
+#
+# A file that leaves the fence list and crosses 400 is a split refactor owed.
+#
+# ---------------------------------------------------------------------------
+# CLAUDE.md IS READ FIRST — declared by Noon, 2026-08-04
+# ---------------------------------------------------------------------------
+#
+# Before the level, before the read order, before any law in this file.
+# General guidelines against the usual LLM coding failures: think before
+# coding, simplest thing that works, surgical diffs, verifiable goals.
+#
+# It carries a PROJECT MERGE section naming the two places it and this
+# repository's laws pull against each other (O.6b's bot tests and C.5's doc
+# obligations both generate work beyond the literal request). Read that
+# section too - resolving the conflict silently would break the file on its
+# first day, and "surface tradeoffs, don't pick silently" is its own rule 1.
+#
+# ---------------------------------------------------------------------------
+# THE BOOT LINE — the level this session writes at.
+# ---------------------------------------------------------------------------
+
+SESSION                         6
+
+# ---------------------------------------------------------------------------
+# READ ORDER — top to bottom. Nothing below the cut line is read at boot.
+# ---------------------------------------------------------------------------
+
+CLAUDE.md                               -   # FIRST. Before the level, before this file's own laws.
+AiTokenSetup/TokenSpendingRules.md      5
+docs/newRules/nr_00_router.md           5
+docs/newRules/nr_01_orient.md           5
+docs/todo/to_todo.md                    5
+scripts/split-ledger.mjs                -   # RUN IT, do not read it. The Prime's only status.
+docs/summaries/su_index.md              5   # WORK view — every session in five lines
+docs/code/cd_map.md                     5   # WORK view — where every system lives
+
+# ---------------------------------------------------------------------------
+# ON DEMAND — read only when the route needs them.
+# ---------------------------------------------------------------------------
+
+docs/todo/to_index.md                   5   # GENERATED lookup — open when hunting a destination
+docs/summaries/<newest>                 6   # detail behind su_index's newest entry
+docs/newRules/nr_02_decide.md           5   # THE READING route
+docs/newRules/nr_03_shape.md            5   # THE CUT route — read the section, not the file
+docs/newRules/nr_04_report.md           5   # every route, at the end
+docs/newRules/nr_05_close.md            5   # THE CLOSE route
+docs/thoughts/th_index.md               5   # WORK view — every thought in five lines
+SDocs/code/cd_aims.md                  10   # TEACH — AIMS, six files, 1,614 lines
+SDocs/code/cd_queops.md                10   # TEACH — the scheduler, 533 lines
+SDocs/code/cd_panels.md                10   # TEACH — panels, 9 files + 34 JSON
+SDocs/code/cd_console.md               10   # TEACH — both consoles, 31 verbs
+SDocs/code/cd_statistics.md            10   # TEACH — statistics, 7 files
+SDocs/code/cd_governor.md              10   # TEACH — 148 knobs, every tunable
+SDocs/code/cd_maprule.md               10   # TEACH — one lattice, eleven renters
+SDocs/code/cd_futurecache.md           10   # TEACH — deterministic replay
+SDocs/code/cd_pulse-msprobe.md         10   # TEACH — the beat and the instrument
+SDocs/code/cd_prediction.md            10   # TEACH — dormancy, schedule, ladder
+SDocs/code/cd_scale-prefs.md           10   # TEACH — what it means, what persists
+SDocs/code/cd_physics.md               10   # TEACH — the solver, 54% of the frame
+SDocs/code/cd_rendering.md             10   # TEACH — pixels, 24% of the frame
+SDocs/code/cd_mainloop.md              10   # TEACH — the frame, in order
+docs/thoughts/<newest>                  9
+docs/coll/<newest>                      5
+readme.md                               7
+
+# ---------------------------------------------------------------------------
+# NEVER READ AT BOOT
+# ---------------------------------------------------------------------------
+
+archive/**                              -   # THE ORPHANAGE + superseded files.
+#                                            Never read at boot, NEVER deleted (O.9).
+#                                            Travels complete inside every zip (C.3b).
+SDocs/**                                -   # THE RAW FOLDER. Opened by name, never at boot.
+docs/wiki/wi_code-index.md              -   # regenerated at the zip, never opened in chat
+docs/summaries/<all but newest>         -   # on request only
+js/**                                   -   # code is exempt from the ladder entirely
+
+# ---------------------------------------------------------------------------
+# THE ELEVENTH ANSWER
+# ---------------------------------------------------------------------------
+# SESSION 11 is not a level. It is THE RECHECK.
+# Set it and the whole system is re-costed: every file re-measured, every
+# level re-argued, the ladder itself put back on the table, and the read
+# order above rewritten from the measurement rather than from habit.
+# This is "cut the costs of the entire system", made a boot flag.
+# ---------------------------------------------------------------------------

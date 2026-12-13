@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gf_state.js js/physics/maps/dynamic/gravity-field/gf_state.js e71e6f59ff97086baaf522f5c823abab7165559f
+@(top)+1 L1-2
+> // → gf_state.md#file
+> // @role: the renters, the double-buffered frames, the occupancy arrays — every piece of state the field owns, and nothing that acts on it
+@(top)+2 L6
+> // → gf_state.md#state

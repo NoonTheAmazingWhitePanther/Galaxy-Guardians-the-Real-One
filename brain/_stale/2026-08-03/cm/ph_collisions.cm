@@ -1,0 +1,42 @@
+#part 1/1  @(top)+1 … @addParticle+6  (12 blocks)
+#file ph_collisions.js js/physics/ph_collisions.js 024b1a68e7842cd688faaff6e884efe69b488591
+@(top)+1 L1-9
+> /**
+>  * js/physics/ph_collisions.js
+>  * Prime Module: Spatial hashing and collision resolution.
+>  *
+>  * FIX (2026-06-14):
+>  * - Added null/undefined guards on particle access from cell arrays
+>  * - Added mass validation before division
+>  * - Added NaN guard on collision impulse
+>  */
+@_pairSoft L17-20
+> // Soft landing for freshly plane-merged bodies: while either body's
+> // mergeSoft ramp is running, collision response scales 0 → 1 (smoothstep).
+> // The interpolation into the prime meta plane — overlaps separate gently
+> // instead of exploding. Full strength (1) the moment no ramp is active.
+@_pairSoft+1 L30
+> // Persistent objects to avoid GC pressure
+@_pairSoft+2 L35
+> // Pre-allocate cell pool
+@interBodyCollisions+1 L54-56
+>       // Planes of existence: bodies collide ONLY within their own plane. This
+>       // is the very first pair check — cheaper than the distance math, and it
+>       // partitions the O(N²) narrow-phase into PLANE_COUNT independent groups.
+@interBodyCollisions+2 L66
+>       // Clear persistent grid
+@addParticle+1 L73
+>         // Better hash: mix bits to reduce collisions
+@addParticle+2 L107
+>           // FIX: Guard against undefined entries in cell
+@addParticle+3 L113
+>             // FIX: Guard against undefined entries
+@addParticle+4 L126
+>             // FIX: Guard against zero total mass
+@addParticle+5 L135
+>               // FIX: Guard against division by zero in impulse
+@addParticle+6 L151-154
+>       // Map Rule wiring: contact presence on the COLLISION grid, and — if any
+>       // impulse actually fired — one pulse somewhere on the IMPACT grid, at
+>       // the pair midpoint, scaled by the summed impulse. Awareness + flash;
+>       // resolution above stays pairwise-exact, untouched.

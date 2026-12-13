@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @unspliceBody  (3 blocks)
+#file fc_splice.js js/core/future-cache/fc_splice.js a793d939e33bd4d505792168ab9deed28c191998
+@(top)+1 L1-2
+> // → fc_splice.md#file
+> // @role: inserting and removing a body mid-future — the one path that may legally mutate what has already been computed ahead
+@spliceBodyIntoFuture+1 L15
+>     // → fc_splice.md#splicebodyintofuture
+@unspliceBody L29
+>   // → fc_splice.md#splice

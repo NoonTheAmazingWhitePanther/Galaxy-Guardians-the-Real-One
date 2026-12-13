@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @syncSelectionPanel+1  (6 blocks)
+#file dr_data.js js/debug/router/dr_data.js 74b18d796c570033ed691feb20bec7569f7e49c8
+@(top)+1 L1-2
+> // → dr_data.md#file
+> // @role: feeding panels their numbers each frame. A part of DebugRouter, assembled by the barrel
+@_getDataForPanel+1 L31
+>       // → dr_data.md#getdataforpanel
+@updateData L46
+>   // → dr_data.md#data
+@updateData+1 L54
+>     // → dr_data.md#updatedata
+@syncGraphPanels+1 L94
+>     // → dr_data.md#syncgraphpanels
+@syncSelectionPanel+1 L123
+>       // → dr_data.md#syncselectionpanel

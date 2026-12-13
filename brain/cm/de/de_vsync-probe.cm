@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @debugInfo+1  (7 blocks)
+#file de_vsync-probe.js js/debug/de_vsync-probe.js 5f86c149aa0423aebc3105955b25f0507ddd9c32
+@(top)+1 L1-2
+> // → de_vsync-probe.md#file
+> // @role: where the frame actually goes — splits the rAF callback into lag / js / gap and names the owner. Built because unmeasuredMs is one subtraction: a number that blind is a shrug, not a measurement
+@(top)+2 L15
+>   // → de_vsync-probe.md#vsyncprobe
+@beginFrame+1 L31
+>     // → de_vsync-probe.md#beginframe
+@endFrame+1 L62
+>     // → de_vsync-probe.md#endframe
+@_pingContention+1 L87
+>     // → de_vsync-probe.md#pingcontention
+@verdict+1 L125
+>     // → de_vsync-probe.md#verdict
+@debugInfo+1 L145
+>       // → de_vsync-probe.md#debuginfo

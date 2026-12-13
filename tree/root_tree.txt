@@ -1,0 +1,51 @@
+root/   SYANIN 1.013   47 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+├── AiTokenSetup/
+├── archive/   [21 files - nothing is ever deleted - retired files live here]
+├── assets/
+│   ├── noise/
+│   └── veil/
+├── brain/
+│   ├── _stale/   [396 files - retired shards]
+│   ├── an/
+│   ├── cm/   [450 files - per-module comment shards]
+│   ├── fi/
+│   ├── fn/   [73 files - per-prefix function lists]
+│   ├── ms/   [2 files - per-label probe stamps]
+│   ├── ro/
+├── css/
+│   ├── bars/
+│   ├── base/
+│   ├── buttons/
+│   ├── fonts/
+│   ├── grid/
+│   ├── icons/
+│   ├── ideas/
+│   ├── panels/
+│   ├── responsive/
+│   ├── statistics/
+│   ├── widgets/
+├── docs/
+│   ├── archive/
+│   │   └── readme/
+│   ├── manuals/
+│   ├── rules/
+│   ├── summaries/
+│   ├── thoughts/
+│   ├── todo/   [12 files - one file per item - see docs/todo/to_tree.txt]
+│   └── wiki/
+├── js/
+├── knowledge/
+│   ├── ondemand/
+├── Movie/
+│   ├── scenes/
+├── ondemand/
+├── scripts/
+│   ├── lib/
+│   ├── plans/
+├── Series/
+│   ├── clips/
+├── tools/
+├── tree/

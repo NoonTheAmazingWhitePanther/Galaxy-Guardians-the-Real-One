@@ -1,0 +1,83 @@
+#BRAIN 2026-09-15  #version 1.013  modules 595  symbols 3353
+#DRIFT since 2026-09-08: 5 changed, 0 new, 0 deleted
+#CHANGED co_version.js ma_base-material.js ph_creation.js pt_loose.js pt_split.js
+#ROLE missing on 0 modules
+#MARKS //! 0   //~ 0
+#
+# prefix | shard | modules | syms | ~tok | folders
+ai|fn/bx_fn_ai.list|34|245|1563|js/debug/ai/
+am|fn/bx_fn_am.list|7|25|189|js/input/maps/static/aims/
+at|fn/bx_fn_at.list|6|20|150|js/debug/auto-tuner/
+bo|fn/bx_fn_bo.list|1|35|182|js/boot/
+bt|fn/bx_fn_bt.list|4|13|126|js/main/boot/
+bu|fn/bx_fn_bu.list|1|9|65|js/buttons/
+by|fn/bx_fn_by.list|2|13|93|js/debug/ai/bytes/
+ca|fn/bx_fn_ca.list|1|6|46|js/camera/
+cf|fn/bx_fn_cf.list|6|6|116|js/config/base/ js/config/
+ck|fn/bx_fn_ck.list|1|5|48|js/debug/checks/
+cn|fn/bx_fn_cn.list|11|32|244|js/debug/controls/
+co|fn/bx_fn_co.list|22|233|1448|js/core/
+cv|fn/bx_fn_cv.list|11|55|390|js/debug/ai/curve/ js/debug/console-view/
+cy|fn/bx_fn_cy.list|5|22|143|js/debug/ai/carry/
+de|fn/bx_fn_de.list|50|407|2454|js/debug/
+dg|fn/bx_fn_dg.list|4|11|108|js/rendering/debug-renderer/
+dl|fn/bx_fn_dl.list|8|155|683|js/input/droplist/
+dm|fn/bx_fn_dm.list|6|15|128|js/core/dormancy/
+dn|fn/bx_fn_dn.list|10|33|264|js/input/debug/down/
+dr|fn/bx_fn_dr.list|10|72|551|js/debug/router/
+ec|fn/bx_fn_ec.list|5|36|239|js/debug/export-config/
+ef|fn/bx_fn_ef.list|5|32|225|js/rendering/effects/
+em|fn/bx_fn_em.list|5|2|54|js/rendering/effects-module/
+en|fn/bx_fn_en.list|2|2|34|js/entities/
+fc|fn/bx_fn_fc.list|7|32|247|js/core/future-cache/
+fi|fn/bx_fn_fi.list|1|2|25|js/debug/ai/fidelity/
+fl|fn/bx_fn_fl.list|2|17|114|js/debug/flow/
+fp|fn/bx_fn_fp.list|16|130|841|js/debug/fps-piano/
+ge|fn/bx_fn_ge.list|14|108|723|js/ui/maps/gui-editor/
+gf|fn/bx_fn_gf.list|6|20|155|js/physics/maps/dynamic/gravity-field/
+gm|fn/bx_fn_gm.list|10|47|369|js/ui/maps/gui-mode/ js/ui/maps/gui-materializer/
+go|fn/bx_fn_go.list|5|37|257|js/core/governors/
+gr|fn/bx_fn_gr.list|2|13|91|js/debug/ai/grow/
+gv|fn/bx_fn_gv.list|15|107|682|js/core/governor/
+he|fn/bx_fn_he.list|4|23|205|js/heat/ js/debug/ai/hello/
+hi|fn/bx_fn_hi.list|2|29|155|js/debug/history/
+hs|fn/bx_fn_hs.list|1|10|59|js/debug/ai/history/
+id|fn/bx_fn_id.list|5|10|98|js/input/debug/
+ii|fn/bx_fn_ii.list|3|16|132|js/input/input/
+in|fn/bx_fn_in.list|14|121|753|js/input/
+km|fn/bx_fn_km.list|12|102|576|js/debug/knob-master/ js/debug/knob-manual/
+lg|fn/bx_fn_lg.list|2|10|72|js/debug/ai/legend/
+lw|fn/bx_fn_lw.list|69|2|411|js/debug/ai/legend/wiki/
+ma|fn/bx_fn_ma.list|24|170|1138|js/debug/ai/learn/ js/debug/maps/ js/input/maps/static/ js/materials/ js/heat/maps/dynamic/ js/core/maps/ js/physics/maps/dynamic/ js/ui/maps/ js/physics/maps/static/
+mb|fn/bx_fn_mb.list|7|20|136|js/ui/maps/menubar/
+misc|fn/bx_fn_misc.list|2|13|87|js/ui/ js/
+mn|fn/bx_fn_mn.list|9|55|452|js/main/
+mr|fn/bx_fn_mr.list|9|54|352|js/core/maps/map-rule/
+ms|fn/bx_fn_ms.list|6|24|161|js/core/ms-probe/
+mx|fn/bx_fn_mx.list|5|47|255|js/debug/measure/
+nt|fn/bx_fn_nt.list|5|13|106|js/entities/noon-titan/
+pa|fn/bx_fn_pa.list|1|1|27|js/debug/panels/
+ph|fn/bx_fn_ph.list|3|17|132|js/physics/
+pi|fn/bx_fn_pi.list|4|21|124|js/debug/piano/
+pm|fn/bx_fn_pm.list|4|10|92|js/debug/panel-master/
+pn|fn/bx_fn_pn.list|11|40|336|js/debug/panel/
+pr|fn/bx_fn_pr.list|2|15|95|js/debug/profile/
+pt|fn/bx_fn_pt.list|11|33|289|js/physics/tick/ js/paint/
+qo|fn/bx_fn_qo.list|6|30|218|js/core/que-ops/
+rc|fn/bx_fn_rc.list|5|0|42|js/debug/maps/ai-recipes/
+re|fn/bx_fn_re.list|18|135|865|js/rendering/
+rp|fn/bx_fn_rp.list|4|47|264|js/core/render-pulse/
+se|fn/bx_fn_se.list|5|17|141|js/debug/selection-extras/
+sh|fn/bx_fn_sh.list|4|13|95|js/debug/ai/share/
+sl|fn/bx_fn_sl.list|5|25|175|js/debug/stats-lab/
+sp|fn/bx_fn_sp.list|2|8|58|js/debug/ai/split/
+su|fn/bx_fn_su.list|4|19|136|js/rendering/sun/
+tc|fn/bx_fn_tc.list|2|10|69|js/debug/ai/touch/
+tp|fn/bx_fn_tp.list|5|0|44|js/debug/maps/ai-templates/
+tu|fn/bx_fn_tu.list|1|6|41|js/tuning/
+ui|fn/bx_fn_ui.list|12|136|794|js/ui/
+vs|fn/bx_fn_vs.list|4|18|125|js/ui/virtual/
+ww|fn/bx_fn_ww.list|8|36|232|js/debug/work-wheel/
+#
+# READ ORDER: bx_map.list -> bx_files.list -> ONE fn shard -> the module.
+# cm/ holds moved comments (open on "why"). ms/ holds MsProbe by anchor (open on "cost").

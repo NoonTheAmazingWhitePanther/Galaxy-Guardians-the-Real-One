@@ -1,0 +1,68 @@
+#part 1/2  @(top)+1 … @show  (6 blocks)
+#file de_status-badges.js js/debug/de_status-badges.js 4455e7b84371d40062a0b5950cf75198efa3045a
+@(top)+1 L1-51
+> /**
+>  * de_status-badges.js — LOADED and BATTERY
+>  * ═══════════════════════════════════════════════════════════════════════════
+>  *
+>  * Two small live readouts, placeable anywhere in the grid like any other
+>  * button. Both follow THE TWO-GESTURE LAW: TAP = the quick answer, LONG =
+>  * the whole story on a card.
+>  *
+>  * ── THE LOADED BADGE ───────────────────────────────────────────────────────
+>  *
+>  *   "Is the page actually finished loading?" has been an unanswerable
+>  *   question from the outside. The boot veil lifts on a 10s DEAD-MAN TIMER in
+>  *   index.html — a safety net, not a signal. So a veil that has lifted means
+>  *   "ten seconds passed", NOT "everything arrived". Those are very different
+>  *   claims, and only one of them is what you want to know.
+>  *
+>  *   The truth lives in the Paster's conveyor. Every birth is queued with a
+>  *   state — 'wait' | 'live' | 'fail' — so "fully loaded" has an exact
+>  *   meaning: nothing is still waiting. The badge reads that and nothing else.
+>  *
+>  *     ⏳  births still waiting        (a real count, not a spinner)
+>  *     ✅  every birth admitted
+>  *     ⚠️  all admitted, some FAILED   ← the state a veil can never show you
+>  *     ·   the conveyor is empty       (nothing enqueued — say so, don't claim success)
+>  *
+>  *   That last one matters. An empty queue trivially has nothing waiting, so
+>  *   a naive "pending === 0" would paint ✅ on a page where boot never even
+>  *   started. An empty conveyor is not a finished one.
+>  *
+>  *   LONG PRESS opens THE BOOT — the Paster's own cost ledger, grouped, with
+>  *   each birth's ms and the frame rate it left behind. This is the boot of
+>  *   the page you are standing on: what was built, in what order, what it
+>  *   cost, and what broke.
+>  *
+>  * ── THE BATTERY BADGE ──────────────────────────────────────────────────────
+>  *
+>  *   Shows charge % and whether it is charging. LONG PRESS gives the detail,
+>  *   including time-to-full / time-to-empty when the platform reports them.
+>  *
+>  *   IT IS NOT A POWER METER, and the card says so out loud. The Battery
+>  *   Status API reports a percentage and nothing else — never CPU watts,
+>  *   never draw, never heat. This is already recorded as a hard LIMIT in
+>  *   `docs/todo/js/debug/to_debug.md`, and the badge must not quietly
+>  *   contradict it by looking like an instrument it isn't. The estimator that
+>  *   WILL model wattage from real workload is a separate, honest thing.
+>  *
+>  *   The API is also deprecated and gated: Firefox and Safari removed it,
+>  *   and it is unavailable in insecure contexts. So 'unsupported' is a normal
+>  *   outcome, not an error — the badge shows 🔌 and the card explains, rather
+>  *   than showing a confident 0%.
+>  */
+@(top)+2 L54-56
+> // ═══════════════════════════════════════════════════════════════════════════
+> // THE CARD — one shared surface for both badges' long press.
+> // ═══════════════════════════════════════════════════════════════════════════
+@esc+1 L83-85
+> // ═══════════════════════════════════════════════════════════════════════════
+> // LOADED
+> // ═══════════════════════════════════════════════════════════════════════════
+@ready L95
+>   /** An EMPTY conveyor is not a finished one — see the header. */
+@say L104
+>   /** TAP — the one-line answer, no card. */
+@show L116
+>   /** LONG — THE BOOT of this page: every birth, its group, cost and fate. */

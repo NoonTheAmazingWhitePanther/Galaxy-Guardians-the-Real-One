@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file main.js js/main.js 8d3b59607141d983b8339a290c29f5b077dad7b2
+@(top)+1 L1-2
+> // → main.md#file
+> // @role: THE BARREL for js/main/. The 27 frame steps moved to mn_frame-steps.js and mainLoop to mn_loop.js, where it is STILL 417 lines — the floor a MOVE can reach, because halving a function is a rewrite and a rewrite forfeits byte-identity
+@(top)+2 L15
+> // → main.md#init

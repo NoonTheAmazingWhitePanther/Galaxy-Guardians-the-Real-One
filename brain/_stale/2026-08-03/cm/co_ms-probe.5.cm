@@ -1,0 +1,67 @@
+#part 5/5  @coverage+7 … @log+1  (13 blocks)
+#file co_ms-probe.js js/core/co_ms-probe.js eca1d78dd4c48d915f8ac0d335524e9583463a55
+@coverage+7 L494-504
+>       // THE SUBTRACTION HAPPENS IN MILLISECONDS.
+>       // The old line summed child AVERAGES against a parent AVERAGE. That is
+>       // only correct when parent and child fire the same number of times, and
+>       // the moment one does not, the answer is not merely imprecise, it is
+>       // meaningless. dotatlas.draw fires 125x per frame at 0.028ms per call;
+>       // its parent render.drawAll.bodies fires once at 4.080ms. The old
+>       // arithmetic read 4.080 - 0.028 and declared 99.3% of body drawing
+>       // unaccounted for. In totals it is 553ms of atlas inside 645ms of
+>       // bodies: the atlas IS 86% of body drawing, and there was never a
+>       // 4ms hole. One line of division turned the largest thing in the
+>       // render path into the smallest.
+@coverage+8 L509-510
+>       // Back into the ledger's reading unit: ms per PARENT call, so the
+>       // printed row subtracts by eye — mean = childSum + unaccounted.
+@coverage+9 L513-514
+>       // Rank by TOTAL, not by mean. A cheap call made often outweighs an
+>       // expensive call made once, and sorting by mean buries it.
+@coverage+10 L520-521
+>       // Only TRUE roots are summed. The old rootTotal added nested phases to
+>       // the parent already containing them and reported double the frame.
+@_probes L526
+>   /** Internal handle so coverage() can enumerate without exporting the Map. */
+@all L529-533
+>   /**
+>    * all()
+>    * Returns stats for every registered label, sorted by avg descending.
+>    * Handy for a single glance at where time is going.
+>    */
+@reset L541-544
+>   /**
+>    * reset(label)
+>    * Clear accumulated data for one label.
+>    */
+@resetAll L549-552
+>   /**
+>    * resetAll()
+>    * Clear everything.
+>    */
+@allAsMap L557-562
+>   /**
+>    * allAsMap()
+>    * Returns a flat object keyed by probe label.
+>    * Used by DebugRouter to feed the msProbe panel data.
+>    * Each value is { last, avg, max, calls }.
+>    */
+@topAvg L572-575
+>   /**
+>    * topAvg  — avg ms of the slowest probe (for panel header/summary)
+>    * topLabel — label of the slowest probe
+>    */
+@dotAtlasMetrics L594-598
+>   /**
+>    * dotAtlasMetrics()
+>    * Get dot atlas specific metrics for debug panel.
+>    * Returns: { initBodyCalls, drawCalls, captureSpriteCalls, drawAvgMs, captureAvgMs, fadeAvgMs, totalMs }
+>    */
+@log L616-619
+>   /**
+>    * log()
+>    * console.table() all current stats. Dev convenience.
+>    */
+@log+1 L625-626
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

@@ -1,0 +1,62 @@
+#part 1/3  @(top)+1 … @_shareBlocker+1  (5 blocks)
+#file ai_share.js js/debug/ai/ai_share.js 23c47aa6ac1308159d5faff19051dc723161994b
+@(top)+1 L1-46
+> /**
+>  * js/debug/ai/ai_share.js
+>  * ═══ SHARE WITH CLAUDE (Noon, 2026-08-04) ════════════════════════════════
+>  *
+>  *   "We must have Export and Share options automated for that export txt. So
+>  *    automatically it be passed here when I chose to share with Claude."
+>  *
+>  * One button. It builds the report, shows a console-styled confirm, and hands
+>  * the file to Android's share sheet.
+>  *
+>  * ═══ THREE THINGS THAT ARE NOT POSSIBLE, STATED BEFORE THE CODE ══════════
+>  *
+>  * 1. **THE SHEET CANNOT BE LOCKED TO ONE APP.** Noon asked for the share to be
+>  *    restricted to Claude and other targets disabled. No web API exposes the
+>  *    target list, filters it, or names a preferred app — `navigator.share()`
+>  *    hands the payload to the OS and the OS owns everything after that. This
+>  *    is a deliberate browser security boundary: a page that could choose your
+>  *    share target could exfiltrate to one silently.
+>  *
+>  *    WHAT IS DONE INSTEAD, and it gets most of the way: OUR confirm panel is
+>  *    the thing the user sees first, styled like the console, saying exactly
+>  *    what is going and how big it is. The OS sheet appears once, after OK.
+>  *    Android promotes recently-used targets, so after the first send Claude
+>  *    sits in the first slot and the sheet becomes a single tap.
+>  *
+>  * 2. **THE SHEET CANNOT BE SKINNED.** It is drawn by the OS in another
+>  *    process. Ours is the panel before it.
+>  *
+>  * 3. **A RECIPE CANNOT SHARE BY ITSELF.** `navigator.share()` requires
+>  *    TRANSIENT USER ACTIVATION — a real tap, still "fresh". A recipe finishes
+>  *    seconds later on a timer, the activation is long gone, and the call
+>  *    throws `NotAllowedError`.
+>  *
+>  *    SO THE VERB ARMS, THE BUTTON FIRES. `share` at the end of a recipe stages
+>  *    the payload and lights the button; one tap sends it. That is the whole of
+>  *    the automation Noon asked for, minus the part the browser forbids, and
+>  *    the button says how many reports are waiting.
+>  *
+>  * ═══ THE SECURE-CONTEXT TRAP ═════════════════════════════════════════════
+>  *
+>  * `navigator.share` only exists in a secure context: HTTPS, or `localhost`.
+>  * The dev server runs on :7700 — reached as `localhost:7700` this works, and
+>  * reached as `192.168.x.x:7700` **the API is simply undefined** and no error
+>  * says why. That is detected and named here, because "the button does nothing"
+>  * is the worst possible failure and it would look like our bug.
+>  */
+@(top)+2 L53-54
+> // A picker proven non-functional stays proven across reloads. Re-testing it
+> // every time would re-inflict the same dead tap on every single send.
+@_okPlan L61
+> /** What OK is about to do, in this shell, in order. */
+@_shareBlocker L76
+> /** Why can this device not share? Answered once, in words, not a boolean. */
+@_shareBlocker+1 L84-88
+>     // MOST LIKELY AN IN-APP WEBVIEW. Spck's Preview pane, Acode's preview and
+>     // most embedded WebViews ship without the Web Share API entirely — it is
+>     // not a permission that can be granted, the function is simply absent.
+>     // Naming the escape matters more than naming the fault: the same server,
+>     // opened in Chrome, has it.

@@ -1,0 +1,11 @@
+#date 2026-09-15  #version 1.013  #shard mr
+# module | role
+mr_body-fields.js|BodyFields — the first renter born under the law. One deposit per body COM per live tick
+mr_collision-fields.js|CollisionFields — ongoing contact presence per pair, decaying. Awareness only
+mr_force-field.js|ForceField — the one absorption point. Every other renter's push lands here
+mr_impact-field.js|ImpactField — the impulse record
+mr_loose-fields.js|LooseFields — density census. THE PAINT LAW: cleared and repainted every live tick
+mr_maprule.js|MapRule — the landlord. Declares renters, owns the anchor and the lattice size
+mr_nova-fields.js|NovaFields — chaotic transient gravity. Marks its own grid AND implants the push into ForceField
+mr_plane-fields.js|PlaneFields — plane occupancy as a bitmask. NEVER smoothed, NEVER absorbed bilinearly
+mr_renter.js|the Renter class — THE ALIGNMENT LAW. One shared anchor, one span, private bounds forbidden

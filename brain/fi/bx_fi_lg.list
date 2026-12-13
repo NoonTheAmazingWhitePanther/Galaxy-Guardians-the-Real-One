@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard lg
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_lg.list
+lg_page.js|js/debug/ai/legend/|129|d96e|LEVELS,buildLegend,default
+lg_view.js|js/debug/ai/legend/|227|586e|LegendView,default

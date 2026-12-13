@@ -1,0 +1,32 @@
+#part 2/2  @(top)+2 … @(top)+5  (4 blocks)
+#file de_work-wheel.js js/debug/de_work-wheel.js 178fa9cd14508cb33daefc8b7a2b581f7965b71e
+@(top)+2 L111-114
+> // THE FIT LADDER — atlas frame widths, device px. A host asks for a size; the
+> // wheel bakes at the first rung that covers it. Short on purpose: every rung
+> // is a full N-frame bake and a separate localStorage entry, so the ladder
+> // buys sharpness in a few coarse steps rather than one bake per pixel.
+@(top)+3 L116-117
+> // The rungs a law is allowed to stand on. The RGV snaps DOWN to one of these:
+> // a device that sustains 118 is a 90-device having a good week, not a 120.
+@(top)+4 L127-133
+> /* ONE OBJECT, ASSEMBLED FROM PARTS.
+>  * 813 lines and 60 members, read by 13 other modules.
+>  *
+>  * The runtime shape is unchanged: one object, one `this`. The export and
+>  * its path are untouched, so no consumer needs an edit. The assembler
+>  * refuses to start if two parts claim the same key.
+>  */
+@(top)+5 L144-156
+> // DESCRIPTORS ARE COPIED, NEVER READ.
+> //
+> // This was `Object.assign({}, ...PARTS)`. Object.assign INVOKES a getter and
+> // copies the RESULT, which does two silent things and one loud one:
+> //   - an accessor becomes a frozen data property, so it stops tracking state
+> //   - a getter reading `this._x` runs with `this` bound to its OWN part, not
+> //     to the assembled object, so it sees undefined
+> //   - and if that getter dereferences, module evaluation THROWS at boot
+> // de_work-wheel.js did throw: _driftF lives in ww_state.js and the getters
+> // that read it live in ww_knobs.js. Found 2026-08-02, GG438.
+> //
+> // getOwnPropertyDescriptors does not invoke anything, so the accessors stay
+> // accessors and resolve `this` against the finished object.

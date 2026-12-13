@@ -1,0 +1,23 @@
+#part 2/2  @push+1 … @carryJoin+2  (5 blocks)
+#file cy_chunk.js js/debug/ai/carry/cy_chunk.js f1e70014d593805179cde66259618a300fabf4ac
+@push+1 L98-99
+>     // A single line longer than the budget must be hard-split, and marked, or
+>     // the joiner would insert a newline that was never in the source.
+@push+2 L113
+>   // ── PASS 2 · WRAP ──────────────────────────────────────────────────────
+@carryJoin L122-129
+> /**
+>  * THE MIRROR OF THE CHUNKER, and the reason the headers carry hashes.
+>  *
+>  * Given pasted text holding one or more parts in any order, with anything at
+>  * all in between them, return what is there and what is missing BY NAME.
+>  * Used by `carry paste` on the receiving browser, and equally usable by a
+>  * human or a model reading five chat messages.
+>  */
+@carryJoin+1 L139-141
+>     // A part whose body no longer hashes to its header was truncated in
+>     // transit. Keeping it would corrupt the join silently; naming it lets the
+>     // user re-copy exactly that one.
+@carryJoin+2 L152-153
+>     // The hard-split marker: a body ending in a lone backslash was welded
+>     // mid-line, so it rejoins with no newline.

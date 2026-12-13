@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard sh
+# module | role
+sh_confirm.js|the share confirm panel
+sh_paste.js|the on-screen select-all fallback for the share channel
+sh_tray.js|THE SHARE TRAY — one producer for the armed payload, and a slot per KIND so a byte map and a history export can be armed at once instead of overwriting each other in silence. Part of share
+sh_where.js|where-the-file-went and the capability probe for the share channel

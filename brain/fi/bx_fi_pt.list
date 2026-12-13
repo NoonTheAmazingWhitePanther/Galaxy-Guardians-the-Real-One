@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard pt
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pt.list
+pt_coast.js|js/physics/tick/|56|6864|resolveCoastJumps
+pt_gravity.js|js/physics/tick/|136|5647|resetGravityPathMix,gravityPathMix,prepGhostFar,applyGravity
+pt_integrate.js|js/physics/tick/|78|3f02|updateCOM,integrateBody
+pt_loose.js|js/physics/tick/|135|e61e|tickLoose
+pt_painting-button.js|js/paint/|30|296e|PaintingButton
+pt_painting-state.js|js/paint/|57|10b0|PaintingState
+pt_phase.js|js/physics/tick/|37|dcc5|phaseOpen,phaseOn,lap,skip,phaseClose
+pt_planes.js|js/physics/tick/|37|974d|mergePlanes
+pt_split.js|js/physics/tick/|83|d500|splitChangedBodies,compactDead
+pt_springs.js|js/physics/tick/|78|454b|solveSprings
+pt_view.js|js/physics/tick/|41|cdc6|bumpStamp,springView

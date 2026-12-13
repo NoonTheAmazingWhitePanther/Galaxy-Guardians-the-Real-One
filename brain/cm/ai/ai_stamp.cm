@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @cmd_bench  (3 blocks)
+#file ai_stamp.js js/debug/ai/ai_stamp.js 4be093099392516194f95885f93a03c930b58945
+@(top)+1 L1-2
+> // → ai_stamp.md#file
+> // @role: what leaves the device — stamps, the bench calendar, intent. A part of AiConsole, assembled by the barrel
+@cmd_stamp+1 L16
+>     // → ai_stamp.md#cmd-stamp
+@cmd_bench L92
+>   // → ai_stamp.md#stamp

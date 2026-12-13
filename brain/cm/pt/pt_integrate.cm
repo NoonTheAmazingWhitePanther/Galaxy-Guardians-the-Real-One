@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @integrateBody  (3 blocks)
+#file pt_integrate.js js/physics/tick/pt_integrate.js 2972a4f3417cef5101bf9a92817b4ace785f6778
+@(top)+1 L1-2
+> // → pt_integrate.md#file
+> // @role: THE MOTION PASS — one call per body per substep: gravity, force field, the integrator and the sun burn, in a single walk of the particle list
+@updateCOM L8
+> // → pt_integrate.md#updatecom
+@integrateBody L30
+> // → pt_integrate.md#integratebody

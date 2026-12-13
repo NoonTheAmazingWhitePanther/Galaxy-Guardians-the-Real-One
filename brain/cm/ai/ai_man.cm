@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @cmd_man+1  (2 blocks)
+#file ai_man.js js/debug/ai/ai_man.js f83f2074a53aa5b4e4f82795cb1182dae755f15d
+@(top)+1 L1-2
+> // → ai_man.md#file
+> // @role: THE MAN LOCK, in the console — the tick and the ledger for the gate that lives in gv_overrides.js setMachine(). Two commands and one obvious button, because a safety gate you have to go looking for is not a safety gate
+@cmd_man+1 L35
+>       // → ai_man.md#cmd-man

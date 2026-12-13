@@ -1,0 +1,57 @@
+#part 1/6  @(top)+1 … @mainLoop+12  (13 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@(top)+1 L1-5
+> /**
+>  * js/main/mn_loop.js
+>  * mainLoop — ONE function, 417 lines. The floor a move can reach; decomposing it is a rewrite, not a split
+>  * Split from js/main.js (207-623) by scripts/split-file.mjs.
+>  */
+@mainLoop+1 L34-36
+>   // THE VSYNC PROBE opens before ANYTHING else, because the number it wants
+>   // is how late we already are at this instant. Any work above it is work it
+>   // would silently absorb into "lag" and misattribute to the browser.
+@mainLoop+2 L39-43
+>   // §27 THE PROBE LAW — the developer/lean switch, synced first so every
+>   // probe below (including ph_tick's raw-accumulation) obeys this frame's
+>   // state. frame.js is the ROOT of the probe tree: children must sum to it;
+>   // any gap between the sum and frame.js is unprobed territory — the law's
+>   // ledger, not a guess.
+@mainLoop+3 L47
+>   // Resolution changes land here, before anything measures or draws a frame.
+@mainLoop+4 L50-53
+>   // THE RENDER PULSE — the frame's heartbeat opens first: is a beat due,
+>   // and how much of this pulse window remains? QueOps gets exactly that
+>   // remainder as its ceiling — work that doesn't fit is delayed, never
+>   // allowed to push the beat.
+@mainLoop+5 L60-63
+>   // ONLY WORK GOES IN FRONT OF THE DRAW (Noon, GG442). The animation list used
+>   // to sit right here, so mark('queops') billed playback and computation to the
+>   // same phase and nobody could say which. anim.tick now runs AFTER the blit —
+>   // see the post region near endFrame().
+@mainLoop+6 L67
+>   // Feed FPS counter every frame — before any frame-skip logic
+@mainLoop+7 L69-70
+>   // §27: five governor ticks, one bracket — each is sub-splinter cheap; the
+>   // bracket keeps the tree summing. If this row ever grows fat, split it.
+@mainLoop+8 L79-80
+>     // MEASUREMENT is unconditional (counting must see every frame); the
+>     // DOM WRITE is a paint and paints only inside shouldRender — stash it.
+@mainLoop+9 L95
+>   // ✅ FIX: Use PhysicsGov from unified governor
+@mainLoop+10 L104-105
+>   // GUI Governor: 0 rate = held (skip all physics work → no ticks, no cache
+>   // top-up, no snapshots, no dormancy), <1 = slow-motion. See gui-governor.js.
+@mainLoop+11 L109-116
+>     // Bank real elapsed time, scaled by the speed multiplier. Clamp the frame
+>     // delta first so a long stall (tab switch, GC hitch) can't inject a huge
+>     // backlog — only pathological frames are affected; normal frames bank their
+>     // exact real time. physSpeed scales the banking RATE, so simulation speed is
+>     // a function of real wall-clock time only, never of frame rate.
+>     // PhysicsGov.timeScale (2026-07-17) is the panel-driven multiplier ON TOP of
+>     // physSpeed — the "Time Scale" knob, a Time Authority. Default 1× = no-op;
+>     // 0.25× = bullet-time, 4× = fast-forward. It was inert before this line.
+@mainLoop+12 L121-124
+>     // Physics tick-skip governor — Bresenham-style, same math as RenderGov.
+>     // Skipping here only means "don't drain the accumulator this frame":
+>     // realDt keeps banking above regardless, so no simulation time is ever
+>     // lost — it's caught up in a bigger batch on the next allowed tick.

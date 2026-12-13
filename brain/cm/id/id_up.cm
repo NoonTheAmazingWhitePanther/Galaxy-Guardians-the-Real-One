@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @handleUp+1  (2 blocks)
+#file id_up.js js/input/debug/id_up.js 35ad064cc874999c097074fe533a971f8ca31e6d
+@(top)+1 L1-2
+> // → id_up.md#file
+> // @role: the release, and what it commits. A part of InDebug, assembled by the barrel
+@handleUp+1 L17
+>     // → id_up.md#handleup

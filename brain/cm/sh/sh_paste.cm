@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_sharePaste  (2 blocks)
+#file sh_paste.js js/debug/ai/share/sh_paste.js 1d1e3f7b60c4ffb31e9ac261641e36ec004030ba
+@(top)+1 L1-2
+> // → sh_paste.md#file
+> // @role: the on-screen select-all fallback for the share channel
+@_sharePaste L4
+>   // → sh_paste.md#paste

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @Panel+1  (2 blocks)
+#file de_panel.js js/debug/de_panel.js 367e9a9063182eb927cf0e2807ee40f82d64d1ec
+@(top)+1 L1-2
+> // → de_panel.md#file
+> // @role: THE BARREL for js/debug/panel/, by CLASS EXPRESSION not Object.assign — Panel has five accessors assign would freeze stale, and class methods are non-enumerable where assigned ones are not
+@Panel+1 L69
+> // → de_panel.md#parts

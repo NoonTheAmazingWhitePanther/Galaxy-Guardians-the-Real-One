@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_console-pages.js js/debug/maps/ma_console-pages.js 1c72bf05114b697b1511a36238488e59a06df707
+@(top)+1 L1-2
+> // → ma_console-pages.md#file
+> // @role: the page model for the live text console — reuses PAGES straight from ma_panel-pages.js, one category list and not a copy, but tracks its OWN index so the console remembers its page independently

@@ -1,0 +1,56 @@
+#part 6/11  @set+2 … @renderPathName+1  (10 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@set+2 L542-550
+>       // ═══ THE ORIGIN LAW (Noon 2026-07-22) ═══ A knob is a USER preference
+>       // only if a HUMAN set it. This door is the user's finger; the origin
+>       // tag is what PrefsStore persists by. Machine writers (AutoTuner, THE
+>       // WEIRD, Benchmark, fallback profiles) use setMachine() below — same
+>       // manual precedence at runtime, NEVER saved. Before this law, every
+>       // tuner trial, dice roll, and benchmark ladder rung became a permanent
+>       // "user preference": embalmed by the 800ms autosave, silently restored
+>       // at every boot. That vault residue was the invisible lock — a boot
+>       // that was never the code's own boot.
+@set+3 L552-554
+>       // §24 GREEN — a user manual change. Announced when the knob BECOMES
+>       // manual, not on every step, so autorepeat and slider drags don't
+>       // flood the stack. (window guard: core must not import ui.)
+@setMachine L561-568
+>   /**
+>    * THE MACHINE DOOR (Origin Law). Identical write + undo + manual
+>    * precedence, but origin 'machine': PrefsStore.collect() refuses to
+>    * persist it, so an experiment's knob state dies with the run (or with
+>    * the app — a mid-run kill leaves nothing behind). Silent on the update
+>    * stack on purpose: a benchmark ladder marching five knobs through five
+>    * rungs is not fifteen green announcements.
+>    */
+@reset L578
+>   // reset() — back to AUTO. Called when user presses '=' button.
+@resetAllVariables L591-593
+>   // resetAllVariables() — flip EVERY data entry back to AUTO in one shot.
+>   // Skips methods and accessor/proxy keys (e.g. renderFrameSkipProxy) so it
+>   // only ever touches the real { isManual, value } records and can't throw.
+@resetAllVariables+1 L604
+>     // §24 GREEN — one line for the whole sweep, never one per knob.
+@_proxy L616-618
+>   // resolveVariable-compatible accessors keyed by override name.
+>   // Path "ManualOverrides.renderFrameSkip.value" calls set() on write,
+>   // ensuring isManual is flipped automatically.
+@renderFrameSkipProxy L628
+>   // Expose named proxies so resolveVariable('ManualOverrides.renderFrameSkip.value') works
+@renderPathName L631-635
+>   // THE RENDER PATH, in words. A panel row showing "1" says nothing; a row
+>   // saying SOFTWARE FULL says the whole thing. resolveVariable dot-walks any
+>   // Module.prop, so a getter here is directly bindable from a panel JSON —
+>   // and collect()/residue()/resetAllVariables() all skip it (it is a string,
+>   // not a { isManual, value } record).
+@renderPathName+1 L639-648
+> // ── THE BASE SNAPSHOT (2026-07-18, Noon) ────────────────────────────────────
+> // Every knob above is a LITERAL default that the running app then overwrites in
+> // place — `set()` mutates `.value`, so by the time anything asks "what was the
+> // default?", the default is gone. There is no way to recover it at runtime, and
+> // an export that reports current values as defaults is worse than no export:
+> // it looks authoritative and says nothing.
+> //
+> // So it is captured here, on the same line of execution that declared it,
+> // before any loader, profile, prefs restore or tuner has had a chance to run.
+> // Frozen, because a defaults table that can drift is not a defaults table.

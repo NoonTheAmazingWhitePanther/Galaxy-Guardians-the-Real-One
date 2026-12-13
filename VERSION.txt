@@ -1,0 +1,24 @@
+version:  SYANIN 1.013
+name:     SYANIN
+era:      4
+serial:   13
+ordinal:  41013
+date:     2026-09-15
+repo:     work
+files:    2582
+kb:       13525
+
+THE ORDINAL BELONGS TO THE CONSTELLATION, NOT TO THIS REPO.
+Every member carries this same ordinal. A member whose ordinal differs
+from its siblings is UNPAIRED — not behind — and any result quoting the
+pair is void until they are bumped together.
+
+members:
+  work   <- you are here
+  docs
+  brain
+  sandbox
+  seasons
+  movie
+  series
+  youtube

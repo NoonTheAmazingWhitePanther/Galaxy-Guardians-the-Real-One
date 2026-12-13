@@ -1,0 +1,58 @@
+#part 1/2  @(top)+1 … @_queueCap  (6 blocks)
+#file qo_cost.js js/core/que-ops/qo_cost.js a2772452a83ac4161206d583ab5e888ad9922d80
+@(top)+1 L1-6
+> /**
+>  * qo_cost — the cost ledger and the knob readers it obeys
+>  *
+>  * Part of QueOps. The exported object stays in co_que-ops.js as a facade;
+>  * these are the module functions it points at, moved unchanged.
+>  */
+@_costKey L15-21
+> /**
+>  * A STABLE key, or learning is impossible. _add() defaults `id` to a fresh
+>  * random string per op, so keying on it would make every op a first sighting
+>  * forever and the ledger would never learn anything. Named ops key on their
+>  * name; anonymous ones fall back to their subject lane, which is coarse but
+>  * real.
+>  */
+@_predictMs L29
+> /** Predicted ms for this op, from measurement. Batches scale by item count. */
+@_fitBudgetMs L46
+> /** ms the queue may spend this frame: the beat, less the pad. */
+@_msOnly L54-85
+> // ── THE SEPARATION (Noon 2026-07-28) ──────────────────────────────────────
+> //
+> //   **QUEOPS DOES NOT CACHE. FUTURECACHE DOES.**
+> //
+> //   FutureCache is the cache and it is STANDALONE. It owns its own depth, its
+> //   own millisecond budget, its own invalidation, and its own decision about
+> //   how far ahead to reach. It answers to CacheGov, not to this file.
+> //
+> //   QueOps ARRANGES. It decides the ORDER work happens in relative to the
+> //   render and the update, it inserts work into a frame that can afford it,
+> //   and it removes work that deferral has made pointless. That is the whole
+> //   job. It holds no future, keeps no snapshot, and predicts nothing.
+> //
+> //   The two used to be tangled in one line: FutureCache.pump()'s fits() asked
+> //   QueOps.remaining() for permission before every ghost tick, so the cache
+> //   could not reach deeper than a scheduler that knows nothing about caching
+> //   would allow. That gate is now off by default (`cacheQueGate`).
+> //
+> //   THE TEST: if a change to this file changes how far ahead the cache
+> //   reaches, the separation has been broken again.
+> //
+> // ── THE MS-ONLY GATE (Noon 2026-07-28) ────────────────────────────────────
+> // Two budgets used to run at once: a MEASURED millisecond fit, and a COUNT of
+> // declared costs decremented per op. The count was fiction — `op.cost` is a
+> // number the caller wished for, never a reading — and when it hit zero it
+> // deferred every remaining op regardless of how much of the beat was left.
+> // A wish was outranking a measurement. THE FIT GATE is now the only door.
+> //
+> // 1 = MS ONLY (default). The count still accumulates and is still reported,
+> //     so the old number stays visible for comparison — it just stops voting.
+> // 0 = LEGACY. Both gates, exactly as before, so any capture taken before
+> //     today stays reproducible.
+@_queueCap L88-90
+> // The queue's own overflow cap. Was two hardcoded numbers that spliced the
+> // tail away with no counter and no warning — a silent deletion inside a
+> // scheduler whose whole promise is "delayed, never dropped".

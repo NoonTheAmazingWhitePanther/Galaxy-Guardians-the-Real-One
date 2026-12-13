@@ -1,0 +1,9 @@
+#part 2/2  @drawOrbitPreview+6 … @drawOrbitPreview+6  (1 blocks)
+#file ui_overlays.js js/ui/ui_overlays.js 747d9f8fe3a89a25a70fb02c9fac867e7e0d7414
+@drawOrbitPreview+6 L283-288
+>     // FIX: setTransform(1,0,0,1,0,0) resets to raw DEVICE pixels — midSX/
+>     // midSY are CSS-pixel-equivalent screen coordinates (built from
+>     // CameraModule.width/height, which are window.innerWidth/Height), so
+>     // they need multiplying by dpr here, same bug class as the satellite
+>     // buttons had (see rules.md §8) — this was squishing the BURN ZONE /
+>     // orbital period label toward the top-left corner on any dpr>1 phone.

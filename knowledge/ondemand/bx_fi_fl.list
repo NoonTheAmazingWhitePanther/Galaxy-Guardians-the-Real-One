@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard fl
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_fl.list
+fl_model.js|js/debug/flow/|298|0c82|ORDER,ORDER_LABELS,LANES,laneOf,addressOf,childrenOf,REF_STEP,snapshot,explain,FlowModel,default
+fl_port.js|js/debug/flow/|265|5dd2|SECTIONS,sectionById,FLOW_HZ,FlowPort,default

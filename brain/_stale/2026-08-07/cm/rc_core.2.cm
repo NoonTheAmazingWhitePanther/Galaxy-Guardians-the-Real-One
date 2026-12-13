@@ -1,0 +1,41 @@
+#part 2/2  @(top)+15 … @(top)+19  (5 blocks)
+#file rc_core.js js/debug/maps/ai-recipes/rc_core.js 7aadb2b586922f4926b1e09d2d288415c59cfff1
+@(top)+15 L197-211
+>   // ── THE FIDELITY SUITE (GG440) ─────────────────────────────────────────
+>   //
+>   // O.6b: a counter or knob that ships without a bot test is a claim nobody
+>   // checked, and a suite that passes is also the only proof the console
+>   // itself still runs. This is that proof for the GG440 counters.
+>   //
+>   // WHY THE SHAPE. It reads the register at THREE loads, not one. A single
+>   // reading cannot tell a counter that works from a counter that happens to
+>   // be zero: at zero bodies most channels are legitimately empty, and a test
+>   // that only ever sees an empty world would green-tick a dead instrument.
+>   // The empty leg is the control; the loaded legs are the evidence.
+>   //
+>   // `warm` is not decoration. It gates on the gravity grid AND the dot atlas
+>   // (GG439), and a cold grid puts every particle on the legacy road, which
+>   // would report 100% exact and be entirely true and entirely misleading.
+@(top)+16 L231-232
+>   // The instrument alone, when the world is already set up the way you want
+>   // it. Two taps, no spawning, nothing disturbed.
+@(top)+17 L243-254
+>   // ── THE ANIMATION QUEUE + SUN ATLAS (GG441) ────────────────────────────
+>   //
+>   // O.6b: `sunAtlas` and `sunAtlasKB` are new knobs, so they ship with a test.
+>   //
+>   // WHY IT PROBES BEFORE TESTING. The atlas bakes on the first drawn frame, so
+>   // a test fired straight after `reset` reads 'pending' and tells you nothing.
+>   // Every UNKNOWN in this suite is designed to clear after one probe, and a
+>   // suite whose UNKNOWNs never clear has taught the reader to ignore them.
+>   //
+>   // THE A/B IS THE POINT. Same scene, atlas off then on, `avg` on each leg.
+>   // The atlas rebakes when the counts change, so the two legs must NOT move
+>   // sunFlares/sunRays/sunGodRays between them or the reading is a bake cost.
+@(top)+18 L274-277
+>   // The sun's element counts, now that count should stop mattering. Before the
+>   // atlas this curve measured gradient construction; after it, it should be
+>   // close to flat, and THE DIFFERENCE BETWEEN THOSE TWO SLOPES IS THE WHOLE
+>   // CLAIM. Run it once at sunAtlas 0 and once at 1.
+@(top)+19 L291
+>   // ── ROTATION ───────────────────────────────────────────────────────────

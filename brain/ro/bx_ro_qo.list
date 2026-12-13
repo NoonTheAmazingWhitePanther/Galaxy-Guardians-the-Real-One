@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard qo
+# module | role
+qo_config.js|declared config — cooling states, order policies, subjects. The exported object stays a facade in co_que-ops.js; these are the module functions it points at
+qo_cost.js|the cost ledger and the knob readers it obeys — measured milliseconds, never operation counts
+qo_lane.js|THE TWO LANES OF ONE FRAME — a frame does not end at the blit. Draining the whole queue in front of the blit wastes the thread time the blit leaves behind
+qo_life.js|startup, stats, fps and the adaptive cooling state. Also ghost capture: adds made during a FutureCache pre-computed tick must not become real work
+qo_queue.js|the queue itself — ghost capture, settle, discard, add. A part of QueOps behind the co_que-ops facade
+qo_tick.js|the frame — spending the millisecond budget. 213 lines, the largest part and the one that decides what actually runs

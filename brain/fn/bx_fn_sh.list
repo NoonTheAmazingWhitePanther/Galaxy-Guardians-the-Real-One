@@ -1,0 +1,5 @@
+#root js/debug/ai/share/
+sh_confirm.js 7:_shareConfirm 29:mk
+sh_paste.js 5:_sharePaste 29:_shareTap 48:done
+sh_tray.js 26:_kb 34:_arm 53:_trayList 61:_trayDrop 73:_trayPick
+sh_where.js 6:_whereIsIt 31:cmd_caps 32:has

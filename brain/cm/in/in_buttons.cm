@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @handleUp+1  (4 blocks)
+#file in_buttons.js js/input/in_buttons.js 3c826ce0b206523814e47373eb9a843a2b3f8af8
+@(top)+1 L1-2
+> // → in_buttons.md#file
+> // @role: the HTML button leg of the priority chain — pointerdown and pointerup into ButtonRegistry's tap/long-press detection. Returns true only when a button was actually hit
+@handleDown L9
+>   // → in_buttons.md#inbuttons
+@handleDown+1 L11
+>     // → in_buttons.md#handledown
+@handleUp+1 L35
+>     // → in_buttons.md#handleup

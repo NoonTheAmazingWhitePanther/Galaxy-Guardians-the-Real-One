@@ -1,0 +1,55 @@
+#part 1/1  @(top)+1 … @T+12  (14 blocks)
+#file fi_anim.js js/debug/ai/fidelity/fi_anim.js 39eef5737c51da0d720e0854f46780b2ade5b781
+@(top)+1 L1-7
+> /**
+>  * js/debug/ai/fidelity/fi_anim.js
+>  * cmd_fidelity's `anim` sub-test — the animation queue and the sun atlases.
+>  * Split from js/debug/ai/ai_fidelity.js (GG441) to hold that file under the
+>  * 400 gate. The method is MOVED, not rewritten, and `this` still reaches the
+>  * whole console because the barrel Object.assigns every part onto one object.
+>  */
+@_animTest L15-25
+>   // ═══ THE ANIMATION QUEUE SELF-TEST (O.6b, GG441) ══════════════════════
+>   //
+>   // `sunAtlas` and `sunAtlasKB` are two new knobs, so by O.6b they are not
+>   // done until a bot test exists. Same three verdicts, same refusal to let
+>   // UNKNOWN collapse into PASS.
+>   //
+>   // The interesting rows are 5 and 6. Row 5 enforces O.6d STRUCTURALLY — it
+>   // tries to register a function and requires the queue to throw. A law that
+>   // only lives in a comment is a law the next person in a hurry breaks. Row 6
+>   // is the cold/warm readout, which is the thing Noon asked for: how much of
+>   // the scene is still computing its own decoration.
+@T+1 L34
+>     // 1 — the read door
+@T+2 L39
+>     // 2 — the tick is bracketed, so its cost is a number and not a claim
+@T+3 L46
+>     // 3 — entries exist at all
+@T+4 L52
+>     // 4 — it is actually advancing
+@T+5 L58
+>     // 5 — THE GUARANTEE, tested by trying to break it (O.6d)
+@T+6 L67
+>     // 6 — COLD vs WARM, the reading this was built for
+@T+7 L73
+>     // 7 — the atlas itself
+@T+8 L80
+>     // 8 — THE BYTE BUDGET WAS OBEYED, not merely declared
+@T+9 L85-88
+>     // 8b — WHAT STAYED LIVE, AND WHY. A skipped family is not a failure: the
+>     //      destination-pixel cap deliberately leaves sparse rings on the live
+>     //      path, because an atlas that touches more pixels than the code it
+>     //      replaces is a loss however few gradients it builds.
+@T+10 L94-95
+>     // 8c — THE THRASH GUARD. This is the one that would have caught GG441b's
+>     //      50fps -> 7fps before it shipped.
+@T+11 L100-103
+>     // 9 — THE RECORDING. The tentacle family is the only LOOP family: its
+>     //     step is derived (frames / loopTicks), not chosen, so a wrong step
+>     //     means the recording plays at the wrong speed. And a population of
+>     //     0 with tentacles asked for means the randomness never ran.
+@T+12 L114-116
+>     // 10 — rebake thrash. A rebake per frame is the sunBake fault (\u00a743) again:
+>     //     two call sites stating one key differently. Catch it here rather
+>     //     than in a year of -11.5fps.

@@ -1,0 +1,55 @@
+#part 1/2  @(top)+1 … @cmd_bench  (7 blocks)
+#file ai_stamp.js js/debug/ai/ai_stamp.js 829e2ede21265437b7c4713757834157d2577520
+@(top)+1 L1-7
+> /**
+>  * ai_stamp — what leaves the device: stamps, bench calendar, intent
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@cmd_stamp+1 L21-26
+>     // ── ONE MOMENT PER ROW ────────────────────────────────────────────────
+>     // The first version froze `work` from the hold and left idle/bench/calls
+>     // live, so a single row carried numbers from two different windows (the
+>     // ms-0 run: idle 4.400 then 4.3, bench 8.300 then 7.6, one second apart).
+>     // When a hold exists it now supplies ALL of min/mean/max/n, and rows it
+>     // cannot supply are marked thin rather than back-filled from elsewhere.
+@cmd_stamp+2 L49-52
+>           // Quantized rows are a hit rate, not a duration. They are not
+>           // stampable however many samples stand behind them.
+>           // An unsteady mean is not a measurement of the engine, it is a
+>           // measurement of where the window fell. Refused like a thin row.
+@cmd_stamp+3 L60-62
+>     // NOTE 2026-07-30: these four and the json branch were destroyed by a bad
+>     // splice and the run died with `addrs is not defined`. Kept together,
+>     // above the first use, so the next edit has to see them.
+@fmt L74-75
+>     // Held rows can carry null where the hold saw nothing. `-` is honest;
+>     // _f(null) would print NaN and NaN reads like a measurement.
+@fmt+1 L95-99
+>       // CORRECTED. The earlier text here claimed the stamper writes one line
+>       // per label and loses the rest to last-write-wins. It does not: it
+>       // groups by anchor, writes the HEAVIEST --top N, and points at
+>       // brain/ms for the remainder. A warning that overstates a bug costs
+>       // exactly as much trust as one that understates it.
+@cmd_bench L116-134
+>   /**
+>    * `bench` \u2014 THE MS BATTERY CALENDAR (Noon 2026-07-30).
+>    *
+>    *   bench                 the ledger: three tests, age, and due-in
+>    *   bench cycle <1-7>     the bar \u2014 how many days a reading stays current
+>    *   bench mark <id>       stamp a test as run NOW (the last line of each
+>    *                         test recipe, so the calendar is written by the
+>    *                         same command language that ran the test)
+>    *   bench export          the block to paste back for the agenda
+>    *   bench clear [id]      forget one test, or all of them
+>    *
+>    * `mark` records the load that was REACHED, not the load that was asked.
+>    * The particle ceiling can cut a spawn short, and a row labelled 140 that
+>    * only reached 96 would later read as a physics finding.
+>    *
+>    * It does NOT record the milliseconds. Those go to brain/ms/ and to the
+>    * //~ lines above the functions via scripts/gen-stamp.mjs. A second copy
+>    * of a reading is how one number becomes two that disagree.
+>    */

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file ms_maps.js js/core/ms-probe/ms_maps.js abc360212d127fd31bad2cceb519efae3882510c
+@(top)+1 L1-2
+> // → ms_maps.md#file
+> // @role: the three declarative tables — NEST_EXACT, NEST, and §46 THE ANCHOR. Data, no behaviour. scripts/check-anchors.mjs reads THE ANCHOR block out of this file as text
+@(top)+2 L4
+>   // → ms_maps.md#maps

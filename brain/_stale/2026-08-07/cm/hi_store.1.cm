@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @add+1  (4 blocks)
+#file hi_store.js js/debug/history/hi_store.js 5b07153dee99496bd2fe695ecdc13bc2a3c7a496
+@(top)+1 L1-48
+> /**
+>  * js/debug/history/hi_store.js
+>  * ═══ THE HISTORY BANK (Noon, 2026-08-04) ═════════════════════════════════
+>  *
+>  *   "I want every test to write itself in a history bank... sort by date, sort
+>  *    by size, sort by better than others the same, and delta time changes that
+>  *    worked out. And delta that broke it."
+>  *
+>  * ═══ WHY A VERSION NUMBER WAS THE MISSING PIECE ══════════════════════════
+>  *
+>  * Noon: *"date hour test name and id of a test is not enough."* Exactly right,
+>  * and it is the reason the whole version scheme arrived with this feature.
+>  * **Two runs of the same template are only comparable if you know what changed
+>  * between them**, and the only honest answer to "what changed" is a build
+>  * number. Without it a history bank is a pile of numbers that all look like
+>  * disagreements.
+>  *
+>  * ═══ THE DELTA VERDICT USES THE NOISE FLOOR, NOT A THRESHOLD ═════════════
+>  *
+>  * "Better" and "worse" are cheap words and this project has already paid twice
+>  * for them: `gravGridNear` was measured twice and BOTH readings fell under the
+>  * floor, so both "findings" were noise wearing a number.
+>  *
+>  * So every entry stores the FLOOR that was live when it was taken, and a delta
+>  * is only called WORKED or BROKE when it exceeds **2x that floor**. Otherwise
+>  * it is **UNKNOWN — not "the same"**. A run with no floor reading stored gets
+>  * UNKNOWN too, and that is correct: an unmeasured ruler cannot certify a
+>  * difference.
+>  *
+>  * ═══ RETENTION, AND WHY OLD ENTRIES BECOME A LINE OF TEXT ════════════════
+>  *
+>  * Noon: dev keeps 30 days, user keeps 7 and may grow to 30. Past that an entry
+>  * is not deleted — it is REDUCED to a one-line stub naming where the full
+>  * record went. His reason is the interesting one: *"the Claude AI reading
+>  * don't see it and ignores it. Keeping the token count safe."*
+>  *
+>  * That is a real constraint expressed as a design. A history bank that grows
+>  * without bound eventually costs more to read than it is worth, and the point
+>  * at which that happens is invisible until it has already happened. Reducing
+>  * on a clock keeps the readable part readable.
+>  *
+>  * ═══ STORAGE ════════════════════════════════════════════════════════════
+>  *
+>  * localStorage, one key, JSON. It survives a reload, it does not survive a
+>  * cleared browser, and it is not a database. **Which is why the 30-day backup
+>  * reminder is part of the feature and not an afterthought** — the bank is the
+>  * only copy until someone exports it.
+>  */
+@(top)+2 L56
+> /** Dev keeps 30 days. A user build keeps 7 and may be raised to 30. */
+@add L70-76
+>   /**
+>    * Record one finished template run.
+>    *
+>    * `metrics` is a small flat map of numbers. Small deliberately: a history
+>    * entry that stores everything is an entry nobody can diff, and the whole
+>    * value here is the diff.
+>    */
+@add+1 L93-99
+>       // ── THE SHELL AND THE SCALE TRAVEL WITH THE ROW (1.007) ────────────
+>       // A Chrome run and an in-app WebView run are NOT the same engine:
+>       // different rasterizer, different governor decisions, and separate
+>       // localStorage — so the two banks never even meet unless a file is
+>       // carried across by hand. And the governor picked world 0.5 in the
+>       // WebView and world 0.25 in Chrome on the same phone, which alone puts
+>       // a 4x pixel difference between two rows that otherwise look alike.

@@ -1,0 +1,10 @@
+#date 2026-09-15  #shard sp
+# anchor | file:line | kind
+sp_feed.js@feedRow|js/debug/ai/split/sp_feed.js:24|f
+sp_feed.js@progressLine|js/debug/ai/split/sp_feed.js:32|f
+sp_view.js@isOn|js/debug/ai/split/sp_view.js:25|m
+sp_view.js@mount|js/debug/ai/split/sp_view.js:33|m
+sp_view.js@toggle|js/debug/ai/split/sp_view.js:59|m
+sp_view.js@feed|js/debug/ai/split/sp_view.js:73|m
+sp_view.js@setProgress|js/debug/ai/split/sp_view.js:82|m
+sp_view.js@clear|js/debug/ai/split/sp_view.js:87|m

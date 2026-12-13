@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard pr
+# module | role
+pr_prefs.js|THE PREFERENCE BUNDLE — everything this app remembers, in one file. THE QUESTION MARK IS THE FEATURE: it scans every key the app owns, declared or not, because a hand-kept list is exactly what drifts
+pr_store.js|THE PROFILE — who is working and for how long. TIME WORKED IS COUNTED, NOT COMPUTED: active ticks while the page is visible, because now-minus-firstSeen counts the weeks the phone sat in a drawer

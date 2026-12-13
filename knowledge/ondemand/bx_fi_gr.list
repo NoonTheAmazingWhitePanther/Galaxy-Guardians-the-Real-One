@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard gr
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_gr.list
+gr_plan.js|js/debug/ai/grow/|190|f800|GROW_BUDGET_MS,GROW_HARD_MS,GROW_PROFILES,growParse,growVisualKnobs
+gr_search.js|js/debug/ai/grow/|179|e964|GROW_SEARCH

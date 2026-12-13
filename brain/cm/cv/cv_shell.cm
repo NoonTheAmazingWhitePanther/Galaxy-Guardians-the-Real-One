@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_layout+1  (3 blocks)
+#file cv_shell.js js/debug/console-view/cv_shell.js 6f800f4c32ffbcf6e8e6aa1a63949af93e41597d
+@(top)+1 L1-2
+> // → cv_shell.md#file
+> // @role: the view itself — state, init, layout, scale. A DOM overlay on purpose: real backdrop-filter glass, a native input, native scroll
+@init+1 L32
+>     // → cv_shell.md#init
+@_layout+1 L115
+>     // → cv_shell.md#layout

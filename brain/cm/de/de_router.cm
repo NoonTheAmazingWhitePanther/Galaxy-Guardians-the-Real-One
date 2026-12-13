@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file de_router.js js/debug/de_router.js bfdd16c07fc9aa330eacf3d7cc34c59fe8796397
+@(top)+1 L1-2
+> // → de_router.md#file
+> // @role: THE BARREL for js/debug/router/ — eight parts assembled with a duplicate-key throw at boot, so two parts can never quietly claim the same member
+@(top)+2 L13
+> // → de_router.md#parts
+@(top)+3 L24
+> // → de_router.md#asm

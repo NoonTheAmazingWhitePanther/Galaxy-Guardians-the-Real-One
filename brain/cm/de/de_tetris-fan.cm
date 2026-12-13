@@ -1,0 +1,21 @@
+#part 1/1  @(top)+1 … @_bakedLayout+1  (9 blocks)
+#file de_tetris-fan.js js/debug/de_tetris-fan.js 8adc9a649ea1ac4fea4987b817275a08356ba274
+@(top)+1 L1-2
+> // → de_tetris-fan.md#file
+> // @role: the ▦ satellite opens two lines instead of packing immediately — profiles on top, the eight layout tools below. Every tool has a TAP and a LONG PRESS meaning
+@(top)+2 L12
+> // → de_tetris-fan.md#category
+@(top)+3 L23
+> // → de_tetris-fan.md#probe-of
+@_blob+1 L57
+>     // → de_tetris-fan.md#blob
+@open+1 L99
+>     // → de_tetris-fan.md#open
+@mk+1 L189
+>         // → de_tetris-fan.md#opensort
+@_openSizing+1 L196
+>     // → de_tetris-fan.md#opensizing
+@_arrangeSequential+1 L239
+>     // → de_tetris-fan.md#arrangesequential
+@_bakedLayout+1 L254
+>     // → de_tetris-fan.md#bakedlayout

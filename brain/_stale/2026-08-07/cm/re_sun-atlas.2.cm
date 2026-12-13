@@ -1,0 +1,55 @@
+#part 2/4  @(top)+2 … @_framesFor+1  (4 blocks)
+#file re_sun-atlas.js js/rendering/re_sun-atlas.js 9f845605b6d901c8cb8c9663944b0938dd32505b
+@(top)+2 L81-113
+> // ── THE FAMILY TABLE — a registry, not a list (O.5) ──────────────────────
+> // `span` is the family's reach in sun radii; the sprite box is span × 2 across.
+> // `px` is the sprite's pixel size BEFORE the device multiplier, chosen from the
+> // family's spatial frequency: god rays are a 2.5%-alpha wash and need almost
+> // nothing, tentacles have a bright thin core and need the most.
+> // `weight` splits the byte budget. `step` is frames advanced per tick, which
+> // reproduces each family's original animation rate.
+> // `span` is the family's reach in sun radii, or null when the reach is
+> // absolute rather than proportional (tentacle lengths are world units, not
+> // multiples of the sun). `dprCap` limits the device multiplier — see
+> // su_tentacle-loop.js for why tentacles take temporal resolution over spatial.
+> // `loop` marks a family whose step is derived from a recorded tick count
+> // rather than declared.
+> // ── EVERY FAMILY CAPS THE DEVICE MULTIPLIER AT 1 ──────────────────────────
+> // At dpr 2 the multiplier quadruples the bytes per frame, and since frames come
+> // out of one shared budget it collapsed flares/rays/godRays to FOUR FRAMES
+> // EACH — a visible stutter bought with invisible sharpness. All four of these
+> // are soft, low-alpha gradient fills with no high-frequency content; upscaling
+> // a gradient is very nearly lossless, and a stuttering animation is far more
+> // visible than a slightly soft one. TEMPORAL RESOLUTION BEATS SPATIAL HERE,
+> // for every family, and this line is the whole reason the counts are usable.
+> //
+> // ── SYMMETRY: THE FREE FRAMES ─────────────────────────────────────────────
+> // A ring of N identical elements is unchanged by rotating it 2π/N. So an
+> // atlas only has to cover 2π/N of rotation, not 2π — and the last frame lands
+> // exactly where the first began, which makes the loop EXACT rather than
+> // approximately closed. That multiplies effective smoothness by N at zero
+> // cost. `symmetry: true` opts a family in.
+> //
+> // Flares are deliberately NOT symmetric: their flicker term carries a
+> // different phase per element (`sin(ct·1.3 + i·2.1)`), so rotating the ring by
+> // one element does not reproduce it. Claiming symmetry there would bake a
+> // visible jump at the loop point.
+@maxDestPx L127-133
+> // THE DESTINATION-PIXEL CAP. Not a memory budget — a RASTERIZER budget, in
+> // DEVICE PIXELS, applied at blit time where the zoom is known. A sprite costs
+> // its destination area every frame however transparent it is, so a sparse
+> // family filling the screen is a permanent tax; the same family at 8% zoom is
+> // nearly free. 1.2M px is roughly a 1100x1100 blit — larger than this phone's
+> // whole 720x1364 surface, so in practice every family blits until someone
+> // zooms a long way in, which is exactly when the live path becomes correct.
+@_framesFor L144-150
+> /**
+>  * Frames for one family, DERIVED. Never declared.
+>  *   share = budget × weight / Σweight
+>  *   frames = share / (px² × 4 bytes)
+>  * Clamped [4, 48]: under 4 the animation is a stutter, over 48 nobody sees the
+>  * difference and the memory is spent for nothing.
+>  */
+@_framesFor+1 L158-159
+>   // A LOOP family's step is DERIVED: it must cover `loop` engine ticks in
+>   // `frames` atlas frames, or the recording plays at the wrong speed.

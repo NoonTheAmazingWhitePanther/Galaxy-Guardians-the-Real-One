@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_header.js js/debug/fps-piano/fp_header.js c2d72510f5571572b17da4da196ece1ab70f7bb5
+@(top)+1 L1-2
+> // → fp_header.md#file
+> // @role: THE PIANO HEADER — three sticky rows: identity, the virtual refresh slider with its AUTO latch, and the stepped Hz knob

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @toggleMinOrientation+1  (4 blocks)
+#file pn_state.js js/debug/panel/pn_state.js d3d78b3fc958677c00884165f856295f4fc94803
+@(top)+1 L1-2
+> // → pn_state.md#file
+> // @role: panel state — sections, scroll, pin, minimize, and the manual-change hook
+@scroll+1 L14
+>     // → pn_state.md#scroll
+@_onManualChange L38
+>   // → pn_state.md#state
+@toggleMinOrientation+1 L47
+>     // → pn_state.md#toggleminorientation

@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @_bake+3  (9 blocks)
+#file re_sun-bake.js js/rendering/re_sun-bake.js abf64ce4698b3f574abe3e010140a2e78a2cc76e
+@(top)+1 L1-28
+> /**
+>  * js/rendering/re_sun-bake.js
+>  * THE BAKED SUN — gradients become sprites. (Noon 2026-07-18)
+>  *
+>  * WHAT THE MEASUREMENT SAID. The pulse's phase ledger put the whole JS frame at
+>  * 11.3ms with `other` at 0.022 — nothing hiding between the marks — while wall
+>  * clock between painted frames was 133ms. So ~120ms was being spent where no
+>  * performance.now() can reach: RASTERIZATION. Canvas2D calls only *record*;
+>  * the pixels are filled afterward, downstream of every probe we own.
+>  *
+>  * The sun was recording 2.7ms of commands per frame, and those commands were:
+>  * four full radial gradients (out to radius × 5.5) plus an ambient gradient
+>  * (radius × 6) drawn under `lighter`. Every one CONSTRUCTED FRESH each frame —
+>  * `createRadialGradient` builds a colour ramp, then fills a huge alpha-blended
+>  * disc with it. On a WebView without GPU raster, that is the frame.
+>  *
+>  * None of it depends on a single body. That is why an empty field never helped:
+>  * the sun's glow costs the same with zero planets as with a thousand.
+>  *
+>  * WHAT THIS DOES. Bake the whole glow stack once into an offscreen sprite and
+>  * blit it. A blit is a memcpy-with-alpha the rasterizer is built for; a gradient
+>  * fill is not. The pulse animation survives as a SCALE on the blit (±5% was all
+>  * it ever was), so the sun still breathes — it just stops re-deriving its own
+>  * colour ramp sixty times a second to do it.
+>  *
+>  * Rebaked only when the key changes: quantized colour + radius + device pixel
+>  * ratio. With DAY_NIGHT_CYCLE off, that is once.
+>  */
+@_bakePx L35-42
+> // Sprite resolution for the glow disc — DERIVED from the world's density now,
+> // not a device-blind 512, then multiplied by the user's SUN BAKE × knob
+> // (AUTO = 1). The sprite only ever lands on the Accumulator's stage, so its
+> // useful resolution is the stage's: at world dpr 2 (POCO native) this is the
+> // old 512 exactly; drop to the 0.5 rung and it's 256 — quarter the bake
+> // memory and a smaller blit source for the identical look. Quantized to 128
+> // steps so a rung change rebakes once, cleanly, and clamped [128, 1024] — a
+> // glow needs no more, a 2GB device affords no more.
+@_bakePx+1 L49-50
+> // The glow reaches radius × 6. The sprite spans that box, so world→sprite is a
+> // single scale factor and the blit needs no per-frame trigonometry.
+@_keyOf L68
+>   /** Colour is quantized so a 1/255 wobble in the palette cannot thrash the bake. */
+@q+1 L71-72
+>     // px is part of the key: a ladder rung change moves the derived bake
+>     // resolution, and a baked sprite cannot be re-resolved after the fact.
+@ensure L76-79
+>   // The knobs are part of the KEY, not applied after the fact: a baked sprite
+>   // is pixels, and you cannot un-bake an alpha you already burned in. Turning
+>   // sunGlow down therefore re-bakes once and then costs nothing again — which
+>   // is the whole bargain of baking.
+@_bake+1 L95
+>     // Sprite space: the box spans radius*SPAN_MULT*2 of world, centered.
+@_bake+2 L101
+>     // ── halos ── same four stops, same radii, no pulse (pulse is the blit's job)
+@_bake+3 L116
+>     // ── ambient ── blitted under `lighter`, exactly as it was filled

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @queueMinutes  (4 blocks)
+#file ma_ai-templates.js js/debug/maps/ma_ai-templates.js 20d8f32393fa0b40c81792c478d4bf10a8ffb14c
+@(top)+1 L1-2
+> // → ma_ai-templates.md#file
+> // @role: THE TEMPLATE BOOK — a recipe that knows what it CANNOT answer. `needs` prints the preconditions BEFORE the run, because a reading quoted without its conditions is not a reading, and this project has paid for that twice
+@(top)+2 L9
+> // → ma_ai-templates.md#templates
+@SECTIONS L14
+> // → ma_ai-templates.md#sections
+@queueMinutes L21
+> // → ma_ai-templates.md#queueminutes

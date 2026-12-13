@@ -1,0 +1,12 @@
+#date 2026-09-15  #version 1.013  #shard dr
+# module | role
+dr_arrange.js|tetris arrangement — where a panel goes when it cannot stay where it was dropped. A part of DebugRouter, assembled by the barrel
+dr_data.js|feeding panels their numbers each frame. A part of DebugRouter, assembled by the barrel
+dr_dock.js|shrinking, maximising, collecting, packing. A part of DebugRouter, assembled by the barrel
+dr_draw.js|drawing the panels and the stats surfaces — 257 lines, the largest part and the only one that paints
+dr_faces.js|THE FACE ORDER — one producer for which pages exist, what they are called, and what number each one is
+dr_layout.js|layout history, undo/redo, ratios, resets. A part of DebugRouter, assembled by the barrel
+dr_modes.js|the master switch and the console/stats/edit modes, plus page changes. A part of DebugRouter, assembled by the barrel
+dr_selection.js|selecting panels, the band, the grips. A part of DebugRouter, assembled by the barrel
+dr_shell.js|router state and one-shot init. A part of DebugRouter, assembled by the barrel
+dr_util.js|the router's shared constants and helpers, lifted verbatim. A part of DebugRouter, assembled by the barrel

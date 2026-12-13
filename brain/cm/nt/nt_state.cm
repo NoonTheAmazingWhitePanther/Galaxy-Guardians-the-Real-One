@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file nt_state.js js/entities/noon-titan/nt_state.js 15ac4f23d7882617211e50cc1a268e99fb19673e
+@(top)+1 L1-2
+> // → nt_state.md#file
+> // @role: what the Titan IS — position, phase, hp, shots, impacts, and the shot count read-out
+@(top)+2 L6
+>   // → nt_state.md#state

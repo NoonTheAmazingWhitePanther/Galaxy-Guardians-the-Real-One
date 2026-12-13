@@ -1,0 +1,124 @@
+{
+ "id": "maps",
+ "title": "MAPS",
+ "position": {
+  "x": 16,
+  "y": 160
+ },
+ "refreshRate": 250,
+ "minimized": true,
+ "summaryVariable": "MapOverlays.debugInfo.count",
+ "summaryLabel": "Maps",
+ "lines": [
+  {
+   "type": "header",
+   "text": "MAPS",
+   "value": "MapOverlays.debugInfo.count",
+   "suffix": "MapOverlays.debugInfo.active",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "— anything with an X and a Y —"
+  },
+  {
+   "type": "toggle",
+   "text": "mass / bodies",
+   "variable": "MapOverlays.show.bodyFields",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "nova",
+   "variable": "MapOverlays.show.novaFields",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "collision",
+   "variable": "MapOverlays.show.collisionFields",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "impact",
+   "variable": "MapOverlays.show.impactField",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "force",
+   "variable": "MapOverlays.show.forceField",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "heat / burn",
+   "variable": "MapOverlays.show.burnMap",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "gravity",
+   "variable": "MapOverlays.show.gravityField",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "sun gravity",
+   "variable": "MapOverlays.show.sunGravMap",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "aims (input)",
+   "variable": "MapOverlays.show.aims",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "divider",
+   "text": "— how they paint —"
+  },
+  {
+   "type": "buttons",
+   "text": "alpha",
+   "variable": "MapOverlays.alpha",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05
+   }
+  },
+  {
+   "type": "toggle",
+   "text": "smoothed buffer",
+   "variable": "MapOverlays.smoothed",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "peak channel only",
+   "variable": "MapOverlays.peakOnly",
+   "onValue": 1,
+   "offValue": 0
+  }
+ ],
+ "page": "maps"
+}

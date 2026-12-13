@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_spawnPlanet+1  (6 blocks)
+#file in_planet.js js/input/in_planet.js 565f73ffddb4d4084d024d77e2969f708b7f4da6
+@(top)+1 L1-2
+> // → in_planet.md#file
+> // @role: planet spawning — hold still to charge one big planet, hold and drag for the PLANT BRUSH, which paints into the NEXT plane round-robin so one stroke seeds every parallel physics string
+@handleDown+1 L31
+>     // → in_planet.md#handledown
+@handleMove+1 L49
+>     // → in_planet.md#handlemove
+@handleUp+1 L74
+>     // → in_planet.md#handleup
+@_plantBrush+1 L91
+>     // → in_planet.md#plantbrush
+@_spawnPlanet+1 L134
+>     // → in_planet.md#spawnplanet

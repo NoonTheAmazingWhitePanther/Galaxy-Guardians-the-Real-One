@@ -1,0 +1,61 @@
+#part 1/2  @(top)+1 … @_bakeAura  (8 blocks)
+#file ef_body-glow-bake.js js/rendering/effects/ef_body-glow-bake.js 12ec2cd851484a3888304706b9953a513dddaccf
+@(top)+1 L1-28
+> /**
+>  * js/rendering/effects/ef_body-glow-bake.js
+>  * BODY GLOW BAKE — the burn sequence and the aura become sprites. (Noon 2026-07-19)
+>  *
+>  * Hot bodies bypass every bake in the engine: REFRESH_HOT_MS is 0, so a
+>  * burning body re-runs the full live draw path every frame — and that path
+>  * CONSTRUCTS two radial gradients per body per frame (the burn overlay and
+>  * the planet aura). The sun-bake measurement already told us what a gradient
+>  * fill costs on the POCO's software rasterizer; this is the same disease on
+>  * the per-body scale, and it fires exactly when the scene is busiest.
+>  *
+>  * TWO BAKES, same bargain as the sun's:
+>  *
+>  * 1. THE BURN BANK — the burn overlay's colour ramp depends only on
+>  *    burnFactor, not on the body. Quantize burnFactor to BURN_LEVELS steps
+>  *    and bake one sprite per step, lazily, on first need. A hot body then
+>  *    CLIPS to its hull path (the path is already built) and blits the ramp
+>  *    frame — nova-style baked sequence, ~1MB for the whole bank, forever.
+>  *
+>  * 2. THE AURA CACHE — the aura gradient depends only on the palette
+>  *    (pal.hi / pal.lo), and the palette set is small. One sprite per
+>  *    palette pair, capped LRU-ish, blitted at aura size. No clip needed —
+>  *    the live version was an arc fill, and the sprite IS the arc.
+>  *
+>  * FIDELITY. Sprites are baked in normalized space and scaled on the blit,
+>  * so every radius reuses the same pixels. Both are soft glows — a scaled
+>  * blit is visually identical to the per-pixel ramp it replaces.
+>  */
+@(top)+2 L37-47
+> // ── THE FILL DOT (render sweep task 3, 2026-07-21) ──────────────────────────
+> // The body fill gradient depends only on the palette TRIPLE (hi/mid/lo), so
+> // it bakes like the aura — but it's clipped to the live hull like the burn.
+> // The gradient rebuild goes; the deforming path stays. FILL_EXT: the live
+> // gradient's last stop (lo+'44') extends INFINITELY past body.radius, so hull
+> // fringes beyond the radius wear that flat skin. The sprite carries the same
+> // skin out to FILL_EXT × radius (fillRect extends the last stop to the box
+> // edge); a hull point past that draws nothing — at 1.5× that means severe
+> // deformation, and the missing paint is the faint '44' rim. The A/B on the
+> // POCO is the judge. FILL_PX 192 at ext 1.5 puts 64px across the gradient
+> // radius — the burn bank's exact fidelity.
+@_canvas+1 L70
+>   // ── THE BURN BANK ────────────────────────────────────────────────────────
+@_burnLevel L72
+>   /** Quantized level index for a burnFactor in (0.05, 1]. */
+@_bakeBurn+1 L80
+>     // Bake at the level's CENTER so the quantization error splits both ways.
+@_bakeBurn+2 L84-85
+>     // Live version: radial 0 → radius*1.1, filled over the hull path. The
+>     // sprite spans that same 2.2r box; the blit clips to the hull instead.
+@drawBurn L97-102
+>   /**
+>    * Blit the burn overlay for burnFactor over the CURRENT PATH on ctx.
+>    * The caller must have the hull path built (it does — the fill just
+>    * before this used it). Returns false if baking is off or unavailable,
+>    * in which case the caller falls back to the live gradient.
+>    */
+@_bakeAura L120
+>   // ── THE AURA CACHE ───────────────────────────────────────────────────────

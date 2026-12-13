@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dg_master.js js/rendering/debug-renderer/dg_master.js ae9da4070a25d27090607de08a40192663d20a0b
+@(top)+1 L1-2
+> // → dg_master.md#file
+> // @role: renderMasterSlider — one member, one delegation

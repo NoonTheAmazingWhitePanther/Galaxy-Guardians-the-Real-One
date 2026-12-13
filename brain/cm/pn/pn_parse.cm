@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_parseLines+1  (2 blocks)
+#file pn_parse.js js/debug/panel/pn_parse.js 065c9ff42105ee6bde440297d44eb06ee86ec032
+@(top)+1 L1-2
+> // → pn_parse.md#file
+> // @role: _parseLines — the panel JSON row spec becomes live control objects
+@_parseLines+1 L11
+>         // → pn_parse.md#parselines

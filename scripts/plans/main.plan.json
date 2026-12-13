@@ -1,0 +1,632 @@
+{
+  "source": "js/main.js",
+  "sourceSha": "d6f02ef05ca5",
+  "outDir": "js/main",
+  "barrelHeader": [
+    1,
+    4
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE shape (S.66).\n//\n// main.js was already the barrel for js/main/ after GG437 and was still 645\n// lines, because two things never left: the twenty-seven one-line FRAME STEPS\n// and mainLoop itself.\n//\n// THE STEPS moved to mn_frame-steps.js, where they read as what they are — an\n// ordered list of everything one frame does, one line each.\n//\n// mainLoop moved to mn_loop.js and is STILL 417 lines. That is the floor a\n// move can reach: a function cannot be halved without being rewritten, and a\n// rewrite forfeits the byte-identity proof. It is named, not hidden. See the\n// todo opened for it.\n//\n// What stays here: the import manifest, init(), and the two boot hooks. This\n// file is now the answer to \"what does the app consist of\", which is what a\n// main.js should be.",
+  "dropLines": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    46,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    100,
+    101,
+    102
+  ],
+  "dropNotes": {
+    "5": "the whole import block, 73 lines — every name is re-declared in the part that uses it"
+  },
+  "parts": [
+    {
+      "file": "mn_frame-steps.js",
+      "role": "the twenty-seven frame steps, one line each — the ordered list of everything a single frame does",
+      "lines": [
+        [
+          118,
+          205
+        ],
+        {
+          "text": "\n// Exported as a block so every `function` line above is byte-identical to\n// main.js. mn_loop.js is the only reader; these are not on the barrel.\nexport {\n  frameOpsLedger,\n  frameResetAll,\n  queopsTick,\n  frameGovernors,\n  physicsGravField,\n  cacheTopUp,\n  dormancyTick,\n  frameCamera,\n  frameInput,\n  frameSelection,\n  frameSelectionExtras,\n  frameSelectionSync,\n  debugUpdateData,\n  renderCycleMeter,\n  renderDrawAll,\n  renderCharge,\n  renderMapOverlays,\n  renderZoomEnhancer,\n  renderNoonTitan,\n  renderSelectionFocus,\n  debugPanels,\n  renderWorkWheel,\n  renderSatellites,\n  renderSelection,\n  renderAims,\n  renderDomPaint,\n  frameExportSample,\n};"
+        }
+      ],
+      "exports": [
+        "frameOpsLedger",
+        "frameResetAll",
+        "queopsTick",
+        "frameGovernors",
+        "physicsGravField",
+        "cacheTopUp",
+        "dormancyTick",
+        "frameCamera",
+        "frameInput",
+        "frameSelection",
+        "frameSelectionExtras",
+        "frameSelectionSync",
+        "debugUpdateData",
+        "renderCycleMeter",
+        "renderDrawAll",
+        "renderCharge",
+        "renderMapOverlays",
+        "renderZoomEnhancer",
+        "renderNoonTitan",
+        "renderSelectionFocus",
+        "debugPanels",
+        "renderWorkWheel",
+        "renderSatellites",
+        "renderSelection",
+        "renderAims",
+        "renderDomPaint",
+        "frameExportSample"
+      ],
+      "imports": [
+        {
+          "from": "../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "../core/co_cycle-meter.js",
+          "names": [
+            "CycleMeter"
+          ]
+        },
+        {
+          "from": "../core/co_dormancy.js",
+          "names": [
+            "Dormancy"
+          ]
+        },
+        {
+          "from": "../core/co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../core/co_governor.js",
+          "names": [
+            "RenderGov",
+            "CacheGov",
+            "ScreenGov"
+          ]
+        },
+        {
+          "from": "../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "../core/co_que-ops.js",
+          "names": [
+            "QueOps"
+          ]
+        },
+        {
+          "from": "../core/governors/go_resolution-governor.js",
+          "names": [
+            "ResolutionGov"
+          ]
+        },
+        {
+          "from": "../debug/de_export-config.js",
+          "names": [
+            "ExportConfig"
+          ]
+        },
+        {
+          "from": "../debug/de_fps-counter.js",
+          "names": [
+            "FpsCounter"
+          ]
+        },
+        {
+          "from": "../debug/de_ghost-view.js",
+          "names": [
+            "GhostView"
+          ]
+        },
+        {
+          "from": "../debug/de_map-overlays.js",
+          "names": [
+            "MapOverlays"
+          ]
+        },
+        {
+          "from": "../debug/de_ops-ledger.js",
+          "names": [
+            "OpsLedger"
+          ]
+        },
+        {
+          "from": "../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../debug/de_selection-panel-extras.js",
+          "names": [
+            "SelectionPanelExtras"
+          ]
+        },
+        {
+          "from": "../debug/de_work-wheel.js",
+          "names": [
+            "WorkWheel"
+          ]
+        },
+        {
+          "from": "../entities/en_noon-titan.js",
+          "names": [
+            "NoonTitan"
+          ]
+        },
+        {
+          "from": "../heat/maps/dynamic/ma_burn-map.js",
+          "names": [
+            "BurnMap"
+          ]
+        },
+        {
+          "from": "../input/in_input.js",
+          "names": [
+            "InputModule",
+            "InputState"
+          ]
+        },
+        {
+          "from": "../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "./mn_aims-draw.js",
+          "names": [
+            "_drawAimCursor",
+            "_drawAimsBulb",
+            "_drawAimsStatus"
+          ]
+        },
+        {
+          "from": "./mn_dom.js",
+          "names": [
+            "ctx",
+            "fpsEl",
+            "cursorEl",
+            "slider",
+            "pcountEl"
+          ]
+        },
+        {
+          "from": "./mn_state.js",
+          "names": [
+            "F"
+          ]
+        },
+        {
+          "from": "../physics/maps/dynamic/ma_gravity-field.js",
+          "names": [
+            "GravityField"
+          ]
+        },
+        {
+          "from": "../rendering/effects/ef_nova.js",
+          "names": [
+            "Nova"
+          ]
+        },
+        {
+          "from": "../rendering/re_renderer.js",
+          "names": [
+            "DrawAll"
+          ]
+        },
+        {
+          "from": "../tuning/tu_tuning-layer.js",
+          "names": [
+            "TuningLayer"
+          ]
+        },
+        {
+          "from": "../ui/maps/ma_html-gui-mode.js",
+          "names": [
+            "GuiModeMap"
+          ]
+        },
+        {
+          "from": "../ui/ui_canvas-satellites.js",
+          "names": [
+            "CanvasSatellites"
+          ]
+        },
+        {
+          "from": "../ui/ui_overlays.js",
+          "names": [
+            "OverlaysModule"
+          ]
+        },
+        {
+          "from": "../ui/ui_selection-focus.js",
+          "names": [
+            "SelectionFocus"
+          ]
+        },
+        {
+          "from": "../ui/ui_zoom-enhancer.js",
+          "names": [
+            "ZoomEnhancer"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mn_loop.js",
+      "role": "mainLoop — ONE function, 417 lines. The floor a move can reach; decomposing it is a rewrite, not a split",
+      "lines": [
+        [
+          207,
+          623
+        ],
+        {
+          "text": "\nexport { mainLoop };"
+        }
+      ],
+      "exports": [
+        "mainLoop"
+      ],
+      "imports": [
+        {
+          "from": "../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "../core/co_cycle-meter.js",
+          "names": [
+            "CycleMeter"
+          ]
+        },
+        {
+          "from": "../core/co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../core/co_gate.js",
+          "names": [
+            "Gate"
+          ]
+        },
+        {
+          "from": "../core/co_governor.js",
+          "names": [
+            "PhysicsGov",
+            "RenderGov",
+            "CacheGov",
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "../core/co_que-ops.js",
+          "names": [
+            "QueOps"
+          ]
+        },
+        {
+          "from": "../core/co_render-pulse.js",
+          "names": [
+            "RenderPulse"
+          ]
+        },
+        {
+          "from": "../core/co_state-cache.js",
+          "names": [
+            "StateCache"
+          ]
+        },
+        {
+          "from": "../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../core/governors/go_gui-governor.js",
+          "names": [
+            "GuiGovernor"
+          ]
+        },
+        {
+          "from": "../debug/de_fps-counter.js",
+          "names": [
+            "FpsCounter"
+          ]
+        },
+        {
+          "from": "../debug/de_physics-counter.js",
+          "names": [
+            "PhysicsCounter"
+          ]
+        },
+        {
+          "from": "../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../debug/de_stats.js",
+          "names": [
+            "Stats"
+          ]
+        },
+        {
+          "from": "../debug/de_vsync-probe.js",
+          "names": [
+            "VsyncProbe"
+          ]
+        },
+        {
+          "from": "../input/in_input.js",
+          "names": [
+            "InputState",
+            "InAims"
+          ]
+        },
+        {
+          "from": "./mn_state.js",
+          "names": [
+            "F"
+          ]
+        },
+        {
+          "from": "./mn_step.js",
+          "names": [
+            "maxStepsThisFrame",
+            "physicsTick",
+            "runPreCalc",
+            "_STEP_COST_EMA",
+            "_COAST_MAX"
+          ]
+        },
+        {
+          "from": "./mn_viewport.js",
+          "names": [
+            "syncRenderScale"
+          ]
+        },
+        {
+          "from": "../paint/pt_painting-state.js",
+          "names": [
+            "PaintingState"
+          ]
+        },
+        {
+          "from": "../tuning/tu_tuning-layer.js",
+          "names": [
+            "TuningLayer"
+          ]
+        },
+        {
+          "from": "../ui/maps/ma_panel-port.js",
+          "names": [
+            "PanelPort"
+          ]
+        },
+        {
+          "from": "../ui/ui_overlays.js",
+          "names": [
+            "OverlaysModule"
+          ]
+        },
+        {
+          "from": "./mn_frame-steps.js",
+          "names": [
+            "frameOpsLedger",
+            "frameResetAll",
+            "queopsTick",
+            "frameGovernors",
+            "physicsGravField",
+            "cacheTopUp",
+            "dormancyTick",
+            "frameCamera",
+            "frameInput",
+            "frameSelection",
+            "frameSelectionExtras",
+            "frameSelectionSync",
+            "debugUpdateData",
+            "renderCycleMeter",
+            "renderDrawAll",
+            "renderCharge",
+            "renderMapOverlays",
+            "renderZoomEnhancer",
+            "renderNoonTitan",
+            "renderSelectionFocus",
+            "debugPanels",
+            "renderWorkWheel",
+            "renderSatellites",
+            "renderSelection",
+            "renderAims",
+            "renderDomPaint",
+            "frameExportSample"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./camera/ca_camera.js",
+        "names": [
+          "CameraModule"
+        ]
+      },
+      {
+        "from": "./config/cf_config-index.js",
+        "names": [
+          "CONFIG"
+        ]
+      },
+      {
+        "from": "./core/co_state-cache.js",
+        "names": [
+          "StateCache"
+        ]
+      },
+      {
+        "from": "./core/co_state.js",
+        "names": [
+          "state"
+        ]
+      },
+      {
+        "from": "./input/in_input.js",
+        "names": [
+          "InputModule"
+        ]
+      },
+      {
+        "from": "./main/mn_boot.js",
+        "names": [
+          "init as bootInit",
+          "resetGame"
+        ]
+      },
+      {
+        "from": "./physics/ph_tick.js",
+        "names": [
+          "tickBodies",
+          "tickLoose"
+        ]
+      },
+      {
+        "from": "./rendering/re_renderer.js",
+        "names": [
+          "DrawAll"
+        ]
+      },
+      {
+        "from": "./ui/ui_overlays.js",
+        "names": [
+          "OverlaysModule"
+        ]
+      },
+      {
+        "from": "./main/mn_loop.js",
+        "names": [
+          "mainLoop"
+        ]
+      },
+      {
+        "from": "./debug/de_tetris-fan.js",
+        "names": [
+          "TetrisFan"
+        ]
+      },
+      {
+        "from": "./ui/ui_canvas-satellites.js",
+        "names": [
+          "CanvasSatellites"
+        ]
+      }
+    ],
+    "body": [
+      "// ── Notes that travelled with the import block ────────────────────────────",
+      "@@RANGE 24 25",
+      "@@RANGE 44 45",
+      "@@RANGE 47 49",
+      "@@RANGE 69 69",
+      "",
+      "@@RANGE 88 97",
+      "",
+      "@@RANGE 104 114",
+      "",
+      "@@RANGE 116 116",
+      "",
+      "@@RANGE 625 645"
+    ],
+    "default": null
+  },
+  "_fix_2026-08-03": "The first pass dropped every `^import` line and carried lines 24-25 into the barrel body. Those two lines are `window._X = X` STATEMENTS, so the uses survived and the imports did not. Found on the device, not by any gate."
+}

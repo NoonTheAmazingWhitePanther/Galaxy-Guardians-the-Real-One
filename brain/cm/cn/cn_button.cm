@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cn_button.js js/debug/controls/cn_button.js 084bf9312a2637e904c6681df367f5aa678c9157
+@(top)+1 L1-2
+> // → cn_button.md#file
+> // @role: ButtonControl — the ordinary row of small buttons
+@(top)+2 L6
+> // → cn_button.md#buttoncontrol

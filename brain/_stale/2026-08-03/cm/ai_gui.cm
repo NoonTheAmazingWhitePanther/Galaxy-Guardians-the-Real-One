@@ -1,0 +1,69 @@
+#part 1/1  @(top)+1 … @_gridState+1  (8 blocks)
+#file ai_gui.js js/debug/ai/ai_gui.js 116627ee3a487c00cb86d780791d43ad8f0e4f23
+@(top)+1 L1-7
+> /**
+>  * ai_gui — layout, knobs, buttons, panels and the grid
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@cmd_knobs+1 L43-48
+>     // SEARCH THE MEANING, NOT JUST THE SPELLING. `knobs lattice` reported
+>     // "(none)" while gravGridCols sat in the catalog described, in words, as
+>     // "lattice resolution (N x N over the cluster box)". The knob was there;
+>     // it was findable only by someone who already knew its name, which is the
+>     // one thing a search is for. Key, panel label and the one-line manual
+>     // description all count as the knob's name now.
+@cmd_knobs+2 L60-61
+>       // A filtered list is short. Spend the extra line on what the knob DOES,
+>       // so a search that matched on description shows why it matched.
+@cmd_panels+1 L115-116
+>       // One uniform pitch from the WIDEST panel, so the parade is a real
+>       // grid and nothing overlaps — the point is seeing them all at once.
+@_gridOk L144-148
+>   /**
+>    * The bare flag, no label, no object. _gridState() builds a five-entry
+>    * literal every call — fine once per leg, not fine 240 times inside the
+>    * sample loop. MEASUREMENT MUST NOT CONSUME WHAT IT MEASURES.
+>    */
+@_autoBox L155-168
+>   /**
+>    * Bring the engine to the state the measurement needs, then hand it over.
+>    *
+>    * Writing a lattice knob does NOT void the grid immediately. The value lands
+>    * in ManualOverrides; GravityField.update() does not re-read it until the
+>    * next frame, and only then bumps the renter geometry version and clears
+>    * _front.ready. So polling readiness the instant after the write sees the
+>    * OLD build still flagged ready, returns true at once, and the void arrives
+>    * during the settle discard — which is precisely how leg B opened in WARMUP
+>    * while leg A sat on GRID. Leg A escaped only because 48 columns rebuild
+>    * fast enough to finish inside twelve settle frames; 96 does not.
+>    *
+>    * Wait for the engine to ACKNOWLEDGE the write before believing the flag.
+>    */
+@_gridState L175-191
+>   /**
+>    * THE GRID HAS FIVE STATES, NOT TWO. Reading GravityField.active alone
+>    * collapses four of them into the single word COLD, and COLD reads as
+>    * "broken, wait longer" when three of those four mean "asleep, correctly":
+>    *
+>    *   OFF     gravGridOn 0 — legacy all-pairs by choice
+>    *   EMPTY   no bodies — there is no gravity work to be doing
+>    *   SMALL   under gravGridMinBodies (80) — the grid sleeps ON PURPOSE,
+>    *           because down there the direct loop with its distance cull is
+>    *           genuinely cheaper than field upkeep + gather
+>    *   WARMUP  building — this is the ONLY state where waiting helps
+>    *   GRID    live
+>    *
+>    * Session GG434 spent four `warm` calls and most of an evening waiting for
+>    * a grid that was asleep by design at 37-40 bodies, because the report said
+>    * COLD and advised doubling the frame budget. Name the precondition (§41).
+>    */
+@_gridState+1 L212-217
+>   /**
+>    * Block until the grid is live, or say — precisely — why that will never
+>    * happen. Load numbers taken on a cold grid describe the legacy all-pairs
+>    * fallback, not the engine: that mistake produced a 0.9fps reading for a
+>    * 4.4fps configuration.
+>    */

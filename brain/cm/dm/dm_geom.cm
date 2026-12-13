@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @declaredRadius  (3 blocks)
+#file dm_geom.js js/core/dormancy/dm_geom.js 7faf7e6a79c07a86f2f90e287b53844f4ba6a588
+@(top)+1 L1-2
+> // → dm_geom.md#file
+> // @role: the fixed tunables, plus centroid and declaredRadius — how a body's position and extent are read before anything is predicted
+@centroid+1 L12
+>   // → dm_geom.md#centroid
+@declaredRadius L22
+> // → dm_geom.md#declaredradius

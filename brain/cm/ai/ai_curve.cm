@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ai_curve.js js/debug/ai/ai_curve.js e5bc642bafa9a919f6bb0eceb0976fa08980caaa
+@(top)+1 L1-2
+> // → ai_curve.md#file
+> // @role: THE BARREL for js/debug/ai/curve/ — held averages, the noise floor, the smooth curve. One verb per file; a part is allowed to be split again, it just gets its own folder

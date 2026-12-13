@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_fill  (2 blocks)
+#file mb_fill.js js/ui/maps/menubar/mb_fill.js 833f0489c8d8dda4341d8375ae4f5c4ff2456a20
+@(top)+1 L1-2
+> // → mb_fill.md#file
+> // @role: _fill — the page body for an ordinary tab
+@_fill L4
+>   // → mb_fill.md#fill

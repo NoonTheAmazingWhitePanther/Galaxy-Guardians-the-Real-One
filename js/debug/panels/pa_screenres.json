@@ -1,0 +1,341 @@
+{
+ "id": "screenRes",
+ "title": "RESOLUTIONS",
+ "position": {
+  "x": 159,
+  "y": 320
+ },
+ "refreshRate": 400,
+ "minimized": true,
+ "summaryVariable": "Sim.bufferPx",
+ "summaryLabel": "World px",
+ "lines": [
+  {
+   "type": "header",
+   "text": "RESOLUTIONS",
+   "value": "Accumulator.debugInfo.deviceRes",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 world (the sim) \u2014"
+  },
+  {
+   "type": "buttons",
+   "text": "WORLD SCALE",
+   "variable": "ManualOverrides.renderScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 2.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "display",
+   "text": "scale",
+   "value": "Sim.renderScale",
+   "suffix": "\u00d7"
+  },
+  {
+   "type": "display",
+   "text": "world buffer",
+   "value": "Sim.bufferPx"
+  },
+  {
+   "type": "display",
+   "text": "kpixels",
+   "value": "Sim.bufferKPix",
+   "suffix": "k"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 dynamic res (governor) \u2014"
+  },
+  {
+   "type": "buttons",
+   "text": "RES GOVERNOR",
+   "variable": "ManualOverrides.resGovOn.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "GOV FLOOR",
+   "variable": "ManualOverrides.resGovFloor.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 1.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "display",
+   "text": "gov state",
+   "value": "ResolutionGov.debugInfo.state"
+  },
+  {
+   "type": "display",
+   "text": "auto rung",
+   "value": "ResolutionGov.debugInfo.autoScale"
+  },
+  {
+   "type": "display",
+   "text": "frame ema",
+   "value": "ResolutionGov.debugInfo.emaMs",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "budget",
+   "value": "ResolutionGov.debugInfo.budgetMs",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "load",
+   "value": "ResolutionGov.debugInfo.load"
+  },
+  {
+   "type": "display",
+   "text": "steps",
+   "value": "ResolutionGov.debugInfo.steps"
+  },
+  {
+   "type": "display",
+   "text": "last move",
+   "value": "ResolutionGov.debugInfo.lastMove"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 gui (panels \u00b7 console \u00b7 wheel) \u2014"
+  },
+  {
+   "type": "buttons",
+   "text": "GUI SCALE",
+   "variable": "ManualOverrides.guiScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 2.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "display",
+   "text": "gui scale",
+   "value": "Sim.guiScale",
+   "suffix": "\u00d7"
+  },
+  {
+   "type": "display",
+   "text": "gui buffer",
+   "value": "Sim.uiPx"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 sprites (baked surfaces) \u2014"
+  },
+  {
+   "type": "buttons",
+   "text": "BILLBOARD \u00d7",
+   "variable": "ManualOverrides.billboardScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 2.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "SUN BAKE \u00d7",
+   "variable": "ManualOverrides.sunBakeScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 2.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "SLIDER ATLAS \u00d7",
+   "variable": "ManualOverrides.sliderAtlasScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 3.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "KNOB ATLAS \u00d7",
+   "variable": "ManualOverrides.knobAtlasScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 3.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "STAR FIELD \u00d7",
+   "variable": "ManualOverrides.starFieldScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 3.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "FILL BAKE",
+   "variable": "ManualOverrides.bodyFillBake.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "FILL DOT \u00d7",
+   "variable": "ManualOverrides.bodyFillScale.value",
+   "buttons": [
+    "+",
+    "=",
+    "\u2212"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0.25,
+    "max": 3.0,
+    "step": 0.25
+   }
+  },
+  {
+   "type": "display",
+   "text": "sun bake px",
+   "value": "SunBake.debugInfo.px"
+  },
+  {
+   "type": "display",
+   "text": "glow bank",
+   "value": "BodyGlowBake.debugInfo.burnBank"
+  },
+  {
+   "type": "display",
+   "text": "aura cache",
+   "value": "BodyGlowBake.debugInfo.auraCache"
+  },
+  {
+   "type": "display",
+   "text": "fill cache",
+   "value": "BodyGlowBake.debugInfo.fillCache"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 truth \u2014"
+  },
+  {
+   "type": "display",
+   "text": "device px",
+   "value": "Accumulator.debugInfo.deviceRes"
+  },
+  {
+   "type": "display",
+   "text": "css",
+   "value": "Accumulator.debugInfo.cssRes"
+  },
+  {
+   "type": "display",
+   "text": "world dpr",
+   "value": "Accumulator.debugInfo.dpr"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 memory (ring buffers) \u2014"
+  },
+  {
+   "type": "display",
+   "text": "layers",
+   "value": "Accumulator.debugInfo.ringLayers"
+  },
+  {
+   "type": "display",
+   "text": "each",
+   "value": "Accumulator.debugInfo.bufKB"
+  },
+  {
+   "type": "display",
+   "text": "ring total",
+   "value": "Accumulator.debugInfo.ringMB"
+  }
+ ],
+ "summaryExtra": "Sim.uiPx",
+ "maxHeight": 320,
+ "background": null,
+ "description": "RESOLUTIONS \u2014 every surface's pixel density, each on its own knob, all AUTO by default. WORLD SCALE is the sim's density (quadratic in fill \u2014 the largest single lever); AUTO means the Resolution Governor drives it: sustained over-budget steps the world down a rung, sustained headroom climbs back, ceiling 1.0, floor on GOV FLOOR. GUI SCALE is the main canvas \u2014 panels, console, WorkWheel \u2014 and also the output surface the world flips onto, so gui caps what the world can show. BILLBOARD \u00d7, SUN BAKE \u00d7 SLIDER ATLAS \u00d7 and KNOB ATLAS \u00d7 scale the baked sprite surfaces independently. SLIDER ATLAS \u00d7 re-bakes the linear slider atlases (console H + panel V); KNOB ATLAS \u00d7 re-bakes the rotary dial atlas; STAR FIELD \u00d7 re-bakes the 16-phase star backdrop (95 stars \u2192 1 drawImage/frame). Each a different baked surface, its own dial, all trading crispness vs bake cost. Touching any knob manually takes full authority; '=' returns it to AUTO. The transform absorbs everything \u2014 layout, touch targets and the visible \u27fa touchable law never move.",
+ "page": "rendering"
+}

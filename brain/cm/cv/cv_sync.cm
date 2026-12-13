@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_refreshOnce+1  (4 blocks)
+#file cv_sync.js js/debug/console-view/cv_sync.js 50b1c2c8549b850e0a57f664cc04dc0fc3d19bbe
+@(top)+1 L1-2
+> // → cv_sync.md#file
+> // @role: staying in step with the router. A part of ConsoleView, assembled by the barrel
+@toggleMode+1 L23
+>     // → cv_sync.md#togglemode
+@sync L40
+>   // → cv_sync.md#sync
+@_refreshOnce+1 L60
+>     // → cv_sync.md#refreshonce

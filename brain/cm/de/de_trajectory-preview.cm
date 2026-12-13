@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_trajectory-preview.js js/debug/de_trajectory-preview.js 9bbba5324466917c0bb1cbdd4a7a5d4f5708f8a3
+@(top)+1 L1-2
+> // → de_trajectory-preview.md#file
+> // @role: the orbit preview IS FutureCache — it walks the candidate through peekAt() of the already-computed real future. The old standalone integrator was fake physics wearing a pretty line

@@ -1,0 +1,21 @@
+#part 1/1  @(top)+1 … @aimsTick+1  (9 blocks)
+#file ii_module.js js/input/input/ii_module.js d23fea52858aed9de8a99e289e8ac760706806f8
+@(top)+1 L1-2
+> // → ii_module.md#file
+> // @role: InputModule and the six rebound `let`s it writes — gesture mode, the aims charge, and the bulb. Together because an ES module binding cannot be rebound from another file
+@(top)+2 L20
+> // → ii_module.md#aims-charge-ms
+@(top)+3 L25
+> // → ii_module.md#gesturemode
+@(top)+4 L29
+> // → ii_module.md#bulb-radius
+@(top)+5 L33
+> // → ii_module.md#bulbstate
+@aimsCaptured L63
+>   // → ii_module.md#inputmodule
+@_bindGlobalEvents+1 L80
+>     // → ii_module.md#bindglobalevents
+@handleGlobalUp+1 L168
+>             // → ii_module.md#handleglobalup
+@aimsTick+1 L223
+>       // → ii_module.md#aimstick

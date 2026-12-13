@@ -1,0 +1,16 @@
+{
+  "when": "2026-08-03T11:12:02Z",
+  "session": "GG439",
+  "device": "POCO-C71",
+  "load": { "spawnedBodies": 140, "reachedBodies": 139 },
+  "settings": { "renderScale": 0.5, "guiScale": 1, "worldDpr": 1, "buffer": "360x682", "gravgrid": "GRID" },
+  "probe60": { "frameMsAvg": 72.61, "fps": 13.8, "gravityMs": 28.432, "physicsTickMs": 41.407 },
+  "counters": {
+    "particlesIntegrated": 9288, "springsSolved": 31356, "collisionsResolved": 0,
+    "gravityChecks": 15918, "gravityGridSamples": 9288, "looseTicked": 5,
+    "gravSunMap": 8508, "gravSunExact": 780, "gravGrid": 9288,
+    "gravGhostFar": 0, "gravLegacy": 0
+  },
+  "derived": { "particlesPerBody": 66.34, "usPerParticle": 3.061, "sunMapCoverage": 0.9160 },
+  "note": "render numbers omitted on purpose - taken before the GG439 atlas fix to warm. See docs/wiki/wi_gravity-curve-2026-08-03.md"
+}

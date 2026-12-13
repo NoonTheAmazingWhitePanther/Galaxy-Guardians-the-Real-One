@@ -1,0 +1,13 @@
+#root js/debug/ai/curve/
+cv_avg.js 9:cmd_avg 29:soak 53:step 103:perFrame 104:frameCost 105:bym 112:line
+cv_curve.js 11:cmd_curve
+cv_floor.js 9:cmd_floor 31:_floorCheck
+cv_report.js 8:_curveAgg 9:mean 10:sd 21:_curveReport 22:mean 23:sd 92:cmd_report
+cv_smooth.js 6:cmd_smooth 33:pct
+#root js/debug/console-view/
+cv_master.js 5:_masterStepBy 11:_applyMaster 28:_paintMaster
+cv_rows.js 10:_buildRows 27:isSkip 114:_paintBadge 120:_paintRow 137:_fillDesc 162:_toggleDesc 175:_flipToggle 183:_isManual 187:_fmt
+cv_shell.js 14:_consoleMode 16:_statsMode 18:_guiEditMode 24:init 50:mkTab 94:setScale 100:_layout 133:_waitForConfig
+cv_slider.js 6:_toggleSlider 47:setTarget 60:drop 67:_syncSlider 75:_animSlider 77:tick 92:_commitSlider 102:_paintSlider 122:_tune 132:_captureBaseline 138:_reskinSliders
+cv_sync.js 7:onPageChange 12:_updateTabs 20:toggleMode 40:sync 57:_refreshOnce
+cv_util.js 

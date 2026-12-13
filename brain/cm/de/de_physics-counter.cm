@@ -1,0 +1,9 @@
+#part 1/1  @_debugOn … @_debugOn+2  (3 blocks)
+#file de_physics-counter.js js/debug/de_physics-counter.js e11928462d10ace845473969656b3c0cb67cb1a1
+@_debugOn L1-2
+> // → de_physics-counter.md#file
+> // @role: per-frame physics operation counts. Every increment goes through add(), a no-op while debug is off, and reset() runs once per rAF from DebugRouter.resetAll()
+@_debugOn+1 L7
+>   // → de_physics-counter.md#debugon
+@_debugOn+2 L16
+>     // → de_physics-counter.md#physicscounter

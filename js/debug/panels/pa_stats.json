@@ -1,0 +1,85 @@
+{
+ "id": "stats",
+ "title": "STATS",
+ "position": {
+  "x": 16,
+  "y": 200
+ },
+ "refreshRate": 250,
+ "minimized": true,
+ "summaryVariable": "Stats.debugInfo.fpsAvg",
+ "summaryLabel": "avg fps",
+ "lines": [
+  {
+   "type": "header",
+   "text": "STATS",
+   "value": "Stats.debugInfo.fps",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "— render fps (rolling ~3s) —"
+  },
+  {
+   "type": "display",
+   "text": "now",
+   "value": "Stats.debugInfo.fps"
+  },
+  {
+   "type": "display",
+   "text": "avg",
+   "value": "Stats.debugInfo.fpsAvg"
+  },
+  {
+   "type": "display",
+   "text": "min",
+   "value": "Stats.debugInfo.fpsMin",
+   "warn": {
+    "threshold": 200,
+    "color": "rgba(255,200,80,0.9)"
+   }
+  },
+  {
+   "type": "display",
+   "text": "max",
+   "value": "Stats.debugInfo.fpsMax"
+  },
+  {
+   "type": "divider",
+   "text": "— frame time (ms) —"
+  },
+  {
+   "type": "display",
+   "text": "now",
+   "value": "Stats.debugInfo.frameMs",
+   "format": "ms"
+  },
+  {
+   "type": "display",
+   "text": "avg",
+   "value": "Stats.debugInfo.frameMsAvg",
+   "format": "ms"
+  },
+  {
+   "type": "display",
+   "text": "max",
+   "value": "Stats.debugInfo.frameMsMax",
+   "format": "ms"
+  },
+  {
+   "type": "divider",
+   "text": "— tracked metrics —"
+  },
+  {
+   "type": "display",
+   "text": "buffers",
+   "value": "Stats.debugInfo.tracked"
+  }
+ ],
+ "minimizedKnob": null,
+ "maxHeight": 240,
+ "background": null,
+ "description": "STATS — rolling engine telemetry. Render fps and frame time are sampled once per rendered frame into fixed-length ring buffers (~3s window), giving a live number plus min/avg/max over the window. This is the render cadence (how often a frame is actually painted); for the real-vs-virtual skip breakdown see the FPS panel. Foundation for the live graph panels: each metric already carries the history a sparkline needs.",
+ "page": "rendering"
+}

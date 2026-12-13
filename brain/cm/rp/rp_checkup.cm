@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file rp_checkup.js js/core/render-pulse/rp_checkup.js 63ba0ee535b89e8c80a542a3319b181f89d23324
+@(top)+1 L1-2
+> // → rp_checkup.md#file
+> // @role: the shared cadence gate for the FPS Piano's automatic controllers — one clamped hz, one due() check, so ADAPT, M1 and RED cannot each invent their own clock

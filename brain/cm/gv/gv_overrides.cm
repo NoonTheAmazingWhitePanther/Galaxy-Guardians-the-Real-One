@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @setMachine+1  (5 blocks)
+#file gv_overrides.js js/core/governor/gv_overrides.js 2881a504de095aea5dba83f81ac295f3c723f94d
+@(top)+1 L1-2
+> // → gv_overrides.md#file
+> // @role: ManualOverrides — the knob table plus undo, the residue audit, set/get/reset
+@(top)+2 L6
+> // → gv_overrides.md#manualoverrides
+@_recordUndo+1 L20
+>     // → gv_overrides.md#recordundo
+@set+1 L71
+>       // → gv_overrides.md#set
+@setMachine+1 L110
+>     // → gv_overrides.md#setmachine

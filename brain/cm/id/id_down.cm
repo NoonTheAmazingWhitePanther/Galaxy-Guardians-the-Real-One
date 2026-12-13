@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_openResizeBlobs  (3 blocks)
+#file id_down.js js/input/debug/id_down.js bdbe1b1dab1ba1d41d64f663f6eb298e2b6f5e9a
+@(top)+1 L1-2
+> // → id_down.md#file
+> // @role: THE PRESS — one ordered chain of stages, first hit wins; this file decides the order and nothing else
+@handleDown+1 L17
+>     // → id_down.md#handledown
+@_openResizeBlobs L50
+>   // → id_down.md#down

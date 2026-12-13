@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_paintButton+1  (4 blocks)
+#file gm_paint.js js/ui/maps/gui-materializer/gm_paint.js 1485a5edd9d2a17babe5e1200abdfd4f2a3b40ca
+@(top)+1 L1-2
+> // → gm_paint.md#file
+> // @role: keeping widget states and paint in step. A part of GuiMaterializer, assembled by the barrel
+@_syncStates+1 L14
+>   // → gm_paint.md#paint
+@_syncStatesInner+1 L19
+>     // → gm_paint.md#syncstatesinner
+@_paintButton+1 L42
+>     // → gm_paint.md#paintbutton

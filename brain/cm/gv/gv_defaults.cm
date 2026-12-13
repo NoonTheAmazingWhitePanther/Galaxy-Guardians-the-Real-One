@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gv_defaults.js js/core/governor/gv_defaults.js e928dc90079fb02874f2ac270775db1707c78ec4
+@(top)+1 L1-2
+> // → gv_defaults.md#file
+> // @role: OVERRIDE_DEFAULTS — the frozen base snapshot, taken at load before anything can overwrite a default
+@(top)+2 L5
+> // → gv_defaults.md#override-defaults

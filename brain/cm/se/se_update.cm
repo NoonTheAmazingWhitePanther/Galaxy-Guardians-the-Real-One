@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @update+1  (3 blocks)
+#file se_update.js js/debug/selection-extras/se_update.js fb529c8ff680ebbf4ecf73d76622f4f70ec33013
+@(top)+1 L1-2
+> // → se_update.md#file
+> // @role: update — the per-frame consequence of a held button. Pan is a fraction of the selection rect per second, zoom a fraction of the 0..1 range
+@update L9
+>   // → se_update.md#update
+@update+1 L23
+>         // → se_update.md#update

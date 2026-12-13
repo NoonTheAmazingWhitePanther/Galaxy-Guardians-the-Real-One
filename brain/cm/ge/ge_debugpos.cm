@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ge_debugpos.js js/ui/maps/gui-editor/ge_debugpos.js 0c8a078d81c36384567709e9ad3ff23c5b315472
+@(top)+1 L1-2
+> // → ge_debugpos.md#file
+> // @role: remembered positions for the debug faces. A part of GuiEditor, assembled by the barrel

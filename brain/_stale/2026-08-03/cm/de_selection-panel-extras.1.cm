@@ -1,0 +1,54 @@
+#part 1/4  @(top)+1 … @(top)+2  (2 blocks)
+#file de_selection-panel-extras.js js/debug/de_selection-panel-extras.js 848ff7d273016d1b2c0ad3b65bc013947df72157
+@(top)+1 L1-45
+> /**
+>  * js/debug/de_selection-panel-extras.js
+>  *
+>  * The zoom box (with pan/zoom controls), eye show/hide toggle, and
+>  * scrolling vitals ticker attached to the "selection" debug Panel
+>  * (panels/selection.json).
+>  *
+>  * Lives outside panel.js/debug-renderer.js's generic line-type system on
+>  * purpose — this is a one-off custom widget for exactly one panel, not a
+>  * new reusable line type. Geometry computed here (layout()) is the SINGLE
+>  * SOURCE OF TRUTH for both drawing (debug-renderer.js calls draw()) and
+>  * hit-testing (in-debug.js calls hitTest()) — visible ⟺ touchable, same
+>  * principle used everywhere else in this project.
+>  *
+>  * All geometry here is PANEL-SPACE (same coordinate space as panel.x/y/
+>  * w/h) — draw() is called from inside debug-renderer.js while the ctx is
+>  * already under the ambient debug-view pan/zoom transform, and
+>  * in-debug.js already converts real pointer coordinates into panel-space
+>  * (_toPanel) before ever calling hitTest(). Neither caller has to know
+>  * screen pixels, dpr, or the debug view transform exist — that's what
+>  * makes "grouped for dragging" work for free: the box/ticker positions
+>  * are computed FROM panel.x/panel.y every single call, so the instant the
+>  * panel moves, they move with it, no separate tracking needed.
+>  *
+>  * Stacking (per direction — box "on top of" the panel, ticker "beneath
+>  * the zoom box"): with the eye ON, top→bottom on screen is
+>  * [box] → [ticker] → [panel]. With the eye OFF (box hidden), the ticker
+>  * drops to sit directly beneath the panel instead: [panel] → [ticker].
+>  * The panel itself (panel.x/panel.y) is always the anchor either way.
+>  *
+>  * PAN / ZOOM: the box's crop center is the selection's live centroid PLUS
+>  * a manually-adjustable world-space offset. Four transparent edge buttons
+>  * and +/- TAP-TOGGLE continuous movement toward that control's extreme —
+>  * a tap starts it moving on its own every frame (strength × real delta
+>  * time, not frame count) until it reaches that extreme or a second tap on
+>  * the SAME control stops it early; wherever it stops IS the new offset/
+>  * zoom, no snap-back. The offset is re-clamped to the selection's own
+>  * live bounding rect every frame — you can look anywhere inside the
+>  * selection, never outside it. Zoom ranges from the original fixed crop
+>  * (ZOOM_MIN — "current is good as minimum", i.e. always at least a
+>  * little magnified) up to ZOOM_MAX, computed live each frame so that the
+>  * selection's own bounding box exactly fills the square box — "a planet
+>  * will fill the zoom screen" at full zoom. A 5th corner button, Fit,
+>  * jumps straight to centered + ZOOM_MAX in one tap.
+>  */
+@(top)+2 L73-77
+>   // Tap-toggle, NOT hold: a tap starts continuous movement toward that
+>   // direction's extreme (runs on its own every frame from here on,
+>   // independent of any pointer still touching the screen); tapping the
+>   // SAME control again stops it wherever it currently is. See
+>   // toggleDirection() / update().

@@ -1,0 +1,29 @@
+GALAXY GUARDIANS — FAST GIT ON THE POCO (quick card)
+Full guide: docs/wiki/wi_git-on-the-poco.md
+
+Two apps, always: a file manager UNZIPS, a Git client COMMITS.
+No phone Git client takes a zip directly.
+
+NORMAL CHANGE
+  Edit in Spck/Acode -> Stage all -> Commit -> Push. Done.
+
+REPLACE WHOLE TREE FROM A CLAUDE ZIP (refactor drop)
+  1. DELETE the old js/ folder first (unzip ADDS, never deletes).
+  2. Unzip at the repo ROOT (zip's top level is the contents, not a wrapper).
+  3. Stage all -> Commit -> Push.
+
+NEW BRANCH, CLEAN
+  1. New branch (orphan = zero old history).
+  2. Delete js/, unzip drop at root.
+  3. Stage all -> Commit -> Push to the new branch.
+
+AFTER ANY MODULE MOVE
+  Full server restart (ES-module URLs cached at localhost:7700 — old paths
+  are served as ghosts until you restart).
+
+VALIDATE ES MODULE SYNTAX
+  node --input-type=module --check < file.js   (never `node --check` alone)
+
+CLOSE/REOPEN IN SPCK
+  Close: long-press project -> Remove (files stay on disk).
+  Reopen: Open Folder -> pick the repo. Git state re-read from disk.

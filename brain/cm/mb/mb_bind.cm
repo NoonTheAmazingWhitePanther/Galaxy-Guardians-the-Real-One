@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @pickKey  (3 blocks)
+#file mb_bind.js js/ui/maps/menubar/mb_bind.js 5c647c473b249844a4ae84490471ad2ee8956a88
+@(top)+1 L1-2
+> // → mb_bind.md#file
+> // @role: _openBind — the rebinding dialog, plus _say, the one place this file talks back
+@_openBind L4
+>   // → mb_bind.md#bind
+@pickKey L20
+>     // → mb_bind.md#openbind

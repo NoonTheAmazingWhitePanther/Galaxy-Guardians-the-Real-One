@@ -1,0 +1,63 @@
+#part 2/4  @TARGET_FPS+5 … @_clearBodies  (17 blocks)
+#file de_benchmark.js js/debug/de_benchmark.js 16fdcbd73345769ab67c83d2c0a59102888e5d2f
+@TARGET_FPS+5 L111-127
+> // ── THE COVERAGE LEDGER — the cycling manual-configuration list ──────────
+> // The four machines above are the CORE: manual + default, needed inside the
+> // benchmark EVERY TIME, they stay. Everything else that shapes the physical
+> // and graphical cores rotates through over runs: each run tests the knobs
+> // the ledger says were forgotten longest (never-tested first), marks them
+> // covered, and writes the list back into best-preferences so the NEXT run
+> // picks up where this one left off. Not just QA — physical and graphical
+> // coherence and harmony: every governor hand gets its day on the bench.
+> //
+> // EXCLUDED — panel settings and configuration are NOT the simulation:
+> //   ps* (panel look) · panelGridSize · brush* (planting tool config) ·
+> //   guiGov* (interface governor) · selectionPanSpeed · overlays/witness
+> //   draws (gravGridOverlay, dormancyTween*) · test triggers (novaTest) ·
+> //   the skip keys (owned by the Pure Frames Law) · the CORE keys (already
+> //   swept every session). Sentinel-valued knobs (negative defaults like
+> //   novaShowPlane -1 = "all") are skipped — a generic ladder around a
+> //   sentinel is noise, not a test.
+@TARGET_FPS+6 L133-134
+>   // Skip machinery — the Pure Frames Law's domain; with skips pinned 0 for
+>   // the whole run, sweeping their bases measures nothing.
+@TARGET_FPS+7 L136
+>   // The 1000 law itself — a LAW, not a knob to perfect.
+@TARGET_FPS+8 L138-139
+>   // The Render Pulse heartbeat — time authority; sweeping it mid-benchmark
+>   // changes what "fps" even means.
+@_autoLadder L145-148
+> // Generic ladder around a knob's current base value: toggles get [0,1],
+> // numbers get half / base / double. LEAN→RICH ordering isn't knowable
+> // generically — the sweep is isolated and returns to base, so order is
+> // only cosmetic here; best-by-fps still decides.
+@_autoLadder+1 L154
+> // Shared with the AutoTuner — the SAME system turns the knobs live.
+@_autoLadder+2 L157-158
+> // Pure Frames Law — pinned 0 for the whole run, released after.
+> // (Declared as SKIP_KEYS_LIST before the ledger block that excludes them.)
+@_raf L161
+> // ── frame stepping helpers ────────────────────────────────────────────────
+@stop L175-176
+>   // 🔴 STOP — the red button's hand. The run aborts at the next checkpoint,
+>   // saves NOTHING, and leaves the screen a clean slate (new clean planets).
+@_cut L179
+>   // A checkpoint is cut by the deadline OR the red button.
+@_liveStrip L182
+>   // "Benchmarking... 🔴 Stop." — plain text above the bottom bar. No animation.
+@signature L187
+>   // ── Variable-count signature ──────────────────────────────────────────
+@load L211
+>   // ── Persistence ─────────────────────────────────────────────────────────
+@_applyPreferences L255-256
+>   // Apply a preferences object: base holds only the knobs where MANUAL beat
+>   // AUTO in the heaviest session — everything absent stays the governor's.
+@_applyPreferences+1 L261-263
+>         // Origin Law: benchmark-found values live in the benchmark's OWN
+>         // vault (STORAGE_KEY) — applying them must not clone them into the
+>         // user prefs as fake finger-set knobs.
+@_buildPreferences+1 L271-272
+>     // Base = the heaviest completed session where MANUAL won its verdict;
+>     // AUTO victories leave the governor in charge (empty base entry).
+@_clearBodies L305
+>   // ── Scene control ───────────────────────────────────────────────────────

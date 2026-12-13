@@ -1,0 +1,12 @@
+#root js/ui/maps/gui-materializer/
+gm_paint.js 8:_syncStates 18:_syncStatesInner 40:_paintButton
+gm_shell.js 20:init 39:setLive 48:relayout 54:failsafe 62:_applyBaseVisibility 65:twinOn 81:_resolveContext 105:_resolvePage 113:debugInfo
+gm_tick.js 19:_tick 63:_render 133:_frame 150:_frameAudit 169:_viewTick
+gm_util.js 
+gm_widgets.js 15:_buttonWidget 84:_keyWidget 106:paint 110:up 129:_knobWidget 141:mk 158:step 171:stopRpt 199:_viewWidget 216:_wheelWidget 249:_pianoWidget 271:_flowWidget 287:_portWidget
+#root js/ui/maps/gui-mode/
+gm_descriptions.js 
+gm_groups.js 
+gm_keyframes.js 
+gm_map.js 23:init 36:markReady 38:signal 39:flash 45:resolve 69:tick 74:apply 121:_snapshot 132:_makeInfoButton 158:_wireInfoButton 167:_syncInfoBtn 174:_makeInfoPanel 191:_descFor 196:_infoIntercept 214:_showInfo 231:_hideInfo 233:debugInfo
+gm_modes.js 

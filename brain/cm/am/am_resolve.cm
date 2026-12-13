@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_resolve+1  (3 blocks)
+#file am_resolve.js js/input/maps/static/aims/am_resolve.js 09080f834cae09b890620e0cb0d3a45ac7c49a46
+@(top)+1 L1-2
+> // → am_resolve.md#file
+> // @role: _resolve — 83 lines turning a screen point into the target under the finger. The hot one
+@_resolve L7
+>   // → am_resolve.md#resolve
+@_resolve+1 L10
+>     // → am_resolve.md#resolve

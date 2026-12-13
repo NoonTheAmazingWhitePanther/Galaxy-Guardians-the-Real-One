@@ -1,0 +1,15 @@
+#date 2026-09-15  #version 1.013  #shard ui
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ui.list
+ui_bake.js|js/ui/|63|81ce|Bake,default
+ui_canvas-satellites.js|js/ui/|315|0512|CanvasSatellites,default
+ui_config-menu.js|js/ui/|138|2332|ConfigMenuModule
+ui_overlays.js|js/ui/|258|8b0b|OverlaysModule
+ui_selection-focus.js|js/ui/|144|2dc6|SelectionFocus,default
+ui_session-clock.js|js/ui/|111|603e|SessionClock,default
+ui_sun-spread.js|js/ui/|104|a99d|SunSpread,default
+ui_update-feed.js|js/ui/|185|90fd|UpdateFeed,default
+ui_update-pop.js|js/ui/|339|b415|UpdatePop
+ui_warmup-flow.js|js/ui/|63|4595|WarmupFlow
+ui_webview-warn.js|js/ui/|56|8436|WebViewWarn,default
+ui_zoom-enhancer.js|js/ui/|87|f8d5|ZoomEnhancer,default

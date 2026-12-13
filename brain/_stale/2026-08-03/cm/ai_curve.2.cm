@@ -1,0 +1,60 @@
+#part 2/3  @cmd_avg … @cmd_curve+3  (10 blocks)
+#file ai_curve.js js/debug/ai/ai_curve.js ae59b58bcbb5e82001768cc49b9732db9a4b7e3e
+@cmd_avg L189-195
+>   /**
+>    * REST. Waiting while the simulation runs at full tilt cools nothing — the
+>    * device is hot BECAUSE of the work. So idle the engine for the duration:
+>    * skip almost every physics tick and almost every draw, wait, restore, then
+>    * re-measure the floor so the rest is verified rather than assumed.
+>    * setMachine, not set — a cooldown is not a preference (THE ORIGIN LAW).
+>    */
+@cmd_avg+1 L204
+>     // ── MEASURE THE RULER BEFORE THE THING ───────────────────────────────
+@step+1 L250
+>         // Close the sub-window: total/calls over THIS repeat only.
+@step+2 L267
+>     // ── VERDICT PER LABEL ────────────────────────────────────────────────
+@step+3 L278
+>       // Drift: compare the opening third against the closing third.
+@perFrame L294-301
+>     /* B12 \u2014 RANK BY WHAT IT COSTS THE FRAME, NOT BY WHAT ONE CALL COSTS.
+>      * dotatlas.draw has a mean of 0.028ms and sorted 34th, below the clock
+>      * quantum, filed as "a hit rate, not a duration". It also fires 125 times
+>      * per frame, which makes it ~3.5ms of every frame and the third largest
+>      * cost in the render path. Both facts were on the table; only the small
+>      * one was doing the sorting. A per-call mean under the quantum can still
+>      * be a large aggregate, and ordering by it hides exactly the callee that
+>      * a hot loop is built out of. */
+@cmd_curve L351-364
+>   /**
+>    * `intent` \u2014 DECLARE WHAT THE RUN IS ABOUT (Noon 2026-07-30).
+>    *
+>    *   intent empty    zero bodies is the EXPERIMENT, not a broken world
+>    *
+>    * The ms-0 run lost four of its fourteen steps because the planner gates
+>    * warm/floor/probe/coverage on the `bodies` fact and `reset` correctly
+>    * revokes it. The planner was right: at zero bodies those verbs usually
+>    * measure nothing. For the zero-load floor they measure the whole point.
+>    *
+>    * This does NOT pretend bodies exist. It marks the fact ASSUMED, with a
+>    * reason, so the gate opens and the plan carries the assumption instead of
+>    * a measurement. Must come AFTER the reset that empties the world.
+>    */
+@cmd_curve+1 L381-384
+>     // A KNOB THAT DOES NOT EXIST PRODUCES A BEAUTIFUL NULL. `curve gravGridNer
+>     // 1 2 3 4` sets an override nothing reads, measures the same world four
+>     // times, and reports NO EFFECT with a tight floor — indistinguishable from
+>     // a real answer. Refuse unknown keys instead of measuring a typo.
+@cmd_curve+2 L394-400
+>     // Two different kinds of expensive write, and they need different care.
+>     // VOIDS_LATTICE restarts the grid build, so interleaving pays a rebuild
+>     // per burst — fewer rounds. REALLOCATES tears down and rebuilds buffers,
+>     // which leaves an aftermath that six settle frames lands squarely inside:
+>     // GG434's renderScale curve came back scrambled and non-monotonic with
+>     // ±5.60ms noise across a 64x pixel-count change that a zero-body sweep had
+>     // measured at +39ms. It was measuring the realloc, not the resolution.
+@cmd_curve+3 L404-407
+>     // A flat cap of 2 rounds was too blunt: it left a 2-value lattice test with
+>     // only two samples per point, which cannot resolve the ~2ms that separates
+>     // 64 columns from 96. Budget the REBUILDS instead — the thing that actually
+>     // costs — so a narrow comparison gets the rounds it needs.

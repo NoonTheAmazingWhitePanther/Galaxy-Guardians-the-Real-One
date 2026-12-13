@@ -1,0 +1,18 @@
+#date 2026-09-15  #version 1.013  #shard gv
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_gv.list
+gv_cache.js|js/core/governor/|43|7fe6|CacheGov
+gv_class.js|js/core/governor/|198|8548|Governor
+gv_defaults.js|js/core/governor/|13|e928|OVERRIDE_DEFAULTS
+gv_dynamic-max.js|js/core/governor/|18|e390|_govBase,resolveDynamicMax
+gv_gain.js|js/core/governor/|177|4cea|MASTER,Gain,default
+gv_input.js|js/core/governor/|44|141f|InputGov
+gv_knobs.js|js/core/governor/|211|1859|KNOBS
+gv_overrides.js|js/core/governor/|194|2bfc|ManualOverrides
+gv_physics.js|js/core/governor/|77|eb57|PhysicsGov
+gv_promote.js|js/core/governor/|82|a867|promote,promoted,default
+gv_registry.js|js/core/governor/|118|4ae2|openReadScope,closeReadScope,readScopeStats,GovernorRegistry,resolveVariable
+gv_render-path.js|js/core/governor/|20|5e9c|RENDER_PATHS,renderPath
+gv_render.js|js/core/governor/|59|7fad|RenderGov
+gv_screen.js|js/core/governor/|178|e20c|ScreenGov
+gv_trail.js|js/core/governor/|25|7121|TrailGov

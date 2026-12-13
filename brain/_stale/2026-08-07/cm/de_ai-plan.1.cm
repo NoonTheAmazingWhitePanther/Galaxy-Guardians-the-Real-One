@@ -1,0 +1,64 @@
+#part 1/3  @(top)+1 … @(top)+4  (4 blocks)
+#file de_ai-plan.js js/debug/de_ai-plan.js be7c89ec7afff6df1bd435a90e57739308c4fdd0
+@(top)+1 L1-47
+> /**
+>  * de_ai-plan.js — THE PLAN RUNNER (Noon 2026-07-29, GG434)
+>  *
+>  * ── WHY THIS EXISTS ──────────────────────────────────────────────────────
+>  * Session GG434 spent ten transcripts and most of an afternoon producing four
+>  * findings. The waste did not come from steps that FAILED. It came from steps
+>  * that SUCCEEDED under conditions that made their numbers meaningless — an A/B
+>  * whose legs straddled a grid warmup, four curves run on a phone hot enough
+>  * that its floor was ±6ms while it chased 2ms effects. Every one of those
+>  * printed a clean, confident, correctly-formatted result.
+>  *
+>  * A skipped step does not corrupt the run. A step that runs anyway does.
+>  * So this module's whole job is to decide, BEFORE each step, whether the world
+>  * is in a state where that step can mean anything — and when it isn't, to say
+>  * so in terms of the earlier step that broke it.
+>  *
+>  * ── THE MODEL: FACTS, NOT LINE NUMBERS ───────────────────────────────────
+>  * Steps do not depend on each other directly. They depend on FACTS about the
+>  * world, which earlier steps establish:
+>  *
+>  *    bodies    a population exists to measure
+>  *    gravity   the gravity path is STABLE — either the grid is live, or it is
+>  *              legitimately asleep (OFF/EMPTY/SMALL). WARMUP is the poison
+>  *              case: mid-rebuild, gravity silently on legacy all-pairs, an ~8x
+>  *              swing in the dominant cost that no result line would mention.
+>  *    precision the device can currently resolve what is being asked of it
+>  *
+>  * When a step fails, the facts it was supposed to provide are POISONED, and
+>  * carry a pointer back to the step and the reason. Any later step needing a
+>  * poisoned fact is skipped and told exactly which earlier step cost it. That
+>  * is the inheritance Noon asked for: it falls out of the fact graph instead of
+>  * being hand-declared per line.
+>  *
+>  * ── THE MODEL: THREE FAILURE CLASSES ─────────────────────────────────────
+>  *    TRANSIENT      a rebuild in flight — bounded retry, then reclassify
+>  *    STRUCTURAL     the world cannot satisfy this (bodies below the grid floor,
+>  *                   knob does not exist) — skip, record, carry on. Retrying is
+>  *                   pointless and the rest of the list is untouched.
+>  *    ENVIRONMENTAL  the device itself is unfit — this is the only class that
+>  *                   contaminates everything after it, so it degrades the run
+>  *                   rather than one step.
+>  *
+>  * ── WE DO NOT TRUST THE COMMAND'S WORD ───────────────────────────────────
+>  * A step is judged by inspecting the WORLD afterwards, not by whether its
+>  * function returned. `warm` is successful when the grid is actually stable,
+>  * not when cmd_warm finished.
+>  */
+@(top)+2 L51-56
+> /**
+>  * What each verb needs and what it establishes.
+>  * kind STATE  — changes the world; a failure poisons everything downstream
+>  * kind NUMBER — produces a reading; a failure costs only that reading
+>  * kind FREE   — bookkeeping; never gated, never poisons
+>  */
+@(top)+3 L58-59
+>   // reset EMPTIES the world. It does not establish a population, it removes
+>   // one — treating it as a provider marked it FAILED for doing its job.
+@(top)+4 L63-65
+>   // DIAGNOSTIC steps report a fact rather than guarantee it. `floor` on a hot
+>   // phone did its job perfectly and was marked FAILED for saying so. Measuring
+>   // bad news is not failing.

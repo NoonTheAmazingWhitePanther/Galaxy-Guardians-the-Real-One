@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @refresh+1  (3 blocks)
+#file re_dot-atlas.js js/rendering/re_dot-atlas.js 9ac0b970d038925867a7ebcfc47c213119eb7bce
+@(top)+1 L1-2
+> // → re_dot-atlas.md#file
+> // @role: the imposter — BLIT every frame unconditionally, REFRESH on a cadence. Separating those two is the whole design; the old stability heuristic coupled them and kept growing holes of the same shape
+@initCache+1 L26
+>     // → re_dot-atlas.md#initcache
+@refresh+1 L37
+>     // → re_dot-atlas.md#refresh

@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard qo
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_qo.list
+qo_config.js|js/core/que-ops/|53|532e|COOLING_STATES,ORDER_POLICIES,SUBJECTS,_state
+qo_cost.js|js/core/que-ops/|53|683c|_ledger,_predictMs,_recordMs,_fitBudgetMs,_fitOn,_msOnly,_queueCap,_ageBoost,_maxDefers
+qo_lane.js|js/core/que-ops/|54|0ccc|_postLaneOn,_postBudgetMs,_laneAdmits,_lane,_laneInfo,_laneReset
+qo_life.js|js/core/que-ops/|73|d06a|_updateFPS,_adaptCoolingState,_maintainQueueSize,_init
+qo_queue.js|js/core/que-ops/|62|ff99|_frame,_keyMap,_settle,_discard,_add,_beginGhostCapture,_endGhostCapture
+qo_tick.js|js/core/que-ops/|215|d559|_tick

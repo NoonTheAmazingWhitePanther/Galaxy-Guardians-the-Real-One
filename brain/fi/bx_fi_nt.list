@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard nt
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_nt.list
+nt_consts.js|js/entities/noon-titan/|57|4087|-
+nt_hurt.js|js/entities/noon-titan/|64|b4d2|HURT
+nt_render.js|js/entities/noon-titan/|107|16b2|RENDER
+nt_state.js|js/entities/noon-titan/|26|15ac|STATE
+nt_tick.js|js/entities/noon-titan/|184|5e8d|TICK

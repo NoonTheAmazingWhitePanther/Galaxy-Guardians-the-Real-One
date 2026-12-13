@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @clusterRole+1  (4 blocks)
+#file ge_grid.js js/ui/maps/gui-editor/ge_grid.js 0acb5e48da5613b7dd9583f74476ff146cce439b
+@(top)+1 L1-2
+> // → ge_grid.md#file
+> // @role: the grid itself — measuring, columns, cell geometry. The same --pad-size × --grid-cols table styles.css already owns, drawn visible
+@_measure L24
+>   // → ge_grid.md#grid
+@_measure+1 L35
+>     // → ge_grid.md#measure
+@clusterRole+1 L100
+>     // → ge_grid.md#clusterrole

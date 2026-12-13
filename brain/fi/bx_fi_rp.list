@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard rp
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_rp.list
+rp_adapt.js|js/core/render-pulse/|117|ab1f|PulseAdapt,default
+rp_auto-m1.js|js/core/render-pulse/|180|e4bc|AutoM1,default
+rp_checkup.js|js/core/render-pulse/|29|63ba|PulseCheckup,default
+rp_red.js|js/core/render-pulse/|189|e856|Red,default

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @tickLoose  (2 blocks)
+#file pt_loose.js js/physics/tick/pt_loose.js c6d0d405fb5ca89aa8b4958e59767c6580bd22fd
+@(top)+1 L1-2
+> // → pt_loose.md#file
+> // @role: THE LOOSE MATTER TICK — heat, decay, sun and body gravity for every free particle, with a hard survivor cap so a debris storm cannot own the frame
+@tickLoose L16
+> // → pt_loose.md#tickloose

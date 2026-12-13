@@ -1,0 +1,37 @@
+#part 2/2  @syncGraphPanels+2 … @syncSelectionPanel+2  (5 blocks)
+#file dr_data.js js/debug/router/dr_data.js 6086cd74a67af03abde41bc0ac5b18f9da4de328
+@syncGraphPanels+2 L151-153
+>         // A row's page can change (the editor, or a migration). The panel is
+>         // the row's shadow, so it follows — otherwise a migrated reading would
+>         // keep rendering on whatever page it was born on.
+@syncGraphPanels+3 L158
+>     // despawn orphans
+@syncSelectionPanel L167-182
+>   /**
+>    * Load the reveal conveyor: one birth per un-admitted panel ON THE CURRENT
+>    * PAGE, in manifest order. Nothing moves until Panel Mode arms it — and
+>    * every admission gets a measured row in Paster.ledger:
+>    *
+>    *     frame ms BEFORE this panel existed → frame ms AFTER → its price.
+>    *
+>    * That ledger is the whole reason for the staging. Staged loading does not
+>    * make 22 drawn panels cheaper than 22 drawn panels; it makes the 3 panels
+>    * that are actually eating the frame IMPOSSIBLE TO HIDE. Read it with the
+>    * LEDGER button in the PASTER panel (console.table, sorted by cost).
+>    *
+>    * With PAGES ON this becomes seven short ladders instead of one long one —
+>    * each page prices only its own panels, which is a cleaner measurement
+>    * anyway (fewer panels sharing the frame while any one of them is scored).
+>    */
+@syncSelectionPanel+1 L193-195
+>       // Fresh selection — start the zoom box centered/at baseline zoom
+>       // rather than inheriting wherever the LAST selection's pan/zoom
+>       // was left.
+@syncSelectionPanel+2 L204-210
+>   // ── EVERYTHING FITS (2026-07-19, Noon) ─────────────────────────────────
+>   // Clamp every panel's position into the CURRENT viewport so its header
+>   // (the drag handle) is always reachable. Positions are CSS px, so GUI and
+>   // world resolution rungs never move a panel — only real geometry changes
+>   // (rotation, window resize, a save restored from a different device
+>   // shape) can strand one, and this brings it back. A GRAB strip of the
+>   // panel is guaranteed on both axes; the user takes it from there.

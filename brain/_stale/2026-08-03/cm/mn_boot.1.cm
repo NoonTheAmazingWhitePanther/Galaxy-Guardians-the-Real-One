@@ -1,0 +1,59 @@
+#part 1/5  @(top)+1 … @_planetBucket+1  (10 blocks)
+#file mn_boot.js js/main/mn_boot.js 458f2c12cd163b0a1268371ca0b135776f53377c
+@(top)+1 L1-7
+> /**
+>  * mn_boot — one-shot startup and the reset path
+>  *
+>  * Moved out of main.js. Bodies are unchanged; the frame state they read
+>  * and write now lives in mn_state.js as F, which is what made the move
+>  * possible at all.
+>  */
+@init+1 L67-77
+>   // FIX ("remember pinned panels and their locations for the next run"):
+>   // DebugRouter.init() is async (it fetches panels/*.json) but this call
+>   // was never awaited — every line after it, INCLUDING PrefsStore.init()
+>   // over 100 lines down (which restores each panel's saved x/y/pinned/etc
+>   // by looking them up in DebugRouter.panels by id — see its own "now
+>   // that the panels exist" comment), was running before the fetch had any
+>   // chance to finish. DebugRouter.panels was still [] at that point, so
+>   // the restore loop had nothing to iterate and silently did nothing —
+>   // pin state and dragged positions were being saved correctly every 800ms
+>   // (PrefsStore.save() itself was fine) but never actually restored on
+>   // the next load. Awaiting here is what actually closes the loop.
+@init+2 L82-84
+>   // THE WORK WHEEL is always-on (drawn every rendered frame below, in all three
+>   // views — Canvas / Debug / Console). Bake its atlas at boot so it is ready
+>   // without the user ever opening debug. prepare() self-guards on _baking.
+@init+3 L86-87
+>   // Warm the check list once so the first open is instant. Idempotent; the
+>   // fetch happens at most once per load and never blocks a frame.
+@init+4 L91-93
+>   // World dpr, not DEBUG_STATE.dpr — the split (see resize()) means those
+>   // are different densities now: DEBUG_STATE carries the UI's base, the
+>   // Accumulator carries base × ladder rung.
+@init+5 L97-100
+>   // SELECTION FOCUS — the blur mask. Replaces PlanetInspector, which drew a
+>   // magnifier at a hard screen centre (so it sat on the Sun) and was the
+>   // second box on screen during a selection; the panel's own zoom box
+>   // (de_selection-panel-extras.js) is now the only magnifier in that path.
+@init+6 L106-108
+>   // ── OpsLedger dimensions (2026-07-17, Noon) — registered HERE because
+>   // main owns the world; the ledger itself stays world-blind. Buckets are
+>   // aligned to the prime goal (160p is its own band, watched exactly).
+@init+7 L124-125
+>   // Nova bake frames — the first bake counter; per-planet trail/diffuse
+>   // bakes join here when those systems land.
+@_planetBucket L128-135
+>   // ── STATSLAB ENGINE SOURCES (Noon 2026-07-22) — the USER stats page's
+>   // dropdown. Registered HERE so StatsLab stays world-blind (it imports no
+>   // game state); each is a live readout, and the groupable ones carry the
+>   // SAME bucket ladders OpsLedger uses so "per 10 planets" means one thing
+>   // everywhere. flaresEnded = novas spawned but no longer live (spawned is
+>   // monotonic; active is the current count) — "36 solar flares end their
+>   // sequences" reads straight off this. Every MsProbe label is ALSO a
+>   // source, added automatically by StatsLab; these are the non-probe reads.
+@_planetBucket+1 L153-156
+>   // THE MIGRATION — the old STATISTICS face's thirteen fixed sparklines become
+>   // ordinary readings on their original pages. Runs after load() so it can see
+>   // rows the user already has, and exactly once (flagged) so a deleted reading
+>   // stays deleted.

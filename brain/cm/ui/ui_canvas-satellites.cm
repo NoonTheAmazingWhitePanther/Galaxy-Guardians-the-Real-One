@@ -1,0 +1,31 @@
+#part 1/1  @(top)+1 … @render+1  (14 blocks)
+#file ui_canvas-satellites.js js/ui/ui_canvas-satellites.js 05123047f3ec86043fa79ec41a9f5773e60f7da3
+@(top)+1 L1-2
+> // → ui_canvas-satellites.md#file
+> // @role: the satellites, drawn on canvas and not HTML (§8). That removes the exception rather than managing it: HTML is always native touch, canvas is always AimsCast. A rendering migration, not a redesign
+@_cssVars L16
+> // → ui_canvas-satellites.md#cssvars
+@_anchors L24
+> // → ui_canvas-satellites.md#anchors
+@_anchors+1 L34
+> // → ui_canvas-satellites.md#obstacle-ids
+@_obstacles+1 L49
+> // → ui_canvas-satellites.md#layoutkey
+@_resolveLayout+1 L72
+> // → ui_canvas-satellites.md#sats
+@onTap+1 L123
+> // → ui_canvas-satellites.md#downsat
+@_visibleSats+1 L131
+>     // → ui_canvas-satellites.md#visiblesats
+@_hitTest+1 L144
+>   // → ui_canvas-satellites.md#hittest
+@getRect L155
+>   // → ui_canvas-satellites.md#canvassatellites
+@fireTap+1 L184
+>     // → ui_canvas-satellites.md#firetap
+@handleDown+1 L194
+>     // → ui_canvas-satellites.md#handledown
+@handleMove+1 L224
+>     // → ui_canvas-satellites.md#handlemove
+@render+1 L251
+>     // → ui_canvas-satellites.md#render

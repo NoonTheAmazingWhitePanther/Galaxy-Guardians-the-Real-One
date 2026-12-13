@@ -1,0 +1,69 @@
+#part 2/3  @(top)+5 … @settle+4  (12 blocks)
+#file de_ai-plan.js js/debug/de_ai-plan.js be7c89ec7afff6df1bd435a90e57739308c4fdd0
+@(top)+5 L77-78
+>   // `intent` declares what the run is about. FREE: it changes the ledger,
+>   // never the world, so it can never poison a downstream step.
+@(top)+6 L80-81
+>   // avg holds every probe for N seconds; an unwarmed grid or an empty
+>   // world makes those means describe an engine nobody runs.
+@begin L99-102
+>   /**
+>    * Classify every line before running any of them, so the plan knows its own
+>    * shape — including which steps are hostages to which.
+>    */
+@assume L126-143
+>   /**
+>    * assume(facts, why) \u2014 OPEN A GATE ON PURPOSE (Noon 2026-07-30).
+>    *
+>    * Some runs need a fact the world genuinely does not provide. The zero-load
+>    * floor is the case that forced this: `reset` correctly revokes `bodies`,
+>    * and warm/floor/probe/coverage are then correctly skipped \u2014 but for ms-0
+>    * the empty world IS the subject, and skipping four of fourteen steps cost
+>    * the run its warmup, its floor and its coverage check.
+>    *
+>    * The fact is marked ASSUMED, never MEASURED. It carries its reason, it is
+>    * listed in this.assumptions, and _check never ran for it. A reading taken
+>    * downstream of an assumption is exactly as good as the assumption \u2014 which
+>    * is the honest thing for the report to say, and the reason this is a
+>    * separate word from `gives`.
+>    *
+>    * Returns false when no plan is running: `intent` outside a list is a line
+>    * that quietly does nothing, and that would be worse than refusing.
+>    */
+@gate L155-159
+>   /**
+>    * Should step i run? Consults the fact ledger, never the previous step's
+>    * return value. A poisoned fact names the step that poisoned it, so the skip
+>    * message explains the inheritance rather than just refusing.
+>    */
+@gate+1 L168-177
+>         // A DOUBLE NEGATIVE SHIPPED HERE (found on device, 1.013). With no
+>         // blaming step, `src` was "no step in this list" and the suffix was
+>         // "did not establish it", producing:
+>         //
+>         //     needs BODIES — no step in this list did not establish it
+>         //
+>         // which states the opposite of what it means. This is the single most
+>         // important line the runner prints — it is the ONLY thing that tells
+>         // you why a reading is missing — so it has to read correctly on the
+>         // first pass, in a hurry, on a phone.
+@gate+2 L181-183
+>         // Terse here on purpose. Four steps blocked by one cause produced four
+>         // identical 200-character lines, which is the bloat this exists to kill.
+>         // The full cause is stated ONCE, in the cascade footer.
+@settle L197-200
+>   /**
+>    * Judge a step by looking at the world, then update the fact ledger.
+>    * `probe` is the console's world-inspection callback (see de_ai-console.js).
+>    */
+@settle+1 L209
+>     // Some steps legitimately tear the world down. Revoking is success.
+@settle+2 L214
+>     // ── did this step deliver what it promised? ──
+@settle+3 L226-227
+>     // A curve that refused to spend the run produced no reading — that is not
+>     // an answer, and counting it as one inflates the ledger.
+@settle+4 L235-237
+>       // ENVIRONMENTAL failures do not merely cost their own step — they mark
+>       // the point after which every reading in this run is coarser than the
+>       // ones before it. Recorded, not silently averaged in.

@@ -1,0 +1,63 @@
+#part 1/1  @(top)+1 … @(top)+16  (16 blocks)
+#file rc_core.js js/debug/maps/ai-recipes/rc_core.js ee50e0b073fb14b832350a768f60a3561bbd1bd2
+@(top)+1 L1-5
+> /**
+>  * js/debug/maps/ai-recipes/rc_core.js
+>  * the recipes that answer a question about the engine as it stands — baseline, the two walls, the field audit, the quality presets, the knob checkups
+>  * Split from js/debug/maps/ma_ai-recipes.js (40-228) by scripts/split-file.mjs.
+>  */
+@(top)+2 L9
+>   // ── THE ONE TO RUN FIRST ────────────────────────────────────────────────
+@(top)+3 L20
+>   // ── §18 — THE TWO WALLS, in one command ────────────────────────────────
+@(top)+4 L34
+>   // ── PRIME 2 — the field audit, as one tap ──────────────────────────────
+@(top)+5 L48
+>   // ── HIS #1 — the panel parade ──────────────────────────────────────────
+@(top)+6 L52-56
+>     // NOTE: a panel's w/h are DERIVED from its content each layout (see
+>     // de_panel.js computeLayout), so they cannot be assigned — an assignment
+>     // would be overwritten on the next frame and the recipe would look
+>     // broken for reasons nobody could see. contentScale is the honest lever:
+>     // it sets the size the content is drawn at, and the rectangle follows.
+@(top)+7 L64
+>   // ── QUALITY PRESETS ────────────────────────────────────────────────────
+@(top)+8 L131
+>   // ── EYE AID ────────────────────────────────────────────────────────────
+@(top)+9 L135-137
+>     // guiScale 1 is the readability knob: the world/UI split means the HUD
+>     // stays native even when the world rides the ladder down. Twinkle and
+>     // pulse go to zero because the complaint is usually flicker, not size.
+@(top)+10 L151
+>   // ── FORCE 60 ───────────────────────────────────────────────────────────
+@(top)+11 L155-157
+>     // The point is the gap between the ask and the result. pulseHz is the
+>     // fixed-heartbeat law's dial; the probe afterwards is the honest answer,
+>     // and the vsync split says WHERE the missing time went (lag / js / gap).
+@(top)+12 L165
+>   // ── THE WIRING TEST — his "turn all knobs up and down" ─────────────────
+@(top)+13 L169-171
+>     // This is the best diagnostic in the book. A knob is a promise that
+>     // something downstream is listening. `sweep` measures each one instead
+>     // of trusting the panel that draws it.
+@(top)+14 L187-201
+>   // ── THE FIDELITY SUITE (GG440) ─────────────────────────────────────────
+>   //
+>   // O.6b: a counter or knob that ships without a bot test is a claim nobody
+>   // checked, and a suite that passes is also the only proof the console
+>   // itself still runs. This is that proof for the GG440 counters.
+>   //
+>   // WHY THE SHAPE. It reads the register at THREE loads, not one. A single
+>   // reading cannot tell a counter that works from a counter that happens to
+>   // be zero: at zero bodies most channels are legitimately empty, and a test
+>   // that only ever sees an empty world would green-tick a dead instrument.
+>   // The empty leg is the control; the loaded legs are the evidence.
+>   //
+>   // `warm` is not decoration. It gates on the gravity grid AND the dot atlas
+>   // (GG439), and a cold grid puts every particle on the legacy road, which
+>   // would report 100% exact and be entirely true and entirely misleading.
+@(top)+15 L220-221
+>   // The instrument alone, when the world is already set up the way you want
+>   // it. Two taps, no spawning, nothing disturbed.
+@(top)+16 L231
+>   // ── ROTATION ───────────────────────────────────────────────────────────

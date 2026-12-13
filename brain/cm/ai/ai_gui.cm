@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_gridOk  (4 blocks)
+#file ai_gui.js js/debug/ai/ai_gui.js 3b80b17148f563e0c15df1637dbab39a51330999
+@(top)+1 L1-2
+> // → ai_gui.md#file
+> // @role: the console's layout verbs — knobs, buttons, panels and the grid. A part of AiConsole, assembled by the barrel; bodies were MOVED, not rewritten
+@cmd_knobs+1 L38
+>     // → ai_gui.md#cmd-knobs
+@cmd_panels+1 L103
+>       // → ai_gui.md#cmd-panels
+@_gridOk L131
+>   // → ai_gui.md#gui

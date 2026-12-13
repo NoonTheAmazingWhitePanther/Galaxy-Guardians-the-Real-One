@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @updateBurningPhysics+1  (3 blocks)
+#file ef_burning-particles.js js/rendering/effects/ef_burning-particles.js 531703e97d6d439760b4225003ff6660bc92a15c
+@(top)+1 L1-2
+> // → ef_burning-particles.md#file
+> // @role: loose particles emitted from burning planets, drifting toward the heat source. Emission starts at heat 0.5 and scales with it; burnt matter stays burnt
+@emit L9
+>   // → ef_burning-particles.md#burningparticles
+@updateBurningPhysics+1 L69
+>       // → ef_burning-particles.md#updateburningphysics

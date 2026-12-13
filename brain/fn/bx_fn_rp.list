@@ -1,0 +1,5 @@
+#root js/core/render-pulse/
+rp_adapt.js 19:_pickWindow 22:_applyStride 32:isOn 33:stride 34:window 36:lastSample 38:enable 48:disable 54:toggle 98:label 100:debugInfo
+rp_auto-m1.js 28:_pickWindow 31:_ceiling 39:_slots 45:_stepDown 53:_stepUp 64:isOn 65:keysOn 66:ceiling 68:lastSample 70:enable 81:disable 87:toggle 157:label 159:debugInfo
+rp_checkup.js 7:_clampHz 12:hz 13:setHz 14:intervalMs 22:debugInfo
+rp_red.js 26:_restoreAll 36:_syncBase 45:_oldestOwned 55:isOn 57:spacing 58:even 59:keysOn 60:held 61:churn 63:enable 74:setEven 80:toggleEven 84:disable 93:toggle 99:tick 166:label 168:debugInfo

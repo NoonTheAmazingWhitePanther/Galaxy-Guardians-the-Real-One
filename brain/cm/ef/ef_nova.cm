@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_bakeFrame+1  (4 blocks)
+#file ef_nova.js js/rendering/effects/ef_nova.js 294e8812784c7fded3ad3bfc59d39b5fd96326b1
+@(top)+1 L1-2
+> // → ef_nova.md#file
+> // @role: NOVA EXPLOSIONS. THE LAW: physics always, visuals optional. A nova at novaShow 0 still burns, still pushes, still spawns real debris — the visual is a garnish on truth
+@_mulberry L14
+> // → ef_nova.md#mulberry
+@_ensureAtlas+1 L104
+>     // → ef_nova.md#ensureatlas
+@_bakeFrame+1 L175
+>     // → ef_nova.md#bakeframe

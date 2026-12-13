@@ -1,0 +1,445 @@
+{
+  "source": "js/debug/de_controls.js",
+  "sourceSha": "44270419686e",
+  "outDir": "js/debug/controls",
+  "barrelHeader": [
+    1,
+    27
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE shape (S.66).\n//\n// ONE CONTROL PER FILE. This is the file a new widget kind gets added to, and\n// adding one used to mean finding the right 60 lines inside 681. Now it means\n// a new cn_ file plus one line in ControlRenderer's switch.\n//\n// Only ControlType and ControlRenderer are imported anywhere outside this\n// folder — the eight control objects were exported and never imported. They\n// stay exported on the barrel anyway, because removing a public name is a\n// separate decision from moving it (S.66), and it is written down as a todo\n// rather than done quietly here.",
+  "dropLines": [
+    28,
+    29,
+    681
+  ],
+  "dropNotes": {
+    "28": "DEBUG_STATE — re-declared in the eight parts that read it",
+    "29": "SliderAtlas — re-declared in cn_knob.js, its only reader",
+    "681": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "cn_type.js",
+      "role": "ControlType — the enum every control and every panel row is keyed by",
+      "lines": [
+        [
+          31,
+          41
+        ]
+      ],
+      "exports": [
+        "ControlType"
+      ],
+      "imports": []
+    },
+    {
+      "file": "cn_metrics.js",
+      "role": "every size constant in one place, plus drawRoundedRect — the one shared drawing helper",
+      "lines": [
+        [
+          43,
+          73
+        ],
+        {
+          "text": "\n// Exported as a block rather than by editing each `const` line, so every\n// declaration above is byte-identical to de_controls.js. Nothing outside\n// js/debug/controls/ imports these — they are not on the barrel.\nexport {\n  BTN_W, BTN_H, BTN_GAP,\n  SLIDER_H, SLIDER_THUMB_R, knobR,\n  DROPDOWN_H, DROPDOWN_ITEM_H,\n  CHECKBOX_SIZE,\n  COLOR_SWATCH_W, COLOR_PALETTE_COLS, COLOR_PALETTE_ITEM_SIZE,\n  drawRoundedRect,\n};"
+        }
+      ],
+      "exports": [],
+      "privates": [
+        "BTN_W",
+        "BTN_H",
+        "BTN_GAP",
+        "SLIDER_H",
+        "SLIDER_THUMB_R",
+        "knobR",
+        "DROPDOWN_H",
+        "DROPDOWN_ITEM_H",
+        "CHECKBOX_SIZE",
+        "COLOR_SWATCH_W",
+        "COLOR_PALETTE_COLS",
+        "COLOR_PALETTE_ITEM_SIZE",
+        "drawRoundedRect"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_button.js",
+      "role": "ButtonControl — the ordinary row of small buttons",
+      "lines": [
+        [
+          75,
+          130
+        ]
+      ],
+      "exports": [
+        "ButtonControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "BTN_W",
+            "BTN_H",
+            "BTN_GAP",
+            "drawRoundedRect"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_wide-button.js",
+      "role": "WideButtonControl — full-width buttons, with their own height and gap",
+      "lines": [
+        [
+          132,
+          204
+        ],
+        {
+          "text": "\n// cn_reset-button.js draws at the same height, so it reads this one.\nexport { WIDE_BTN_H };"
+        }
+      ],
+      "exports": [
+        "WideButtonControl"
+      ],
+      "privates": [
+        "WIDE_BTN_H",
+        "WIDE_BTN_GAP"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_reset-button.js",
+      "role": "ResetButtonControl — the single full-width red button",
+      "lines": [
+        [
+          206,
+          247
+        ]
+      ],
+      "exports": [
+        "ResetButtonControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./cn_wide-button.js",
+          "names": [
+            "WIDE_BTN_H"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_slider.js",
+      "role": "SliderControl — the drag surface",
+      "lines": [
+        [
+          249,
+          318
+        ]
+      ],
+      "exports": [
+        "SliderControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "SLIDER_H",
+            "SLIDER_THUMB_R",
+            "drawRoundedRect"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_knob.js",
+      "role": "KnobControl — the only control that draws from the baked slider atlas",
+      "lines": [
+        [
+          319,
+          377
+        ]
+      ],
+      "exports": [
+        "KnobControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../de_slider-atlas.js",
+          "names": [
+            "SliderAtlas"
+          ]
+        },
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "knobR"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_dropdown.js",
+      "role": "DropdownControl — the largest of the eight, and the one that opens over its neighbours",
+      "lines": [
+        [
+          379,
+          482
+        ]
+      ],
+      "exports": [
+        "DropdownControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "DROPDOWN_H",
+            "DROPDOWN_ITEM_H",
+            "drawRoundedRect"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_checkbox.js",
+      "role": "CheckboxControl — the only control that reads no DEBUG_STATE",
+      "lines": [
+        [
+          484,
+          535
+        ]
+      ],
+      "exports": [
+        "CheckboxControl"
+      ],
+      "imports": [
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "CHECKBOX_SIZE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_color.js",
+      "role": "ColorPickerControl — swatch plus palette grid",
+      "lines": [
+        [
+          536,
+          634
+        ]
+      ],
+      "exports": [
+        "ColorPickerControl"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./cn_metrics.js",
+          "names": [
+            "COLOR_SWATCH_W",
+            "COLOR_PALETTE_COLS",
+            "COLOR_PALETTE_ITEM_SIZE",
+            "drawRoundedRect"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cn_renderer.js",
+      "role": "ControlRenderer — the switch. The ONE place that knows which type maps to which control, so a new control is one line here",
+      "lines": [
+        [
+          636,
+          679
+        ]
+      ],
+      "exports": [
+        "ControlRenderer"
+      ],
+      "imports": [
+        {
+          "from": "./cn_type.js",
+          "names": [
+            "ControlType"
+          ]
+        },
+        {
+          "from": "./cn_button.js",
+          "names": [
+            "ButtonControl"
+          ]
+        },
+        {
+          "from": "./cn_wide-button.js",
+          "names": [
+            "WideButtonControl"
+          ]
+        },
+        {
+          "from": "./cn_reset-button.js",
+          "names": [
+            "ResetButtonControl"
+          ]
+        },
+        {
+          "from": "./cn_slider.js",
+          "names": [
+            "SliderControl"
+          ]
+        },
+        {
+          "from": "./cn_knob.js",
+          "names": [
+            "KnobControl"
+          ]
+        },
+        {
+          "from": "./cn_dropdown.js",
+          "names": [
+            "DropdownControl"
+          ]
+        },
+        {
+          "from": "./cn_checkbox.js",
+          "names": [
+            "CheckboxControl"
+          ]
+        },
+        {
+          "from": "./cn_color.js",
+          "names": [
+            "ColorPickerControl"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "reexport": [
+      {
+        "from": "./controls/cn_type.js",
+        "names": [
+          "ControlType"
+        ]
+      },
+      {
+        "from": "./controls/cn_button.js",
+        "names": [
+          "ButtonControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_wide-button.js",
+        "names": [
+          "WideButtonControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_reset-button.js",
+        "names": [
+          "ResetButtonControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_slider.js",
+        "names": [
+          "SliderControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_knob.js",
+        "names": [
+          "KnobControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_dropdown.js",
+        "names": [
+          "DropdownControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_checkbox.js",
+        "names": [
+          "CheckboxControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_color.js",
+        "names": [
+          "ColorPickerControl"
+        ]
+      },
+      {
+        "from": "./controls/cn_renderer.js",
+        "names": [
+          "ControlRenderer"
+        ]
+      }
+    ],
+    "imports": [
+      {
+        "from": "./controls/cn_renderer.js",
+        "names": [
+          "ControlRenderer"
+        ]
+      }
+    ],
+    "default": {
+      "name": "ControlRenderer",
+      "from": null
+    }
+  }
+}

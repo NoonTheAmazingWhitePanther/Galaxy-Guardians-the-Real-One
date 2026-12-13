@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard sh
+# anchor | file:line | kind
+sh_confirm.js@_shareConfirm|js/debug/ai/share/sh_confirm.js:7|m
+sh_confirm.js@mk|js/debug/ai/share/sh_confirm.js:29|f
+sh_paste.js@_sharePaste|js/debug/ai/share/sh_paste.js:5|m
+sh_paste.js@_shareTap|js/debug/ai/share/sh_paste.js:29|m
+sh_paste.js@done|js/debug/ai/share/sh_paste.js:48|f
+sh_tray.js@_kb|js/debug/ai/share/sh_tray.js:26|f
+sh_tray.js@_arm|js/debug/ai/share/sh_tray.js:34|m
+sh_tray.js@_trayList|js/debug/ai/share/sh_tray.js:53|m
+sh_tray.js@_trayDrop|js/debug/ai/share/sh_tray.js:61|m
+sh_tray.js@_trayPick|js/debug/ai/share/sh_tray.js:73|m
+sh_where.js@_whereIsIt|js/debug/ai/share/sh_where.js:6|m
+sh_where.js@cmd_caps|js/debug/ai/share/sh_where.js:31|m
+sh_where.js@has|js/debug/ai/share/sh_where.js:32|f

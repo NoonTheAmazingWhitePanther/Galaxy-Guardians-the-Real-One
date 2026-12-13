@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard nt
+# module | role
+nt_consts.js|every named number, the siege model, the four shout tables and _pick. All named, none magic — kept in one place so that stays true
+nt_hurt.js|what happens TO it — provoke, damage, banish, and the shouts each one picks
+nt_render.js|render and debugInfo — the only members that draw or report, and the only ones no tick depends on
+nt_state.js|what the Titan IS — position, phase, hp, shots, impacts, and the shot count read-out
+nt_tick.js|what it DOES — the orbit tick, THE SIEGE (how a Titan is actually hurt), target picking, firing and the shots in flight

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @third  (3 blocks)
+#file nt_hurt.js js/entities/noon-titan/nt_hurt.js b4d2142d0d7d1c85ea9f7e1fb9182bbd2dc69537
+@(top)+1 L1-2
+> // → nt_hurt.md#file
+> // @role: what happens TO it — provoke, damage, banish, and the shouts each one picks
+@provoke L7
+>   // → nt_hurt.md#hurt
+@third L44
+>     // → nt_hurt.md#damage

@@ -1,0 +1,3 @@
+#date 2026-09-15  #version 1.013  #shard bu
+# module | role
+bu_button-registry.js|BUTTON REGISTRY — pure data plus gesture recognition, no input binding; that lives in in_buttons.js. Exports LONG_PRESS_MS, THE one engine-wide threshold, so no surface can invent its own

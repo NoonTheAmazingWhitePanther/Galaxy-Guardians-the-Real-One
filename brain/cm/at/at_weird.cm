@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_mutate  (2 blocks)
+#file at_weird.js js/debug/auto-tuner/at_weird.js 28f413c32da36da8a9c1c9ab2debd5f49dcbc33d
+@(top)+1 L1-2
+> // → at_weird.md#file
+> // @role: THE WEIRD — random evolution, on purpose. Three variables at a time, which is the safety law, not a tuning choice
+@_mutate L7
+>   // → at_weird.md#weird

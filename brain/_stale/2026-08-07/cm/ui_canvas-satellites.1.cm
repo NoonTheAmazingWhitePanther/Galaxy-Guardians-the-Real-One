@@ -1,0 +1,61 @@
+#part 1/3  @(top)+1 … @_resolveLayout+2  (7 blocks)
+#file ui_canvas-satellites.js js/ui/ui_canvas-satellites.js 19b80c7df53da58da126c438d66e6f1656cfdaf3
+@(top)+1 L1-23
+> /**
+>  * js/ui/ui_canvas-satellites.js
+>  * CANVAS SATELLITES — dbg-sat / aims-sat / paint-sat.
+>  *
+>  * Per rules.md §8: satellites are NOT HTML anymore. They're "virtual
+>  * space" — canvas-drawn, exactly like debug panels — not real DOM
+>  * elements with an AIMS exception bolted onto them. This removes the
+>  * exception entirely: HTML = always native touch, never AIMS. Canvas =
+>  * always AimsCast's cast(). No special case either way.
+>  *
+>  * Chrome matches the HTML satellites they replace exactly (same colors/
+>  * font as DEBUG_STATE.style, which is itself the same palette --ui-bg/
+>  * --ui-border/--font-family already use) — this is a rendering-layer
+>  * migration, not a redesign. Geometry for aims-sat/paint-sat reuses the
+>  * clean (radius, angle) template already established; dbg-sat keeps its
+>  * original hand-tuned absolute positions verbatim (ported formula-for-
+>  * formula from the CSS it replaces), since nobody asked for that fan
+>  * reshaped, only moved off HTML.
+>  *
+>  * Anchors (debug-btn / aims-btn / painting-btn) STAY real HTML — only
+>  * their satellites move. Positions are computed from --safe/--pad-size
+>  * read live off :root, same source of truth the CSS used.
+>  */
+@_cssVars L36-41
+> // ── Geometry — THE SUN SPREAD (rules.md §8) ─────────────────────────────
+> // All per-satellite hand angles (_mirrorFan / _absLeft and the old
+> // -32°/-2°/28°/... lists) are GONE. Every anchor owns a 12-slot clock
+> // ring; SunSpread walks each satellite from straight-up in 30° steps to
+> // the first genuinely free slot. Declaration = anchor + registry order.
+> // See sun-spread.js for the full law.
+@_anchors L49-52
+> // Anchor button centers, derived from the same CSS the buttons use:
+> // debug-btn:    top: safe+pad,        left: safe    → center (safe+pad/2, safe+1.5·pad)
+> // aims-btn:     top: safe+3·pad+12,   right: safe   → center (W−safe−pad/2, safe+3.5·pad+12)
+> // painting-btn: top: safe+4·pad+18,   right: safe   → center (W−safe−pad/2, safe+4.5·pad+18)
+@_anchors+1 L62-64
+> // Fixed HTML controls the spread must treat as occupied space. Read live
+> // off the DOM (the same source of truth the browser lays them out with) —
+> // zero-size rects (hidden elements) are dropped.
+@_obstacles+1 L79-81
+> // Layout cache — recomputed only when the inputs that can move anything
+> // actually change (safe/pad/viewport). getBoundingClientRect every frame
+> // would be layout thrash for rects that only move on those same changes.
+@_resolveLayout+1 L104-115
+> // ── The registry ────────────────────────────────────────────────────────
+> // isActive: gates BOTH visibility and touchability (visible ⟺ touchable,
+> // per rules.md §5). isOn: for persistent-highlight buttons (paint-sat-
+> // pause, paint-sat-spray) — drawn in the "active" color scheme when true,
+> // same visual language #painting-btn.active etc. already use.
+> //
+> // NO POSITIONS DECLARED — a satellite declares only its family (which
+> // anchor's ring it belongs to). Position comes from SunSpread: this
+> // registry's ORDER is the walk priority — the first satellite of a
+> // family gets the slot nearest straight-up, the next gets the next free
+> // slot, 30° at a time. Add a new satellite by appending it; it can never
+> // overlap anything by construction.
+@_resolveLayout+2 L117
+>   // ── dbg — debug-btn's ring (left edge, walks clockwise) ──────────────

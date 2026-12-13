@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @spawn  (3 blocks)
+#file ef_nova.js js/rendering/effects/ef_nova.js 98ea78e7c2796edc8230fe6aac602865e3bf37f0
+@(top)+1 L1-49
+> /**
+>  * js/rendering/effects/ef_nova.js — NOVA EXPLOSIONS (Noon's design, 2026-07-12)
+>  *
+>  * Explosions are a huge deal here. The law of this module:
+>  *
+>  *   PHYSICS ALWAYS, VISUALS OPTIONAL. Show / don't show is one thing —
+>  *   the forces MUST be applied. A nova with novaShow 0 still burns, still
+>  *   pushes, still spawns real debris. The visual is a garnish on truth.
+>  *
+>  * ── What a spawn does (the truth side) ─────────────────────────────────
+>  *   1. SUDDEN HEAT   — pushes into state.novas; BurnMap already reads that
+>  *                      list every tick (writeSource × life) and the burning
+>  *                      system attracts particles to it. Zero new wiring.
+>  *   2. SUDDEN FORCE  — NovaFields.explode(): energy/chaos awareness splats
+>  *                      + the radial ForceField ring. Ghost ticks feel it
+>  *                      decayed to THEIR tick (ForceField.ghostScale — law).
+>  *   3. REAL DEBRIS   — a handful of honest loose particles flying outward
+>  *                      through real physics with real trails. The animation
+>  *                      carries the spectacle; these carry the truth.
+>  *   4. CACHE: SPLICE, DON'T FLUSH (th_nova law) — never invalidate. Bodies
+>  *      outside the region stay valid; the frontier self-heals through the
+>  *      decaying field. Bounded local wrongness beats a 1000-deep rebuild.
+>  *   Life decays per LIVE TICK (tickLife, ghost-gated in tick.js) — heat and
+>  *   the animation both follow SIM speed: at ×12 the explosion plays 12× fast.
+>  *
+>  * ── The buffered animation (the spectacle side) ────────────────────────
+>  *   Instead of iterating thousands of explosion particles per frame, we
+>  *   iterate PARTICLE STEPS AT BAKE TIME: each variant is a sequence of
+>  *   novaFrames (8 · 16 · 30 · 60 · 120 · 240) pre-rendered trail sprites —
+>  *   the whole streak field drawn once per frame into an offscreen canvas.
+>  *   Playback = ONE drawImage per nova per frame, additive. High-end quality
+>  *   is one knob: more frames = silkier animation, same per-frame cost.
+>  *
+>  *   Baking is CYCLED IN MS through QueOps ('rendering' subject, chained
+>  *   ops, novaBakePerOp frames each) — the shared frame ledger meters it, so
+>  *   240-frame bakes never spike a frame. Playback starts on frame 0 while
+>  *   later frames still bake (play what exists).
+>  *
+>  *   MEMORY LAW: frames × px² × 4 × variants must fit novaAtlasCapMB —
+>  *   wanted frames are clamped to the cap and the panel shows both numbers.
+>  *   The POCO sees exactly what the spectacle costs.
+>  *
+>  * ── Plane + cycling ────────────────────────────────────────────────────
+>  *   Novas draw in their OWN pass (world space, additive) — the canvas
+>  *   stays clean. Each nova carries a plane; novaShowPlane filters the
+>  *   visual per plane (-1 = all) while physics stays universal (fields are
+>  *   shared space — the th_nova blend law). novaDrawBudget round-robins
+>  *   which novas draw each frame, QueOps-style: never too much.
+>  */
+@_mulberry L61-62
+> /** Deterministic per-variant PRNG — every frame of a variant shares one
+>  *  streak field, so the animation is coherent motion, not per-frame noise. */
+@spawn L87-89
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // SPAWN — the full physics, every time. Visuals ride along if shown.
+>   // ═══════════════════════════════════════════════════════════════════════

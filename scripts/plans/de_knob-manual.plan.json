@@ -1,0 +1,114 @@
+{
+  "source": "js/debug/de_knob-manual.js",
+  "sourceSha": "d0e172dbf110",
+  "outDir": "js/debug/knob-manual",
+  "barrelHeader": [
+    1,
+    17
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64). A DATA TABLE, split by subject.\n//\n// `_M` was one 407-line literal of 120 knob manuals. It is now three files,\n// SPREAD in source order — spread and not Object.assign only because these\n// are pure data with no accessors anywhere; check that before adding one.\n//\n// The three files follow the file's own divider at line 287: the long-form\n// manuals came first, then POWER LINES, the one-liner knobs added 2026-07-17\n// whose `power` text is the SHORT twin of the generated governor comment in\n// de_knob-info.js. Those are alphabetical by subject and stay that way.\n//\n// A new knob's manual goes in the km_ file for its subject. Nothing else has\n// to change.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    18,
+    425,
+    437
+  ],
+  "dropNotes": {
+    "18": "the literal opener — each part declares its own",
+    "425": "the literal closer",
+    "437": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "km_systems.js",
+      "role": "the long-form manuals for the engines — QueOps, physics pacing, FutureCache, the panel surface, the Paster and the Work Wheel",
+      "lines": [
+        {
+          "text": "export const SYSTEMS = {"
+        },
+        [
+          19,
+          228
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "SYSTEMS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "km_surface.js",
+      "role": "the long-form manuals for what you touch and see — AIMS, the overlays, and the Nova flagship bulbs",
+      "lines": [
+        {
+          "text": "export const SURFACE = {"
+        },
+        [
+          229,
+          286
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "SURFACE"
+      ],
+      "imports": []
+    },
+    {
+      "file": "km_power.js",
+      "role": "POWER LINES — the one-liner knobs. Each `power` string is the SHORT twin of that knob's generated comment in de_knob-info.js, and the two must not drift",
+      "lines": [
+        {
+          "text": "export const POWER = {"
+        },
+        [
+          287,
+          424
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "POWER"
+      ],
+      "imports": []
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./knob-manual/km_systems.js",
+        "names": [
+          "SYSTEMS"
+        ]
+      },
+      {
+        "from": "./knob-manual/km_surface.js",
+        "names": [
+          "SURFACE"
+        ]
+      },
+      {
+        "from": "./knob-manual/km_power.js",
+        "names": [
+          "POWER"
+        ]
+      }
+    ],
+    "body": [
+      "// ORDER IS SOURCE ORDER. Pure data, no accessors, so spread is safe here.",
+      "const _M = { ...SYSTEMS, ...SURFACE, ...POWER };",
+      "",
+      "@@RANGE 427 435"
+    ],
+    "default": {
+      "name": "KnobManual",
+      "from": null
+    }
+  }
+}

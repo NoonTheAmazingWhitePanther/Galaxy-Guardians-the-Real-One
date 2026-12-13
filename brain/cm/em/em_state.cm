@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file em_state.js js/rendering/effects-module/em_state.js 4ef4f3fb2e22c90a1fdccee6562648f7f1aee5c2
+@(top)+1 L1-2
+> // → em_state.md#file
+> // @role: the shared state and init — the sprite alphabet every effect draws from
+@(top)+2 L10
+>     // → em_state.md#init
+@(top)+3 L20
+> // → em_state.md#state

@@ -1,0 +1,12 @@
+#date 2026-09-15  #shard id
+# anchor | file:line | kind
+id_down.js@handleDown|js/input/debug/id_down.js:17|m
+id_down.js@_marqueeClear|js/input/debug/id_down.js:57|m
+id_down.js@_openResizeBlobs|js/input/debug/id_down.js:61|m
+id_move.js@handleMove|js/input/debug/id_move.js:15|m
+id_state.js@_toPanel|js/input/debug/id_state.js:12|m
+id_state.js@init|js/input/debug/id_state.js:76|m
+id_state.js@_activePanels|js/input/debug/id_state.js:89|m
+id_state.js@_handleWheel|js/input/debug/id_state.js:95|m
+id_state.js@_releaseAll|js/input/debug/id_state.js:108|m
+id_up.js@handleUp|js/input/debug/id_up.js:15|m

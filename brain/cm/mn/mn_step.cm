@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @physicsTick+1  (4 blocks)
+#file mn_step.js js/main/mn_step.js 9ff1dc9d3b021c0003ba9f50da57827a225f4662
+@(top)+1 L1-2
+> // → mn_step.md#file
+> // @role: physics stepping — the step-cost EMA, the tick, the pre-calc. Bodies unchanged; frame state reached through F
+@(top)+2 L16
+> // → mn_step.md#coast-max
+@maxStepsThisFrame L19
+> // → mn_step.md#maxstepsthisframe
+@physicsTick+1 L35
+>     // → mn_step.md#physicstick

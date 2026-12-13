@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_aimsStatusText  (3 blocks)
+#file mn_aims-draw.js js/main/mn_aims-draw.js ebec3cdd5ddf4808150e0a58df28533d7b828936
+@(top)+1 L1-2
+> // → mn_aims-draw.md#file
+> // @role: the aiming overlay — cursor, bulb and status text. The FIRST cut out of main.js and not an arbitrary one: the only block touching no module-level frame state at all
+@_drawAimsBulb L51
+> // → mn_aims-draw.md#drawaimsbulb
+@_aimsStatusText L121
+> // → mn_aims-draw.md#aimsstatustext

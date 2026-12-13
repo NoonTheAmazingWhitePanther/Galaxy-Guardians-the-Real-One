@@ -1,0 +1,85 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file in_virtual-keyboard.js js/input/in_virtual-keyboard.js fe612fd96cd3833febd4bc3b541df6bddc60e94d
+@(top)+1 L1-82
+> /**
+>  * in_virtual-keyboard.js — A REAL keyboard, made of single grid buttons
+>  * ═══════════════════════════════════════════════════════════════════════════
+>  *
+>  * Noon's ask, 2026-07-26: a full keyboard where every key is its OWN placeable
+>  * grid button, and pressing one is the same ASCII char a physical key would
+>  * send — into a string the system then acts upon exactly as it would for a
+>  * real keyboard.
+>  *
+>  * ── THE ONE DOOR (the whole design, in one rule) ───────────────────────────
+>  *
+>  *   A virtual key does NOT get a private input path. It dispatches a genuine
+>  *   KeyboardEvent on `window` — the exact target `in_keyboard.js` listens on:
+>  *
+>  *       window.addEventListener('keydown', _onDown)
+>  *       window.addEventListener('keyup',   _onUp)
+>  *
+>  *   and `_onDown` calls `ButtonRegistry.dispatchHotkey(e.key)` before anything
+>  *   else. So one synthetic event reaches, in order and unmodified:
+>  *
+>  *       1. every ButtonRegistry hotkey
+>  *       2. InKeyboard's held-set (so HOLD works, not just tap)
+>  *       3. every InKeyboard binding — cased, combo, and plain
+>  *
+>  *   This matters more than it looks. A parallel "virtual input" path would
+>  *   drift the moment anyone added a real-keyboard feature and forgot the
+>  *   virtual twin — and it would drift SILENTLY, because both paths would keep
+>  *   working, just differently. Going through the one door means the virtual
+>  *   keyboard cannot fall behind the real one: there is only one implementation
+>  *   to fall behind.
+>  *
+>  *   The one-door rule was argued from the three shadowed-hotkey collisions
+>  *   (`a`/`d`/`r`): they reproduced EXACTLY here, which was CORRECT, because a
+>  *   virtual keyboard that quietly fixed them would have hidden a live bug
+>  *   behind a second opinion. **Those collisions are now gone** —
+>  *   `bu_button-definitions.js` was deleted 2026-07-26 and no button registers
+>  *   a hotkey any more, so nothing shadows `InKeyboard`. The rule stands on its
+>  *   own merit; only the example has expired. *(Comment corrected 2026-07-26 —
+>  *   it named a live bug that had already been fixed, which is the most
+>  *   expensive kind of stale comment: it sends a reader hunting.)*
+>  *
+>  * ── PRESS AND RELEASE ARE SEPARATE, ON PURPOSE ─────────────────────────────
+>  *
+>  *   pointerdown → keydown, pointerup → keyup. Not one synthetic "press".
+>  *   InKeyboard measures duration to split tap from hold (TAP_MS), and the pan
+>  *   keys are HOLD bindings — a key that only ever fired on release could never
+>  *   pan. Real press/release also means `InKeyboard.isHeld()` and
+>  *   `.pressure()` read true for virtual keys, so anything built on held-time
+>  *   works without knowing the difference.
+>  *
+>  * ── STICKY MODIFIERS ───────────────────────────────────────────────────────
+>  *
+>  *   One finger cannot hold Shift and tap A. So Shift/Ctrl/Alt are STICKY
+>  *   toggles, exactly like a phone keyboard's shift: tap to arm, it applies to
+>  *   the next key, then clears. Caps Lock is a separate latch that does not
+>  *   clear. Modifier state rides on every dispatched event
+>  *   (`shiftKey`/`ctrlKey`/`altKey`), so combos like ctrl+z reach
+>  *   `_activeCombo()` correctly.
+>  *
+>  *   The key is sent ALREADY CASED — 'A' when shift is armed, 'a' when not —
+>  *   because `_caseKey()` reads `e.key` and uppercases it only if shiftKey is
+>  *   set. Sending the cased char with the matching flag is the one combination
+>  *   that reads correctly no matter which of the two the consumer trusts.
+>  *
+>  * ── THE STRING, AND WHAT ACTS ON IT ────────────────────────────────────────
+>  *
+>  *   Printable chars append to `buffer`. Backspace deletes, Esc clears, Enter
+>  *   COMMITS: every subscriber registered through `onCommit(fn)` receives the
+>  *   finished string, and the buffer empties. That is the "act upon that
+>  *   string" half — a real line-editing pipeline, not a log.
+>  *
+>  *   THE FOCUS RULE: if a real text field has focus, the char is inserted into
+>  *   it directly and NO engine event is dispatched. Two reasons. Synthetic key
+>  *   events cannot type into an input at all (the browser refuses — untrusted
+>  *   events don't mutate form values), so direct insertion is the only thing
+>  *   that works. And dispatching anyway would fire engine hotkeys while you
+>  *   type, so typing "d" in a field would pan the camera. Note that a REAL
+>  *   keyboard currently does exactly that — `in_keyboard.js` has no focus
+>  *   guard — so this is the one place the virtual keyboard deliberately
+>  *   behaves BETTER than the real one rather than bug-for-bug. Filed, because
+>  *   the real guard belongs upstream in in_keyboard.js.
+>  */

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cv_util.js js/debug/console-view/cv_util.js 3753a0a502362cd55227c4dc1587105428df1e79
+@(top)+1 L1-2
+> // → cv_util.md#file
+> // @role: the view's shared constants and helpers, lifted verbatim. A part of ConsoleView, assembled by the barrel
+@(top)+2 L14-16
+>   /* Fallback only — _layout() overrides top/height live. This keeps the
+>      console clear of the top-left debug buttons (safe + two 44px buttons +
+>      a safe-gap) even in the first frame before JS measures. */

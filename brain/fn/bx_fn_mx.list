@@ -1,0 +1,6 @@
+#root js/debug/measure/
+mx_bake.js 10:_f 18:_cut 29:headlineKey 38:bakeTitle 48:bakeSubtitle 71:bakeDesc 89:bakeStamp 101:bakeVerdict 129:bake
+mx_board.js 20:mount 36:mk 57:show 87:clear 89:unmount
+mx_maps.js 23:blankRecord 60:shapeOf 75:nonFinite
+mx_pages.js 30:clampCap 41:_readIndex 45:_writeIndex 54:_header 71:_split 91:_body 93:put 120:cap 131:setCap 142:write 183:index 185:page 193:all 201:drop 213:prune 220:stats
+mx_run.js 25:_acc 26:_push 35:_sd 41:_sample 72:running 79:arm 123:_tick 139:_paint 158:close 207:abort 216:status 234:_presenter 244:_transport 252:_panelHz

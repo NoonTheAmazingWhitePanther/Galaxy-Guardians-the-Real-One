@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @bindPointer  (2 blocks)
+#file am_pointer.js js/input/maps/static/aims/am_pointer.js bccb7e9a0dceeff04eb4045e15a714d7f3759a41
+@(top)+1 L1-2
+> // → am_pointer.md#file
+> // @role: bindPointer — the one door the real pointer events come through
+@bindPointer L6
+>   // → am_pointer.md#pointer

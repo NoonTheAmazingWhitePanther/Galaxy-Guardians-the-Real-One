@@ -1,0 +1,61 @@
+#part 4/8  @applyGravity+1 … @tickLoose+10  (19 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@applyGravity+1 L355-362
+>   // THE SAMPLE GATE. One boolean and one modulo on the unsampled path — the
+>   // 63 particles in 64 that are not timed pay only this.
+>   // ── ONE for the Sun ──
+>   // MAP path (Noon, 2026-07-12): the sun's geometry is a constant — read the
+>   // precomputed direction×falloff cell and multiply in the LIVE mass/G/mults.
+>   // Mass changes and bursts are free; sqrt was paid once at build.
+>   // Falls back to analytic when the cell isn't built yet, inside the
+>   // near-exact ring, or outside the span — never wrong, only unbuilt.
+@applyGravity+2 L371
+>     // analytic: always exact, always available
+@applyGravity+3 L379-381
+>   // ── MANY for the planets: grid far field + live near ring ──
+>   // Ghost stepping (FutureCache) and warmup fall through to the legacy loop
+>   // so predictions never learn from a stale field.
+@applyGravity+4 L386-389
+>     // Near correction: exact per-body forces for the scan ring, MINUS the
+>     // blended aggregate shares the field sample just delivered for those same
+>     // cells (identical corner math) — de-aliases interpolation + COM error
+>     // exactly where they are largest. Self-skip handled inside.
+@applyGravity+5 L394-397
+>     // Truthful counters: 1 field sample + only the near-ring body evals.
+>     // `gravityGridSamples` was removed here, not renamed — it counted this
+>     // exact branch, unconditionally, one line above `_gGrid++`. Two names,
+>     // one number. `gravGrid` IS the field-sample count.
+@applyGravity+6 L403-404
+>   // ── GHOST FAR-CLUSTER path: far planets pre-collapsed to COM offsets;
+>   // only the prepped NEAR list runs the exact per-particle math ──
+@applyGravity+7 L427-428
+>   // ── LEGACY direct loop (grid off · ghost mode · warmup · outside the box) ──
+>   // THE EXPENSIVE ROAD. Every particle counted here walked every body.
+@applyGravity+8 L430
+>   // Distance cull: skip bodies whose gravity contribution < threshold
+@applyGravity+9 L437
+>     // Skip if force would be negligible (b.mass / d2 < 0.0001)
+@tickLoose+1 L450-453
+>   // THE PATH MIX — zero the plain-local gravity path counters at the top of
+>   // the tick; they are flushed into PhysicsCounter at the bottom, once. Ghost
+>   // ticks are excluded so a prediction's road choices never pollute the live
+>   // reading (same law as the phase probes above).
+@tickLoose+2 L464
+>   // Fuse filter into single pass: mark dead, collect survivors
+@tickLoose+3 L470
+>   // Update burn map before particle loop
+@tickLoose+4 L473-474
+>   // LOOSE DENSITY — THE PAINT LAW: clear-and-repaint per live tick; one
+>   // splat per surviving particle below. Ghost ticks never paint the census.
+@tickLoose+5 L484
+>     // Query burn map instead of distance checks
+@tickLoose+6 L497
+>       // Repel away from sun (approximate direction from map)
+@tickLoose+7 L511
+>     // Cheap random repulsion for burnt particles
+@tickLoose+8 L519
+>     // Sun gravity (kept as is, still uses distance)
+@tickLoose+9 L527
+>     // Distance cull for loose particles — skip bodies too far to matter
+@tickLoose+10 L544
+>     // Heat accumulation scaled by burn map heat

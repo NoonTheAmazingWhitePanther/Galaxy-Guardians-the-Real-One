@@ -1,0 +1,19 @@
+#part 1/1  @(top)+1 … @debugInfo+1  (8 blocks)
+#file rp_red.js js/core/render-pulse/rp_red.js 7d9a02c55652b22ac3597af2e1d376de3ddd89ac
+@(top)+1 L1-2
+> // → rp_red.md#file
+> // @role: RED — the third adaptive mode and the only one that does not measure or average. It reads the keys the pulse ALREADY painted red and acts on them the same frame, where ADAPT and M1 decide on a 3-second clock
+@(top)+2 L9
+> // → rp_red.md#enabled
+@_restoreAll L25
+> // → rp_red.md#restoreall
+@_syncBase L35
+> // → rp_red.md#syncbase
+@_oldestOwned L44
+> // → rp_red.md#oldestowned
+@spacing L56
+>   // → rp_red.md#red
+@tick+1 L101
+>     // → rp_red.md#tick
+@debugInfo+1 L177
+>       // → rp_red.md#debuginfo

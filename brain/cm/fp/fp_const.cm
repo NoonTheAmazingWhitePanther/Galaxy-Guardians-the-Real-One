@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_const.js js/debug/fps-piano/fp_const.js 980586fb91ab921f154b171fb2480023c7ad8d3a
+@(top)+1 L1-2
+> // → fp_const.md#file
+> // @role: THE PIANO CONSTANTS — every fixed number the Piano draws by, gathered into one table so a layout change is a one-line edit

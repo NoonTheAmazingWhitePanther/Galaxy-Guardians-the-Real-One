@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @tick+2  (4 blocks)
+#file ma_aims-profiles.js js/input/maps/static/ma_aims-profiles.js f09844800726300ad9ac466d98d190b7e800333e
+@(top)+1 L1-2
+> // → ma_aims-profiles.md#file
+> // @role: the three AIMS profiles — Trackpad, Joystick, Offset. Not three input modules but three sets of math for where the persistent aim point goes; everything downstream fires at the aim, not the raw finger
+@(top)+2 L6
+> // → ma_aims-profiles.md#trackpad
+@tick+1 L21
+> // → ma_aims-profiles.md#pan-accel
+@tick+2 L53
+> // → ma_aims-profiles.md#offset

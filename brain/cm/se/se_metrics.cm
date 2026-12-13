@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file se_metrics.js js/debug/selection-extras/se_metrics.js 35511a0f50e433984f16403b4c44f73bc45b1f3a
+@(top)+1 L1-2
+> // → se_metrics.md#file
+> // @role: the eight sizes and the two hold rates, plus HELD_KEY. ONE copy of the numbers layout, hitTest and draw must all agree on

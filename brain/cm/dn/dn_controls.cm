@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dn_controls.js js/input/debug/down/dn_controls.js 98d4e9403f02b69a9e8290db3dae5f0157e399c0
+@(top)+1 L1-2
+> // → dn_controls.md#file
+> // @role: THE PANEL INTERIOR — the six control types the panel hit-tests for itself, then the body: title bar drags, everything below it scrolls

@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard fc
+# module | role
+fc_pack.js|packing a tick into typed arrays and reading it back. A part of FutureCache, assembled by the barrel
+fc_play.js|advancing the playhead and recording the live tick. A played cached tick is NOT an approximation — it is byte-for-byte what the live tick would have produced
+fc_query.js|what the cache can answer WITHOUT advancing — the read side, safe to call from anything that must not move the playhead
+fc_shadow.js|the shadow tick that runs ahead of the sim, on spare frame budget. Never lets the frontier fall behind or overlap itself
+fc_splice.js|inserting and removing a body mid-future — the one path that may legally mutate what has already been computed ahead
+fc_state.js|the ring buffer and every counter kept about it. A part of FutureCache, assembled by the barrel
+fc_util.js|the cache's shared constants and helpers, lifted verbatim. A part of FutureCache, assembled by the barrel

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_drawIcons+1  (4 blocks)
+#file pm_render.js js/debug/panel-master/pm_render.js decc1296468df233b4e08dac2a4697c8aea13d64
+@(top)+1 L1-2
+> // → pm_render.md#file
+> // @role: render — 309 lines, the only member that draws
+@render L8
+>   // → pm_render.md#render
+@render+1 L13
+>       // → pm_render.md#render
+@_drawIcons+1 L118
+>         // → pm_render.md#drawicons

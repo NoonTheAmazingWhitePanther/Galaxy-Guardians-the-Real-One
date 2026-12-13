@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @fn+1  (3 blocks)
+#file dl_system.js js/input/droplist/dl_system.js ee8e27e9e7ceb0df566ebc534ac16216b37e8f9d
+@(top)+1 L1-2
+> // → dl_system.md#file
+> // @role: BENCHMARK, INFO, AI CONSOLE, FPS PIANO, WHEEL, PORT, CHECKLIST, LOADED, BATTERY — the system row
+@probe L8
+>   // → dl_system.md#probe
+@fn+1 L13
+>     // → dl_system.md#fn

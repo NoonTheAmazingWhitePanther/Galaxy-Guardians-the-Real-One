@@ -1,0 +1,3 @@
+#root js/debug/ai/touch/
+tc_probe.js 40:jitterMs 53:classify 92:summarize
+tc_routes.js 38:capturing 39:count 47:start 52:onDown 58:stop 65:points 79:regions

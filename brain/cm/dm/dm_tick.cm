@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @wake  (2 blocks)
+#file dm_tick.js js/core/dormancy/dm_tick.js 27bf0939e859d36c2e0a489ea0b0700446ac4080
+@(top)+1 L1-2
+> // → dm_tick.md#file
+> // @role: tick and wake — the self-throttled scan, and the one door that puts a body back to work
+@wake L20
+>   // → dm_tick.md#tick

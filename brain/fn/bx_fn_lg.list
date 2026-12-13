@@ -1,0 +1,3 @@
+#root js/debug/ai/legend/
+lg_page.js 84:entryFor 114:buildLegend
+lg_view.js 37:isOpen 45:open 51:close 52:toggle 54:_build 130:_renderLevel 177:_toc 208:_wireScroll

@@ -1,0 +1,75 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 165-236
+@gg-stamp */
+/* ═══ THE GUI GRID — full-screen placement table. ALWAYS OFF: pointer-events
+   none, so touches pass through empty cells untouched. Presented widgets
+   re-enable their own scope with pointer-events auto. Cell = --pad-size,
+   pitch = cell + --grid-gap, counts set by main.js so the table divides the
+   ENTIRE screen exactly. z-index 55 — same layer the fixed widgets held. */
+#gg-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: repeat(var(--grid-cols), var(--pad-size));
+    grid-template-rows: repeat(var(--grid-rows), var(--pad-size));
+    gap: var(--grid-gap);
+    padding: var(--safe);
+    /* COLUMN ANCHOR (Noon's fix): tracks pack from the left by default, so
+       leftover screen width stranded the last column ~a cell short of the
+       right edge — the live buttons sat one column off the grid map. Pack
+       the tracks RIGHT: the last column is now flush at right:var(--safe),
+       exactly where the fixed buttons always lived. When left-edge widgets
+       migrate into the grid, this becomes a computed padding split instead. */
+    justify-content: end;
+    pointer-events: none;   /* THE LAW: the table itself never exists to touch */
+}
+#gg-grid > * { pointer-events: auto; }   /* a presented widget IS its own scope */
+
+#pan-pad {
+    /* grid placement — rightmost column; the mode map may move this */
+    grid-column: -2;
+    grid-row: 2;
+
+    width: var(--pad-size); height: var(--pad-size); background: var(--ui-bg); border: 1px solid var(--ui-border);
+    border-radius: 10px; backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur)); display: grid;
+    grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+    cursor: pointer; touch-action: none; user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); transition: transform 0.1s, background 0.1s;
+}
+#pan-pad.active { transform: scale(0.92); background: rgba(30, 30, 50, 0.85); }
+#pan-pad.locked {
+    transform: scale(1);
+    background: rgba(20, 60, 100, 0.9);
+    border-color: rgba(100, 180, 255, 0.7);
+    box-shadow: 0 0 14px rgba(100, 180, 255, 0.35), 0 4px 12px rgba(0,0,0,0.4);
+    animation: pan-pulse 1.4s ease-in-out infinite;
+}
+@keyframes pan-pulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(100,180,255,0.3), 0 4px 12px rgba(0,0,0,0.4); }
+    50%       { box-shadow: 0 0 20px rgba(100,180,255,0.6), 0 4px 12px rgba(0,0,0,0.4); }
+}
+
+#debug-btn {
+    position: fixed;
+    top: calc(var(--safe) + var(--pad-size));
+    left: var(--safe);
+    z-index: 55;
+    width: var(--pad-size); height: var(--pad-size);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; line-height: 1;
+    cursor: pointer;
+    touch-action: none; user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s, background 0.1s, border-color 0.2s;
+    padding: 0; margin: 0;
+    color: rgba(255,255,255,0.6);
+}
+#debug-btn:active  { transform: scale(0.92); }
+

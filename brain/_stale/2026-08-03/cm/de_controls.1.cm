@@ -1,0 +1,72 @@
+#part 1/2  @(top)+1 … @_getValue+1  (18 blocks)
+#file de_controls.js js/debug/de_controls.js 2432a06a00ff6afe82ae49b64403b99d00fd49da
+@(top)+1 L1-27
+> /**
+>  * js/debug/de_controls.js
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * GENERIC CONTROL RENDERERS + HIT-TESTS
+>  *
+>  * Each control type (button, slider, knob, dropdown, checkbox, color) has:
+>  *   - render(ctx, control, x, y, w, h, state) → draws to canvas
+>  *   - hitTest(control, x, y, bounds) → returns hit info or null
+>  *   - getBounds(control, x, y, w) → returns bounding box
+>  *
+>  * Controls are STATELESS RENDERERS — they take a state object and draw.
+>  * State is managed by panel.js and persisted in panel._controls[].
+>  *
+>  * CONTROL TYPES (6 total):
+>  *   - BUTTON:       3-button strip (✕ = ÷ or + = −) with optional governor
+>  *   - SLIDER:       horizontal slider, drag to scrub
+>  *   - KNOB:         rotary knob, drag up/down
+>  *   - DROPDOWN:     tap to open list, tap option to select
+>  *   - CHECKBOX:     tap to toggle boolean
+>  *   - COLOR_PICKER: tap swatch to open palette, tap color to select
+>  *
+>  * DEPENDENCIES:
+>  *   - de_state.js  (colors, fonts)
+>  *
+>  * USED BY: panel.js (renders controls, handles interactions)
+>  * ─────────────────────────────────────────────────────────────────────────
+>  */
+@(top)+2 L31
+> // ── Control Type Enum ─────────────────────────────────────────────────────
+@(top)+3 L43
+> // ── Control Dimensions ────────────────────────────────────────────────────
+@knobR L49-51
+> // Knob radius is live-tunable via PANEL SETTINGS (style.knobR). Reading it as a
+> // function means the DRAWN knob and its TOUCH RECTANGLE (getBounds below) always
+> // use the same value — resize one, the hit area follows automatically.
+@drawRoundedRect L60
+> // ── Shared Drawing Helpers ────────────────────────────────────────────────
+@drawRoundedRect+1 L75
+> // ── Button Control ────────────────────────────────────────────────────────
+@getBounds+1 L132-134
+> // ── Wide Button Control (profile selector) ───────────────────────────────
+> // Spans the full panel width. Buttons are evenly spaced.
+> // One is selected/highlighted at a time. Tap-only, no drag.
+@getBounds+2 L206
+> // ── Reset Button Control — single full-width red button ──────────────────
+@getBounds+3 L249
+> // ── Slider Control ────────────────────────────────────────────────────────
+@render+1 L259
+>     // Track background
+@render+2 L264
+>     // Track fill (left of thumb)
+@render+3 L271
+>     // Thumb
+@render+4 L286
+>     // Value label
+@getBounds+4 L319
+> // ── Knob Control ──────────────────────────────────────────────────────────
+@render+5 L330-334
+>     // BAKED ROTARY (Noon 2026-07-21): the dial face + indicator are pasted
+>     // from the rotary atlas — one drawImage of frame i, no per-frame arc /
+>     // stroke / indicator-line math. The knob's angle is baked into the frame
+>     // (sweep matches the old -π/2 + frac·1.5π exactly). Drag/hover state is a
+>     // cheap tint ring drawn over the sprite, so the feedback stays live.
+@render+6 L346
+>       // Fallback (atlas unavailable): the old live vector knob.
+@getBounds+5 L379
+> // ── Dropdown Control ──────────────────────────────────────────────────────
+@_getValue+1 L484
+> // ── Checkbox Control ──────────────────────────────────────────────────────

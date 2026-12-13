@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ww_knobs.js js/debug/work-wheel/ww_knobs.js b8d485bbbf3c88457f7892b484ea78600afc376c
+@(top)+1 L1-2
+> // → ww_knobs.md#file
+> // @role: the wheel's declared knobs and its read-only readouts. A part of WorkWheel, assembled by the barrel

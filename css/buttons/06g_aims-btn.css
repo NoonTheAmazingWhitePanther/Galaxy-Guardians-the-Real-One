@@ -1,0 +1,27 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 307-330
+@gg-stamp */
+/* AIMS BUTTON — middle of the trio. Takes the exact slot painting-btn used
+   to occupy (same formula), sitting a clean 6px below selection-btn
+   (154 → 160), since selection-btn has no fan to clear. */
+#aims-btn {
+    /* grid placement — rightmost column; the mode map may move this */
+    grid-column: -2;
+    grid-row: 4;
+
+    width: var(--pad-size); height: var(--pad-size);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; line-height: 1;
+    cursor: pointer;
+    touch-action: none; user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s, background 0.1s, border-color 0.2s;
+    padding: 0; margin: 0;
+    color: rgba(255,255,255,0.6);
+}
+#aims-btn:active { transform: scale(0.92); }

@@ -1,0 +1,37 @@
+#date 2026-09-15  #version 1.013  #shard ai
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ai.list
+ai_bytes.js|js/debug/ai/|148|0139|tracked,bytes
+ai_carry.js|js/debug/ai/|140|c176|carryShellIsTrapped,carry,default
+ai_clip.js|js/debug/ai/|178|7a2b|clip,default
+ai_curve.js|js/debug/ai/|23|e5bc|curve
+ai_fidelity.js|js/debug/ai/|215|9a7e|fidelity,default
+ai_flow.js|js/debug/ai/|176|d31d|flow,default
+ai_frame.js|js/debug/ai/|136|761d|frame,default
+ai_grow.js|js/debug/ai/|228|9f76|grow
+ai_gui.js|js/debug/ai/|183|3b80|gui
+ai_hello.js|js/debug/ai/|202|b4f5|hello
+ai_help.js|js/debug/ai/|32|4730|help
+ai_history.js|js/debug/ai/|338|51e1|history,default
+ai_ink.js|js/debug/ai/|90|7461|ink,default
+ai_learn.js|js/debug/ai/|116|06c1|learn
+ai_man.js|js/debug/ai/|46|f83f|man,default
+ai_mask.js|js/debug/ai/|116|3856|mask,default
+ai_measure.js|js/debug/ai/|118|6d64|measure,default
+ai_ops.js|js/debug/ai/|285|33f8|ops
+ai_pianos.js|js/debug/ai/|185|fc29|pianos,default
+ai_power.js|js/debug/ai/|102|75f3|power,default
+ai_prime.js|js/debug/ai/|388|2f96|prime
+ai_profile.js|js/debug/ai/|163|d23c|profile,default
+ai_say.js|js/debug/ai/|104|e9dd|say
+ai_share.js|js/debug/ai/|229|f830|_okPlan,_kb,_shareBlocker,share,default
+ai_shell.js|js/debug/ai/|357|8c9f|shell
+ai_split.js|js/debug/ai/|43|ae9c|split,default
+ai_stamp.js|js/debug/ai/|151|4be0|stamp
+ai_stats.js|js/debug/ai/|234|5956|stats
+ai_templates.js|js/debug/ai/|229|8b1a|templates,default
+ai_todo.js|js/debug/ai/|263|84c7|todo,default
+ai_touch.js|js/debug/ai/|119|9bbb|touch,default
+ai_tree.js|js/debug/ai/|60|36a2|tree
+ai_util.js|js/debug/ai/|114|c02b|LS_HIST,LS_GAP,MAX_HIST,MAX_LINES,DEFAULT_MAX_MS,MIN_HONEST_FRAMES,MIN_HONEST_MS,_bestNoise,VERBS,VERB,_n,_pad,_f,originOf
+ai_world.js|js/debug/ai/|543|889d|world

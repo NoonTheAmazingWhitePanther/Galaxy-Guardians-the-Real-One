@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard tp
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_tp.list
+tp_gui.js|js/debug/maps/ai-templates/|89|78e6|TP_GUI,default
+tp_input.js|js/debug/maps/ai-templates/|47|8f7b|TP_INPUT,default
+tp_physics.js|js/debug/maps/ai-templates/|101|ba45|TP_PHYSICS,default
+tp_render.js|js/debug/maps/ai-templates/|123|2f2d|TP_RENDER,default
+tp_system.js|js/debug/maps/ai-templates/|104|c86c|TP_SYSTEM,default

@@ -1,0 +1,17 @@
+#date 2026-09-15  #shard pr
+# anchor | file:line | kind
+pr_prefs.js@_match|js/debug/profile/pr_prefs.js:34|f
+pr_prefs.js@scanKeys|js/debug/profile/pr_prefs.js:37|f
+pr_prefs.js@auditKeys|js/debug/profile/pr_prefs.js:60|f
+pr_prefs.js@_sizeOf|js/debug/profile/pr_prefs.js:77|f
+pr_prefs.js@exportBundle|js/debug/profile/pr_prefs.js:80|f
+pr_prefs.js@importBundle|js/debug/profile/pr_prefs.js:96|f
+pr_prefs.js@keyReport|js/debug/profile/pr_prefs.js:111|f
+pr_store.js@_blank|js/debug/profile/pr_store.js:7|f
+pr_store.js@_read|js/debug/profile/pr_store.js:12|f
+pr_store.js@_write|js/debug/profile/pr_store.js:18|f
+pr_store.js@data|js/debug/profile/pr_store.js:24|m
+pr_store.js@setName|js/debug/profile/pr_store.js:26|m
+pr_store.js@begin|js/debug/profile/pr_store.js:34|m
+pr_store.js@summary|js/debug/profile/pr_store.js:55|m
+pr_store.js@reset|js/debug/profile/pr_store.js:72|m

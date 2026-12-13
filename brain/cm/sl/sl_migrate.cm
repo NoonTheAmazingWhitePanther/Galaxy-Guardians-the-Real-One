@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @migrateFixedStats+1  (3 blocks)
+#file sl_migrate.js js/debug/stats-lab/sl_migrate.js ef7f81f573eb3c88a195750f6631d3350b16fba8
+@(top)+1 L1-2
+> // → sl_migrate.md#file
+> // @role: migrateFixedStats — 73 lines that run ONCE, turning the inherited fixed Stats rings into authored rows. Delete this file, not a region, when it is done
+@migrateFixedStats L8
+>   // → sl_migrate.md#migrate
+@migrateFixedStats+1 L28
+>     // → sl_migrate.md#migratefixedstats

@@ -1,0 +1,43 @@
+#part 1/2  @(top)+1 … @(top)+4  (4 blocks)
+#file fc_util.js js/core/future-cache/fc_util.js 7e55df618f506f66b00b8e039bf6591df37e6554
+@(top)+1 L1-3
+> /**
+>  * fc_util — shared constants and helpers, lifted verbatim.
+>  */
+@(top)+2 L4-27
+> /**
+>  * js/core/co_future-cache.js
+>  * FutureCache — pre-computes physics ticks AHEAD of the live playhead using
+>  * spare frame-time budget, then lets the live loop "play" them back instead
+>  * of recomputing. Like a video buffer: cache ahead, play, keep caching more
+>  * while playing — never lets the frontier fall behind or overlap itself.
+>  *
+>  * A played cached tick is NOT an approximation — it's byte-for-byte the same
+>  * result live computation would have produced, including the visual side
+>  * effects it triggers (collision flashes, ring spawns). Those are captured
+>  * at cache time and replayed at the moment the tick is actually shown, not
+>  * fired early during the silent pre-compute pass.
+>  *
+>  * Correctness depends on determinism: nothing outside the tick sequence
+>  * itself may mutate bodies/loose/asteroids between the playhead and the
+>  * frontier. Anything that does (changing gravity, clearing the field)
+>  * MUST call invalidate() — see the call sites in in-ui.js / in-aims.js.
+>  *
+>  * NEW PLANETS ARE THE ONE EXCEPTION: spawnPlanet() no longer invalidates.
+>  * TrajectoryPreview (js/core/trajectory-preview.js) precomputes the new
+>  * body's path through the ALREADY-cached future (see spliceBodyIntoFuture
+>  * below), so confirming a planet folds it into the existing buffer instead
+>  * of throwing the whole frontier away — nothing already built is wasted.
+>  */
+@(top)+3 L38-41
+> // Hard ceiling regardless of panel target — a safety rail against runaway
+> // memory use, independent of whatever the user dials in. Raised to 1000 for
+> // higher-end targets; the AUTO controller (CacheGov) still ranges 1..1000
+> // on its own, so this only bites a manual over-dial.
+@(top)+4 L44-49
+> // Fail-safe ceiling for the tick counters. playhead/frontier are otherwise
+> // monotonic and grow forever over a long session; hits/misses too. When the
+> // playhead crosses this we rebase everything back to 0 (buffer thrown away —
+> // it's rebuildable and cheap; live state is never touched). Keeps every
+> // number on the CACHE panel bounded. NOT a correctness mechanism, just a
+> // known, deliberate reset — bufferedAhead stays 0 right after a wrap.

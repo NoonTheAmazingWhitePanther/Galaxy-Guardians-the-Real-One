@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_prImport+1  (5 blocks)
+#file ai_profile.js js/debug/ai/ai_profile.js 2e1cac595551c62aaf9f25b4683a91ae6290a4d0
+@(top)+1 L1-2
+> // → ai_profile.md#file
+> // @role: THE PROFILE PAGE — name, time worked, versions seen, every key this app owns declared or not, and export/import bundles for another browser. The honest limit is stated here rather than discovered
+@_prPage+1 L42
+>       // → ai_profile.md#l
+@_prExport+1 L98
+>       // → ai_profile.md#prexport
+@_prImport L122
+>   // → ai_profile.md#profile
+@_prImport+1 L164
+>     // → ai_profile.md#primport

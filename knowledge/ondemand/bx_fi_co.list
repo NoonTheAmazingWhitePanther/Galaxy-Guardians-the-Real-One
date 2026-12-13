@@ -1,0 +1,25 @@
+#date 2026-09-15  #version 1.013  #shard co
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_co.list
+co_anim-ops.js|js/core/|174|3566|AnimOps,default
+co_atlas-ledger.js|js/core/|79|0963|AtlasLedger,default
+co_color-palette.js|js/core/|103|71a8|ColorPalette
+co_config.js|js/core/|50|6fe1|config,burntConfig
+co_cycle-meter.js|js/core/|43|a387|CycleMeter,default
+co_dormancy.js|js/core/|25|5339|Dormancy,default
+co_event-schedule.js|js/core/|102|778e|EventSchedule,default
+co_future-cache.js|js/core/|26|aee8|FutureCache
+co_gate.js|js/core/|46|429f|Gate,default
+co_governor.js|js/core/|20|fe38|GovernorRegistry,resolveVariable,openReadScope,closeReadScope,readScopeStats,RENDER_PATHS,renderPath,ManualOverrides,Gain,MASTER,OVERRIDE_DEFAULTS,TrailGov,PhysicsGov,ScreenGov,RenderGov,InputGov,CacheGov,resolveDynamicMax,Governor,default
+co_math.js|js/core/|50|91e0|PI2,rnd,rndR,clamp,lerp,hypot,makeRockShape,convexHull,getPlanetRadius
+co_mem-probe.js|js/core/|273|855e|SECTIONS,ITEM_BYTES,estimate,MemProbe,default
+co_ms-probe.js|js/core/|30|d8ac|MsProbe,default
+co_post-buffer.js|js/core/|302|4985|KIND,PostBuffer,default
+co_prefs-store.js|js/core/|298|efa4|PrefsStore
+co_quality-ladder.js|js/core/|45|c070|REJECT,TWEEN,ARCADE,SIMULATION,COMMIT,QualityLadder,default
+co_que-ops.js|js/core/|100|88a7|QueOps
+co_render-pulse.js|js/core/|346|f21c|RenderPulse,default
+co_scale.js|js/core/|173|b2f0|REAL,SOURCE_STAMP,Scale,default
+co_state-cache.js|js/core/|124|4cfd|StateCache
+co_state.js|js/core/|77|3f1a|state,SUN,solarTentacles,PALS,PAL_NAMES,AST_PALETTE,SPEED_MAX,DYING_FRAMES,AST_SPAWN_INTERVAL,AST_MAX,setSunGravMult,setPhysSpeed,togglePause,triggerShake,physSpeed,paused,sunGravMult
+co_version.js|js/core/|94|8045|VERSION_NAME,VERSION_TITLE,VERSION_MOTTO,VERSION_STAGE,VERSION_PUBLIC,VERSION_ERA,VERSION_MAJOR,VERSION_SERIAL,VERSION_PAD,VERSION_LINEAGE,VERSION,VERSION_FULL,VERSION_ORDINAL,normalizeOrdinal,VERSION_DATE,VersionInfo,default

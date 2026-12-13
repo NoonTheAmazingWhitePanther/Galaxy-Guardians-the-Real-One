@@ -1,0 +1,48 @@
+#part 3/6  @mainLoop+15 … @mainLoop+21  (7 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@mainLoop+15 L330-339
+>           // THE PHANTOM HIT (2026-07-18): hasNext only proves the ENTRY exists.
+>           // playNext() can still refuse it — _materialize() bails when the
+>           // packed generation no longer matches the live graph (split, death,
+>           // spawn since it was packed), invalidates, and leaves the playhead
+>           // put. Before this, the refusal was ignored: the accumulator was
+>           // still drained and stepsThisFrame still counted, so the logical
+>           // tick was SILENTLY DROPPED — one frozen frame, one lost step of sim
+>           // time, then a normal tick. That is the jitter. Now the refusal
+>           // falls through to live physics: the tick always happens exactly
+>           // once, from cache or from the CPU.
+@mainLoop+16 L356-364
+>       // Normal exit leaves the accumulator below one step — that remainder is
+>       // KEPT for next frame, which is exactly what makes speed frame-rate
+>       // independent. The ONLY time we drop banked time is a true overload: if
+>       // we actually slammed the safety cap and are still a full step behind,
+>       // shed the unrecoverable backlog (cap at one step) so playback resumes
+>       // cleanly instead of erupting into a catch-up burst. No modulo, no silent
+>       // per-frame time loss — which is what previously made higher fps run the
+>       // sim faster and lower fps / frame-skip run it slower.
+>       // Price this frame's steps before anything reads the ceiling again.
+@mainLoop+17 L374-378
+>       // Capture the un-integrated remainder BEFORE the shed destroys it. This
+>       // is the whole banked-but-not-simulated time in step units: below 1 on a
+>       // healthy frame (ordinary interpolation) and above 1 whenever the
+>       // ceiling bit (the coast). One expression covers both — there is no
+>       // separate "extrapolation mode", just a tween fraction allowed past 1.
+@mainLoop+18 L381-385
+>       // THE SHED STAYS. Real time is real time: a frame that banked five steps
+>       // and could afford one still throws four away, so the sim clock never
+>       // drifts from the wall clock. The fix is not to slow down — it is that
+>       // the four now leave through the tween instead of vanishing between two
+>       // drawn frames.
+@mainLoop+19 L391-393
+>         // 0 = nothing to hide. 1 = coasting at the ceiling, the tween is
+>         // drawing straight lines through curves and you should see it here
+>         // before you see it on screen.
+@mainLoop+20 L398-402
+>       // Remember how many fixed ticks actually ran — the renderer stamps the
+>       // body at each of these intermediate positions so fast motion (many
+>       // ticks between two draws) leaves a continuous phosphor streak instead
+>       // of gapped blobs. Independent of frame rate: it's a tick count, not a
+>       // frame count.
+@mainLoop+21 L405-406
+>       // Cycle meter — count what the accumulator actually drained (the 1000
+>       // law's ground truth) + the banked remainder still owed to physics.

@@ -1,0 +1,35 @@
+#root js/debug/ai/
+ai_bytes.js 40:tracked 50:_bytesLedger 56:_bytesMark 66:cmd_bytes 129:_bytesRead
+ai_carry.js 9:carryShellIsTrapped 17:cmd_carry
+ai_clip.js 26:cmd_clip 35:_clipCaps 51:_clipAuto 60:send 61:receive 74:_clipAssist 97:_clipApply 130:_clipSet 141:_clipReport
+ai_curve.js 
+ai_fidelity.js 25:_pct 26:_pc 33:cmd_fidelity 41:_fidRegister 114:_fidRow 119:_fidRaw 128:_fidTest 131:T 168:INV
+ai_flow.js 22:cmd_flow 33:_flowRoute 70:_flowWhy 147:_flowAsk
+ai_frame.js 8:_vw 9:_vh 15:_frameLoad 23:_frameSave 28:_frameApply 49:_frameInit 60:down 69:move 78:up 102:sizeUp 109:cmd_frame
+ai_grow.js 21:_growTick 39:_growWipe 45:cmd_grow 99:elapsed 124:_growIdleEnter 130:_growIdleExit 139:_growReport 185:row
+ai_gui.js 12:cmd_layout 33:cmd_knobs 55:cmd_knob 72:cmd_buttons 82:cmd_panels 133:_gridOk 138:_autoBox 143:_gridState 162:_atlasState
+ai_hello.js 24:_helloManualNow 38:_helloArchive 57:_helloReset 65:_helloVerifyClean 73:cmd_hello_restore 91:cmd_hello 190:_helloKnobsOnly
+ai_help.js 13:cmd_legend 18:cmd_help
+ai_history.js 13:_f 20:cmd_history 32:_hiMetrics 44:_hiRecord 91:_hiRow 103:_hiList 125:_hiTemplate 154:_hiStats 197:_hiExport 240:_hiClear 250:cmd_version 265:_hiTodo 314:_shellName 322:_hiPanel 324:_paintHistory
+ai_ink.js 32:cmd_ink
+ai_learn.js 16:_learnVoice 21:_learnSetVoice 31:cmd_learn 59:_learnIndex 77:_learnVerb 100:_learnAll
+ai_man.js 6:cmd_man
+ai_mask.js 10:_method 17:cmd_mask 61:_maskRead
+ai_measure.js 9:_kv 17:cmd_hour 48:cmd_hour_stop 69:cmd_mx 107:cmd_page
+ai_ops.js 12:cmd_stop 18:cmd_gap 27:cmd_recipes 37:cmd_run 48:cmd_sweep 106:_runList 118:_iterate 124:bodies 125:grid 126:floor 132:aborted 168:cmd_warm 207:_warmAtlas 227:_stabilize 239:_regrid 252:cmd_rest
+ai_pianos.js 42:cmd_pianos
+ai_power.js 12:cmd_power
+ai_prime.js 57:_primeCount 65:_primeDoor 75:_primeTrial 93:_primeNeed 99:_primeBeats 115:_primePanel 119:_primeTarget 129:_primeCeiling 138:_primeTargetNote 146:_primeRow 153:cmd_prime 201:runAnchor 303:_primeDetectorNote 322:_primeReport 372:_primeLast
+ai_profile.js 14:cmd_profile 25:_prName 31:_prPage 62:_prPrefs 94:_prExport 122:_prImport 159:_profileTap
+ai_say.js 9:_say 25:_report 30:_recall 36:_transcript 40:_headerNow 61:cmd_export 80:cmd_cls 82:cmd_copy 84:_copy
+ai_share.js 11:_pickerDead 17:_okPlan 29:_kb 32:_shareBlocker 57:cmd_share 71:_armAfterPlan 81:_sharePayload 105:_shareBrief 126:_shareFire 202:_paintShare
+ai_shell.js 26:toggle 28:open 36:close 42:_build 61:mkBtn 180:paintMan 181:open 209:paintGap 247:paintCap 280:grow 322:_submit 344:run
+ai_split.js 15:cmd_split 30:_splitFeed 36:_splitPaint
+ai_stamp.js 10:cmd_stamp 57:fmt 94:cmd_bench 137:cmd_intent
+ai_stats.js 11:_sample 19:onHide 21:done 37:step 49:_measure 59:_sampleNote 67:_stats 79:cmd_probe 120:cmd_ab 147:_bodies 148:leg
+ai_templates.js 10:_uniq 16:cmd_template 29:_tplList 45:_tplShow 60:_tplAdd 69:_tplQueue 84:_tplRun 128:_moreSheet 144:paintTotal 172:paint 191:mk 203:commit 213:_moreTap 215:_paintMore
+ai_todo.js 15:_age 30:_todoTap 33:cmd_todo 48:_tdHelp 76:_tdList 123:_tdByCategory 139:_tdBySettle 157:_tdMine 169:_tdSetSettle 180:_tdCheck 191:_tdAdd 207:_tdDone 221:_tdInstructions 248:_paintTodo
+ai_touch.js 39:cmd_touch 52:_touchCapture 70:_touchProbe 77:tap 96:_touchReport
+ai_tree.js 8:cmd_tree 21:cmd_coverage 27:walk 53:cmd_ledger
+ai_util.js 107:_n 108:_pad 109:_f 112:originOf
+ai_world.js 24:cmd_sim 32:cmd_spawn 49:cmd_reset 54:cmd_scale 68:cmd_stars 107:cmd_rates 137:measure 251:cmd_bands 271:pct 302:_bandsRaw 310:mean 408:cmd_predict 415:cmd_residue 433:cmd_pixels 455:rnd 459:time 497:per 532:cmd_js

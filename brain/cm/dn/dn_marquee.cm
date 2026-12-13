@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dn_marquee.js js/input/debug/down/dn_marquee.js b05ca43a8f405ed3ef5e379fd9b14980353036a9
+@(top)+1 L1-2
+> // → dn_marquee.md#file
+> // @role: THE LAST RESORT — a press that hit nothing arms the marquee on a hold timer, and the timer re-checks the world before it fires

@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @rebuild+1  (6 blocks)
+#file de_stats-editor.js js/debug/de_stats-editor.js 67372ca27c2f832b3e09e641126a2b07f5861e34
+@(top)+1 L1-2
+> // → de_stats-editor.md#file
+> // @role: the reading built by dropdown — HTML and not canvas on purpose, because Android already ships a full-screen wheel picker with momentum and correct touch targets for the price of one tag
+@_sourceSelect L50
+> // → de_stats-editor.md#sourceselect
+@targetRow L84
+>   // → de_stats-editor.md#statseditor
+@open+1 L116
+>       // → de_stats-editor.md#open
+@redraw+1 L146
+>           // → de_stats-editor.md#redraw
+@rebuild+1 L162
+>         // → de_stats-editor.md#rebuild

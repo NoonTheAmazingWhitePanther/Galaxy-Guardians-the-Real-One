@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @_shareFire+1  (7 blocks)
+#file ai_share.js js/debug/ai/ai_share.js ec0157250b47fd7a484f6c8b5ed8370c19c3424d
+@(top)+1 L1-2
+> // → ai_share.md#file
+> // @role: SHARE WITH CLAUDE — one button that builds the report, confirms, and hands the file to Android's share sheet. Three things are NOT possible and are stated before the code, first among them that no web API can lock the sheet to one app
+@(top)+2 L8
+> // → ai_share.md#ls-picker
+@_okPlan L15
+> // → ai_share.md#okplan
+@_shareBlocker L30
+> // → ai_share.md#shareblocker
+@cmd_share+1 L65
+>     // → ai_share.md#cmd-share
+@_sharePayload+1 L82
+>       // → ai_share.md#sharepayload
+@_shareFire+1 L130
+>         // → ai_share.md#sharefire

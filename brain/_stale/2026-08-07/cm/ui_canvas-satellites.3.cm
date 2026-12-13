@@ -1,0 +1,21 @@
+#part 3/3  @render … @render+1  (2 blocks)
+#file ui_canvas-satellites.js js/ui/ui_canvas-satellites.js 19b80c7df53da58da126c438d66e6f1656cfdaf3
+@render L313-327
+>   /**
+>    * render(ctx) — called every frame inside shouldRender(), raw screen
+>    * space (not the view-zoom transform panels use — satellites live
+>    * beside real HTML buttons, which are also raw screen space).
+>    *
+>    * FIX: setTransform(1,0,0,1,0,0) resets to raw DEVICE pixels — every
+>    * CSS-pixel coordinate (which is what --safe/--pad-size and this
+>    * module's whole geometry are expressed in) has to be multiplied by
+>    * devicePixelRatio afterward, or everything draws squished toward the
+>    * top-left corner on any screen with dpr > 1 (i.e. nearly all phones).
+>    * This file skipped that multiplication entirely — exactly what
+>    * "displaced or unseen" was describing. main.js's _drawAimCursor
+>    * already does this correctly for the same setTransform pattern
+>    * (`const sx = ax * dpr` etc.) — same fix, applied here.
+>    */
+@render+1 L358-359
+>     // The rebind offer/picker draws ABOVE the satellites, same raw screen
+>     // space, still inside the setTransform(1,0,0,1,0,0) block.

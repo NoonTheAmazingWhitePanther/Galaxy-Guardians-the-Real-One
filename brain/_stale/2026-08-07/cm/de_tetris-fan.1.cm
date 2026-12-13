@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @feed+2  (7 blocks)
+#file de_tetris-fan.js js/debug/de_tetris-fan.js 1f3c836b6d8769ce741414b5918e2740caadd009
+@(top)+1 L1-25
+> /**
+>  * js/debug/de_tetris-fan.js
+>  *
+>  * THE TETRIS FAN — tapping the ▦ Tetris satellite no longer packs
+>  * immediately: it opens TWO straight lines of little satellites to its right
+>  * (same .dbg-sat look, transient like SatBlobs).
+>  *
+>  * TOP LINE — PROFILES:  User · every profile in the PROFILES folder · Bench.
+>  * BOTTOM LINE — the 8 layout tools:
+>  *   1 ⇉  arrange one-after-one — tap: horizontal-major (X,Y);
+>  *        tap again: vertical-major (Y,X). Keeps each panel's style.
+>  *   2 ▦  arrange, keep style — user-preference shelf pack (the classic
+>  *        Tetris). LONG PRESS: the last known BAKED layout (config defaults).
+>  *   3 ↶  layout undo (panels arrangement ONLY). LONG PRESS: session start.
+>  *   4 ↷  layout redo. LONG PRESS: first recorded step of this session.
+>  *   5 ±  sizing — opens radial sun-fan ⊕/⊖ (matching debug satellites spread).
+>  *   6 ⇅  SORT — opens its own sun-like text blobs beneath:
+>  *        6.1 Ms  — heavy → cheap by each panel's subsystem probe avg.
+>  *        6.2 ⚡  — sudden spikes / bottlenecks (max ÷ avg pressure).
+>  *        6.3 1k  — the 1000 deal: panels ordered by distance from the law.
+>  *   7 ▤  CATEGORIZED — Rendering · Physics · Input · Debugging · Theme · Else,
+>  *        arranged in category rows, announced through the UpdateFeed.
+>  *
+>  * Dismissal: any tap that is not a fan blob closes everything.
+>  */
+@(top)+2 L35
+> // panel id → category for button 8 (unlisted ids fall to Else)
+@(top)+3 L46
+> // panel id → the MsProbe label whose numbers speak for it (sort 7.1/7.2)
+@_blob+1 L80-90
+>     // FIX ("Sorting and Tetris does not open up at all — entire menu is
+>     // hidden"): these blobs used to just be `.dbg-sat tetris-fan-blob` and
+>     // lean on `.dbg-sat` in styles.css for position:fixed + all visual
+>     // styling. That CSS class was deliberately removed when satellites
+>     // moved to canvas rendering (rules.md §8) — this file is the one real
+>     // DOM holdout that still needed it and got left behind. Without
+>     // position:fixed, the left/top below did nothing (static-positioned
+>     // elements ignore them) and every blob landed, unstyled, at the top of
+>     // normal document flow — invisible in practice. Styled inline here
+>     // instead of reviving the shared class, so this stays this file's own
+>     // concern.
+@open+1 L132-136
+>     // FIX: dbg-closeall used to be a real DOM element; getElementById()
+>     // silently returned null after it moved to canvas rendering (see
+>     // canvas-satellites.js, rules.md §8), which made this whole feature
+>     // quietly stop opening. CanvasSatellites.getRect() is the live
+>     // equivalent — same shape as getBoundingClientRect() would have given.
+@feed+1 L143
+>     // ── TOP LINE — PROFILES: User · folder list · Bench best ──
+@feed+2 L168
+>     // ── BOTTOM LINE — the 8 tools ──

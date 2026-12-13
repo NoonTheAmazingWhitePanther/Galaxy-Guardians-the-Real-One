@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file de_state.js js/debug/de_state.js 38fe89c2eeb22bcf41b58afbded2cc058ae5e2b3
+@(top)+1 L1-2
+> // → de_state.md#file
+> // @role: DEBUG_STATE — the central debug configuration, including the dpr set once in resize() so renderer and hit-test always scale by the same number
+@(top)+2 L4
+>   // → de_state.md#debug-state

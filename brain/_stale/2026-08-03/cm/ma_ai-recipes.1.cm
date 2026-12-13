@@ -1,0 +1,68 @@
+#part 1/4  @(top)+1 … @(top)+11  (11 blocks)
+#file ma_ai-recipes.js js/debug/maps/ma_ai-recipes.js db116e02661d94717ffef915089c5d0e737024f7
+@(top)+1 L1-37
+> /**
+>  * js/debug/maps/ma_ai-recipes.js
+>  * ═══ THE RECIPE BOOK (Noon 2026-07-26) ═══════════════════════════════════
+>  *
+>  * A recipe is a NAMED INTENT — "Eye Aid", "Lowest Quality", "Force 60" —
+>  * compiled down to the same command lines a human would type. Nothing here
+>  * is a special code path. Every recipe is an array of strings that the AI
+>  * Console's own dispatcher runs one at a time.
+>  *
+>  * THAT IS THE WHOLE DESIGN, and it is deliberate.
+>  *
+>  *   A recipe written in opaque JavaScript teaches NOTHING. You tap it, the
+>  *   screen changes, and you have learned one button. A recipe written in the
+>  *   command language teaches the language: tap it, watch the lines execute,
+>  *   and now you know the verbs, the knob names, and the order they go in.
+>  *   The recipe IS the tutorial, and it is the same tutorial for a human
+>  *   thumbing the chip row and for a model reading `recipes` over a wire.
+>  *
+>  * So: prefer `script`. Drop to a primitive verb only when the engine has no
+>  * other honest door, and when that happens, ADD THE VERB rather than hiding
+>  * the work inside a closure — a verb can be typed, composed and learned; a
+>  * closure can only be invoked.
+>  *
+>  * WHY THESE PARTICULAR RECIPES. They are the questions the project keeps
+>  * asking. The two walls (§18). Whether the field grids bleed at zero load
+>  * (PRIME 2). Whether a knob is actually wired to anything. What the POCO
+>  * does at the floor and at the ceiling. Each one used to be a session of
+>  * inference; each one is now one tap and one copyable block.
+>  *
+>  * FIELDS
+>  *   id     — the `run <id>` handle
+>  *   title  — what the chip says
+>  *   glyph  — chip face
+>  *   blurb  — one honest sentence: what it does AND what it is for
+>  *   chip   — true if it earns a slot in the console's suggestion row
+>  *   script — the command lines, in order
+>  */
+@(top)+2 L41
+>   // ── THE ONE TO RUN FIRST ────────────────────────────────────────────────
+@(top)+3 L52
+>   // ── §18 — THE TWO WALLS, in one command ────────────────────────────────
+@(top)+4 L66
+>   // ── PRIME 2 — the field audit, as one tap ──────────────────────────────
+@(top)+5 L80
+>   // ── HIS #1 — the panel parade ──────────────────────────────────────────
+@(top)+6 L84-88
+>     // NOTE: a panel's w/h are DERIVED from its content each layout (see
+>     // de_panel.js computeLayout), so they cannot be assigned — an assignment
+>     // would be overwritten on the next frame and the recipe would look
+>     // broken for reasons nobody could see. contentScale is the honest lever:
+>     // it sets the size the content is drawn at, and the rectangle follows.
+@(top)+7 L96
+>   // ── QUALITY PRESETS ────────────────────────────────────────────────────
+@(top)+8 L163
+>   // ── EYE AID ────────────────────────────────────────────────────────────
+@(top)+9 L167-169
+>     // guiScale 1 is the readability knob: the world/UI split means the HUD
+>     // stays native even when the world rides the ladder down. Twinkle and
+>     // pulse go to zero because the complaint is usually flicker, not size.
+@(top)+10 L183
+>   // ── FORCE 60 ───────────────────────────────────────────────────────────
+@(top)+11 L187-189
+>     // The point is the gap between the ask and the result. pulseHz is the
+>     // fixed-heartbeat law's dial; the probe afterwards is the honest answer,
+>     // and the vsync split says WHERE the missing time went (lag / js / gap).

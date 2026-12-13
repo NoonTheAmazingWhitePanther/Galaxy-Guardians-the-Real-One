@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @exportAnchored+1  (3 blocks)
+#file ms_anchor.js js/core/ms-probe/ms_anchor.js deabde783175a1934213db8e9cef08aad198825f
+@(top)+1 L1-2
+> // → ms_anchor.md#file
+> // @role: anchor(), unanchoredCount and exportAnchored — resolving a label against THE ANCHOR and reporting what is not covered
+@anchor L6
+>   // → ms_anchor.md#anchoring
+@exportAnchored+1 L27
+>     // → ms_anchor.md#exportanchored

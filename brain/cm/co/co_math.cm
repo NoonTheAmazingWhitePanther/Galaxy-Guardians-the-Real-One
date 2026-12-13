@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file co_math.js js/core/co_math.js 91e0edcbf3e4d74475cfa87d7129eade12004c7a
+@(top)+1 L1-2
+> // → co_math.md#file
+> // @role: the pure math utilities, worker-safe — no state, no imports, nothing that needs a window

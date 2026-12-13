@@ -1,0 +1,58 @@
+#part 1/2  @(top)+1 … @DrawAll+6  (8 blocks)
+#file re_renderer.js js/rendering/re_renderer.js c926d964b019bb97cb733044158b273d41ece198
+@(top)+1 L1-13
+> /**
+>  * js/rendering/re_renderer.js
+>  * The "Stage" — Orchestrates all rendering passes.
+>  *
+>  * REFACTOR (2026-06-19): Accumulator system.
+>  * All scene drawing now goes into Accumulator.stageCtx (offscreen).
+>  * main.js calls Accumulator.flip(mainCtx) to blit to screen.
+>  * TrailsModule.renderToBuffer/drawTrail are retired —
+>  * trails emerge naturally from the ghost canvas fade.
+>  *
+>  * FIX (2026-06-14): try/finally ensures TweenRenderer.revertTween()
+>  * ALWAYS runs even if a Canvas operation throws DOMException.
+>  */
+@DrawAll L28-35
+> // THE WYSIWYG TRAIL LAW (Noon 2026-07-21): the trail IS the phosphor — the
+> // accumulator's own faded past frames, the exact pixels the game drew.
+> // The old stamp system (_drawTrailStamps/_stampFrame) painted a SECOND,
+> // synthetic trail on top: per body × per segment × per interpolation step,
+> // each stamp a full beginPath+arc+fill — ~7 draw calls per planet, found by
+> // a placed DRAW CALLS reading (198 extra draws at 18 planets). Deleted.
+> // What you see is what you get; editing the trail = editing the phosphor
+> // dials (glowDepth / glowFade / accumMode) on the TRAILS panel.
+@DrawAll+1 L42
+>   // 1. Interpolate (Tween)
+@DrawAll+2 L48-51
+>   // 2. Prepare the accumulator stage — fades ghost, ready for new scene.
+>   // Sync the phosphor glow (soft persistence behind the trail) from TrailGov:
+>   // fade is a live field; depth re-inits the ring, so only touch it on change.
+>   // (Resolution ramp removed — every trail layer is full-res now, same as prime.)
+@DrawAll+3 L53-55
+>   // WYSIWYG off-switch: trail off = the ghost composites at zero alpha.
+>   // (The blit floor remains — FEEDBACK is 2 blits regardless; a true
+>   // zero-cost bypass would be an accumulator surgery, not a trail knob.)
+@DrawAll+4 L57-59
+>   // Phosphor strategy follows the knob. setMode() no-ops when unchanged and
+>   // only reallocates on a real switch (the buffer COUNT differs between the
+>   // two strategies), so this is free every frame it isn't needed.
+@DrawAll+5 L62-69
+>   // Pass ticks-this-frame so the glow window is measured in physics ticks, not
+>   // rendered frames: same persistence at any speed and any frame rate.
+>   // Also pass: (a) the CAMERA, so the accumulator reprojects prior layers by
+>   // the camera delta instead of blitting them at stale screen positions (the
+>   // sun-jumping fix — phosphor now sticks to WORLD space); (b) the SUN CLEAN
+>   // ZONE in screen px, sized past the largest strong halo (5.5R → 6R), so
+>   // the sun's animated rays/halos never accumulate as fog — the faint 18R
+>   // god rays ghost at 0.025 alpha × age decay, i.e. invisibly.
+@DrawAll+6 L72-79
+>   // PROBED (2026-07-18): this pass composites up to `window` FULL-SCREEN
+>   // layers onto the new stage every frame, each with a camera-reprojection
+>   // transform (a SCALED blit whenever the camera moved at all). At
+>   // glowDepth 16 on a 720×1600 device that is 16 full-screen scaled draws
+>   // per frame — and it costs the same with zero planets on screen, which is
+>   // the exact shape of a floor that doesn't move with planet count. It was
+>   // the only pass in DrawAll with no MsProbe and no Gate, so every "top 3 ms
+>   // consumers" reading so far has been blind to it.

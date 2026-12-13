@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @tryPlace+1  (3 blocks)
+#file ui_sun-spread.js js/ui/ui_sun-spread.js a99d4e3b06ab795f9a0d2bd678644d7598940a66
+@(top)+1 L1-2
+> // → ui_sun-spread.md#file
+> // @role: the ONE satellite placement law — a 12-slot clock ring per anchor, 30° apart, walked from straight up until a free slot is found. Never a per-fan angle list again
+@place+1 L21
+>     // → ui_sun-spread.md#place
+@tryPlace+1 L50
+>           // → ui_sun-spread.md#tryplace

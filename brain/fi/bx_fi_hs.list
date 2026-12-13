@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard hs
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_hs.list
+hs_panel.js|js/debug/ai/history/|195|bba6|HS_PANEL,default

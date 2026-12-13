@@ -1,0 +1,53 @@
+#part 4/4  @_bindGlobalEvents+14 … @aimsTick+4  (11 blocks)
+#file ii_module.js js/input/input/ii_module.js d734daf5b0564dfd9d3fac254d034091f3980eba
+@_bindGlobalEvents+14 L266-272
+>           // Only once captured (charge cleared) AND still down. A move
+>           // during the charge window itself is silently absorbed — the
+>           // charge callback anchors from InputState.mouseX/Y (already kept
+>           // current by the tracking above) once it fires, so nothing is
+>           // lost, but feeding a profile moves before its own onDown has
+>           // ever run would corrupt Trackpad's/Joystick's internal state
+>           // (stale _lastX/_lastY from whatever the previous gesture was).
+@handleGlobalUp L289
+>     // UNIFIED RELEASE
+@handleGlobalUp+1 L296-298
+>             // Real tap on the bulb, confirmed — fire ONE fresh tap at the
+>             // aim's CURRENT position (which may have been fine-tuned again
+>             // since the bulb appeared — nothing stops that).
+@handleGlobalUp+2 L303
+>             // Released outside the radius — cancelled, does NOT fire.
+@handleGlobalUp+3 L324-326
+>             // The cursor's been placed — show the bulb right where the
+>             // finger actually is now, so firing another tap at the aim
+>             // doesn't mean reaching back to wherever the aim ended up.
+@handleGlobalUp+4 L348
+>     // WHEEL
+@aimsTick L356-366
+>   /**
+>    * Called once per rendered frame from main.js (mirrors updatePanPad's
+>    * own per-frame hook) — ONLY meaningful while AIMS is enabled. Most
+>    * profiles no-op here (Trackpad/Offset only move on a real pointermove);
+>    * Joystick is the one that needs this — "hold and lean" ramps its power
+>    * over TIME, not distance, so it has to keep moving the aim between
+>    * pointer events, same as Pan Pad's own updatePanPad() does for camera
+>    * pan. If the aim actually moved and a touch is still down, fire a
+>    * synthesized move into the aim chain so painting/dragging continues
+>    * smoothly while held-and-leaning, not just in discrete jumps.
+>    */
+@aimsTick+1 L369-371
+>       // AIMS turned off — the bulb (and any pending charge) belong to a
+>       // mode that's no longer active. Clear rather than leave a stale
+>       // "tap here" target sitting on screen for a feature that's off.
+@aimsTick+2 L376-377
+>     // Confirmed/cancelled are a timed flash, not a lasting state —
+>     // once BULB_FLASH_MS has passed, the bulb is done and hides.
+@aimsTick+3 L383-387
+>     // Explicit _gestureMode check, not just isPointerDown — a profile's
+>     // own tick() already self-gates via its internal _held (Joystick) or
+>     // no-ops (Trackpad/Offset don't override tick at all), but checking
+>     // the gesture mode too matches the same explicit-tracking approach
+>     // pointerdown/move/up use, rather than leaning on self-gating alone.
+@aimsTick+4 L391-393
+>     // Covers Joystick's hold-and-lean: it moves the aim every frame while
+>     // held, between real pointer events, so finalPointer needs its own
+>     // per-frame sync here too, not just at pointer-event boundaries.

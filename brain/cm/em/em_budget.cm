@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @bytesFor+1  (3 blocks)
+#file em_budget.js js/rendering/effects-module/em_budget.js 908d188cf188c80f32cf61da4c38408a9cf53086
+@(top)+1 L1-2
+> // → em_budget.md#file
+> // @role: THE STAR ATLAS BUDGET — 65 lines deciding how big an atlas may be. The knobs are the wish; the byte budget is the answer (S.41)
+@(top)+2 L6
+> // → em_budget.md#budget
+@bytesFor+1 L32
+>     // → em_budget.md#starbudget

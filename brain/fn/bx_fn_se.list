@@ -1,0 +1,6 @@
+#root js/debug/selection-extras/
+se_draw.js 11:_tickerText 19:_zoomRange 29:draw 122:_drawButton 135:_drawControls 138:arrow 157:zoomBtn
+se_layout.js 7:layout 42:hitTest 44:inRect
+se_metrics.js 
+se_state.js 12:toggleEye 14:fit 21:resetView 26:_clearRunning 28:toggleDirection 40:_selectionWorldRect
+se_update.js 10:update

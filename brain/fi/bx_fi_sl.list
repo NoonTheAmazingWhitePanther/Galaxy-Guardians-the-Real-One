@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard sl
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_sl.list
+sl_migrate.js|js/debug/stats-lab/|53|ef7f|MIGRATE
+sl_read.js|js/debug/stats-lab/|81|a668|READ
+sl_rows.js|js/debug/stats-lab/|110|06ce|ROWS,PERSIST,_rows
+sl_sources.js|js/debug/stats-lab/|39|bef5|SOURCES
+sl_util.js|js/debug/stats-lab/|64|59c7|LS_KEY,_engine,RING,_hist,_ring,_read,_combine,_pushHist

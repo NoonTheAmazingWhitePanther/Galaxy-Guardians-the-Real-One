@@ -1,0 +1,32 @@
+#part 3/3  @toggle+1 … @debugInfo+1  (6 blocks)
+#file rp_auto-m1.js js/core/render-pulse/rp_auto-m1.js 2e52018581df1deceb8cff4a328c09b144d39509
+@toggle+1 L213-218
+>   /**
+>    * One frame. A compare when off. When on: a compare, plus — only on frames
+>    * that actually painted — a walk over the beats since the last paint. That
+>    * walk is `beatsMissed` long, which is 1 on a healthy device and small on a
+>    * struggling one, so it is bounded by the thing it is measuring.
+>    */
+@toggle+2 L221-223
+>     // ARBITRATION. If ADAPT was switched on from anywhere other than the piano
+>     // (console, recipe, a future governor), stand down rather than fight it
+>     // for the mask — two writers on one array is not a race worth debugging.
+@toggle+3 L229-232
+>       // Count the ON beats that died between the last paint and this one.
+>       // Capped the same way markRendered caps its own walk: after a tab-away
+>       // the gap is thousands of beats, and that is a suspended clock, not
+>       // starvation. Counting it would slam the mask shut on resume.
+@toggle+4 L245-246
+>     // NOT ENOUGH EVIDENCE YET — carry it. New window, same counts. This is the
+>     // only path that leaves _paints/_starved standing across a phase boundary.
+@toggle+5 L275-281
+>         // `at` IS NOT AN IDENTITY. It is a rounded millisecond, and two
+>         // decisions can land inside the same one — which is not hypothetical:
+>         // check-auto-m1.mjs used `at` to tell one decision from the next and
+>         // silently missed ~40% of them, reading the SECOND decision as if it
+>         // were the first. The test failed intermittently and the code was
+>         // fine. A record whose whole purpose is replayability has to be
+>         // distinguishable from the record before it, so `seq` counts.
+@debugInfo+1 L322-323
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

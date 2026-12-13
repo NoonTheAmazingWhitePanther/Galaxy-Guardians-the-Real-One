@@ -1,0 +1,8 @@
+#part 3/3  @init+1 … @init+1  (1 blocks)
+#file co_prefs-store.js js/core/co_prefs-store.js 320faf6501a1e2088dcb6c5977feabff8287e6ca
+@init+1 L377-381
+>       // Genuinely first-ever session — no user profile exists yet. Seed it
+>       // from Base (BALANCE) once, here, explicitly. This is the ONLY place
+>       // Base ever gets applied after this point: it bootstraps the user
+>       // profile, then gets out of the way permanently. Base itself is
+>       // never touched — it's what a factory reset (resetToBase) returns to.

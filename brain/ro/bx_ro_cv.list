@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard cv
+# module | role
+cv_avg.js|cmd_avg — 153 lines. Repeated rounds pooled into one reading, the longest verb in the console
+cv_curve.js|cmd_curve — sweep a knob across its range and read the shape of the cost
+cv_floor.js|cmd_floor and _floorCheck — is this device fit to measure? Ten seconds to find out
+cv_master.js|the master control. A part of ConsoleView, assembled by the barrel
+cv_report.js|the aggregator and the report writer — how a set of rounds becomes a table, plus cmd_report
+cv_rows.js|building rows and painting them — 193 lines, the largest part of the view
+cv_shell.js|the view itself — state, init, layout, scale. A DOM overlay on purpose: real backdrop-filter glass, a native input, native scroll
+cv_slider.js|the slider — open, animate, commit, paint. A part of ConsoleView, assembled by the barrel
+cv_smooth.js|cmd_smooth — the smooth command, the one verb here that is not a measurement
+cv_sync.js|staying in step with the router. A part of ConsoleView, assembled by the barrel
+cv_util.js|the view's shared constants and helpers, lifted verbatim. A part of ConsoleView, assembled by the barrel

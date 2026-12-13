@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_tick  (2 blocks)
+#file qo_tick.js js/core/que-ops/qo_tick.js d559eb54f8a0f70712c2fe37d189439ede254d5e
+@(top)+1 L1-2
+> // → qo_tick.md#file
+> // @role: the frame — spending the millisecond budget. 213 lines, the largest part and the one that decides what actually runs
+@_tick L12
+> // → qo_tick.md#tick

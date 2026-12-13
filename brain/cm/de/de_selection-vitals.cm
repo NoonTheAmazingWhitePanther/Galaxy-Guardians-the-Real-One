@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @worldX  (2 blocks)
+#file de_selection-vitals.js js/debug/de_selection-vitals.js d9f067ada80d6534c613a1a0be67a59ca912bde7
+@(top)+1 L1-2
+> // → de_selection-vitals.md#file
+> // @role: a read-only view of whatever SelectionTool holds, registered like any other live source so panel JSON reaches it by dotted path. Every getter returns a formatted STRING, so nothing selected reads as —
+@worldX L51
+>   // → de_selection-vitals.md#selectionvitals

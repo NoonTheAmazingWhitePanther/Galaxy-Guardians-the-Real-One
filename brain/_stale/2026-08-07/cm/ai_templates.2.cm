@@ -1,0 +1,9 @@
+#part 2/2  @_tplRun+4 … @_moreSheet  (2 blocks)
+#file ai_templates.js js/debug/ai/ai_templates.js d95a5eb9a1f18e76950145cd0b22b36c4951750a
+@_tplRun+4 L173-176
+>     // ── THE HANDOVER ──────────────────────────────────────────────────────
+>     // Every eye item, numbered, tagged with the template that owns it. This
+>     // block is the socket the overseer layer plugs into: when a screen
+>     // recording can answer these, nothing above it changes.
+@_moreSheet L188
+>   // ═══ THE MORE SHEET ══════════════════════════════════════════════════════

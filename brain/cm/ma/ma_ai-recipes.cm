@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file ma_ai-recipes.js js/debug/maps/ma_ai-recipes.js 32171621e0fd68e4a9f607559b33efb801f95bd9
+@(top)+1 L1-2
+> // → ma_ai-recipes.md#file
+> // @role: THE RECIPE BOOK — a named intent compiled to the same command lines a human would type. Not one special code path anywhere: a recipe in the command language teaches the language, where one in opaque JS teaches one button
+@(top)+2 L10
+> // → ma_ai-recipes.md#recipes

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_gravity-field.js js/physics/maps/dynamic/ma_gravity-field.js 55848ef6517ff8dd8053537995c772b9330d8f53
+@(top)+1 L1-2
+> // → ma_gravity-field.md#file
+> // @role: the planet gravity grid — the biggest outlaw brought under the Map Rule. The Ewald near/far split, gatherNear and the double buffer survive intact; only where the cells live changed. Bounds hysteresis is DEAD, the anchor is the sun

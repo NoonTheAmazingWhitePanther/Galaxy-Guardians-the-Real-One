@@ -1,0 +1,63 @@
+#part 1/2  @(top)+1 … @drawOrbitPreview+5  (15 blocks)
+#file ui_overlays.js js/ui/ui_overlays.js 747d9f8fe3a89a25a70fb02c9fac867e7e0d7414
+@(top)+1 L1-4
+> /**
+>  * js/ui/ui_overlays.js
+>  * Prime Module: Charge indicator, orbit preview, FPS, and spawn helpers.
+>  */
+@updateFPS L19
+>   // ── FPS Counter ──
+@updateCount L37
+>   // ── Body Count ──
+@spawnPlanet L44-51
+>   // ── Spawn Planet ──
+>   // usePreview: true ONLY for the classic hold-and-release spawn, where
+>   // TrajectoryPreview has been walking THIS exact candidate the whole hold
+>   // (see drawOrbitPreview). Brush stamps have no matching preview — each
+>   // stamp is instantaneous — so they keep the safe invalidate() path.
+>   // Passing usePreview=true for a body TrajectoryPreview never tracked is
+>   // harmless too: commit() falls back to invalidate() itself when nothing
+>   // meaningful was walked.
+@spawnPlanet+1 L70-79
+>     // A newly-planted body isn't in anything already cached ahead. THE OLD
+>     // FIX was FutureCache.invalidate() — correct, but it threw away every
+>     // tick already computed for every OTHER body too. TrajectoryPreview has
+>     // been walking this exact candidate through the ALREADY-cached future
+>     // since the hold began (see drawOrbitPreview below); commit() folds
+>     // that precomputed path directly into the existing buffer instead —
+>     // nothing already built for the rest of the world is wasted. If no
+>     // preview was ever walked (a brush stamp, or an instant tap-release),
+>     // commit() falls back to invalidate() itself, so this is never less
+>     // safe than before, only sometimes much cheaper.
+@spawnPlanet+2 L83-88
+>       // Brush stamp — no matching preview was ever walked for THIS body's
+>       // exact position (each stamp is instantaneous), so committing here
+>       // would splice a DIFFERENT, unrelated candidate's path in (whatever
+>       // the classic-hold preview happens to be tracking elsewhere on
+>       // screen). Leave that live candidate alone — it isn't this body —
+>       // and fall back to the always-correct invalidate().
+@drawCharge L99
+>   // ── Charge Ring ──
+@getOrbitalSpeed L125
+>   // ── Orbital Mechanics Helpers ──
+@computeChargeRadius L141-143
+>   // Single source of truth for "how big is the planet at THIS charge" — used
+>   // by both the real spawn (in-planet.js._spawnPlanet) and the orbit preview
+>   // (drawOrbitPreview below), so they can never silently drift apart.
+@drawOrbitPreview L151-156
+>   // ── Draw Orbit Preview (WORLD SPACE — called inside camera transform) ──
+>   // The orbit line IS the Future Cache now: TrajectoryPreview walks this
+>   // exact candidate through FutureCache's own already-computed future (see
+>   // trajectory-preview.js's doc header for the full case). This function
+>   // just feeds it the current candidate params each frame and draws
+>   // whatever path comes back — the rendering below is unchanged.
+@drawOrbitPreview+1 L217
+>     // helper lines: sun connection
+@drawOrbitPreview+2 L230
+>     // velocity arrow
+@drawOrbitPreview+3 L253
+>     // spawn point marker
+@drawOrbitPreview+4 L262
+>     // burn zone
+@drawOrbitPreview+5 L275
+>     // text info — FIX: use ctx.save()/ctx.restore() instead of getTransform()/setTransform(m)

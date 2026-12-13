@@ -1,0 +1,60 @@
+#part 3/8  @applyGravity … @applyGravity  (1 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@applyGravity L296-352
+> // ── THE FOUR BRACKETS: BUILT, RUN, AND REMOVED IN ONE SESSION (GG439) ────
+> //
+> // Kept as a comment because the MEASUREMENT is worth more than the code was,
+> // and because the next person to want per-path gravity timings will reach for
+> // exactly the same design.
+> //
+> // THE PROBLEM. The counters above say WHICH road each particle took. They
+> // cannot say what each road COST. Bracketing the four segments directly is
+> // forbidden by the thing it would measure: applyGravity runs ONCE PER
+> // PARTICLE — 9,288 calls per tick at 140 bodies — so four brackets is 37,152
+> // performance.now() calls, roughly 15ms inside a 28ms measurement.
+> //
+> // WHAT WAS BUILT. Time one particle in 64. Accumulate in module locals, flush
+> // once per tick, multiply by the stride. Phase rotated by 7 (coprime with 64,
+> // so all offsets are reached; 8 would reach eight). Ghost guard placed after
+> // the modulo so the property read is paid on 1 particle in 64. The design was
+> // sound and it did what it promised: aggregate overhead 0.597ms, 2% of
+> // gravity, and `physics.tick.gravity` did not move.
+> //
+> // WHY IT WAS REMOVED — the numbers, from the one run it got:
+> //
+> //     physics.tick.gravity   30.042 ms   kids 68.255   self -38.212 (-127%)
+> //
+> // The four children summed to 2.27x their parent. The cause is in the same
+> // output, in avg's own header: `quantum 0.1000ms`. performance.now() on this
+> // device resolves to 100us. One particle's ENTIRE gravity cost is 3.06us and
+> // a single segment is about 0.75us — bracketing something 130x below the
+> // clock. Worse, the timer call costs MORE than the segment:
+> //
+> //     excess 38.213ms / 64 = 0.597ms real  /  580 calls = ~1.03us per now()
+> //     segment ~0.75us. Three intervals, each carrying one call. ~2x. Saw 2.27x.
+> //
+> // THE LESSON, and it is nr_02 D.28's missing clause. Sampling bounds the
+> // AGGREGATE cost of an instrument. It does nothing about PER-SAMPLE BIAS:
+> // every sampled particle still pays the full timer cost inside its own
+> // bracket, and dividing by 64 cannot undo that. A bracket must span work that
+> // is large against BOTH the clock's resolution AND the timer's own call cost.
+> // This one failed both, and the only reason it was caught in one run is that
+> // the flush deliberately recorded the four as CHILDREN of a parent measured
+> // whole — so coverage() printed -127% instead of four plausible numbers.
+> //
+> // WHAT WOULD WORK, and it needs no timer trick: stop timing particles, time
+> // PASSES. Split the gravity phase into two loops — sun over every particle,
+> // then planets — and bracket each whole pass. Two timer calls per tick
+> // instead of 580, spanning ~14ms instead of 0.75us. Exact, unsampled, ~2us of
+> // overhead in 30ms. The cost is worse cache locality from two passes over the
+> // particle array, and that is testable in the same run: if
+> // physics.tick.gravity stays near 29.9, the restructure was free.
+> //
+> // THAT IS A FENCE QUESTION. ph_tick.js is fenced because splitting it
+> // destroys the before/after the optimisation needs. A two-pass rewrite is not
+> // a file split, but it IS a restructure of the hot loop, which is nearer the
+> // fence's spirit than instrumentation was. See docs/todo/to_todo.md W.START.
+> //
+> // WHAT SURVIVES: the path counters, which are exact, cost a `++`, and had
+> // already bounded the near ring at ~1ms and put sun-map coverage at 92-94%.
+> // They answered more than the timers did.

@@ -1,0 +1,32 @@
+#part 2/2  @_stamp+1 … @invalidate  (9 blocks)
+#file de_panel-trail.js js/debug/de_panel-trail.js 73cdbfa2f5624c3e21482568a6a4bb5a93746eb0
+@_stamp+1 L125-130
+>     // renderPanel only clears _dataDirty on the EXPANDED path — a minimized
+>     // or shrunk panel returns early and leaves the flag lit forever, which
+>     // would keep it permanently dirty and re-stamped every frame (i.e. most
+>     // panels, since minimized is the default). The trail consumes both flags
+>     // here: the pixels for this state are now on the surface, so the dirt is
+>     // by definition paid for.
+@_rect+1 L138
+>     // renderPanel writes p.w/p.h; before the first stamp fall back to layout.
+@draw L151-155
+>   /**
+>    * The whole panel layer, composed and blitted once.
+>    * @param panels  z-ordered list (later = on top), same order drawAll used
+>    * @param getData (panel) => its cached data object
+>    */
+@draw+1 L165-166
+>       // Pan / zoom / resize / global scale moved — the baked geometry is
+>       // wrong everywhere. Nothing to salvage; redraw the whole surface.
+@draw+2 L179
+>       // ── The resting path. Find what actually moved. Usually: nothing. ──
+@draw+3 L209-210
+>         // Everything the hole touched must come back, in z-order — otherwise
+>         // a panel sitting under the dirty one loses a bite out of itself.
+@draw+4 L224-225
+>         // clipped stamps may have re-set _trailRect for neighbours — fine,
+>         // their geometry didn't change, only their pixels were restored.
+@draw+5 L229
+>     // ── ONE DRAW CALL ──────────────────────────────────────────────────────
+@invalidate L237
+>   /** Force the whole surface back from cold (page turn, panel admitted, theme). */

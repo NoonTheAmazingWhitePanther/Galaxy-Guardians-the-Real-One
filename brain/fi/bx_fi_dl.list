@@ -1,0 +1,11 @@
+#date 2026-09-15  #version 1.013  #shard dl
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_dl.list
+dl_camera.js|js/input/droplist/|97|1298|-
+dl_core.js|js/input/droplist/|132|1996|PAN_STEP,ZOOM_STEP,InDroplist
+dl_debug.js|js/input/droplist/|73|1241|syncDebugDial
+dl_keys.js|js/input/droplist/|33|9142|-
+dl_painting.js|js/input/droplist/|16|dcd9|-
+dl_render-path.js|js/input/droplist/|39|01b1|-
+dl_stats.js|js/input/droplist/|149|2e79|-
+dl_system.js|js/input/droplist/|275|0c28|-

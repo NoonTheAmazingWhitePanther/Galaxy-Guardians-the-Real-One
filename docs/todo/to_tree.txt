@@ -1,0 +1,18 @@
+# to_tree — FILENAMES ONLY. generated 2026-08-29 09:33. do not hand-edit.
+# 9 open · 0 done · one file per todo
+
+
+[B255-byte-line-law]
+  to_all-splits-fenced_2026-08-22.md
+  to_the-255-law-measured_2026-08-22.md
+
+[LC-line-cap-weekly]
+  to_the-gate-is-not-registered_2026-08-21.md
+  to_the-three-safe-moves_2026-08-21.md
+  to_what-is-not-in-this-checkup_2026-08-21.md
+  to_what-it-is_2026-08-21.md
+
+[.]
+  to_post-process-buffer_2026-08-13.md
+  to_session-backlog-and-the-todo-door_2026-08-13.md
+  to_todo.md

@@ -1,0 +1,121 @@
+{
+ "id": "export",
+ "title": "EXPORT CONFIG",
+ "position": {
+  "x": 16,
+  "y": 220
+ },
+ "refreshRate": 500,
+ "minimized": true,
+ "summaryVariable": "ExportConfig.debugInfo.state",
+ "summaryLabel": "Config",
+ "lines": [
+  {
+   "type": "header",
+   "text": "EXPORT CONFIG",
+   "value": "ExportConfig.debugInfo.state",
+   "suffix": "ExportConfig.debugInfo.changed",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "— base vs. this device —"
+  },
+  {
+   "type": "display",
+   "text": "knobs total",
+   "value": "ExportConfig.debugInfo.total"
+  },
+  {
+   "type": "display",
+   "text": "changed from base",
+   "value": "ExportConfig.debugInfo.changed"
+  },
+  {
+   "type": "display",
+   "text": "set to MANUAL",
+   "value": "ExportConfig.debugInfo.manual"
+  },
+  {
+   "type": "divider",
+   "text": "— tap to copy —"
+  },
+  {
+   "type": "toggle",
+   "text": "COPY diff",
+   "variable": "ExportConfig.trigger",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "COPY full",
+   "variable": "ExportConfig.triggerFull",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "DOWNLOAD .json",
+   "variable": "ExportConfig.triggerDownload",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "toggle",
+   "text": "OPEN sheet",
+   "variable": "ExportConfig.triggerSheet",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "divider",
+   "text": "— capture & export —"
+  },
+  {
+   "type": "buttons",
+   "text": "Capture ms",
+   "variable": "ManualOverrides.exportHistoryMs.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 10000,
+    "step": 1000
+   }
+  },
+  {
+   "type": "toggle",
+   "text": "RECORD then export",
+   "variable": "ExportConfig.triggerCapture",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "display",
+   "text": "status",
+   "value": "ExportConfig.historyInfo.state"
+  },
+  {
+   "type": "display",
+   "text": "bodies now",
+   "value": "ExportConfig.historyInfo.bodies"
+  },
+  {
+   "type": "display",
+   "text": "avg frame ms",
+   "value": "ExportConfig.historyInfo.avgFrame"
+  },
+  {
+   "type": "display",
+   "text": "avg fps",
+   "value": "ExportConfig.historyInfo.fps"
+  }
+ ],
+ "page": "config"
+}

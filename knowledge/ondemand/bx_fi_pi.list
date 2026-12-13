@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard pi
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pi.list
+pi_core.js|js/debug/piano/|125|8346|BEAT_TOL,beatMs,beatsIn,beatFit,evenRates,bucket,topShares,default
+pi_input.js|js/debug/piano/|173|9a03|InputPiano,default
+pi_physics.js|js/debug/piano/|151|5647|PhysicsPiano,default
+pi_texture.js|js/debug/piano/|126|9a73|TexturePiano,default

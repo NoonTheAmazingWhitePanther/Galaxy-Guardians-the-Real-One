@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_gui-menubar.js js/ui/maps/ma_gui-menubar.js ef472521d2329f84265b58cefad98d8c74cdd2ce
+@(top)+1 L1-2
+> // → ma_gui-menubar.md#file
+> // @role: THE TOP BAR of the GUI editor — tabs dropping grouped menus. A menubar and not more satellites because the sat ring answers what ONE widget can do; this answers what the DOCUMENT can do

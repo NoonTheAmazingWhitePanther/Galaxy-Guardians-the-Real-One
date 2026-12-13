@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @isManual  (3 blocks)
+#file pn_summary.js js/debug/panel/pn_summary.js 28fd6ae8d52c07fafbd7388d95e24dc0ba031e81
+@(top)+1 L1-2
+> // → pn_summary.md#file
+> // @role: the five summary accessors, plus which profile set a row drives
+@summaryValue+1 L7
+>     // → pn_summary.md#summaryvalue
+@isManual L31
+>   // → pn_summary.md#summary

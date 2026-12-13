@@ -1,0 +1,78 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_aims.js js/input/maps/static/ma_aims.js b07090babb510c000943280932d6477493172161
+@(top)+1 L1-75
+> /**
+>  * js/input/maps/static/ma_aims.js
+>  * AIMS — Adaptive Input Map System
+>  *
+>  * STATUS: the pixel-bitmap engine this file originally implemented
+>  * (register/registerElement/rebuild/_resolve/fire/bindPointer, described
+>  * below) is no longer called from anywhere in the live input path — see
+>  * rules.md §8 for the current architecture (three profiles in
+>  * aims-profiles.js drive a persistent aim point, synthesized events fire
+>  * at the aim into the same chain a real touch uses). Left in place, not
+>  * deleted, because the parts still genuinely used live in the same
+>  * object: `_aim.x/y` (the one authoritative aim position every profile
+>  * writes to), `_aim.offsetX/offsetY` (Profile 3/Offset's fixed bias),
+>  * `_aim.radius` (the reticle's drawn size in main.js's _drawAimCursor).
+>  * Whether to physically delete the dead bitmap code is a deliberate
+>  * follow-up decision, not something to do as a side effect of an
+>  * unrelated change.
+>  *
+>  * The rest of this header describes the ORIGINAL, now-unused design —
+>  * kept for historical context on the bitmap concepts (item/layer/map),
+>  * not as a guide to how to use this file today. Don't call register(),
+>  * registerElement(), Aims.aim.moveTo/fire/down/up, or bindPointer()
+>  * expecting them to do anything in the live app.
+>  *
+>  * A pixel-perfect virtual input layer.
+>  * Maintains a spatial registry of every interactive element on screen
+>  * (HTML buttons, canvas regions, custom zones) indexed by x,y position.
+>  * An aim cursor with a configurable offset and radius resolves touches
+>  * through the map by layer depth, firing listeners as if real touch/click
+>  * events occurred — without relying on DOM hit testing at all.
+>  *
+>  * CONCEPTS:
+>  *
+>  *   ITEM — any interactive element registered in the map.
+>  *     { id, depth, bounds: {x,y,w,h}, color, listeners, element?, meta }
+>  *     color = optional RGB tag for the pixel map (future: image-based maps)
+>  *     element = optional DOM element to forward synthetic events to
+>  *
+>  *   LAYER — depth bucket. Lower number = higher priority (top of stack).
+>  *     Depth 1 = topmost (debug panels, modals)
+>  *     Depth 2 = mid (HUD, buttons)
+>  *     Depth 3 = base (canvas world, background regions)
+>  *     Layers are checked in order — first match wins unless passthrough=true.
+>  *
+>  *   AIM — the cursor. Has a position, an offset (finger bias), and a radius
+>  *     (finger size). Aim resolves hits by sampling the map within radius,
+>  *     weighted toward center. Returns ranked list of hit items.
+>  *
+>  *   MAP — a flat typed array of item IDs indexed by pixel position.
+>  *     Rebuilt on resize or when items change. Not rendered — only queried.
+>  *     Resolution can be downscaled (mapScale) to save memory: mapScale=2
+>  *     means 1 map cell = 4 screen pixels. Still pixel-accurate enough.
+>  *
+>  *   LOADING SCREEN HOOK — aims.rebuild() can be called during loading
+>  *     to pre-register all items before first frame. Valid items from frame 0.
+>  *
+>  * NOT-LIVE USAGE EXAMPLE (historical — see the STATUS note above):
+>  *   import { Aims } from './maps/static/ma_aims.js';   // from js/input/
+>  *
+>  *   // Register items
+>  *   Aims.register({ id: 'btn-pause', depth: 2, bounds: {x:10,y:10,w:80,h:40},
+>  *     on: { tap: () => togglePause(), hold: () => {} } });
+>  *
+>  *   // Or register a DOM element directly
+>  *   Aims.registerElement(document.getElementById('my-btn'), { depth: 2 });
+>  *
+>  *   // Update aim position (from pointer/touch events)
+>  *   Aims.aim.moveTo(e.clientX, e.clientY);
+>  *
+>  *   // Fire — resolves hits and fires listeners
+>  *   Aims.aim.fire('tap');
+>  *
+>  *   // Or let AIMS handle all pointer events automatically
+>  *   Aims.bindPointer(canvas);
+>  */

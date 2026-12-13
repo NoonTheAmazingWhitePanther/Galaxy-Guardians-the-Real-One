@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @selectionAction+1  (3 blocks)
+#file dr_selection.js js/debug/router/dr_selection.js c5899927f692383b49de71097a8d10aba222ad22
+@(top)+1 L1-2
+> // → dr_selection.md#file
+> // @role: selecting panels, the band, the grips. A part of DebugRouter, assembled by the barrel
+@selectInRect L16
+>   // → dr_selection.md#selection
+@selectionAction+1 L69
+>       // → dr_selection.md#selectionaction

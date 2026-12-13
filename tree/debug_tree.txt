@@ -1,0 +1,42 @@
+debug/   SYANIN 1.013   38 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+│   ├── debug/
+│   │   ├── ai/
+│   │   │   ├── bytes/
+│   │   │   ├── carry/
+│   │   │   ├── curve/
+│   │   │   ├── fidelity/
+│   │   │   ├── grow/
+│   │   │   ├── hello/
+│   │   │   ├── history/
+│   │   │   ├── learn/
+│   │   │   ├── legend/
+│   │   │   │   ├── wiki/
+│   │   │   ├── share/
+│   │   │   ├── split/
+│   │   │   ├── touch/
+│   │   ├── auto-tuner/
+│   │   ├── checks/
+│   │   ├── console-view/
+│   │   ├── controls/
+│   │   ├── export-config/
+│   │   ├── flow/
+│   │   ├── fps-piano/
+│   │   ├── history/
+│   │   ├── knob-manual/
+│   │   ├── knob-master/
+│   │   ├── maps/
+│   │   │   ├── ai-recipes/
+│   │   │   ├── ai-templates/
+│   │   ├── measure/
+│   │   ├── panel/
+│   │   ├── panel-master/
+│   │   ├── panels/
+│   │   ├── piano/
+│   │   ├── profile/
+│   │   ├── router/
+│   │   ├── selection-extras/
+│   │   ├── stats-lab/
+│   │   ├── work-wheel/

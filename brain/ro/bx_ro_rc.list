@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard rc
+# module | role
+rc_battery.js|THE MS BATTERY, the stamp reading, the thin chase and the whole battery — three loads, one cycle, ascending on purpose
+rc_check.js|THE CHECK — the one run that must happen before a zip is called complete. The gates run in Node and prove the code loads; THE CHECK runs on the device and proves what it costs
+rc_core.js|the recipes that answer a question about the engine as it stands — baseline, the two walls, the field audit, the quality presets, the knob checkups
+rc_load.js|THE LOAD LADDER — everything measured before this was at ZERO BODIES. These put soft bodies in a soft-body engine
+rc_poco.js|THE POCO SESSION — the queued device tests as taps, because a test that is hard to run is a test that gets reasoned about instead

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_html-gui-mode.js js/ui/maps/ma_html-gui-mode.js e8f07fdb2cf2e60a35bfb716e8cf581bb197f41a
+@(top)+1 L1-2
+> // → ma_html-gui-mode.md#file
+> // @role: THE GUI MODE MAP — one page, every mode, no scrolling. Every mode re-DRESSES the same page instead of navigating away from it. The HTML file is never edited and never lied to: inline writes only, snapshot-restorable

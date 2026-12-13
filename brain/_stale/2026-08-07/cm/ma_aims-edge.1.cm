@@ -1,0 +1,62 @@
+#part 1/2  @(top)+1 … @_axisSignHard  (3 blocks)
+#file ma_aims-edge.js js/input/maps/static/ma_aims-edge.js 7473221bf949e67b72ce9bb86e25491ae8e27671
+@(top)+1 L1-46
+> /**
+>  * js/input/maps/static/ma_aims-edge.js
+>  * AIMS EDGE ASSIST — lets the Offset profile (and the Zoom Enhancer's own
+>  * magnifier box placement) reach every corner of the screen, not just
+>  * the corners the base offset (Aims.aim.offsetX/offsetY — always pushes
+>  * up-and-left, see core/aims.js's AIM_OFFSET_X/Y) happens to favor.
+>  *
+>  * The real hardware input is always the thumb (x, y) — the offset is
+>  * what the user (or the app) declares on top of it. Two guarantees,
+>  * always true, regardless of mode:
+>  *
+>  *   1. The cursor (thumb + offset) is NEVER drawn outside the screen.
+>  *      Hard clamp, no exceptions — see clamp().
+>  *   2. Inside the last 5% of width/height near an edge, the offset
+>  *      AUTOMATICALLY shrinks toward zero and, if pushed further, past
+>  *      zero into reversal — "a quick camera-like fix," the same way a
+>  *      3rd-person game camera pulls in and reorients so nothing behind
+>  *      it hides the character. Continuous, not a snap: the offset
+>  *      reaches its endpoint (zero) exactly at the edge, and past that
+>  *      point starts pointing the other way, all as one smooth motion —
+>  *      see computeSign()/the automate branch.
+>  *
+>  * CORRECTED (this pass) — automate used to scale/reverse offsetX and
+>  * offsetY INDEPENDENTLY, which could distort the direction of the
+>  * offset (one axis shrinking or flipping while the other didn't).
+>  * "Keeping the ratio so the feeling be the same" means the two axes
+>  * shrink and reverse TOGETHER, by the SAME factor, driven by whichever
+>  * axis is closer to trouble — the offset vector's direction never
+>  * changes, only its length, until it passes through zero and points
+>  * the same way in reverse. One shared scale, not two independent ones.
+>  *
+>  * EDGE_MARGIN_PCT (this pass) — the trigger zone is 5% of screen width
+>  * for the X axis and 5% of screen height for the Y axis, not a fixed
+>  * pixel count — "up to 5 percent of width and 5 percent of height."
+>  *
+>  * Manual: aims-sat-mirror satellite, TAP cycles 4 states —
+>  *   normal → x-eligible → y-eligible → both-eligible → normal
+>  * "Eligible," not "reversed" — x/y/both SELECT WHICH AXIS is allowed to
+>  * shrink/reverse when its own edge is caught; the other axis stays flat
+>  * +1 always. Manual is a deliberate, per-axis, hard on/off (no blend —
+>  * that's what makes choosing an axis meaningful); automate is the
+>  * always-both, always-smooth, ratio-preserving version.
+>  *
+>  * Automate: HOLD aims-sat-mirror toggles this on/off, independent of and
+>  * overriding the manual cycle.
+>  */
+@_distToRelevantEdge L56-61
+> // Distance from the CURSOR (anchor + offset already applied — the thing
+> // actually at risk, not the anchor it was computed from) to whichever
+> // edge that offset direction pushes toward, accounting for the element's
+> // own size on that axis (0 for a point). An offset that already pushes
+> // away from the nearest edge has no relevant edge at all on this axis —
+> // distance is meaningless, never triggers, regardless of mode.
+@_axisSignHard L70-74
+> // Manual mode's trigger: a deliberate, hard threshold, per axis. Inside
+> // the 5%-of-dimension margin of the relevant edge → fully reversed (-1).
+> // Outside it, anywhere at all, including dead center → fully normal (+1).
+> // No blend — manual is a yes/no, not a slide; that's what makes it feel
+> // different from automate rather than a duplicate with fewer axes.

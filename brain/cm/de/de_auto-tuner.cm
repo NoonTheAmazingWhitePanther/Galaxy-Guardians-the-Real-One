@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_auto-tuner.js js/debug/de_auto-tuner.js 6c7e78b959ce67b0167fd022a11b31dff75bad6a
+@(top)+1 L1-2
+> // → de_auto-tuner.md#file
+> // @role: THE AUTOMATIC — the Governor gone live. Cooldown, baseline, switch ONE knob, settle, trial, verdict; kept only if it wins by a margin, otherwise put back exactly as it was

@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard em
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_em.list
+em_bake.js|js/rendering/effects-module/|155|bebf|BAKE
+em_budget.js|js/rendering/effects-module/|59|2f5a|BUDGET
+em_flash.js|js/rendering/effects-module/|84|2d4c|FLASH
+em_stars.js|js/rendering/effects-module/|32|43d3|STARS
+em_state.js|js/rendering/effects-module/|35|4ef4|STATE

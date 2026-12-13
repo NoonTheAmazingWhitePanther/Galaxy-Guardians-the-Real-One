@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dn_selection.js js/input/debug/down/dn_selection.js d96461397f49e6deac1bd284c14b7dfe7afa68e2
+@(top)+1 L1-2
+> // → dn_selection.md#file
+> // @role: THE SELECTION BOX — its action icons, its scale grip and its drag band, all read from the bounding box the router computes

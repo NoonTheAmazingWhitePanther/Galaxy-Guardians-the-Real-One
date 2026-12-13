@@ -1,0 +1,90 @@
+#part 1/2  @(top)+1 … @_drawIcons+14  (34 blocks)
+#file de_panel-master.js js/debug/de_panel-master.js d23fd3af2c77e6fc1edf6e8b4195af91832efc9b
+@(top)+1 L1-10
+> /**
+>  * js/debug/de_panel-master.js
+>  *
+>  * Expanded panel  → vertical slider on the right edge (unchanged)
+>  * Minimized panel → knob embedded inside the panel, right side
+>  *                   title top-left, summary value + label middle-left
+>  *
+>  * Knob maps 0.0–2.0 to a 270° arc (−225° to +45° from top).
+>  * Drag up = increase, drag down = decrease (standard knob feel).
+>  */
+@(top)+2 L14
+> // ── Expanded slider constants ─────────────────────────────────────────────
+@(top)+3 L20
+> // ── Minimized knob constants ──────────────────────────────────────────────
+@_knobAngle+1 L27
+>   // value 0..2  →  angle ARC_START..ARC_END
+@_drawMixKnob L37-38
+> // Compact knob for the minimized mixer — channel knobs (small) + master (accent).
+> // frac 0..1 maps to the 270° arc. Scales cleanly with radius.
+@_drawMixKnob+1 L65-70
+>   // Shared mixer geometry (render + hit-test use this so they never disagree).
+>   // GRID reflow: channels wrap 3 per line — Horizontal → rows of 3 reading
+>   // left→right, wrapping DOWN, master at the RIGHT; Vertical → columns of 3
+>   // top→bottom, wrapping RIGHT ("3 3 3 = 9 knobs with vertical rows"), master
+>   // at the BOTTOM. Knob radii + gaps come from PANEL SETTINGS' minimized
+>   // attributes (psMinKnob via style.minChR/minMasterR) — not hardcoded.
+@_mixerLayout+1 L82
+>       // Columns of 3: fill down, wrap right.
+@_mixerLayout+2 L91
+>       // Rows of 3: fill right, wrap down.
+@_fluid L103-105
+>   // Fluid reconstruction: each knob GLIDES to its grid slot instead of
+>   // teleporting. Eased per rendered frame toward the layout target; hit-tests
+>   // keep using the exact targets so touch never chases a moving knob.
+@render L126
+>   // ── render ───────────────────────────────────────────────────────────────
+@render+1 L131
+>       // ── MIXER ─────────────────────────────────────────────────────────────
+@render+2 L137
+>       // Title
+@render+3 L144
+>       // Channel knobs (fluid positions)
+@render+4 L155
+>       // Master knob (accent) — drives the ratio of all channels
+@render+5 L163
+>       // Minimize / pin / orient icons (top-right, same as the single-knob view)
+@render+6 L167
+>       // Orientation toggle glyph (top-left)
+@render+7 L171
+>       // Pin (debug only)
+@render+8 L177
+>       // Expand ▲
+@render+9 L187
+>       // ── KNOB VALUE SOURCE ───────────────────────────────────────────────
+@render+10 L201-203
+>         // Dynamic max — tracks the configured governor's BASE live (e.g. a
+>         // frame/tick-skip knob must always cap at the currently selected
+>         // base: 60/120/240/...)
+@_drawIcons+1 L247
+>         // Orientation toggle
+@_drawIcons+2 L253
+>         // Pin
+@_drawIcons+3 L261
+>         // Expand ▲
+@_drawIcons+4 L271
+>         // Resize ⊿
+@_drawIcons+5 L280
+>         // ── VERTICAL ──────────────────────────────────────────────────────
+@_drawIcons+6 L287
+>         // Title
+@_drawIcons+7 L292
+>         // Summary value
+@_drawIcons+8 L299
+>         // Knob
+@_drawIcons+9 L301
+>         // Value label
+@_drawIcons+10 L306
+>         // Manual label
+@_drawIcons+11 L311
+>         // Icons
+@_drawIcons+12 L315
+>         // ── HORIZONTAL ────────────────────────────────────────────────────
+@_drawIcons+13 L322-323
+>         // Text zone: from left pad to knob left edge
+>         // Centre = midpoint of that zone, always tracks knob position
+@_drawIcons+14 L328
+>         // Knob

@@ -1,0 +1,12 @@
+#date 2026-09-15  #version 1.013  #shard mn
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_mn.list
+mn_aims-draw.js|js/main/|161|ebec|_drawAimCursor,_drawAimsBulb,_drawAimsStatus
+mn_boot.js|js/main/|78|3c71|init,resetGame
+mn_dom.js|js/main/|14|ea64|canvas,ctx,fpsEl,fpsDetailEl,cursorEl,uiEl,slider,pcountEl,gravSlider,gravVal,RENDER_SCALE_LADDER
+mn_frame-steps.js|js/main/|196|33d1|-
+mn_loop.js|js/main/|299|68fb|mainLoop
+mn_state.js|js/main/|27|b6a8|F
+mn_step.js|js/main/|48|9ff1|_STEP_COST_EMA,_COAST_MAX,maxStepsThisFrame,physicsTick,runPreCalc
+mn_veil.js|js/main/|115|81a6|BootVeil,default
+mn_viewport.js|js/main/|110|1511|renderScale,guiScale,resize,viewportSettled,scheduleSettle,syncRenderScale

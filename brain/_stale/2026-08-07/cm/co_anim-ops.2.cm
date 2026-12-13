@@ -1,0 +1,65 @@
+#part 2/3  @_num+1 … @register+2  (5 blocks)
+#file co_anim-ops.js js/core/co_anim-ops.js eac1f2d5fb22476f9f58de060f9e6644d4e17860
+@_num+1 L72-106
+> // ═══ THE TWO TIMEBASES (Noon, GG442) ═════════════════════════════════════
+> //
+> //   "One sequence is play the animation regardless of the frame rates. This
+> //    will always be the smoothest no matter the render Blits. Ticking one at
+> //    a time so some will be skipped, which will make the ticking animations
+> //    be quirky. Let's see what we get."
+> //
+> // Both are built. The knob picks, and the default is TICK so the first device
+> // run is a clean A/B against every number this project already has.
+> //
+> //   TICK  (0)  phase += step, once per rAF callback.
+> //   CLOCK (1)  phase = elapsed wall time x hz.
+> //
+> // ── WHAT ACTUALLY DIFFERS ────────────────────────────────────────────────
+> // NOT "does it skip atlas frames" — both do. Paint every third beat and two
+> // of every three atlas frames go unseen either way; that is the mask's doing,
+> // not the timebase's.
+> //
+> // What differs is WHAT THE ANIMATION IS TIED TO. TICK counts CALLBACKS, so a
+> // frame that took 33ms advances the animation exactly as far as one that took
+> // 8ms — the playback slows down and speeds up with the frame rate. That is
+> // the "quirky" Noon predicted, and it is worth seeing on the board rather
+> // than being told about. CLOCK reads the wall, so a 33ms frame advances two
+> // frames' worth and playback holds its declared rate through anything.
+> //
+> // ── THE BUG THIS EXPOSED ─────────────────────────────────────────────────
+> // TICK is PANEL-RATE DEPENDENT and always has been. `step` was authored as
+> // frames-per-tick against an assumed 60 callbacks per second, so on a 120Hz
+> // display every registered animation has been playing at DOUBLE SPEED, and on
+> // a throttled background tab at half. Nothing measured it because nothing was
+> // looking. CLOCK does not have the fault by construction: `hz` is frames per
+> // SECOND and a second is a second on every panel.
+> //
+> // That is not an argument for switching the default today. It is an argument
+> // for reading `hz` on the panel next to a stopwatch before trusting either.
+@_anchor L114-122
+> /**
+>  * Re-anchor an entry's clock origin so that RIGHT NOW reads as phase `p`.
+>  *
+>  * Called on every mode change. Without it, flipping the knob would snap every
+>  * animation to wherever its wall clock happened to be — a jump that would look
+>  * exactly like the artifact the A/B exists to measure, produced by the act of
+>  * measuring. The comparison has to survive the switch between the two things
+>  * being compared.
+>  */
+@register L129-135
+>   /**
+>    * Register an animated element. Returns the entry, which the owner reads
+>    * `.index` from at draw time. The owner never writes to it.
+>    *
+>    * THROWS on any function-valued option. See the guarantee above — this is
+>    * O.6d enforced rather than requested.
+>    */
+@register+1 L149-152
+>     // `hz` is the SAME rate expressed in the unit CLOCK mode needs. Deriving it
+>     // here rather than asking callers for it keeps one authored number, so the
+>     // two timebases cannot drift apart in the registry — a caller that set
+>     // step and hz independently would eventually set them inconsistently.
+@register+2 L154-156
+>     // NOT ALL BAKED SEQUENCES REPEAT. Noon: a looping animation must return to
+>     // the beginning; one that does not loop must END and be re-inited. `done`
+>     // is how an owner learns it ended, and restart() is how it begins again.

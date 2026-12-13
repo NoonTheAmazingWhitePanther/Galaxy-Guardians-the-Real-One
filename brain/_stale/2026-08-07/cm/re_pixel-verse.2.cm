@@ -1,0 +1,75 @@
+#part 2/3  @makeLut … @applyLut+1  (16 blocks)
+#file re_pixel-verse.js js/rendering/re_pixel-verse.js 06f545520e6e78005c9927c1e5cc7638f4ebc21d
+@makeLut L72
+> /** A 256-entry transfer table. The size at which Noon's byte-table idea wins. */
+@PixelVerse+1 L80-83
+>   /**
+>    * @param {number} w  buffer width in pixels
+>    * @param {number} h  buffer height in pixels
+>    */
+@PixelVerse+2 L87-89
+>     // ONE allocation, THREE views of it. No copying between them — they are the
+>     // same bytes read at different widths, which is what makes switching
+>     // between whole-pixel and per-channel work free.
+@_resetDirty L96-98
+>   // ── Dirty rectangle ────────────────────────────────────────────────────
+>   // The upload is charged per pixel uploaded, so the union of what changed is
+>   // the difference between a 3 ms frame and a 30 ms one. Inverted == nothing.
+@markAllDirty+1 L114
+>   // ── Clearing ───────────────────────────────────────────────────────────
+@clear L115-120
+>   /**
+>    * Clear to a packed pixel. Default 0 is transparent black — which is what a
+>    * LAYER wants, so that whatever is beneath shows through. Noon's
+>    * "0,0,0,255 then transparent where no other pixels" is the same intent
+>    * stated from the other side: only the bottom layer wants opaque black.
+>    */
+@clearRect L126
+>   /** Clear only a rectangle — row-wise fill, the cheap path. */
+@pack L135
+>   /** Pack r,g,b,a into one little-endian RGBA word. */
+@pack+1 L138
+>   // ── Stamping ───────────────────────────────────────────────────────────
+@stamp L139-146
+>   /**
+>    * OPAQUE STAMP — the fast path, and the one to reach for by default.
+>    * Row-at-a-time `.set()` hits native memmove: 0.0686 ms for 64×64 against
+>    * 1.005 ms for the equivalent hand-written loop. Source alpha is IGNORED;
+>    * every destination pixel is overwritten.
+>    *
+>    * @param {{w:number,h:number,px:Uint32Array}} sprite
+>    */
+@stamp+1 L150-151
+>     // Clip first. A partially off-screen stamp is the common case at the
+>     // viewport edge and must cost the visible part only.
+@blend L164-171
+>   /**
+>    * ALPHA BLEND — 28× the cost of `stamp()` and unavoidable when the sprite has
+>    * soft edges. Per-channel by necessity, so it uses the byte view.
+>    *
+>    * Fully transparent source pixels are skipped, which is why a sprite with a
+>    * lot of empty margin costs far less than its bounding box suggests: shrink
+>    * the sprite to its content and this gets cheaper for free.
+>    */
+@blend+1 L192
+>         // Uint8ClampedArray saturates on assignment — no Math.min, no branch.
+@move L203-212
+>   /**
+>    * MOVE a rectangle of already-stamped pixels. Noon's "the old planet is only
+>    * for physics; its rendering is the pixels it changed" — the body does not get
+>    * re-rendered, its pixels get relocated.
+>    *
+>    * Overlap is handled by choosing row order, the same way memmove does: copying
+>    * downward into an overlapping region top-first would read rows already
+>    * overwritten. Both source and destination rectangles are marked dirty,
+>    * because the vacated area changed too.
+>    */
+@applyLut L226-231
+>   /**
+>    * Apply a 256-entry transfer table to one channel over a rectangle.
+>    * Gamma, burn curves, palette shifts, colour grading — the case where a LUT
+>    * genuinely beats arithmetic because the function is arbitrary.
+>    * @param {number} channel 0=R 1=G 2=B 3=A
+>    */
+@applyLut+1 L244
+>   // ── Presentation ───────────────────────────────────────────────────────

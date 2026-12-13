@@ -1,0 +1,56 @@
+#part 1/3  @(top)+1 … @drawAll+8  (9 blocks)
+#file dr_draw.js js/debug/router/dr_draw.js 4633aea3aa16d58ad0dee91c339fb2fa01bda596
+@(top)+1 L1-7
+> /**
+>  * dr_draw — drawing the panels and the stats surfaces
+>  *
+>  * Part of DebugRouter. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@drawAll+1 L21-24
+>     // THE WORK WHEEL is now drawn ALWAYS-ON from the main render loop (main.js),
+>     // every rendered frame, in all three views — no longer here. Drawing it in
+>     // this debug-only method as well would step Wheel A twice per frame and
+>     // report false drift. See main.js and de_work-wheel.js.
+@drawAll+2 L29-30
+>     // STATISTICS mode (3rd long-press face) draws its own self-contained
+>     // surface — not through the panel loop — and returns before panels.
+@drawAll+3 L33-37
+>     // Data already updated by updateData() — just draw.
+>     // viewZoom is a pure view transform (zoom OUT from the panel layer,
+>     // anchored top-left). Panel layout/chrome caches are untouched — only the
+>     // blit is scaled. Hit-testing divides pointer coords by the same factor
+>     // (in-debug.js + in-aims.js), so visible ⟺ touchable at every zoom.
+@drawAll+4 L42-47
+>     // ── THE PANEL TRAIL ───────────────────────────────────────────────────
+>     // One composite surface, one draw call. Panels re-stamp only when they
+>     // actually change — which, since the refreshRate clock is the only thing
+>     // that changes their numbers, means text is redrawn at ms times and not
+>     // at frame times. See panel-trail.js. Knob it to 0 to A/B against the old
+>     // per-frame loop below, which is the state that costs 5fps.
+@drawAll+5 L49-50
+>       // THE ONE HOME LAW — ported panels are drawn by their HTML cell, so the
+>       // baked-trail path must not bake them onto the sky as well.
+@drawAll+6 L58-60
+>         // THE ONE HOME LAW at frame level — a panel carried by the PanelPort
+>         // is drawn inside its HTML cell, never also on the sky. See
+>         // js/ui/maps/ma_panel-port.js.
+@drawAll+7 L67-70
+>     // Everything below is LIVE by design — it animates every frame (marching
+>     // ants, the selection band, snap guides) and would force a full trail
+>     // rebuild per frame if it were stamped. It draws straight onto the main
+>     // canvas, on top of the one blit.
+@drawAll+8 L75-86
+>     // Snap guides — visual-only alignment lines while a panel title-bar
+>     // drag is active. FIX: this used to pass window.innerWidth/Height
+>     // (CSS pixels, not dpr-multiplied like the main canvas) and rely on
+>     // the ambient pan/zoom/dpr transform to place the blit correctly —
+>     // which only worked at default zoom=1/pan=0, since the offscreen
+>     // buffer itself was never built large enough (or transformed) to
+>     // cover whatever panel-space region is ACTUALLY visible at other
+>     // pan/zoom states. The offscreen image now bakes the real pan/zoom/
+>     // dpr transform in at build time (see PanelSnapGuides.getImage), so
+>     // it has to be blitted in RAW device-pixel space here — going
+>     // through the ambient transform AGAIN would double-apply it. Real
+>     // snapping still happens entirely in PanelArrange.settle() on release.

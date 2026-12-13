@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @onBurnStart+1  (5 blocks)
+#file he_burning-system.js js/heat/he_burning-system.js f79fe93aa69c1b9d97c11999bbf48a3a3acf06e9
+@(top)+1 L1-2
+> // → he_burning-system.md#file
+> // @role: the unified burning system with BurnMap as the single authority on heat at any world position. Burn is a CONTINUOUS animation and not discrete stages — colour, emission and melting all read the same intensity
+@getBodyHeat L9
+>   // → he_burning-system.md#burningsystem
+@updateBodyHeat+1 L18
+>     // → he_burning-system.md#updatebodyheat
+@getMeltTarget+1 L53
+>     // → he_burning-system.md#getmelttarget
+@onBurnStart+1 L83
+>       // → he_burning-system.md#onburnstart

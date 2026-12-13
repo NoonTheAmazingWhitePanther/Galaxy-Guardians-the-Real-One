@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @drawLoose+1  (2 blocks)
+#file re_particles.js js/rendering/re_particles.js e227fefa66fafd23c5e5de1f14d85b4f4becbcbd
+@(top)+1 L1-2
+> // → re_particles.md#file
+> // @role: loose particles, debris, rings and burnt matter — classify once, batch through batchArcs, and gate burntWarm below camZoom 0.15 where nobody can see it anyway
+@drawLoose+1 L10
+>     // → re_particles.md#drawloose

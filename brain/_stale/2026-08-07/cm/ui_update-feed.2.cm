@@ -1,0 +1,28 @@
+#part 2/2  @_place+1 … @history  (10 blocks)
+#file ui_update-feed.js js/ui/ui_update-feed.js 88ea17e968cf4f7a461c591d4c0b1c799678eac4
+@_place+1 L151
+>     // Brightest at the top, faintest at the last row — the descent IS the fade.
+@_retire+1 L165-166
+>     // Leaves the way it came, but downward and further out — a departure,
+>     // not a rewind.
+@system L173
+>   // THE UPDATE COLORS — the four doors (rules.md §24).
+@_push+1 L197-198
+>       // §24: the hue is the level, in every mode. Console mode keeps the
+>       // stronger self-glow, not its old green — the color law wins.
+@_push+2 L200
+>       // Starts off the left edge, invisible — it slides in from there.
+@_push+3 L208-209
+>     // Everything already standing drops one line; the newcomer slides in.
+>     // One rAF so the browser commits the pre-transition state before we move.
+@_push+4 L214
+>     // Anything pushed past the last row leaves now.
+@_push+5 L218-220
+>     // A line nothing pushes still retires on its own, so a quiet session ends
+>     // with an empty stack rather than a frozen one. Errors and warnings hold
+>     // longer than the calm blue traffic — §24.
+@count L224
+>   /** Lifetime update count — updates were always counted. */
+@history L227-228
+>   /** THE HISTORY RING — [{msg, level}], newest first. Read-only truth for
+>    *  the UPDATES widget; the widget colors each line by LEVELS. */

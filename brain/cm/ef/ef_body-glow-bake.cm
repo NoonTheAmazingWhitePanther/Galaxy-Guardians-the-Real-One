@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @drawFill+1  (7 blocks)
+#file ef_body-glow-bake.js js/rendering/effects/ef_body-glow-bake.js e6a062daaf37f3924f915d88b1f64ec40283f145
+@(top)+1 L1-2
+> // → ef_body-glow-bake.md#file
+> // @role: the burn sequence and the aura as sprites. Hot bodies bypass every bake — REFRESH_HOT_MS is 0 — so a burning body was constructing two radial gradients per body per frame
+@(top)+2 L11
+> // → ef_body-glow-bake.md#fill-px
+@_bakeBurn+1 L41
+>     // → ef_body-glow-bake.md#bakeburn
+@_bakeAura+1 L78
+>     // → ef_body-glow-bake.md#bakeaura
+@drawAura+1 L98
+>       // → ef_body-glow-bake.md#drawaura
+@_bakeFill+1 L115
+>     // → ef_body-glow-bake.md#bakefill
+@drawFill+1 L137
+>       // → ef_body-glow-bake.md#drawfill

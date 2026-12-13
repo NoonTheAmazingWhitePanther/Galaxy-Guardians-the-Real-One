@@ -1,0 +1,60 @@
+#part 1/2  @(top)+1 … @emit+4  (13 blocks)
+#file pn_build.js js/debug/panel/pn_build.js 155d0fb7e88f97bcd73f60ce213f3a73dd9a30ee
+@(top)+1 L1-5
+> /**
+>  * js/debug/panel/pn_build.js
+>  * buildLines — ONE method, 407 lines. The largest single body in the panel and the next thing to decompose
+>  * Split from js/debug/de_panel.js (389-795) by scripts/split-file.mjs.
+>  */
+@buildLines+1 L18-23
+>     // PER-LINE PRESENTATION DELAY: any config line may declare
+>     // `refreshEvery: N` — its produced rows are memoized and only re-resolved
+>     // every Nth layout pass. Works per line, per set (give the same value to
+>     // several lines), or effectively per panel (set it on every line). Change
+>     // the config value live and the cadence follows — the panel's own
+>     // refreshRate stays the outer clock, this divides it.
+@buildLines+2 L43
+>       // sectionHeader — collapsible group header
+@buildLines+3 L50
+>         // Compute section total if collapsed
+@buildLines+4 L73
+>       // Skip lines inside a collapsed section
+@buildLines+5 L78-80
+>           // NEW HEADER: the title lives in a dedicated band (drawn with the
+>           // icons, larger + separator). The summary value that used to share
+>           // the headline moves one row BELOW, right-aligned — its own line.
+@buildLines+6 L128
+>           // data is MsProbe.allAsMap() — keyed by probe label
+@buildLines+7 L144-150
+>           // data is MsProbe.allAsMap(). Builds a probe hierarchy from dot
+>           // paths: a probe is the CHILD of the longest other probe whose
+>           // label + '.' prefixes it (render.drawAll.trails → render.drawAll).
+>           // Parents with children render as collapsible headers showing their
+>           // OWN measured ms; expand to see the mini functions inside, sorted
+>           // heaviest-first, with ▲ heaviest / ▽ cheapest and a synthetic
+>           // (self) row for the unprobed remainder.
+@distMode L174-180
+>           // TWO READINGS (§27.1). The tree shows either the TIMING view
+>           // (last avg max — what a probe costs) or the DISTRIBUTION view
+>           // (n · crowd · spread — how the samples SIT inside the window).
+>           // Same tree, same rows; only the three numbers change. Driven by
+>           // the msProbeView knob so it is a tap, not a rebuild.
+>           //   crowd  — how tightly the window clusters around its own average
+>           //   spread — packs (the tens) read as first→last, the drift
+@emit+1 L224
+>               // heaviest / cheapest markers only when the ranking means something
+@emit+2 L226-233
+>               // synthetic (self): parent's time not covered by any child probe.
+>               // TOTALS, NOT MEANS. Summing child AVERAGES against a parent
+>               // AVERAGE is only valid when both fire the same number of times.
+>               // A child firing 125x per parent call has a per-call mean that
+>               // says nothing about how much of the parent it fills, and the
+>               // old line reported the largest child in the render path as
+>               // 0.7% of its parent. Sum lifetime ms, then divide once by the
+>               // PARENT's call count to land back in the panel's reading unit.
+@emit+3 L289-291
+>           // Splits flat keys like "stars ∙ draws" into groups by prefix.
+>           // Each group becomes its own collapsible sectionHeader automatically —
+>           // no need to predeclare section names in config, works with any pass set.
+@emit+4 L296
+>           // Group entries by prefix

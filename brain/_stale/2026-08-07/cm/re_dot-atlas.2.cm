@@ -1,0 +1,60 @@
+#part 2/3  @refresh … @draw+3  (9 blocks)
+#file re_dot-atlas.js js/rendering/re_dot-atlas.js 4671987e41bcf4a1b77a8f06a5dcdea5a0dde3aa
+@refresh L87-91
+>   /**
+>    * Redraw the billboard's offscreen content via the real drawNormalFn.
+>    * Whatever bodies.js draws live is exactly what lands in the billboard —
+>    * no separate approximation to keep in sync.
+>    */
+@refresh+1 L93-94
+>     // COUNT BEFORE THE CANVAS EXISTS. `!cache.billboardCanvas` is the only
+>     // signal that this is a first-ever bake, and the block below destroys it.
+@refresh+2 L102-111
+>       // ── DENSITY-AWARE BAKE (2026-07-19) ────────────────────────────────
+>       // The billboard used to bake at radius*4 CSS px flat — blind to both
+>       // the resolution ladder and the zoom. At scale 0.5 every refresh
+>       // over-rendered ~4× the pixels the screen would show (the expensive
+>       // half of the imposter NOT riding the ladder); at scale 2, or zoomed
+>       // in, planets went soft in the sharpest modes. Now the bake follows
+>       // the density the caller measured (world dpr × zoom, quantized):
+>       // sprite px = world span × density, and the blit draws it back at
+>       // world size. Refresh cost is quadratic in density — it now moves
+>       // with the ladder exactly like the framebuffer does.
+@refresh+3 L122-126
+>         // Reset the bitmap without a rectangle draw call: reassigning
+>         // width clears the canvas to transparent (property mutation, not
+>         // a fillRect/clearRect op). Still necessary — embers use additive
+>         // 'lighter' blending, so without a reset, hot bodies (refreshed
+>         // every frame) would stack brightness frame over frame and blow out.
+@refresh+4 L133-137
+>       // drawNormalFn draws in world coordinates (body.cx/cy) — scale to the
+>       // bake density, then shift so that world position lands centered in
+>       // the billboard. Line widths in drawNormalFn are already divided by
+>       // zoom (world units), so at k = dpr×zoom they land at ~dpr device px
+>       // after the blit — screen-correct at every rung and zoom.
+@draw L149-156
+>   /**
+>    * Always blits the billboard. Refreshes its content first if due.
+>    *
+>    * screenRadius (px, optional): the body's on-screen size right now. Cold
+>    * bodies drawn small (peripheral, or the view is zoomed out) get a slower
+>    * refresh cadence — presentation-only, physics is never touched by this.
+>    * Omit it (or pass 0) to always use the baseline cold cadence.
+>    */
+@draw+1 L171-175
+>     // A density change (ladder rung or zoom step) makes the sprite the wrong
+>     // resolution — mark it due. It still respects the QueOps ledger below
+>     // like any cold refresh: a pinch must not rebake every billboard in one
+>     // frame. Meanwhile the blit scales the stale sprite correctly (bakeK),
+>     // so "stale" only ever means "briefly softer", never "wrong size".
+@draw+2 L181-186
+>     // Cold refreshes are deferrable presentation work — they respect the
+>     // shared frame ledger QueOps opened at the top of this frame, and
+>     // simply wait for next frame if it's already tight (same self-healing
+>     // guarantee the cadence itself already relies on). Hot bodies and a
+>     // body's first-ever refresh are never gated: an actively burning body
+>     // must not visibly stutter, and a body can't stay blank forever.
+@draw+3 L192-194
+>     // Recover world size from the bake factor — a k-baked sprite of size px
+>     // covers size/k world units. Legacy sprites (no bakeK) are k = 1, which
+>     // is exactly the old behaviour.

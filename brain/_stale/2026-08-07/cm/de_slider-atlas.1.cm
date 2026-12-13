@@ -1,0 +1,63 @@
+#part 1/2  @(top)+1 … @_bakeHorizontal+3  (11 blocks)
+#file de_slider-atlas.js js/debug/de_slider-atlas.js 002f34c66d1a2d5404b7f9fea85e0729a8c255d7
+@(top)+1 L4-31
+> // ═══ THE SLIDER ATLAS (Noon 2026-07-21) — BAKE ONCE, PASTE EVERYWHERE ════
+> //
+> // The mandate: no live slider ever draws its geometry again. Panels used to
+> // repaint ~30 vector ops per master slider per frame; the console sliders
+> // were DOM rows each running a rAF tween that wrote width/left every frame —
+> // a reflow storm that cost ~15fps the moment the panels finished loading.
+> //
+> // The cure is two baked atlases, generated ONCE at boot into offscreen
+> // canvases at the real device density, then used as pure images:
+> //
+> //   HORIZONTAL atlas → every console (DOM) slider. A thin line strip on top,
+> //   then 120 knob frames stacked below it. The knob's X is BAKED into each
+> //   frame, so a live slider is one background-position pick — no reflow.
+> //
+> //   VERTICAL atlas → every panel (canvas) slider. A thin vertical line strip
+> //   on the left, then 120 knob frames stacked. A live slider is two
+> //   drawImages (line, then knob-frame i) + the text value. No vector ops.
+> //
+> // The two knobs LOOK different on purpose: the console knob is a wide pill
+> // for a horizontal track; the panel knob is a tall pill for a vertical one.
+> //
+> // Frame law: FRAMES = 120. For a value fraction f in [0,1], the frame index
+> // is round(f × (FRAMES-1)). "Frames of capture rather than real positions" —
+> // the position is the frame. 120 frames over a ~300px POCO track is ~2.5px
+> // of visual travel per step: the eye never sees the stepping, and the VALUE
+> // underneath stays continuous (each consumer computes it from f, not the
+> // frame). One bake, a few KB per atlas, regenerated only if the GUI density
+> // rung moves.
+@(top)+2 L35-36
+> // The knob glyphs. Console = horizontal pill; Panel = vertical pill. Sizes
+> // are in CSS px; the baker multiplies by dpr for a crisp offscreen buffer.
+@(top)+3 L39-40
+> // ROTARY (rounded knobs, de_controls KNOB type). The sweep MUST match the
+> // live renderer it replaces: angle = ROT.START + frac × ROT.SWEEP.
+@_sliderScale+1 L47
+>   // LINEAR slider atlases (console H + panel V) — their own resolution dial.
+@_knobScale+1 L51-52
+>   // ROTARY knob atlas — a different atlas principle (a swept dial, not a
+>   // strip), so it gets its own dial on RESOLUTIONS → baked controls.
+@_dprSlider L58
+> // Effective bake densities — base × the surface's own scale knob.
+@_rr L70
+> // Rounded-rect helper (roundRect isn't everywhere at the density we bake).
+@_bakeHorizontal L82-90
+> // ── HORIZONTAL bake (console) ───────────────────────────────────────────
+> // Layout, top→bottom:
+> //   [ line strip                      ]  ← row 0, H.LINE_H tall, TRACK wide
+> //   [ knob frame 0                    ]  ← knob at x=0 of the track
+> //   [ knob frame 1                    ]
+> //   …                                    (FRAMES rows, KNOB_H tall each)
+> //   [ knob frame 119                  ]  ← knob at x=TRACK of the track
+> // Each knob frame is TRACK wide and KNOB_H tall, with the knob pill composited
+> // at its baked X. Showing frame i = background-position-y −(LINE_H + i·KNOB_H).
+@_bakeHorizontal+1 L100
+>   // Row 0: the line — a soft glass groove with a faint cyan core.
+@_bakeHorizontal+2 L107-108
+>   // Knob frames: the pill at each baked X. Travel is clamped so the pill's
+>   // full body stays on the track (half-width margins on each end).
+@_bakeHorizontal+3 L116
+>     // fill fraction behind the knob — a cyan/red-tinted trail up to the pill

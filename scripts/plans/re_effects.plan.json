@@ -1,0 +1,224 @@
+{
+  "source": "js/rendering/re_effects.js",
+  "sourceSha": "789eb6779bda",
+  "outDir": "js/rendering/effects-module",
+  "barrelHeader": [
+    1,
+    5
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// NOTE THE INDENTATION: this file wrote its members at COLUMN ZERO, not two\n// spaces. That is why propose-plan.mjs found 0 segments in it at first — the\n// tool assumed an indent instead of reading one. The parts below keep the\n// original indentation, so every body is byte-identical.\n//\n// THE FOLDER IS effects-module/, not effects/ — js/rendering/effects/ already\n// exists and holds the ef_ modules, which are a different thing.\n//\n// The seam is the starfield versus the flashes. _bakeStarField is 81 lines and\n// the budget maths before it is another 65 — that is a third of the file spent\n// deciding how big an atlas may be, and it now reads as its own subject.\n//\n// Assembled by descriptor, not Object.assign: starLayerCount is a getter.\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and this export are unchanged, so every import site was untouched.",
+  "dropLines": [
+    6,
+    7,
+    8,
+    9,
+    11,
+    407
+  ],
+  "dropNotes": {
+    "6": "the import block — re-declared in the parts that use each name",
+    "11": "the object opener — each part declares its own literal",
+    "407": "the object closer"
+  },
+  "parts": [
+    {
+      "file": "em_state.js",
+      "role": "the shared state and init — the sprite alphabet every effect draws from",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          12,
+          47
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "em_budget.js",
+      "role": "THE STAR ATLAS BUDGET — 65 lines deciding how big an atlas may be. The knobs are the wish; the byte budget is the answer (S.41)",
+      "lines": [
+        {
+          "text": "export const BUDGET = {"
+        },
+        [
+          49,
+          114
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "BUDGET"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "em_bake.js",
+      "role": "_bakeStarField and the three sprite makers — 81 lines of bake, then dot, glow and cross",
+      "lines": [
+        {
+          "text": "export const BAKE = {"
+        },
+        [
+          116,
+          265
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "BAKE"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "em_stars.js",
+      "role": "drawStars — playback only. Twinkle and parallax are knobs that never trigger a re-bake, which is the whole point of baking",
+      "lines": [
+        {
+          "text": "export const STARS = {"
+        },
+        [
+          267,
+          314
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STARS"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "em_flash.js",
+      "role": "the baked flash dot, novas, and drawFlashes — the other half of this file, and the only part with nothing to do with stars",
+      "lines": [
+        {
+          "text": "export const FLASH = {"
+        },
+        [
+          316,
+          402
+        ],
+        {
+          "text": ""
+        },
+        [
+          403,
+          406
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "FLASH"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_math.js",
+          "names": [
+            "clamp",
+            "PI2"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./effects-module/em_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./effects-module/em_budget.js",
+        "names": [
+          "BUDGET"
+        ]
+      },
+      {
+        "from": "./effects-module/em_bake.js",
+        "names": [
+          "BAKE"
+        ]
+      },
+      {
+        "from": "./effects-module/em_stars.js",
+        "names": [
+          "STARS"
+        ]
+      },
+      {
+        "from": "./effects-module/em_flash.js",
+        "names": [
+          "FLASH"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['STATE', STATE], ['BUDGET', BUDGET], ['BAKE', BAKE], ['STARS', STARS], ['FLASH', FLASH]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[EffectsModule] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const EffectsModule = _asm;"
+    ],
+    "default": null
+  }
+}

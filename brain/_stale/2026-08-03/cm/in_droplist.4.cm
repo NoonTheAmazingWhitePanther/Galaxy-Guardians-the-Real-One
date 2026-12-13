@@ -1,0 +1,55 @@
+#part 4/6  @_dbgOn+1 … @fn+5  (7 blocks)
+#file in_droplist.js js/input/in_droplist.js be38a2d1e4e30a2dd9313a0f7f4c14ac7ea2f91e
+@_dbgOn+1 L389-394
+> // Dial a face WITHOUT engaging debug. FIXED (2026-07-20k): the first
+> // version poked router flags raw — and every set*Mode() setter early-
+> // returns when its flag already matches, so a dialed flag made the real
+> // entry a NO-OP ("Console mode don't show console"). Dialing while OFF now
+> // touches NOTHING in the router: the wish lives here, and turning the pack
+> // on routes through it. Router flags can no longer desync from reality.
+@syncDebugDial L404-420
+> /**
+>  * THE DIAL REMEMBERS REALITY (audit item 6, Noon 2026-07-24).
+>  *
+>  * _dbgPending is a WISH held while debug is off, and it used to outlive the
+>  * reality that superseded it. Dial CONSOLE with debug off, then engage debug
+>  * through a door that isn't this pack — the red debug-btn, the 'd' hotkey,
+>  * a satellite — and land on PANELS. All correct so far: dialed() reads the
+>  * real flags while masterEnabled is true. But turn debug off again and the
+>  * face snapped back to ⌨️ CONSOLE, a wish from before, pointing at a face
+>  * you had already left.
+>  *
+>  * Rather than teach every door to report in, the wish is kept honest from
+>  * the other end: while debug is ENGAGED, mirror the live face into the
+>  * pending dial every tick. Then whichever door turns debug off, the dial is
+>  * already holding the face that was actually last open. Three boolean reads
+>  * on a surface that is already syncing.
+>  */
+@_dbgFace+1 L431
+>   // Order matters: stand the exclusive faces down before entering one.
+@probe L490-497
+>   // \u2717 BYPASSED BY DECREE (Noon 2026-07-24). Not broken by accident — every
+>   // name here resolves. It is an OWNERSHIP conflict: this cell writes the
+>   // `.on` class on four elements that main.js's syncBenchVisibility() also
+>   // writes from DebugRouter.masterEnabled, with bench-info on a different
+>   // rule again (`on && !!Benchmark.info`). Two owners, one class. A debug
+>   // toggle silently revokes whatever this cell did, and state() reads
+>   // auto-btn alone as proxy for all four, so the glyph can lie either way.
+>   // Marked \u2717 until the Benchmark + Automate Governor system is rebuilt.
+@fn+3 L502-503
+>     // The popups already exist in index.html; visibility is their .on class
+>     // (styles.css). This entry is only the hand that opens the doors.
+@fn+4 L525-530
+> // ── THE AI CONSOLE (Noon 2026-07-26) — a chat box you can place ──────────
+> // Reached through window._AiConsole exactly like the FPS Piano's handle, so
+> // the droplist keeps its no-import rule for debug surfaces. The box is the
+> // ROUND TRIP: a collaborator hands over a command line, the POCO runs it,
+> // and one copyable block goes back as measurement instead of inference.
+> // Developer prompts only for now — the agent/MCP door is TODO.
+@fn+5 L547-552
+> // THE WORK WHEEL as a GRID CITIZEN (Noon 2026-07-24). kind 'view' — like a
+> // reading or the update stack, it is a SURFACE the materializer/editor hands a
+> // canvas to (WorkWheel.claim), not a tap-toggle. It has no on/off state to
+> // paint; its tap opens the offer card (WorkWheel.hostTap), handled by the
+> // widget wrapper. Placed, moved, sized, pinned, removed like any widget. When
+> // no cell holds it, WorkWheel.release() returns it to the debug-button anchor.

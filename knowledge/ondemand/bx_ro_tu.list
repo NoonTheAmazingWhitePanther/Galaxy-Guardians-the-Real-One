@@ -1,0 +1,3 @@
+#date 2026-09-15  #version 1.013  #shard tu
+# module | role
+tu_tuning-layer.js|draws pinned panels every rAF whether or not the debug overlay is on. Panels are never duplicated — the SAME Panel instance is reused, this only keeps the list

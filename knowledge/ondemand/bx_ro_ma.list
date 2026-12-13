@@ -1,0 +1,26 @@
+#date 2026-09-15  #version 1.013  #shard ma
+# module | role
+ma_ai-examples.js|THE EXAMPLES — one worked command per form, written once. The FACT half of the tutorial
+ma_ai-recipes.js|THE RECIPE BOOK — a named intent compiled to the same command lines a human would type. Not one special code path anywhere: a recipe in the command language teaches the language, where one in opaque JS teaches one button
+ma_ai-templates.js|THE TEMPLATE BOOK — a recipe that knows what it CANNOT answer. `needs` prints the preconditions BEFORE the run, because a reading quoted without its conditions is not a reading, and this project has paid for that twice
+ma_ai-voices.js|THE VOICES — who is explaining. Framing only; the command line is never theirs to touch
+ma_aims-cast.js|AIMS CAST — the 2D equivalent of a 3D ray cast. ONE function, cast(x, y, radius), for EVERY AIMS resolution; only origin and radius change per use, never the mechanism
+ma_aims-edge.js|AIMS EDGE ASSIST — lets the Offset profile reach every corner, not just the ones the base offset favours. Two guarantees always hold: the cursor is never drawn off-screen, and the last 5% is reachable
+ma_aims-profiles.js|the three AIMS profiles — Trackpad, Joystick, Offset. Not three input modules but three sets of math for where the persistent aim point goes; everything downstream fires at the aim, not the raw finger
+ma_aims.js|AIMS — the pixel-bitmap engine is NO LONGER in the live input path; the profiles are. Left in place and not deleted because the parts still genuinely used share this object, chiefly _aim.x/y, the one authoritative aim position
+ma_base-material.js|THE BASE MATERIAL DECLARATION — what a body is made of. Static,
+ma_burn-map.js|burn heat as a spatial grid, and the FIRST outlaw brought under the Map Rule. Founder of THE PAINT LAW — clear and repaint every tick, MAX-blend. The shared sun anchor also fixed the old private grid's blind spot at negative coordinates
+ma_console-pages.js|the page model for the live text console — reuses PAGES straight from ma_panel-pages.js, one category list and not a copy, but tracks its OWN index so the console remembers its page independently
+ma_field-grid.js|a generic world-space lattice and NOT a gravity grid — N float channels, O(1) cell hashing, bilinear sampling, zero per-frame allocation. Gravity is merely the first tenant
+ma_graph-pages.js|the page model for the Statistics division — same PAGES, same turn API as the panels, its own index. A graph declares its page the way a panel does
+ma_gravity-field.js|the planet gravity grid — the biggest outlaw brought under the Map Rule. The Ewald near/far split, gatherNear and the double buffer survive intact; only where the cells live changed. Bounds hysteresis is DEAD, the anchor is the sun
+ma_gui-materializer.js|THE MATERIALIZER — the editor's saved layouts rendered as real tappable HTML on the same grid tracks. THE FAILSAFE LAW: base buttons are never deleted, only hidden through the one Fade Law, so BASE can always revive them
+ma_gui-menubar.js|THE TOP BAR of the GUI editor — tabs dropping grouped menus. A menubar and not more satellites because the sat ring answers what ONE widget can do; this answers what the DOCUMENT can do
+ma_html-gui-editor.js|THE GUI EDITOR, the 4th debug face — one page per mode, the real grid drawn visible, every cell tap and long-press a declared law. HTML is the Common, so owning its grid from inside the sim is higher ground
+ma_html-gui-mode.js|THE GUI MODE MAP — one page, every mode, no scrolling. Every mode re-DRESSES the same page instead of navigating away from it. The HTML file is never edited and never lied to: inline writes only, snapshot-restorable
+ma_knob-list.js|THE KNOB LIST — kind 3 of the three kinds rule, a continuous manual and not an on/off. THE HARVEST LAW: knobs are NOT re-declared here, they are read from the same panel JSON manifest PanelLoader uses
+ma_map-rule.js|THE SINGULAR MAP RULE — one lattice law for every spatial map. A renter declares a contract and the engine provides grid, update law and read API. Delta-deposit: nothing ever rebuilds the world, it subtracts the old and adds the new
+ma_page-contexts.js|THE CONTEXTS — a context owns a screen, a mode never does. One Default
+ma_panel-pages.js|THE PAGES — the panel surface is a book, not one table. Only the current page is laid out, stamped, hit-tested or fed data, so a page of 4 panels costs 4 panels and not a book of 23
+ma_panel-port.js|THE PANEL PORT — a viewport carrying CANVAS panels inside an HTML grid cell. THE CROSSING, RESOLVED: a button is a hit-target and belongs to the layout; a panel is a live drawing and belongs to the canvas. Not one axis, two
+ma_sun-grav-map.js|the sun as a literal constant — a READ-ONLY renter holding the analytic near ring and the grow-outward build law. G, sun mass, gravMult and particle mass are ALL factored out to apply time, so a mass change costs no rebuild

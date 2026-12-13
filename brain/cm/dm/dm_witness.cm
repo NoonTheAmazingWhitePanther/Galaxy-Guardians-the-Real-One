@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @drawWitness+1  (3 blocks)
+#file dm_witness.js js/core/dormancy/dm_witness.js 5635d8267c4a7a1c30f0c09693824b6cbb8e1f61
+@(top)+1 L1-2
+> // → dm_witness.md#file
+> // @role: drawWitness and debugInfo — showing the work. Nothing in the tick path depends on either
+@drawWitness L9
+>   // → dm_witness.md#witness
+@drawWitness+1 L22
+>     // → dm_witness.md#drawwitness

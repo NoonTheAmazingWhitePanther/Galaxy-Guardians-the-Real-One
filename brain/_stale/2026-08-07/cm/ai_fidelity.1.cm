@@ -1,0 +1,68 @@
+#part 1/3  @(top)+1 … @cmd_fidelity  (5 blocks)
+#file ai_fidelity.js js/debug/ai/ai_fidelity.js 0dd1a8c938499d54e5eeb8a19dcd82f4ec849a99
+@(top)+1 L1-45
+> /**
+>  * ai_fidelity — THE FIDELITY METER, and the test that proves it is telling
+>  * the truth.
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  *
+>  * ═══ WHY THIS EXISTS (Noon, GG439) ═══════════════════════════════════════
+>  *
+>  *   "physics can be what the user wants basically and we need to provide
+>  *    this."
+>  *
+>  * To let a user choose their physics you must first SHOW them what they have.
+>  * The largest fidelity trade in this engine has been running for weeks — the
+>  * sun's gravity is read from an interpolated map for ~92% of particles, and
+>  * the planet far field evaluates about 1.2% of the all-pairs work — and
+>  * nothing anywhere on screen said so. `fidelity` says so.
+>  *
+>  * ═══ FIVE STATES, NOT TWO ════════════════════════════════════════════════
+>  *
+>  *   REAL          computed this tick, exact model
+>  *   APPROXIMATED  computed this tick, cheaper model, the trade is stated
+>  *   CACHED        byte-identical replay of a tick that WAS real — not a lie
+>  *   STALE         not computed, previous value reused — an old truth
+>  *   SKIPPED       not computed, no value exists — a hole
+>  *
+>  * A meter that calls CACHED, STALE and SKIPPED all "fake" teaches nothing,
+>  * because those three differ in exactly the way a user needs to know about.
+>  *
+>  * ═══ THE UNKNOWN RULE ════════════════════════════════════════════════════
+>  *
+>  * A CHANNEL WITH NO COUNTER REPORTS UNKNOWN, NEVER 100%. GG439 found three
+>  * separate audit sections reporting a clean pass over an empty set. This is
+>  * the one instrument in the repository where that failure would not be a bug
+>  * but a lie, so UNKNOWN is a first-class state here and it is printed in
+>  * full caps beside the channels that have earned a number.
+>  *
+>  * ═══ COVERAGE IS NOT ACCURACY ════════════════════════════════════════════
+>  *
+>  * Everything below is COVERAGE: arithmetic over counters that already exist,
+>  * free, and honest about what fraction of the work took the exact road.
+>  * ACCURACY — how far the cheap answer drifted from the true one — needs a
+>  * reference solver to measure against, and this engine does not have one
+>  * wired. Do not read a coverage percentage as an error bar.
+>  */
+@(top)+2 L48-49
+> // THE ANIM SUB-TEST MOVED (GG441) to fidelity/fi_anim.js — 400-line gate.
+> // Spread in below so `fidelity.cmd_fidelity` still reaches `this._animTest`.
+@(top)+3 L55-60
+> // ── THE EXPECTED SURFACE ─────────────────────────────────────────────────
+> // Named EXPLICITLY, never derived from the object being tested. A test that
+> // enumerates its subject cannot notice the subject is missing something —
+> // it would just report a smaller clean set, which is exactly the empty-set
+> // pass this file exists to refuse. Rename a counter and this list fails
+> // loudly, which is the behaviour we want.
+@(top)+4 L72-74
+> // Keys that were REMOVED in GG440. Their continued presence means the unzip
+> // did not land and every number below belongs to the previous build. This is
+> // the cheapest possible install check and it costs one property read.
+@cmd_fidelity L84-88
+>   /**
+>    * fidelity            — the register, read from live counters
+>    * fidelity test       — the self-test: does the instrument work at all?
+>    * fidelity raw        — every counter, unshaped
+>    */

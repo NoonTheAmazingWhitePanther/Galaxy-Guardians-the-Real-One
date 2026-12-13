@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @fmt+1  (5 blocks)
+#file dr_draw.js js/debug/router/dr_draw.js 2d7d3d02528a1201bde153fa474e9b25ab9cd8c0
+@(top)+1 L1-2
+> // → dr_draw.md#file
+> // @role: drawing the panels and the stats surfaces — 257 lines, the largest part and the only one that paints
+@drawAll+1 L16
+>     // → dr_draw.md#drawall
+@_ants+1 L116
+>   // → dr_draw.md#draw
+@_drawStatsSurface+1 L145
+>     // → dr_draw.md#drawstatssurface
+@fmt+1 L243
+>       // → dr_draw.md#drawuserstats

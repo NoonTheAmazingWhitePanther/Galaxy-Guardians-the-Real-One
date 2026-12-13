@@ -1,0 +1,7 @@
+#root js/core/dormancy/
+dm_classify.js 10:classify 58:markHot 148:_reset
+dm_coast.js 8:stage2Enabled 9:coastK 11:coastMultiplier 28:resetCoastPhase
+dm_geom.js 10:centroid 23:declaredRadius
+dm_state.js 14:isCold 15:wakeTick
+dm_tick.js 8:tick 21:wake
+dm_witness.js 11:drawWitness 53:debugInfo

@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard dm
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_dm.list
+dm_classify.js|js/core/dormancy/|154|66ae|CLASSIFY
+dm_coast.js|js/core/dormancy/|30|957f|COAST
+dm_geom.js|js/core/dormancy/|40|7faf|-
+dm_state.js|js/core/dormancy/|19|8b34|STATE
+dm_tick.js|js/core/dormancy/|27|27bf|TICK
+dm_witness.js|js/core/dormancy/|67|0bf4|WITNESS

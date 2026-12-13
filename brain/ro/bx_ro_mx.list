@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard mx
+# module | role
+mx_bake.js|THE BAKE — six maps in, four short strings out. It is the only writer
+mx_board.js|THE BOARD — title, subtitle, description, progress. Four fields and
+mx_maps.js|THE SIX MAPS — one test is six maps and nothing else. A record with a
+mx_pages.js|THE PAGES — a finished run is written to the home cache as numbered
+mx_run.js|THE LONG RUN — arm, then silence. It samples cheap scalars once a

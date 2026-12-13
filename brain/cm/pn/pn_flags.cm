@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file pn_flags.js js/debug/panel/pn_flags.js 9cbc97c848e35e31df90d96f52b55a7b882699d7
+@(top)+1 L1-2
+> // → pn_flags.md#file
+> // @role: Panel's module-scope flags

@@ -1,0 +1,12 @@
+#root js/debug/controls/
+cn_button.js 9:render 47:hitTest 58:getBounds
+cn_checkbox.js 8:render 43:hitTest 51:getBounds
+cn_color.js 9:render 65:hitTest 91:getBounds 99:_defaultPalette
+cn_dropdown.js 9:render 75:hitTest 95:getBounds 101:_getLabel 107:_getValue
+cn_knob.js 10:render 48:hitTest 58:getBounds
+cn_metrics.js 12:knobR 21:drawRoundedRect
+cn_renderer.js 15:render 29:hitTest 43:getBounds
+cn_reset-button.js 8:render 36:hitTest 44:getBounds
+cn_slider.js 9:render 50:hitTest 70:getBounds
+cn_type.js 
+cn_wide-button.js 11:render 57:hitTest 73:getBounds

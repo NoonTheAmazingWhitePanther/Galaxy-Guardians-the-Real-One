@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @recordLiveTick+1  (4 blocks)
+#file fc_play.js js/core/future-cache/fc_play.js c2ed2ae0b3d4359a2ab34066866d43f48d2b5efe
+@(top)+1 L1-2
+> // → fc_play.md#file
+> // @role: advancing the playhead and recording the live tick. A played cached tick is NOT an approximation — it is byte-for-byte what the live tick would have produced
+@playNext+1 L17
+>       // → fc_play.md#playnext
+@recordLiveTick L51
+>   // → fc_play.md#play
+@recordLiveTick+1 L54
+>     // → fc_play.md#recordlivetick

@@ -1,0 +1,52 @@
+#part 5/6  @mainLoop+40 … @mainLoop+47  (8 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@mainLoop+40 L370-374
+>     // SELECTION FOCUS — dim (and optionally blur) everything except the
+>     // captured bodies. Drawn HERE, at the end of the world and before the
+>     // panels / wheel / satellites / selection overlay below, so the mask
+>     // covers the world and map overlays but never a UI surface you are
+>     // trying to read. Self-gates on a live capture and on `selectionFocus`.
+@mainLoop+41 L381-386
+>     // THE WORK WHEEL — the pipeline truth meter, now ALWAYS ON. Drawn here once
+>     // per rendered frame (Wheel A steps per frame), in raw device space, on top
+>     // of everything and independent of debug state — so the frame-integrity
+>     // witness stays visible in all three views (Canvas / Debug / Console). It
+>     // was previously drawn inside DebugRouter.drawAll(), which only ran with
+>     // debug enabled; that call was removed to avoid double-stepping Wheel A.
+@mainLoop+42 L389-393
+>     // THE PANEL PORT — canvas panels hosted inside an HTML grid cell. Stepped
+>     // on the RENDERED frame for the same reason the wheel is: a surface fed by
+>     // a 100ms interval measures the interval, not the engine. It paints into
+>     // its OWN canvas, not `ctx`, so it takes no argument and costs nothing when
+>     // no cell holds it. Bracketed inside the module as `render.panelPort`.
+@mainLoop+43 L396-400
+>     // Satellite buttons (dbg-sat / aims-sat / paint-sat) — canvas-drawn now,
+>     // not HTML (rules.md §8). Each gates its own visibility internally
+>     // (DebugRouter.masterEnabled / InAims.enabled / PaintingState.enabled),
+>     // so no extra condition needed here — same pattern as the panel draws
+>     // above. Drawn after panels so a satellite never renders under one.
+@mainLoop+44 L403-407
+>     // Selection Tool overlay — box/polygon marching-ants or pointer-mode
+>     // rings. Screen-space (converts world→screen internally via
+>     // CameraModule), same raw-canvas context as CanvasSatellites just
+>     // above. Self-gates on SelectionTool.enabled — no extra condition
+>     // needed here, same pattern as the satellite/panel draws around it.
+@mainLoop+45 L410-411
+>     // (The centred PLANET INSPECTOR magnifier was cut here — see
+>     // ui_selection-focus.js's header for why, and what took its place.)
+@mainLoop+46 L413-421
+>     // Selection zoom box / ticker / eye toggle now render as part of the
+>     // "selection" debug Panel itself (js/modules/debug/selection-panel-
+>     // extras.js, called from debug-renderer.js's renderPanel) — attached
+>     // directly above/below the panel so it moves and scales with it.
+>     // REFACTOR: this used to be a separate always-fixed-position DOM
+>     // overlay (planet-inspector.js) drawn here; per direction ("Zoom Box
+>     // needs to be on top of the Selection Panel... grouped for dragging
+>     // and everything else") it's now part of the panel's own rendering
+>     // instead, so there's nothing left to call from this file.
+@mainLoop+47 L423-427
+>     // Persistent aim reticle — visible for exactly as long as AIMS is
+>     // enabled, regardless of pointer state, so the aim's last position is
+>     // always visible ("always show... so the user knows", per direction).
+>     // Never visible while disabled. See _drawAimCursor's own header for
+>     // why it no longer draws a separate offset/bias line.

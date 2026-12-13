@@ -1,0 +1,61 @@
+#part 1/2  @(top)+1 … @set+2  (9 blocks)
+#file gv_overrides.js js/core/governor/gv_overrides.js 0d27a63139a3f18d7e089af2926b22776290bc0f
+@(top)+1 L1-5
+> /**
+>  * js/core/governor/gv_overrides.js
+>  * ManualOverrides — the knob table plus undo, the residue audit, set/get/reset
+>  * Split from js/core/co_governor.js (454-637) by scripts/split-file.mjs.
+>  */
+@(top)+2 L10-15
+> // ── Unified Manual Override State ─────────────────────────────────────────
+> // The knobs are SPREAD, never Object.assign'd onto: the accessors at the foot
+> // of this literal (renderPathName, renderFrameSkipProxy) must stay accessors.
+> // Object.assign invokes a getter and copies the RESULT, which would freeze
+> // them into stale data properties with nothing thrown. Spread is safe here
+> // only because gv_knobs.js is pure data — check that before reordering.
+@(top)+3 L19-22
+>   // ── UNDO (Ctrl+Z) ─────────────────────────────────────────────────────────
+>   // Every knob edit flows through set()/reset(), so recording the prior state
+>   // here captures the full history with one hook. Bulk operations (profile
+>   // apply / reset) set _suppressUndo so they land as nothing to step back into.
+@_recordUndo+1 L33-35
+>     // Coalesce a continuous edit of the SAME key (a knob drag fires set() every
+>     // frame; a held +/- button ramps) into ONE entry that keeps the value from
+>     // before the burst began. Otherwise one undo would revert one micro-step.
+@residue L53-66
+>   // ═══ THE RESIDUE AUDIT (Noon 2026-07-26) ═════════════════════════════════
+>   //
+>   // A knob left MANUAL is a governor that cannot steer. Eight of them were
+>   // found pinned in one session, and one was actively self-defeating:
+>   // resGovFloor = 1 made the Resolution Governor's FLOOR its own CEILING, so
+>   // it could never reduce anything it was built to reduce. None of that is
+>   // visible from a panel, because a pinned knob looks exactly like a knob
+>   // whose AUTO value happens to be that number.
+>   //
+>   // residue() lists every manual knob with its origin. THE ORIGIN LAW says a
+>   // knob is a user preference only when a HUMAN set it; anything tagged
+>   // 'machine' — an A/B leg, a tuner trial, a WEIRD dice roll, a benchmark
+>   // rung — was never meant to persist and is exactly the vault residue that
+>   // silently becomes a permanent boot state.
+@purgeResidue L84-88
+>   /**
+>    * Release residue back to AUTO. Default releases only what a human never
+>    * chose ('machine' and 'unknown'), because a real user preference is not
+>    * residue and must survive an audit. purgeAll releases everything.
+>    */
+@set L100
+>   // set() — marks as manual and updates value. Used by Governor buttons.
+@set+1 L107-115
+>       // ═══ THE ORIGIN LAW (Noon 2026-07-22) ═══ A knob is a USER preference
+>       // only if a HUMAN set it. This door is the user's finger; the origin
+>       // tag is what PrefsStore persists by. Machine writers (AutoTuner, THE
+>       // WEIRD, Benchmark, fallback profiles) use setMachine() below — same
+>       // manual precedence at runtime, NEVER saved. Before this law, every
+>       // tuner trial, dice roll, and benchmark ladder rung became a permanent
+>       // "user preference": embalmed by the 800ms autosave, silently restored
+>       // at every boot. That vault residue was the invisible lock — a boot
+>       // that was never the code's own boot.
+@set+2 L117-119
+>       // §24 GREEN — a user manual change. Announced when the knob BECOMES
+>       // manual, not on every step, so autorepeat and slider drags don't
+>       // flood the stack. (window guard: core must not import ui.)

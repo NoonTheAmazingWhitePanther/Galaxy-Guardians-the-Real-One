@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file de_stats-lab.js js/debug/de_stats-lab.js 4635c7a408375e0b0748e7f29bb5d0f1d265c6cc
+@(top)+1 L1-51
+> /**
+>  * js/debug/de_stats-lab.js
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * STATSLAB — the USER statistics page. (Noon 2026-07-22)
+>  *
+>  * The three debug faces ship fixed graphs (rendering/physics/cycles/updates).
+>  * This is the FOURTH kind of page: one the USER builds. A row is an equation
+>  * the user assembles from a dropdown of every live SOURCE — every MsProbe
+>  * label plus a handful of engine readouts (fps, planet count, particle count,
+>  * nova/flare count, …) — GROUPED by a bucket source and COMPARED.
+>  *
+>  * "For every 10 planets orbiting, 36 solar flares end their sequences."
+>  * "For every 30 planets the FPS is X; with trails, X−trails."
+>  * These are ratios of one source OVER a grouping source, read live. That is
+>  * the whole model: pick a VALUE source, pick a GROUP source, pick how they
+>  * combine. The page shows the answer and its little history.
+>  *
+>  * WHY THIS IS CHEAP NOW (rides §27.1 THE LIST). MsProbe already produces, per
+>  * label, per window: individual (last), PACK (tens), CROWD (the whole list),
+>  * avg/min/max. StatsLab never re-walks raw samples — it reads those finished
+>  * numbers and does ONE arithmetic step (a divide, a ratio, a delta). Grouping
+>  * is a bucket label from the group source; comparing is value_A ∘ value_B.
+>  * No storage: a row recomputes from live sources every refresh, the same
+>  * loop truth that exists again five seconds from now.
+>  *
+>  * PERSISTENCE. The row DEFINITIONS (not their data) are the only thing worth
+>  * keeping — they are the user's authored equations. Saved to localStorage
+>  * under their own key, loaded at boot. The numbers are always live.
+>  *
+>  * SOURCE KINDS:
+>  *   'probe'  — an MsProbe label. reducer picks which finished number:
+>  *              last | avg | min | max | crowd | pack (newest pack) | sum.
+>  *   'engine' — a named live readout (planets, particles, fps, novas, …),
+>  *              registered by main.js so this file stays world-blind.
+>  *
+>  * OP KINDS (how a row's two picks combine):
+>  *   'value'   — just source A's number (one-source rows: "FPS avg").
+>  *   'ratio'   — A / B ("novas ended per planet").
+>  *   'per'     — A / (B / unit) — "per N of B" ("per 10 planets"): the
+>  *               headline form. unit defaults to 1.
+>  *   'delta'   — A − B.
+>  *   'product' — A × B.
+>  *   'percent' — 100 × A / B.
+>  *
+>  * GROUPING (optional, orthogonal to the op): a row may name a GROUP source
+>  * whose current bucket label is shown beside the answer, so the same row
+>  * reads differently as the world moves through buckets ("81-120 · 0.42").
+>  * Bucketing uses the same ladders OpsLedger uses; StatsLab asks the engine
+>  * registry for the bucket label, it does not compute world buckets itself.
+>  * ─────────────────────────────────────────────────────────────────────────
+>  */

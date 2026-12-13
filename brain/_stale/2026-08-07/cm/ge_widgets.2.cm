@@ -1,0 +1,11 @@
+#part 2/2  @_wireWidget+4 … @_wireWidget+6  (3 blocks)
+#file ge_widgets.js js/ui/maps/gui-editor/ge_widgets.js 3738362f0634a062725e49b0583a1010d2dac1d1
+@_wireWidget+4 L266-269
+>           // A move ends as a MOVE — no hidden sizing mode. Resizing is an
+>           // explicit act on the ring (⤢), so a placed button never surprises
+>           // you by growing on the next touch. (Noon 2026-07-21: the auto-arm
+>           // was the thing that made the editor hard to manage.)
+@_wireWidget+5 L274
+>         // Plain tap — check the visual toggle: fire it and run the visuals.
+@_wireWidget+6 L276
+>           // Read-only view — a tap only pulses. Reading and update only.

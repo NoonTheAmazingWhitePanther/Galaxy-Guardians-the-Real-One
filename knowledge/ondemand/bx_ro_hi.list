@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard hi
+# module | role
+hi_store.js|THE HISTORY BANK — every test writes itself down, sorted five ways. A VERSION NUMBER was the missing piece: date, hour, name and id cannot tell two runs of the same template apart
+hi_todo.js|THE TODO BANK — a todo that knows which build it was written on. Same reason a test result needs one: an item written four builds ago may already be closed by work nobody connected to it

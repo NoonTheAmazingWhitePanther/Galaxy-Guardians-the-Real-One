@@ -1,0 +1,17 @@
+#part 3/3  @INV+2 … @INV+4  (3 blocks)
+#file ai_fidelity.js js/debug/ai/ai_fidelity.js 0dd1a8c938499d54e5eeb8a19dcd82f4ec849a99
+@INV+2 L272-278
+>     // KNOWN ASYMMETRY, GG440. particlesIntegrated is counted inside the
+>     // substep loop unconditionally; the path mix is flushed only when
+>     // GravityField.ghostMode is false. So a window containing FutureCache
+>     // ghost ticks legitimately shows mix < particlesIntegrated. That is a
+>     // real inconsistency between two counters over one loop, it is written
+>     // down rather than papered over, and the test says which side it is on
+>     // instead of failing blind.
+@INV+3 L295-297
+>     // 8 — THE SPLIT ACTUALLY SPLIT. Before GG440 these three were one key.
+>     //     If two of the three are permanently zero the split told us
+>     //     something; if all three are zero on a loaded world it did not.
+@INV+4 L304-305
+>     // 9 — THE TUNNEL GATE. Not a pass/fail on correctness — a statement of
+>     //     whether the precondition for ANY collision stride is met today.

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_screen.js js/debug/fps-piano/fp_screen.js de551b490b250c45e6198b19b16ad8afb23d718b
+@(top)+1 L1-2
+> // → fp_screen.md#file
+> // @role: THE VIRTUAL REFRESH RATE — reads and writes the screenTargetFps knob, so the Piano can pretend the display runs at any rate between 15 and 240

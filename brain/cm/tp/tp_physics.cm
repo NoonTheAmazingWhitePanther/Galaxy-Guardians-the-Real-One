@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file tp_physics.js js/debug/maps/ai-templates/tp_physics.js ba458a0df9af0d57a45a2b2d49992bbc6c1d6f62
+@(top)+1 L2-11
+> /**
+>  * js/debug/maps/ai-templates/tp_physics.js
+>  * ═══ TEST TEMPLATES — THE PHYSICS SECTION ════════════════════════════════
+>  *
+>  * See tp_render.js for what a template is and why it carries `needs` and
+>  * `eye`. The physics templates are the ones with the sharpest preconditions:
+>  * a cold gravity grid puts every particle on the legacy road, which reports
+>  * 100% exact and is entirely true and entirely misleading.
+>  *
+>  */

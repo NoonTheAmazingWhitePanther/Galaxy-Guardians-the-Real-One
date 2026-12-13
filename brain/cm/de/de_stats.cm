@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @tick+1  (3 blocks)
+#file de_stats.js js/debug/de_stats.js 04e27e78077660668ab6ab1be9438644cd8848f2
+@(top)+1 L1-2
+> // → de_stats.md#file
+> // @role: engine telemetry as rolling ring buffers — a live number AND a short history. LAZY: a metric's buffer is allocated on first push, so nothing nobody feeds costs anything
+@series L20
+>   // → de_stats.md#ring
+@tick+1 L56
+>       // → de_stats.md#tick

@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @bootFinish+8  (9 blocks)
+#file bt_finish.js js/main/boot/bt_finish.js 64b5e5aaa4c2f38f7c34c1b5dad41310b304bd03
+@(top)+1 L1-5
+> /**
+>  * js/main/boot/bt_finish.js
+>  * PHASE THREE — the AI console door, the spawn door, and everything that must happen after the buttons exist
+>  * Split from js/main/mn_boot.js (469-567) by scripts/split-file.mjs.
+>  */
+@bootFinish+1 L35-42
+>   // THE GUI MODE MAP — the one-pager law (ma_html-gui-mode.js). Dresses
+>   // the HTML GUI per mode, creates the ℹ️ Information button, and cures
+>   // the console-mode interference (right column hidden while the console
+>   // owns the screen). Buttons are all wired by this point.
+>   // THE SESSION CLOCK (GG443). Sixty continuous minutes and it asks you to
+>   // stand up. Persisted across reloads on purpose — this app is reloaded
+>   // dozens of times an hour and a clock that reset with the page would never
+>   // once reach the hour it exists to catch.
+@bootFinish+2 L44-45
+>   // THE TRAPPED-SHELL WARNING (GG443). Says once, on a WebView, that the
+>   // storage here cannot be moved and clearing the cache destroys it.
+@bootFinish+3 L48-49
+>   // THE GUI EDITOR — the 4th debug face (long-press debug ×4). Builds its
+>   // overlay now; DebugRouter.setGuiEditMode opens/closes it via window.
+@bootFinish+4 L51-53
+>   // ── THE AI CONSOLE (Noon 2026-07-26) — built lazily on first open, but the
+>   // handle must exist NOW: the droplist entry probes window._AiConsole to
+>   // decide whether the widget is offerable in the editor at all.
+@bootFinish+5 L55-56
+>   // Handles THE ROUND TRIP reads. `layout` and `probe` report on these, and
+>   // a report that can't see them is a report that quietly lies by omission.
+@bootFinish+6 L61-65
+>   // THE WARMUP IS INVISIBLE OTHERWISE. GravityField.active gates the whole
+>   // Ewald path and only turns true once the budget-sliced build completes —
+>   // so a probe taken too early measures the legacy all-pairs fallback and
+>   // reports 0.9fps for a grid that delivers 4.4fps thirty frames later. Two
+>   // measurements of the same config differed 5x for exactly this reason.
+@bootFinish+7 L71-89
+>   // ═══ THE SPAWN DOOR (Noon 2026-07-26) ══════════════════════════════════
+>   //
+>   // Every measurement of this engine so far has been at ZERO BODIES, because
+>   // there was no way to ask for a population from a command line. So
+>   // physics.tick read 0.023ms, drawAll.bodies 0.008ms and drawAll.revert
+>   // 0.002ms all session — three probes measuring an empty scene, and the
+>   // three most likely to invert under load. This is a soft-body physics
+>   // engine that has only ever been profiled with no soft bodies in it.
+>   //
+>   // DELEGATES, does not reimplement. Benchmark._spawnTo already spawns inside
+>   // the camera's world-rect at any zoom, insets by radius so the whole blob is
+>   // born visible, gives each body its orbital velocity around the Sun, stops
+>   // at the live-particle ceiling, and invalidates the FutureCache. A second
+>   // spawner would be a second set of those decisions, and two of anything
+>   // drift apart — the console's queue and the recipe runner already taught
+>   // that lesson once today.
+>   //
+>   // Returns the count actually REACHED, which can be below the ask when the
+>   // particle ceiling bites. The caller is told rather than left to assume.
+@bootFinish+8 L102-103
+>   // The count, so a probe report and a ladder can both read it without
+>   // reaching into state.

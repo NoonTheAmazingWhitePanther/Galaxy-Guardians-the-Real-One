@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @cycleDays  (4 blocks)
+#file de_bench-schedule.js js/debug/de_bench-schedule.js c697741cb07b32bf0816d02693dee54bd002051e
+@(top)+1 L1-2
+> // → de_bench-schedule.md#file
+> // @role: THE MS BATTERY — three readings at three loads on a 1–7 day cycle. Three and not one because the two walls are only visible as a DIFFERENCE: what does not move between 0 and 140 is the compositor
+@(top)+2 L7
+> // → de_bench-schedule.md#tests
+@_read+1 L28
+>     // → de_bench-schedule.md#read
+@cycleDays L42
+>   // → de_bench-schedule.md#benchschedule

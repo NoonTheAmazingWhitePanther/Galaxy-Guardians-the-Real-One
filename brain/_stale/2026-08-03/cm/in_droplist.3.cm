@@ -1,0 +1,61 @@
+#part 3/6  @_rpNext … @hold  (6 blocks)
+#file in_droplist.js js/input/in_droplist.js be38a2d1e4e30a2dd9313a0f7f4c14ac7ea2f91e
+@_rpNext L303-342
+> /**
+>  * THE RENDER PATH SELECTOR (Noon 2026-07-26 · three states, LONG-only 2026-07-27)
+>  *
+>  * A teaching button as much as a performance one. All three paths produce the
+>  * SAME picture by different means, and which is faster is a property of the
+>  * DEVICE rather than of the code. The names and their one-line descriptions
+>  * live in RENDER_PATHS (co_governor.js), beside the knob they describe.
+>  *
+>  * ── WHAT WAS WRONG ───────────────────────────────────────
+>  * Three faults, and they hid one another:
+>  *
+>  *  1. IT LOOKED STUCK AT 1. It wasn’t — the value flipped 0↔1 correctly on
+>  *     every tap. But the ONLY thing that ever spoke was ManualOverrides.set(),
+>  *     and set() announces once, on the transition from AUTO to MANUAL. After
+>  *     the first press the knob is manual forever, so every later press was
+>  *     silent and the newest line on the stack stayed "MANUAL renderMode = 1"
+>  *     for the rest of the session. A button whose only witness fires once is
+>  *     indistinguishable from a button that stopped working.
+>  *  2. NO NAME. The face was a static glyph and the update line was a number.
+>  *     "1" is not an answer to "which path am I on".
+>  *  3. A PROBE THAT COULD NOT FAIL. `get('renderMode', 0) !== undefined` passes
+>  *     even when the knob does not exist, because get() returns the CALLER’s
+>  *     fallback (0) for anything unregistered. It asks the registry directly
+>  *     now — a question that can actually come back ✗.
+>  *
+>  * ── THE TWO GESTURES, AS NOON SET THEM ───────────────────────
+>  *   TAP  READS. It changes NOTHING and states the current path in words.
+>  *        A three-way selector under a fat finger is exactly where a stray tap
+>  *        should cost nothing, so the tap is the safe gesture here.
+>  *   LONG CHANGES. Advances 0 → 1 → 2 → 0 and states where it landed.
+>  *
+>  * This is still the Two-Gesture Law: TAP is the primary act (here, to report)
+>  * and LONG is the switcher. It is the LOADED/BATTERY shape — tap answers in
+>  * one line, hold does the deed — rather than a toggle pretending to have two
+>  * states when it has three.
+>  *
+>  * The lamp still lights: state() is "software engaged", i.e. path ≥ 1, so from
+>  * across the page you can see you are off the hardware path, and the face tells
+>  * you which of the two software paths you are on.
+>  */
+@_rpSay L344-346
+> // ONE voice for both gestures, so the words can never disagree between them.
+> // §24: reading is BLUE (the engine reporting what is), changing is GREEN (a
+> // human’s manual choice). window-guarded — input must not import ui.
+@probe L358-360
+>   // Ask the REGISTRY, not get(). get() answers with the caller’s fallback for
+>   // a knob that is not there, so the old probe was structurally incapable of
+>   // returning false — the exact failure the connection mark exists to catch.
+@state L363-364
+>   // The lamp = software engaged. The face = WHICH path. Together they read at a
+>   // glance without the button having to lie about being a two-state toggle.
+@fn L367
+>   // TAP READS. No write, no clamp, no surprise — Noon’s "nothing weird".
+@hold L369-372
+>   // LONG CHANGES. set(), not setMachine(): THE ORIGIN LAW — this door is the
+>   // user’s finger, so the choice is a real preference and should persist.
+>   // Returns true = THE HONEST LONG: we spoke, so the pulse and the swallowed
+>   // tap are both earned.

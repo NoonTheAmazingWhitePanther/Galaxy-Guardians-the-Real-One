@@ -1,0 +1,56 @@
+#part 1/3  @(top)+1 … @cmd_probe+3  (10 blocks)
+#file ai_stats.js js/debug/ai/ai_stats.js c259ffc6bf0d442df0af8cd29f524406887a178e
+@(top)+1 L1-7
+> /**
+>  * ai_stats — sampling, the statistics face, probe and A/B
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L12
+> // Names added 2026-08-03: the GG437 console split left them used-but-unimported.
+@_sample+1 L17-27
+>     // THE RELATIVE STALL (Noon 2026-07-26). This used to drop any frame over
+>     // 500ms as a background stall. Then 300 bodies took the POCO to 1fps,
+>     // every LEGITIMATE frame became ~1000ms, and the guard ate the entire
+>     // sample: "0 frames in 12.1s, fps 0.0". The measurement destroyed itself
+>     // at exactly the load it was built to measure.
+>     //
+>     // A stall cannot be defined absolutely, because "slow" is what we are
+>     // here to find out. It has to be defined RELATIVE to the frames around
+>     // it: a true background pause is orders of magnitude off the median, not
+>     // merely large. So collect everything under a generous ceiling, then
+>     // reject against the median once there is a median to reject against.
+@done+1 L40-41
+>         // Post-hoc relative rejection. Needs >=5 frames to have an opinion;
+>         // below that, a median is not a median and everything is kept.
+@_measure L65
+>   /** Unwrap a sample into stats, carrying the sampling verdict with it. */
+@_measure+1 L72-75
+>     // THIN means "too little OBSERVATION", not "too few frames". At 1fps a
+>     // 10-second sample is 10 frames and entirely trustworthy about being 1fps;
+>     // at 60fps, 10 frames is 0.17s and trustworthy about nothing. So judge on
+>     // both: few frames AND a short window.
+@_sampleNote L80
+>   /** One line describing how the sample was taken \u2014 printed with every result. */
+@cmd_probe+1 L108-111
+>       // The explicit argument WINS, but it has to be detected before it is
+>       // clamped: Math.max(500, ...) can never return a falsy value, so an
+>       // `|| this._autoBox()` tail after it is dead code and every sample
+>       // silently got a 500ms box. Ask whether it was supplied, then clamp.
+@cmd_probe+2 L116-123
+>       // THE SAME-FRAMES LAW (Noon 2026-07-26). Every probe's avg is a mean over
+>       // its own ring, and rings do not fill in step: at 300 bodies,
+>       // physics.tick still held a full ring of ZERO-BODY samples (0.018ms)
+>       // while physics.tick.gravity held only the handful of loaded frames
+>       // (627ms). Subtracting one from the other produced a coverage ledger
+>       // claiming -672ms unaccounted \u2014 a number with no physical meaning,
+>       // read off two different populations. Clearing first makes every label
+>       // describe THIS measurement and nothing else.
+@cmd_probe+3 L142-146
+>         // WARM or COLD is not a detail: cold means the grid path is off and
+>         // gravity is running legacy all-pairs, an ~8x difference in the
+>         // dominant cost. A load measurement without this line is unsafe. But
+>         // it must distinguish ASLEEP-by-design from BUILDING, or it cries wolf
+>         // on every empty screen and every small scene. See _gridState().

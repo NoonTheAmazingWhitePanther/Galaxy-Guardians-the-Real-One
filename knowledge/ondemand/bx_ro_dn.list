@@ -1,0 +1,12 @@
+#date 2026-09-15  #version 1.013  #shard dn
+# module | role
+dn_blobs.js|THE RESIZE SATELLITES — the three blobs the edit verb opens around a panel: scale content, keep ratio, reset
+dn_chrome.js|THE TITLE-BAR VERBS — minimize, pin, info, maximize, edit, shrink and section headers; every one acts instantly and starts no gesture
+dn_claim.js|THE FOUR WAYS TO CLAIM A PRESS — capture, preventDefault and stopImmediatePropagation in the exact combinations the original used, named so the choice is visible
+dn_controls.js|THE PANEL INTERIOR — the six control types the panel hit-tests for itself, then the body: title bar drags, everything below it scrolls
+dn_extras.js|THE SELECTION PANEL'S OWN CONTROLS — eye, fit, the direction toggles and its drag handle; consulted only for the panel whose id is selection
+dn_global.js|THE TWO SURFACES ABOVE EVERY PANEL — the work wheel and the global master slider, tested before any panel is consulted
+dn_knobs.js|THE KNOB PAGE STAGE — the only input path on face 2. Owns priority, owns no geometry
+dn_marquee.js|THE LAST RESORT — a press that hit nothing arms the marquee on a hold timer, and the timer re-checks the world before it fires
+dn_master.js|THE PANEL'S OWN CHROME GRIPS — the corner resize square and the minimized master slider with its bound knob
+dn_selection.js|THE SELECTION BOX — its action icons, its scale grip and its drag band, all read from the bounding box the router computes

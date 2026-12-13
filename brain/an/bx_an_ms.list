@@ -1,0 +1,26 @@
+#date 2026-09-15  #shard ms
+# anchor | file:line | kind
+ms_anchor.js@anchor|js/core/ms-probe/ms_anchor.js:7|m
+ms_anchor.js@unanchoredCount|js/core/ms-probe/ms_anchor.js:19|m
+ms_anchor.js@exportAnchored|js/core/ms-probe/ms_anchor.js:25|m
+ms_coverage.js@coverage|js/core/ms-probe/ms_coverage.js:7|m
+ms_entry.js@_makeEntry|js/core/ms-probe/ms_entry.js:6|f
+ms_entry.js@_record|js/core/ms-probe/ms_entry.js:17|f
+ms_entry.js@_calc|js/core/ms-probe/ms_entry.js:23|f
+ms_entry.js@_commit|js/core/ms-probe/ms_entry.js:42|f
+ms_entry.js@_get|js/core/ms-probe/ms_entry.js:51|f
+ms_read.js@_probes|js/core/ms-probe/ms_read.js:7|m
+ms_read.js@all|js/core/ms-probe/ms_read.js:9|m
+ms_read.js@reset|js/core/ms-probe/ms_read.js:16|m
+ms_read.js@resetAll|js/core/ms-probe/ms_read.js:20|m
+ms_read.js@allAsMap|js/core/ms-probe/ms_read.js:24|m
+ms_read.js@topAvg|js/core/ms-probe/ms_read.js:33|m
+ms_read.js@topLabel|js/core/ms-probe/ms_read.js:42|m
+ms_read.js@dotAtlasMetrics|js/core/ms-probe/ms_read.js:51|m
+ms_read.js@log|js/core/ms-probe/ms_read.js:68|m
+ms_record.js@call|js/core/ms-probe/ms_record.js:9|m
+ms_record.js@callAsync|js/core/ms-probe/ms_record.js:18|m
+ms_record.js@wrap|js/core/ms-probe/ms_record.js:27|m
+ms_record.js@wrapAsync|js/core/ms-probe/ms_record.js:31|m
+ms_record.js@record|js/core/ms-probe/ms_record.js:35|m
+ms_record.js@stats|js/core/ms-probe/ms_record.js:40|m

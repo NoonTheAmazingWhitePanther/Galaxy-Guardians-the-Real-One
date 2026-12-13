@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @debugDraw+1  (3 blocks)
+#file am_debug.js js/input/maps/static/aims/am_debug.js c9316a9d2db460c4870bf67addf5ca8cfacf2c76
+@(top)+1 L1-2
+> // → am_debug.md#file
+> // @role: debugDraw, test and debugInfo — the read-only window on all of it
+@debugDraw L7
+>   // → am_debug.md#debug
+@debugDraw+1 L13
+>     // → am_debug.md#debugdraw

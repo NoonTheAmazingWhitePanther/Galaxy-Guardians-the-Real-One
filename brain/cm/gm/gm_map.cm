@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_makeInfoButton+1  (5 blocks)
+#file gm_map.js js/ui/maps/gui-mode/gm_map.js 7ba54bc7f628d4858215e788e2cedcbe61293c7b
+@(top)+1 L1-2
+> // → gm_map.md#file
+> // @role: GuiModeMap — the live state and everything that applies a dress code to the page
+@init+1 L25
+>     // → gm_map.md#init
+@apply+1 L80
+>     // → gm_map.md#apply
+@_snapshot+1 L127
+>     // → gm_map.md#snapshot
+@_makeInfoButton+1 L133
+>     // → gm_map.md#makeinfobutton

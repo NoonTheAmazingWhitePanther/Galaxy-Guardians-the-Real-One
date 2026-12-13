@@ -1,0 +1,240 @@
+{
+  "source": "js/core/co_ms-probe.js",
+  "sourceSha": "c8e8aef3ad01",
+  "outDir": "js/core/ms-probe",
+  "barrelHeader": [
+    1,
+    33
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. MsProbe has three getters —\n// _probes, topAvg, topLabel — and Object.assign INVOKES a getter and copies\n// the RESULT. topAvg would freeze at whatever it read at boot, which for a\n// measurement tool is the worst possible silent failure: it would keep\n// answering, and the answer would be from load time. That exact mistake left\n// de_work-wheel.js throwing from 2026-07-31 to 2026-08-02.\n//\n// THE ANCHOR MAP moved to ms_maps.js and scripts/check-anchors.mjs was\n// repointed at it — the script reads that block as TEXT and rewrites its\n// `// :NNN` comments in place, so it must open the file the block lives in.\n//\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    101,
+    623,
+    628
+  ],
+  "dropNotes": {
+    "101": "the object opener — each part declares its own literal",
+    "623": "the object closer",
+    "628": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "ms_entry.js",
+      "role": "§27.1 THE LIST — gather dumb, calculate once. The hot path stores a float and bumps an index; everything else happens on the window walk",
+      "lines": [
+        [
+          35,
+          99
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical to\n// co_ms-probe.js. None of these is on the barrel — they are the machinery,\n// not the surface."
+        },
+        {
+          "text": "export { WINDOW, PACK, _makeEntry, _record, _calc, _commit, _probes, _get };"
+        }
+      ],
+      "exports": [
+        "WINDOW",
+        "PACK",
+        "_makeEntry",
+        "_record",
+        "_calc",
+        "_commit",
+        "_probes",
+        "_get"
+      ],
+      "imports": []
+    },
+    {
+      "file": "ms_record.js",
+      "role": "the measuring surface — enabled, call, callAsync, wrap, wrapAsync, record, stats. Everything that takes a sample",
+      "lines": [
+        {
+          "text": "export const RECORD = {"
+        },
+        [
+          103,
+          207
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "RECORD"
+      ],
+      "imports": [
+        {
+          "from": "./ms_entry.js",
+          "names": [
+            "WINDOW",
+            "_record",
+            "_calc",
+            "_probes",
+            "_get"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ms_maps.js",
+      "role": "the three declarative tables — NEST_EXACT, NEST, and §46 THE ANCHOR. Data, no behaviour. scripts/check-anchors.mjs reads THE ANCHOR block out of this file as text",
+      "lines": [
+        {
+          "text": "export const MAPS = {"
+        },
+        [
+          209,
+          357
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MAPS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "ms_anchor.js",
+      "role": "anchor(), unanchoredCount and exportAnchored — resolving a label against THE ANCHOR and reporting what is not covered",
+      "lines": [
+        {
+          "text": "export const ANCHORING = {"
+        },
+        [
+          359,
+          424
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "ANCHORING"
+      ],
+      "imports": [
+        {
+          "from": "./ms_entry.js",
+          "names": [
+            "WINDOW",
+            "_probes"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ms_coverage.js",
+      "role": "coverage — the auditor. One member, 99 lines, and the only thing in this file that judges rather than reports",
+      "lines": [
+        {
+          "text": "export const COVERAGE = {"
+        },
+        [
+          426,
+          524
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "COVERAGE"
+      ],
+      "imports": [
+        {
+          "from": "./ms_entry.js",
+          "names": [
+            "_probes"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ms_read.js",
+      "role": "the read side — all, reset, resetAll, allAsMap, topAvg, topLabel, dotAtlasMetrics, log. Nothing here takes a sample",
+      "lines": [
+        {
+          "text": "export const READ = {"
+        },
+        [
+          526,
+          622
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "READ"
+      ],
+      "imports": [
+        {
+          "from": "./ms_entry.js",
+          "names": [
+            "_probes"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./ms-probe/ms_record.js",
+        "names": [
+          "RECORD"
+        ]
+      },
+      {
+        "from": "./ms-probe/ms_maps.js",
+        "names": [
+          "MAPS"
+        ]
+      },
+      {
+        "from": "./ms-probe/ms_anchor.js",
+        "names": [
+          "ANCHORING"
+        ]
+      },
+      {
+        "from": "./ms-probe/ms_coverage.js",
+        "names": [
+          "COVERAGE"
+        ]
+      },
+      {
+        "from": "./ms-probe/ms_read.js",
+        "names": [
+          "READ"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [",
+      "  ['RECORD', RECORD], ['MAPS', MAPS], ['ANCHORING', ANCHORING],",
+      "  ['COVERAGE', COVERAGE], ['READ', READ],",
+      "];",
+      "",
+      "const _seen = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seen.has(key)) throw new Error(`[MsProbe] duplicate member \"${key}\": ${_seen.get(key)} and ${name}`);",
+      "    _seen.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const MsProbe = _asm;",
+      "",
+      "@@RANGE 625 627"
+    ],
+    "default": {
+      "name": "MsProbe",
+      "from": null
+    }
+  }
+}

@@ -1,0 +1,318 @@
+{
+  "source": "js/debug/de_auto-tuner.js",
+  "sourceSha": "0abd6e5e2b8a",
+  "outDir": "js/debug/auto-tuner",
+  "barrelHeader": [
+    1,
+    33
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// _step alone was 110 lines and is the whole state machine — cooldown,\n// settle, measure, keep or revert. It gets its own file so the phases can be\n// read without scrolling past the twenty small members that serve them.\n//\n// THE WEIRD keeps its own file too. It is the part that mutates knobs at\n// random on purpose, and the three-variable safety law lives with it rather\n// than in a constants pile at the top of a 471-line module.\n//\n// AutoTuner._loop is assigned AFTER assembly, exactly as before — it is a\n// self-reference and cannot be written inside the literal.\n//\n// Assembled by descriptor, not Object.assign: debugInfo is a getter.\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    78,
+    464,
+    470
+  ],
+  "dropNotes": {
+    "35": "the import block — re-declared in the parts that use each name",
+    "78": "the object opener — each part declares its own literal",
+    "464": "the object closer",
+    "470": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "at_consts.js",
+      "role": "its own vault key, the phase timings, the rescue thresholds, and THE WEIRD's ranges and safety law",
+      "lines": [
+        [
+          41,
+          76
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// None of these is on the barrel.\nexport {\n  STORAGE_KEY, COOLDOWN_MS, SETTLE_MS, MEASURE_MS, KEEP_MARGIN,\n  RESCUE_RATIO, RESCUE_GAP_MS, RESCUE_MAX, LIVE_EXCLUDE,\n  WEIRD_VARS, WEIRD_EVERY, WEIRD_RANGES,\n};"
+        }
+      ],
+      "exports": [
+        "STORAGE_KEY",
+        "COOLDOWN_MS",
+        "SETTLE_MS",
+        "MEASURE_MS",
+        "KEEP_MARGIN",
+        "RESCUE_RATIO",
+        "RESCUE_GAP_MS",
+        "RESCUE_MAX",
+        "LIVE_EXCLUDE",
+        "WEIRD_VARS",
+        "WEIRD_EVERY",
+        "WEIRD_RANGES"
+      ],
+      "imports": []
+    },
+    {
+      "file": "at_state.js",
+      "role": "the live state, the ledger, load/save to its own vault, and start/stop/toggle",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          79,
+          152
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "../de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "../../core/co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "./at_consts.js",
+          "names": [
+            "STORAGE_KEY",
+            "LIVE_EXCLUDE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "at_trial.js",
+      "role": "picking a knob, proposing a candidate from its ladder, and putting it back if the trial failed",
+      "lines": [
+        {
+          "text": "export const TRIAL = {"
+        },
+        [
+          154,
+          197
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "TRIAL"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../de_benchmark.js",
+          "names": [
+            "autoLadder"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "at_weird.js",
+      "role": "THE WEIRD — random evolution, on purpose. Three variables at a time, which is the safety law, not a tuning choice",
+      "lines": [
+        {
+          "text": "export const WEIRD = {"
+        },
+        [
+          199,
+          267
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "WEIRD"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./at_consts.js",
+          "names": [
+            "WEIRD_VARS",
+            "WEIRD_RANGES"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "at_step.js",
+      "role": "_step — the state machine. Cooldown, settle, measure, then keep or revert; plus the rescue that fires when it has dug a hole",
+      "lines": [
+        {
+          "text": "export const STEP = {"
+        },
+        [
+          269,
+          415
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STEP"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides",
+            "ScreenGov"
+          ]
+        },
+        {
+          "from": "../de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "./at_consts.js",
+          "names": [
+            "RESCUE_GAP_MS",
+            "RESCUE_MAX",
+            "COOLDOWN_MS",
+            "SETTLE_MS",
+            "MEASURE_MS",
+            "KEEP_MARGIN",
+            "RESCUE_RATIO",
+            "WEIRD_EVERY"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "at_reset.js",
+      "role": "factoryReset and debugInfo — putting every knob back, and the read-only window on what the tuner thinks",
+      "lines": [
+        {
+          "text": "export const RESET = {"
+        },
+        [
+          417,
+          463
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "RESET"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../../core/governors/go_governor-profiles.js",
+          "names": [
+            "GovernorProfiles"
+          ]
+        },
+        {
+          "from": "../de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "./at_consts.js",
+          "names": [
+            "STORAGE_KEY"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./auto-tuner/at_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./auto-tuner/at_trial.js",
+        "names": [
+          "TRIAL"
+        ]
+      },
+      {
+        "from": "./auto-tuner/at_weird.js",
+        "names": [
+          "WEIRD"
+        ]
+      },
+      {
+        "from": "./auto-tuner/at_step.js",
+        "names": [
+          "STEP"
+        ]
+      },
+      {
+        "from": "./auto-tuner/at_reset.js",
+        "names": [
+          "RESET"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['STATE', STATE], ['TRIAL', TRIAL], ['WEIRD', WEIRD], ['STEP', STEP], ['RESET', RESET]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[AutoTuner] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const AutoTuner = _asm;",
+      "",
+      "@@RANGE 466 466",
+      "",
+      "@@RANGE 468 468"
+    ],
+    "default": {
+      "name": "AutoTuner",
+      "from": null
+    }
+  }
+}

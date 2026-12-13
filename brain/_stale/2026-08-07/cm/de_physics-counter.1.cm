@@ -1,0 +1,55 @@
+#part 1/2  @_debugOn … @_debugOn+6  (7 blocks)
+#file de_physics-counter.js js/debug/de_physics-counter.js 84dd17e911a1dec8d3032c4804cda810a6e55348
+@_debugOn L1-8
+> /**
+>  * js/debug/de_physics-counter.js
+>  *
+>  * Counts physics operations per frame.
+>  * All increments go through add() which is a no-op when debug is off.
+>  * Physics files (tick.js, collisions.js) call PhysicsCounter.add('key').
+>  * reset() is called once per rAF at the top of mainLoop via DebugRouter.resetAll().
+>  */
+@_debugOn+1 L13-16
+>   // THE DEMAND LAW (Noon 2026-07-21): a placed READING (GUI grid stat
+>   // widget) is a standing demand to measure — the materializer raises this
+>   // flag while any stat widget is on screen, so counters count in a normal
+>   // game too. Remove the widget and the overhead returns to zero.
+@_debugOn+2 L25-29
+>     // ── THE DENOMINATOR (W.FIDELITY step 1, GG440) ──────────────────────
+>     // springsSolved without springsDue is a numerator with nothing under
+>     // it. A channel with no denominator reports UNKNOWN, never 100%.
+>     // Due counts every spring the solver was HANDED; solved counts the ones
+>     // it actually integrated. The gap is broken springs and dead particles.
+@_debugOn+3 L33-39
+>     // ── THE GRAVITY PATH MIX (Noon 2026-07-28) ──────────────────────────
+>     // applyGravity has FOUR exits and they differ by more than an order of
+>     // magnitude in cost. The phase timer says gravity took 6ms; it has never
+>     // said WHY. These say which road the particles took to get there.
+>     // Incremented as plain locals inside the tick and flushed ONCE per tick
+>     // — a per-particle function call would cost more than the paths it
+>     // measures (§42, measurement must not consume what it measures).
+@_debugOn+4 L46-56
+>     // ── THE CHECK SPLIT (W.FIDELITY step 1, GG440) ──────────────────────
+>     // `gravityChecks` was ONE key fed by THREE call sites whose costs are
+>     // nothing alike: the grid's near ring, the ghost far-cluster's near
+>     // list, and the legacy O(N) walk. Summed, it could not answer the one
+>     // question the register asks — how much of the planet field is exact.
+>     // Split at the three sites. The sum is derivable; the split is not.
+>     //
+>     // `gravityGridSamples` is GONE, not renamed. It was incremented in the
+>     // same branch, under the same condition, with no exit between it and
+>     // `gravGrid++` — two names for one number, which is the second-copy
+>     // fault R.0 exists to prevent. Read `gravGrid`.
+@_debugOn+5 L61-65
+>     // ── THE COLLISION DENOMINATORS (W.FIDELITY step 1, GG440) ───────────
+>     // `collisionsResolved` read 0 at both 100 and 140 bodies while the
+>     // phase cost 1.07 and 1.92ms. Zero is not a broken counter — both its
+>     // sites sit inside an approaching-pair guard, so zero means nothing
+>     // touched. These say what the 1.92ms was spent on instead.
+@_debugOn+6 L69-74
+>     // NOT `collisionsTunneled`. We cannot prove a tunnel without the
+>     // previous positions; this counts pairs where relative travel over the
+>     // check interval EXCEEDED their separation, so a clean pass-through was
+>     // geometrically possible. It over-reports (direction is ignored), which
+>     // is the safe direction for a gate. A counter named for proof that only
+>     // measures possibility would be a lie. See W.FIDELITY.

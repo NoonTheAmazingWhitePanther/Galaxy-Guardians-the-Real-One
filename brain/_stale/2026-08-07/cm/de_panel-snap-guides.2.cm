@@ -1,0 +1,52 @@
+#part 2/2  @getImage … @isDup+1  (4 blocks)
+#file de_panel-snap-guides.js js/debug/de_panel-snap-guides.js b59181372b65c59fb635fbf059658248738b6b07
+@getImage L126-156
+>   /**
+>    * Render (or return cached) guide image for the current frame.
+>    *
+>    * FIX: this used to be built at canvasW×canvasH = window.innerWidth×
+>    * window.innerHeight — CSS-pixel VALUES used directly as the offscreen
+>    * canvas's RAW pixel buffer size (not multiplied by dpr, unlike the
+>    * main canvas — see main.js's resize(): canvas.width = innerWidth*dpr).
+>    * Two real consequences, not just one:
+>    *   1. Lower resolution than the main canvas (blurry lines once
+>    *      upscaled through the ambient dpr transform at blit time).
+>    *   2. A genuine positioning/clipping bug: the buffer was implicitly
+>    *      assuming panel-space [0,innerWidth]×[0,innerHeight] always
+>    *      equals the visible screen — true ONLY at default zoom=1/pan=0.
+>    *      This debug view supports zoom 0.15–2.5 and pan (a real,
+>    *      documented feature) — at any other pan/zoom, the actually-
+>    *      visible panel-space region is a different rectangle entirely,
+>    *      so guides for panels outside that narrow default range were
+>    *      silently clipped off the offscreen buffer (never drawn at all),
+>    *      or the whole overlay landed in the wrong place relative to
+>    *      what's actually on screen.
+>    *
+>    * Fix: build the offscreen buffer at the REAL device-pixel canvas size
+>    * (canvasWDevice/canvasHDevice — pass ctx.canvas.width/height, already
+>    * dpr-multiplied), and bake the SAME pan/zoom/dpr transform the main
+>    * canvas uses into this offscreen context before drawing any lines —
+>    * so panel-space coordinates land in the right place regardless of
+>    * current pan/zoom, at full device resolution. The caller then blits
+>    * this image in raw device-pixel space (identity transform) — the
+>    * transform is already baked in, blitting through the ambient
+>    * transform AGAIN would double-apply it.
+>    */
+@getImage+1 L168
+>     // Faint background grid first (under everything)
+@getImage+2 L178-188
+>     // Panel-derived guides — ONLY lines actually "hit" (within
+>     // SNAP_THRESHOLD of the dragged panel right now) are ever drawn.
+>     // FIX ("too many white lines, impossible to see anything"): this used
+>     // to draw all 7 candidate guide lines from EVERY other visible panel
+>     // unconditionally, just dimmer when not hit — with this project's
+>     // usual 15-20 open panels that's 100+ overlapping lines on screen at
+>     // once. Real Adobe/Canva-style snap guides only ever show a line once
+>     // the dragged object's edge is actually near it; they don't pre-draw
+>     // every theoretical alignment on the canvas. Dedup still collapses a
+>     // cluster of panels that are all aligned to the same position into
+>     // one stroke instead of a stack of overlapping ones.
+@isDup+1 L208-210
+>     // 90° arcs at real intersections between a "hit" vertical + horizontal
+>     // pair only — keeps the readout to meaningful corners, not every
+>     // theoretical crossing on the canvas.

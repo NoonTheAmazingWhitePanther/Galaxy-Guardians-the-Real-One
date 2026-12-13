@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_copy+1  (4 blocks)
+#file ai_say.js js/debug/ai/ai_say.js 413df5c150997d47edf4d4778db4c1db103b79e2
+@(top)+1 L1-2
+> // → ai_say.md#file
+> // @role: everything that puts text on the page. A part of AiConsole, assembled by the barrel
+@_report L23
+>   // → ai_say.md#say
+@_headerNow+1 L42
+>     // → ai_say.md#headernow
+@_copy+1 L85
+>     // → ai_say.md#copy

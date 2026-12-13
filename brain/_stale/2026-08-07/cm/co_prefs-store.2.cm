@@ -1,0 +1,56 @@
+#part 2/3  @_integrityOk … @init  (13 blocks)
+#file co_prefs-store.js js/core/co_prefs-store.js 320faf6501a1e2088dcb6c5977feabff8287e6ca
+@_integrityOk L142
+>   // Verify a parsed prefs doc: integrity counts must match the declaration.
+@apply+1 L153-154
+>     // Carry the revision forward — it counts this profile's total tuning
+>     // history across every session, not just this one run.
+@apply+2 L156-157
+>     // Each and every variable checked: must exist, be finite, and sit inside
+>     // the range that knob can actually receive (from its config governor).
+@apply+3 L174-179
+>     // ═══ §24.2 AT THE BOOT DOOR (Origin Law) ═══ Anything that changes
+>     // engine state at startup must announce itself on the stack. Restored
+>     // manual knobs are exactly that: the boot is no longer the code's own
+>     // boot. YELLOW — might not fit right — with the doors to inspect
+>     // (GGPrefs.knobs()) and to measure a true code-default boot
+>     // (GGPrefs.clearKnobs() → reload). Guarded: core must not import ui.
+@apply+4 L195-198
+>     // STARTUP COORDINATE FIX: the saved pan was measured on the viewport it
+>     // was saved in. If the debug table's centroid now lands off-screen (device
+>     // rotation, resize, different window), re-center it instead of restoring a
+>     // view of empty space.
+@save+1 L225-226
+>       // Two-phase, always duplicated: the TEMP copy lands first, then the
+>       // main file. If the app dies mid-write, at least one of them is whole.
+@load L234-236
+>   // Load with the fail-safe: main file first; if it's missing, unparseable,
+>   // or its integrity counts don't match (saved undone → assured problems),
+>   // fall back to the temp duplicate. Returns a status for the toast.
+@clear+1 L282-286
+>   // ═══ THE CLEAN-BOOT DOORS (Origin Law, 2026-07-22) ═══════════════════════
+>   // The vault accretes: weeks of touched knobs + (before the Origin Law)
+>   // every machine experiment, all silently re-applied at boot. These two
+>   // are the stethoscope and the scalpel — inspect the residue, then measure
+>   // what the engine's OWN boot actually does.
+@knobs L288
+>   /** Every knob that would ride into the next boot: { key: {value, origin} }. */
+@clearKnobs L300-306
+>   /**
+>    * Knobs only — every manual knob back to AUTO, saved immediately. Panels,
+>    * view, and GUI layouts are untouched (they are geometry, not engine
+>    * state). Reload after this and the boot is the code's own boot: every
+>    * governor AUTO, zero vault residue. THE test for "is the lock in the
+>    * vault or in the code" — the POCO votes on the number it shows.
+>    */
+@_toast L326-327
+>   // "LAST SESSION PREFERENCES LOADED" — a quick Matrix-style text beneath the
+>   // debug bar: glyphs scramble and resolve left→right, hold a beat, fade out.
+@resetToBase L356-358
+>   // Explicit factory reset — wipes the user profile and re-seeds fresh
+>   // from Base (GovernorProfiles.BALANCE). The only path back to Base
+>   // after the first session; nothing else ever re-applies it silently.
+@init L367-369
+>   // Call once at startup AFTER the panels exist: load + validate, announce,
+>   // then autosave forever — including on sudden closure (pagehide/beforeunload
+>   // is the fail-safe for the app dying: the last results still land).

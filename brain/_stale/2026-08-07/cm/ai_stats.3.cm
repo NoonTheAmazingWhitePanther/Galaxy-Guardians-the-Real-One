@@ -1,0 +1,33 @@
+#part 3/3  @leg+7 … @leg+12  (6 blocks)
+#file ai_stats.js js/debug/ai/ai_stats.js c259ffc6bf0d442df0af8cd29f524406887a178e
+@leg+7 L242-254
+>       // A FIXED fps THRESHOLD IS A MOVING ms THRESHOLD. The old gate was
+>       // |dfps| < 1, which is 0.5ms at 44fps and 2.5ms at 20fps — the same rule
+>       // promoting half a millisecond to a finding up top while burying two
+>       // milliseconds down low. GG434 printed "A is faster" for a 0.56ms delta
+>       // and "NO MEASURABLE DIFFERENCE" for 0.37ms in the same run, with the
+>       // rig's own same-knob repeat spread sitting at 0.38ms. Judge in
+>       // milliseconds, against a floor this hardware can actually resolve — and
+>       // that floor is NOT a constant, nor a guess. Two A-A null controls (the
+>       // SAME renderMode value on both sides, load pinned at 118-119 bodies)
+>       // returned +0.49ms and +1.33ms on a ~57ms frame. The 1.5% coefficient
+>       // put the gate at 1.30ms, so the second null control was awarded "A is
+>       // faster" — a knob that did not move, winning. 1.33/57.7 = 2.3%, so the
+>       // floor is at least 2.5% here. Raise it until the controls come back null.
+@leg+8 L256-258
+>       // Both controls also came back with the SECOND leg slower, at stable
+>       // load. That is not noise, it is position: the device is warmer by leg B.
+>       // Nothing here corrects for it — run every A/B both ways and compare.
+@leg+9 L262-264
+>       // Load drift: bodies decay through a run, so leg B routinely measures a
+>       // LIGHTER world than leg A. Small is tolerable, but it always flatters
+>       // whichever value went second, so name it once it passes 2%.
+@leg+10 L266
+>       // Time-boxed legs of different lengths are not the same experiment twice.
+@leg+11 L304
+>       // Put the knob back exactly as found, manual-ness included.
+@leg+12 L309-312
+>       // THE CLEANUP IS ALSO A GEOMETRY WRITE. Restoring a lattice knob voids
+>       // the build again on the way out, which left the NEXT test in a pasted
+>       // list opening its A leg in WARMUP — one command silently poisoning the
+>       // one after it. Leave the engine in the state we found it in.

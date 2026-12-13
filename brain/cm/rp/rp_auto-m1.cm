@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @toggle+1  (7 blocks)
+#file rp_auto-m1.js js/core/render-pulse/rp_auto-m1.js 369e4d247ab462bb8b4e6c38449dea07a561f4a7
+@(top)+1 L1-2
+> // → rp_auto-m1.md#file
+> // @role: AUTO M1 — the piano climbed ONE key at a time, up or down, with a deadband. ADAPT jumps to a whole pattern and can only land on the 8 a stride of 1..8 produces; M1 reaches everything in between
+@(top)+2 L11
+> // → rp_auto-m1.md#min-paints
+@(top)+3 L22
+> // → rp_auto-m1.md#lastpaint
+@_ceiling L30
+> // → rp_auto-m1.md#ceiling
+@_slots L37
+> // → rp_auto-m1.md#slots
+@lastSample L66
+>   // → rp_auto-m1.md#autom1
+@toggle+1 L90
+>     // → rp_auto-m1.md#tick

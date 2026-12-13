@@ -1,0 +1,12 @@
+{
+  "n": 8,
+  "fill": 10,
+  "focus": true,
+  "frames": 60,
+  "seed": 1,
+  "coverage": 33.57,
+  "runsPerFrame": 12,
+  "bytesBits": 480,
+  "worstGapFrames": 21,
+  "worstGapMs": 350
+}

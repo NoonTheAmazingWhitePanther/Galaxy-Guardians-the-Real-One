@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard cn
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_cn.list
+cn_button.js|js/debug/controls/|63|5f99|ButtonControl
+cn_checkbox.js|js/debug/controls/|55|d842|CheckboxControl
+cn_color.js|js/debug/controls/|106|783f|ColorPickerControl
+cn_dropdown.js|js/debug/controls/|111|9d0b|DropdownControl
+cn_knob.js|js/debug/controls/|62|7111|KnobControl
+cn_metrics.js|js/debug/controls/|43|95d1|-
+cn_renderer.js|js/debug/controls/|57|1a73|ControlRenderer
+cn_reset-button.js|js/debug/controls/|48|84fe|ResetButtonControl
+cn_slider.js|js/debug/controls/|74|eaa1|SliderControl
+cn_type.js|js/debug/controls/|13|9b9e|ControlType
+cn_wide-button.js|js/debug/controls/|79|a207|WideButtonControl,WIDE_BTN_H

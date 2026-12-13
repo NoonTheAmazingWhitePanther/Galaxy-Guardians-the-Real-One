@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file id_util.js js/input/debug/id_util.js 5ad3f2a276857230baab70f928f3d49df2659d98
+@(top)+1 L1-2
+> // → id_util.md#file
+> // @role: the input surface's shared constants and helpers, lifted verbatim
+@(top)+2 L21
+> // → id_util.md#marquee-hold-ms
+@(top)+3 L23
+> // → id_util.md#swipe-px

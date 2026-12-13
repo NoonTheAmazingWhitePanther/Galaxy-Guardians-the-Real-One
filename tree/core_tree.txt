@@ -1,0 +1,14 @@
+core/   SYANIN 1.013   10 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+│   ├── core/
+│   │   ├── dormancy/
+│   │   ├── future-cache/
+│   │   ├── governor/
+│   │   ├── governors/
+│   │   ├── maps/
+│   │   │   ├── map-rule/
+│   │   ├── ms-probe/
+│   │   ├── que-ops/
+│   │   ├── render-pulse/

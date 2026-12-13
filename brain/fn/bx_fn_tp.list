@@ -1,0 +1,6 @@
+#root js/debug/maps/ai-templates/
+tp_gui.js 
+tp_input.js 
+tp_physics.js 
+tp_render.js 
+tp_system.js 

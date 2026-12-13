@@ -1,0 +1,22 @@
+#part 1/1  @(top)+1 … @_bakeRotary  (10 blocks)
+#file de_slider-atlas.js js/debug/de_slider-atlas.js 431c7a9e6e678c46558d6e2a522eb5dcae031657
+@(top)+1 L5
+> // → de_slider-atlas.md#frames
+@(top)+2 L9
+> // → de_slider-atlas.md#h
+@(top)+3 L12
+> // → de_slider-atlas.md#rot
+@_sliderScale+1 L19
+>   // → de_slider-atlas.md#sliderscale
+@_knobScale+1 L23
+>   // → de_slider-atlas.md#knobscale
+@_dprSlider L29
+> // → de_slider-atlas.md#dprslider
+@_rr L41
+> // → de_slider-atlas.md#rr
+@_bakeHorizontal L53
+> // → de_slider-atlas.md#bakehorizontal
+@_bakeVertical L96
+> // → de_slider-atlas.md#bakevertical
+@_bakeRotary L138
+> // → de_slider-atlas.md#bakerotary

@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard misc
+# anchor | file:line | kind
+light_tuning_layer.js@tileAt|js/ui/light_tuning_layer.js:52|f
+light_tuning_layer.js@clampToSpec|js/ui/light_tuning_layer.js:64|f
+light_tuning_layer.js@visible|js/ui/light_tuning_layer.js:74|m
+light_tuning_layer.js@toggle|js/ui/light_tuning_layer.js:75|m
+light_tuning_layer.js@setVisible|js/ui/light_tuning_layer.js:76|m
+light_tuning_layer.js@active|js/ui/light_tuning_layer.js:79|m
+light_tuning_layer.js@draw|js/ui/light_tuning_layer.js:81|m
+light_tuning_layer.js@hit|js/ui/light_tuning_layer.js:123|m
+light_tuning_layer.js@dragStart|js/ui/light_tuning_layer.js:138|m
+light_tuning_layer.js@dragMove|js/ui/light_tuning_layer.js:145|m
+light_tuning_layer.js@dragEnd|js/ui/light_tuning_layer.js:155|m
+light_tuning_layer.js@dragging|js/ui/light_tuning_layer.js:157|m
+main.js@init|js/main.js:22|f

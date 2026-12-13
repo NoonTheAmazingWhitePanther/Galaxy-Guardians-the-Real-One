@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_export-config.js js/debug/de_export-config.js d3ca8ba7031e796c36a2b175ba066cebda7ec3aa
+@(top)+1 L1-2
+> // → de_export-config.md#file
+> // @role: THE BARREL for js/debug/export-config/. The whole tuning state in one paste, because there is no devtools on the POCO. A DIFF and not a dump — changed knobs lead, everything else is a count

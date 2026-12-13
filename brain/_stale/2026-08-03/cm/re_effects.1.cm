@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @bytesFor+5  (10 blocks)
+#file re_effects.js js/rendering/re_effects.js edcb630e9a7a0b4e26e548d495a8b87fda615987
+@(top)+1 L1-5
+> /**
+> js/rendering/re_effects.js
+> Prime Module: Stars, flashes, novas, and nebula rendering.
+> FIX (2026-06-14): Added safety checks for undefined gc values
+> */
+@(top)+2 L16
+>     // Sprites are the shared alphabet every layer stamps from.
+@(top)+3 L26-34
+> // ═══ BAKED STARFIELD, LAYERED (Noon 2026-07-21) ══════════════════════════
+> // The whole backdrop is baked to phase frames — the twinkle is one global
+> // sine sweep, so N frames capture the whole field shimmering, and a live
+> // draw is ONE drawImage per layer instead of one per star. Everything is
+> // dialable from the STARFIELD panel: min/max size, count, frames, and the
+> // number of parallax LAYERS ("images"). Each layer is its own transparent
+> // frame set; drawn in order over the black screen they composite with NO
+> // blend mode at all — transparent stars over black is the compositing.
+> // Deeper layers scroll slower for parallax.
+@(top)+4 L49-78
+> // ═══ THE STAR ATLAS BUDGET (Noon 2026-07-26) ═════════════════════════════
+> //
+> // MEASURED, not guessed. The atlas is frames × fullscreen-cell × dpr, and it
+> // was unbounded. On a 360×682 phone at dpr 2 with starFrames 16 that is a
+> // 4×4 grid of 720×1364 cells:
+> //
+> //     2880 × 5456 = 15.7 Mpx = 62.9 MB in ONE canvas
+> //
+> // It cost 19.5fps. Removing it took the engine from 17.9 to 37.4 at zero
+> // planets, and the fps curve against atlas bytes has a KNEE, not a slope:
+> //
+> //     3.9 MB -> 37.0    15.7 MB -> 37.4    35.4 MB -> 36.5    62.9 MB -> 34.5
+> //
+> // Flat to roughly 16MB, then it falls. Nothing about that number is a
+> // property of the knobs — it is a property of how much texture the GPU will
+> // hold before it starts paying to move it. So the budget is in BYTES, the way
+> // novaAtlasCapMB and graphBakeCapMB already are; this surface simply never
+> // got the pattern.
+> //
+> // WHY THIS MATTERS BEYOND THE POCO: the cell IS the screen. A tablet or a
+> // maximised desktop window makes the atlas larger, not smaller, so a config
+> // tuned by hand on one device is wrong on every other one. A byte cap is the
+> // only form of this fix that travels.
+> //
+> // ORDER OF SACRIFICE. Scale is spent before frames, deliberately: dropping
+> // starFieldScale from 1 to 0.5 was MEASURED AS FREE (37.7 vs 37.4) because
+> // stars are small bright dots on black — the most upscale-forgiving content
+> // there is. Dropping frames kills the twinkle animation outright, which is
+> // the whole reason the frames exist. So: soften the pixels first, and only
+> // spend animation if softening was not enough.
+@(top)+5 L84-87
+> /**
+>  * Fit (frames, scale) inside the byte budget and report what it cost.
+>  * Returns { frames, scale, mb, capMB, clamped }.
+>  */
+@bytesFor+1 L108
+>     // 1. Spend SCALE first — measured free.
+@bytesFor+2 L110
+>     // 2. Only then spend FRAMES, which is spending the animation.
+@bytesFor+3 L125
+>     // THE BUDGET decides, not the knobs. The knobs are the REQUEST.
+@bytesFor+4 L132-134
+>         // Announced, because a silent clamp is indistinguishable from a knob
+>         // that does not work — and this engine has already lost a session to
+>         // exactly that confusion.
+@bytesFor+5 L143-144
+>         // Each layer's own stars. Deeper layers (higher L) sit "further back":
+>         // smaller, dimmer, and they'll scroll slower.

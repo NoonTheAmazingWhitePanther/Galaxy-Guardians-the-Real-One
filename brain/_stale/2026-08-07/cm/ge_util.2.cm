@@ -1,0 +1,77 @@
+#part 2/3  @(top)+2 … @(top)+2  (1 blocks)
+#file ge_util.js js/ui/maps/gui-editor/ge_util.js b15926a2a54476f47e4e955ab21b29bd0f51a84f
+@(top)+2 L4-77
+> /**
+>  * js/ui/maps/ma_html-gui-editor.js
+>  * THE GUI EDITOR — the 4th debug face. (Noon 2026-07-19)
+>  *
+>  * The 4th long-press on the debug button leaves Statistics and enters THIS:
+>  * the HTML GUI page editor. HTML is the Common, always — so owning its grid
+>  * from inside the simulation is higher ground for every GUI instrument.
+>  *
+>  * PAGES. One page per mode the map dresses, each titled, swiped left/right
+>  * like the panel pages. Every page shows THE GRID itself (the same
+>  * --pad-size × --grid-cols/rows table from styles.css, drawn visible here)
+>  * and that page's widget layout.
+>  *
+>  * THE CELL LAWS:
+>  *   Empty cell     — tap: nothing. Long press: InsertAButton — the DropList
+>  *                    (in_droplist.js) opens; pick a function, the cell owns it.
+>  *   Presented cell — tap: check its visual toggle; the on/off animation runs
+>  *                    the toggle's visuals (preview, honest — toggles read
+>  *                    their REAL state through the DropList entry).
+>  *                    Long touch: draggable, snapping cell to cell.
+>  *                    At release: SIZING — drag outward from the cluster and
+>  *                    it grows in POWERS OF TWO per side (1×1 → 2×2 → 4×4);
+>  *                    drag inward to shrink. Tap anywhere else seals it.
+>  *
+>  * THE CLUSTER LAW (sizing). All cells of a sized widget are the same button
+>  * acting as one button — but each cell is its own hit pad. PRIME is the
+>  * middle cell if the span has one, else the first top-left. Prime carries
+>  * the pure function; every other pad dispatches prime + an iteration from
+>  * its compass direction relative to prime, outer rings hitting harder
+>  * (distance IS the manual change). The pan pad is the founding example:
+>  * prime = don't move, the pad above = move up, then clockwise — a full-size
+>  * pad for every direction. See InDroplist.dispatch.
+>  *
+>  * THE SAT RING (Noon 2026-07-19b). Long-press a placed widget and release
+>  * WITHOUT dragging — it stays where it is and presents its satellite
+>  * buttons, placed by the ONE placement law the debug satellites already
+>  * obey: SunSpread (ui_sun-spread.js) — full clock positioning, walking
+>  * slots until one is free of other widgets and the screen edge. One
+>  * satellite for now: 🗑 REMOVE — in this page's state the widget is simply
+>  * not there. Quick setup of unique modes and their buttons. Tap anywhere
+>  * else closes the ring. Long-press + DRAG remains move; release after a
+>  * drag remains sizing — the two gestures never collide.
+>  *
+>  * THE PERMANENT LAW (Noon 2026-07-19b). The DEBUG button is always above
+>  * the map but stays IN the grid: always touchable, never disabled, always
+>  * movable — but it MUST be there. Every page is seeded with it if absent,
+>  * and its sat ring shows 🔒 instead of 🗑: it cannot be removed, and says so.
+>  *
+>  * WHAT IS LIVE vs STAGED — stated plainly:
+>  *   LIVE: the face cycle, pages, visible grid, droplist insert, toggle
+>  *         preview, drag-to-move, power-of-two sizing, cluster role math,
+>  *         cluster dispatch (tapping pads in the editor FIRES the real
+>  *         functions so a layout can be felt while building it), the sat
+>  *         ring (SunSpread-placed, now with ↔ SPLIT on grown packs), MODE
+>  *         GROUPS (kind:'modes' — grown pads are radio mode switches; the
+>  *         Three Kinds Rule lives in in_droplist.js), the family-door
+>  *         permanence (a debug DOOR — pack or child — on every page), THE
+>  *         KNOB LIST (ma_knob-list.js — InsertAButton's second tab; a
+>  *         placed knob is a fixed −|AUTO|+ widget whose hand is the panels'
+>  *         own Governor class, values live-refreshed), THE MISSING COLUMN
+>  *         (full left pitches claimed as extra columns, saved layouts
+>  *         migrated to stay on their physical tracks), THE STAY LAW
+>  *         (InsertAButton survives the long-press release — scroll, tap,
+>  *         the chosen button appears immediately, fading in), THE FADE LAW
+>  *         (one CSS alpha tween, styles.css .gg-tween/.gg-hidden — in on
+>  *         appear, out on remove), THE CONTROL BAR (◀ CANCEL APPROVE
+>  *         DEFAULT ▶ above the Bottom Bar, editor-only), and persistence
+>  *         (localStorage 'gg-gui-layouts-v1' — every change auto-saves,
+>  *         always).
+>  *   STAGED: materializing these layouts as live widgets INSIDE each real
+>  *         mode (outside the editor). The data model and dispatch door are
+>  *         built for it; the runtime placement pass is the next session's
+>  *         work, flagged here instead of faked.
+>  */

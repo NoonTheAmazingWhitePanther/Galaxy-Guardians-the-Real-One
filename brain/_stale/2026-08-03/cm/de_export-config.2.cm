@@ -1,0 +1,61 @@
+#part 2/4  @sample … @runtime+3  (11 blocks)
+#file de_export-config.js js/debug/de_export-config.js 82985bee4e8ab9c1c493e3e28aff1a04aa3e4b5f
+@sample L107-111
+>   /**
+>    * One frame of the recorder. Called from the main loop; when nothing is
+>    * armed this is a boolean test, so the recorder cannot distort the thing it
+>    * exists to measure.
+>    */
+@sample+1 L116-121
+>     // THE FRAME LEDGER. sample() is called once per rAF callback, so counting
+>     // calls counts frames the browser actually delivered — which is the one
+>     // number no probe in the engine has ever held. Every frame figure we have
+>     // is DERIVED (beatsMissed × interval), i.e. it reports what the pulse
+>     // believes rather than what the display got. This is the ground truth to
+>     // check that belief against.
+@captureStats L152
+>   /** Aggregates over the finished run — what a comparison is actually read from. */
+@avgPh+1 L163-169
+>       // ── THE FRAME LEDGER ────────────────────────────────────────────────
+>       // The question a 10-second window exists to answer: of the vsyncs the
+>       // display offered over this span, how many did we actually paint on?
+>       // `expected` is span ÷ refresh — 10000ms at 60Hz is ~600. `delivered`
+>       // is rAF callbacks counted, no derivation. `ratio` is the honest fps
+>       // fraction, and `everyNth` says it the way the frame times already do:
+>       // 13.0 means twelve refreshes went by untouched between paints.
+@avgPh+2 L190-191
+>         // The median is the honest headline: one 250ms GC pause drags an
+>         // average somewhere no frame actually was.
+@changed L212
+>   /** Knobs that differ from the frozen defaults: name -> {base, now, manual}. */
+@manualKeys L223
+>   /** Knobs flipped to MANUAL, whether or not the value moved. */
+@runtime L230
+>   /** Live vitals — the numbers that make the knobs mean something. */
+@runtime+1 L249-254
+>       // main.js:758 assigns window.Sim.bodyCount as a FUNCTION, and this line
+>       // read it without calling it — so the export carried a function
+>       // reference, JSON.stringify dropped it, and every runtime block in the
+>       // record reported no body count while the capture block beside it
+>       // reported the real one. `this.bodyCount` (the getter above) is the same
+>       // number lines 130 and 208 already use, and it counts loose debris too.
+@runtime+2 L256-257
+>       // Frame arithmetic: what one painted frame actually costs
+>       // (beatsMissed × interval) against the sum of every probe's average.
+@runtime+3 L260-275
+>       // ⚠ DEAD FIELD — DO NOT REASON FROM THIS NUMBER (2026-07-26).
+>       //
+>       // `unmeasuredMs` claims to name the un-probed time on the frame path. It
+>       // cannot. `probeSum` adds every probe average FLAT, so a parent and its
+>       // children are both counted and the nested time is double-charged: a
+>       // live engine returned **-138.74** here, with averages totalling 288.74
+>       // of which 142.06 was children counted twice. A negative quantity of
+>       // unmeasured time is not a small error, it is proof the subtraction is
+>       // meaningless.
+>       //
+>       // Kept only because it appears in older exports and a reader comparing
+>       // two records would wonder where it went. `VsyncProbe.verdict` (below)
+>       // is the live answer — it reconstructs the period from both ends of the
+>       // callback, so lag+js+gap ≈ period and the residual is real. For the
+>       // nesting-aware version of this same question use `MsProbe.coverage()`,
+>       // which reports unaccounted PER PARENT and is the number that matters.

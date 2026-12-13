@@ -1,0 +1,70 @@
+#part 1/2  @(top)+1 … @slotAngle+1  (3 blocks)
+#file ui_sun-spread.js js/ui/ui_sun-spread.js 5e5238c519b9da563d4599dfbe8191ab0545716f
+@(top)+1 L1-50
+> /**
+>  * js/ui/ui_sun-spread.js
+>  * SUN SPREAD — the one satellite placement law.
+>  *
+>  * Every anchor button owns a 12-slot clock ring (the "Sun Satellite
+>  * spread"): slot 0 is straight up (90° above the button), every slot is
+>  * exactly 1/12 of a turn (30°) from the next. THIS IS THE ONLY SPACING.
+>  * A 4-satellite pack takes 4 slots of the 12, an 8-pack takes 8 — the
+>  * gap between neighbors is always the same 30°, never a per-fan angle
+>  * list again.
+>  *
+>  * Placement is a walker, per satellite, in declaration order:
+>  *   1. Start at slot 0 (straight above the button).
+>  *   2. If that slot is COLLIDED, step 1/12 of a turn and try again,
+>  *      until arriving back where it started (12 tries max).
+>  *   3. The first FREE slot wins.
+>  *
+>  * "Collided" means any of:
+>  *   - the slot is already taken on this anchor's ring;
+>  *   - the satellite's rect would not sit fully on-screen;
+>  *   - the rect would overlap an already-placed satellite (ANY anchor —
+>  *     the never-overlap guarantee is global, not per-fan);
+>  *   - the rect would overlap a fixed obstacle (the real HTML buttons /
+>  *     bars the caller passes in).
+>  *
+>  * Step direction is automatic: an anchor on the LEFT half of the screen
+>  * walks clockwise (up → right → down — into the screen); an anchor on
+>  * the RIGHT half walks counter-clockwise (up → left → down). No manual
+>  * dx-mirroring — the walker flows toward free space on its own.
+>  *
+>  * Because satellites are placed one after another against everything
+>  * placed before them, packs built in sequence can never overlap — by
+>  * construction, not by hand-tuned angles.
+>  *
+>  * If the walker completes a full lap with nothing free, the overflow
+>  * STACKS OUTWARD on the pack's own rays — 6.1 over 6, 7.1 over 7 — and
+>  * every ring holds ONE MORE than the ring inside it: after the stacked
+>  * rays, exactly one new ray opens at the END of the arc (the walk
+>  * continues past the last inherited ray to the next free slot — the "9"
+>  * with no prior button beneath it). The row-to-row spacing is the SAME
+>  * visible gap the button has to its first ring: edge-to-edge, an outer
+>  * satellite sits to its inner neighbor exactly as the first satellite
+>  * sits to the HTML button's closest edge.
+>  *
+>  * This module is PURE — no DOM, no window, no CSS reads. The caller
+>  * (canvas-satellites.js) supplies screen size, satellite size, radius,
+>  * anchors, and obstacle rects. That's deliberate: the exact shipping
+>  * algorithm runs unmodified under node for arithmetic verification
+>  * (rules.md §5 — geometry is checked by computation, not by eye).
+>  */
+@slotAngle L57-58
+>   /** Angle (radians) for a slot index. Screen coords: +y is down, so
+>    *  -90° is up and increasing angle sweeps clockwise visually. */
+@slotAngle+1 L63-75
+>   /**
+>    * place(anchors, sats, env) → Map(id → {cx, cy, w, h, slot, angle, family})
+>    *
+>    * anchors : { family: { x, y } }           anchor button centers
+>    * sats    : [ { id, family } ]             declaration order = priority
+>    * env     : {
+>    *   screenW, screenH,                      viewport (CSS px)
+>    *   size,                                  satellite square side (pad/3)
+>    *   radius,                                ring radius (1.050 × pad)
+>    *   gap,                                   min clearance around rects
+>    *   obstacles: [ {left,top,right,bottom} ] fixed UI rects to avoid
+>    * }
+>    */

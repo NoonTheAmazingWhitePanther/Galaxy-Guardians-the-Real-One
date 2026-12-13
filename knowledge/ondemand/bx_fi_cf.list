@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard cf
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_cf.list
+cf_config-audio.js|js/config/base/|9|1d1b|default
+cf_config-game.js|js/config/base/|26|5683|default
+cf_config-index.js|js/config/|108|a59e|CONFIG
+cf_config-overlay.js|js/config/base/|16|d104|default
+cf_config-physics.js|js/config/base/|16|1b26|default
+cf_config-render.js|js/config/base/|16|155b|default

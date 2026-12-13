@@ -1,0 +1,4 @@
+#date 2026-09-15  #shard em
+# anchor | file:line | kind
+em_bake.js@drawSpike|js/rendering/effects-module/em_bake.js:134|f
+em_budget.js@bytesFor|js/rendering/effects-module/em_budget.js:37|f

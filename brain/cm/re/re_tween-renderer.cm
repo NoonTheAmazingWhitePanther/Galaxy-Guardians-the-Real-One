@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @applyTween+1  (3 blocks)
+#file re_tween-renderer.js js/rendering/re_tween-renderer.js 98206126c0c03a2e5c1a4c56ff8ab9ebd63a02f8
+@(top)+1 L1-2
+> // → re_tween-renderer.md#file
+> // @role: THE PROJECTOR — interpolates between cached physics states. Loose particles matched by ID, never by index, and any NaN input skips that object rather than poisoning live state
+@_safeLerp L22
+>   // → re_tween-renderer.md#tweenrenderer
+@applyTween+1 L32
+>     // → re_tween-renderer.md#applytween

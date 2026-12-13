@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @animopsTick  (4 blocks)
+#file mn_frame-steps.js js/main/mn_frame-steps.js 89a049e441f12c4832ea3c205d1b49753aef3b25
+@(top)+1 L1-2
+> // → mn_frame-steps.md#file
+> // @role: the twenty-seven frame steps, one line each — the ordered list of everything a single frame does
+@frameOpsLedger L42
+> // → mn_frame-steps.md#frameopsledger
+@queopsPostTick L46
+> // → mn_frame-steps.md#queopsposttick
+@animopsTick L48
+> // → mn_frame-steps.md#animopstick

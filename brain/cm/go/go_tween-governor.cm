@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @registerTween+1  (2 blocks)
+#file go_tween-governor.js js/core/governors/go_tween-governor.js 4756f3b410a12b5c858e84d925774dd243800df3
+@(top)+1 L1-2
+> // → go_tween-governor.md#file
+> // @role: pause heavy calculation during tweens — physics, collisions, dot-atlas checks — for a duration derived from tween.duration / physSpeed, so the speed multiplier is accounted for
+@registerTween+1 L13
+>     // → go_tween-governor.md#registertween

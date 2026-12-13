@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard lg
+# module | role
+lg_page.js|THE LEGEND CONTENT MODEL — Fast/Normal/Full text per verb, DERIVED from VERBS and EX, never hand-authored. No DOM. The pure half, gated headlessly
+lg_view.js|THE LEGEND VIEW — full-screen wiki over lg_page's derived content. Real DOM text (selectable, copyable), a TOC of jump-links, a sticky current-context heading, and a Fast/Normal/Full toggle

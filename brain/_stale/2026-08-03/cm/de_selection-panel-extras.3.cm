@@ -1,0 +1,54 @@
+#part 3/4  @update+2 … @_zoomRange+1  (8 blocks)
+#file de_selection-panel-extras.js js/debug/de_selection-panel-extras.js 848ff7d273016d1b2c0ad3b65bc013947df72157
+@update+2 L184-190
+>       // "The offset can move only inside the selection rectangle by
+>       // proportions" — minimum x is always rect x start, maximum x is
+>       // rect x end (same for y). Re-clamped every frame regardless of
+>       // whether anything is currently running, since the centroid itself
+>       // drifts as bodies orbit — "offset remains as new center until
+>       // declared different" still has to stay inside the rect even once
+>       // stopped.
+@layout L200-207
+>   /** Live layout, all in PANEL-SPACE. w/h are the panel's CURRENT
+>    *  computed dimensions for this call (callers already have these on
+>    *  hand — pw/ph from computeLayout() — passing them explicitly avoids
+>    *  any ordering dependency on panel.w/panel.h being freshly set).
+>    *  Box width/height both equal the panel's own current width ("sizing
+>    *  be the same" / "keep ratio" — square, tracks the panel's width
+>    *  through drag-resize AND the Glasses ratio scale alike, since both
+>    *  just change w). */
+@layout+1 L222-228
+>     // Eye icon — when the box is showing, it's the 4th corner button
+>     // (bottom-right — see controls below: zoomOut TL, zoomIn TR, fit BL,
+>     // eye BR, "4 buttons to the zoom corners"), box-relative like the
+>     // other three so it lines up exactly. With the box hidden (eyeOn
+>     // false) there IS no box to anchor to, so it falls back to a fixed
+>     // spot off the panel's own top-right corner — always reachable to
+>     // toggle back on either way.
+@layout+2 L233-234
+>     // Pan/zoom/fit controls — only meaningful (and only hit-testable)
+>     // while the box itself is showing; no video, nothing to pan/zoom/fit.
+@layout+3 L242-244
+>         // 4 corners: zoomOut top-left, zoomIn top-right, fit bottom-left,
+>         // eye bottom-right (eye computed above, not in this object, but
+>         // same corner grid).
+@hitTest L254-260
+>   /** x, y already panel-space (caller's job, see in-debug.js's _toPanel).
+>    *  w/h: the panel's current pw/ph (caller already has these on hand
+>    *  from computeLayout()). Returns 'eye' | 'fit' | 'drag' | 'pan-up' |
+>    *  'pan-down' | 'pan-left' | 'pan-right' | 'zoom-in' | 'zoom-out' |
+>    *  null. 'drag' covers whatever's left of the box and the ticker -
+>    *  grabbing either moves the whole assembly, same as grabbing the
+>    *  panel's own title bar. */
+@_zoomRange L287-291
+>   /** Current zoom factor and its live max, given the box's current
+>    *  panel-space width. ZOOM_MAX is recomputed every call (not cached) —
+>    *  it depends on the selection's current world size AND the camera's
+>    *  current zoom, both of which can change independently frame to
+>    *  frame. Falls back to [ZOOM_MIN, ZOOM_MIN] with no selection. */
+@_zoomRange+1 L297-301
+>     // "*1.0 to the planet, meaning a planet will fill the zoom screen" —
+>     // the crop span (box.w / zoom) should equal the selection's own
+>     // screen diameter exactly at max zoom. Never allowed to end up BELOW
+>     // ZOOM_MIN (a very large cluster could otherwise compute a "max" that
+>     // zooms out further than the floor) — "current is good as minimum".

@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @cycleMode  (5 blocks)
+#file ma_aims-edge.js js/input/maps/static/ma_aims-edge.js 532b9a4e661067d94266f60fb4d24e5b22209029
+@(top)+1 L1-2
+> // → ma_aims-edge.md#file
+> // @role: AIMS EDGE ASSIST — lets the Offset profile reach every corner, not just the ones the base offset favours. Two guarantees always hold: the cursor is never drawn off-screen, and the last 5% is reachable
+@_distToRelevantEdge L12
+> // → ma_aims-edge.md#disttorelevantedge
+@_axisSignHard L21
+> // → ma_aims-edge.md#axissignhard
+@_axisTrouble L28
+> // → ma_aims-edge.md#axistrouble
+@cycleMode L42
+>   // → ma_aims-edge.md#aimsedge

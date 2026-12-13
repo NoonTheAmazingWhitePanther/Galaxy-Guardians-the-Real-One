@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @worldToScreen  (3 blocks)
+#file ca_camera.js js/camera/ca_camera.js f62fc33711e3acc698fd718ac332d92ffb8dd6c7
+@(top)+1 L1-2
+> // → ca_camera.md#file
+> // @role: viewport math — zoom, pan, screen-to-world. PURE STATE AND MATH: no event listeners at all, because every camera input lives in in_camera.js inside the priority chain
+@init+1 L17
+>         // → ca_camera.md#init
+@worldToScreen L37
+>     // → ca_camera.md#cameramodule

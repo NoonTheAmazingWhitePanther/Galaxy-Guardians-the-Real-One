@@ -1,0 +1,49 @@
+#part 1/3  @(top)+1 … @(top)+2  (2 blocks)
+#file en_noon-titan.js js/entities/en_noon-titan.js 98bada75c957758b409204a65976dfe955ef9d72
+@(top)+1 L1-44
+> /**
+>  * js/entities/en_noon-titan.js
+>  * NOON — THE GALACTIC TITAN. The first enemy. (Noon, GG433)
+>  *
+>  * "WHO ALLOWED YOU TO TOUCH MY SUN?"
+>  *
+>  * LAW. He is provoked, never spawned. Nothing schedules him and no timer
+>  * brings him. He arrives because the player touched the star, and the only
+>  * door in is `provoke(reason)`. A tower defence whose first enemy appears
+>  * on a clock teaches waiting; one that appears on a consequence teaches
+>  * cause. This engine is education first, so he is a consequence.
+>  *
+>  * COST. One entity, never in `state.bodies` — so he adds ZERO gravity
+>  * pairs. At 300 bodies the pair loop is 54% of the frame (see the todo);
+>  * an enemy that joined it would cost more than everything he does. He is
+>  * KINEMATIC in the sense of rules §11 / nr_01 O.10: he has motion and
+>  * ignores forces. His shots are capped at MAX_SHOTS and die on contact,
+>  * on the sun, or at the fence.
+>  *
+>  * MECHANISM. A state machine on a circling path. DORMANT until provoked,
+>  * then he speaks, then he hunts the nearest live planet, then he rages if
+>  * the player keeps touching the star. He fires along a lead solution and
+>  * the shot falls under the SUN alone.
+>  *
+>  * HONESTY (nr_03 S.7 — every physics claim is tagged). His motion is
+>  * **Fake**: a parametric orbit, not a solved one, error unbounded because
+>  * it was never a solution. His shots are **Fake (arcade)** with a stated
+>  * bound: they integrate the sun's inverse-square pull only and ignore
+>  * every planet, so the error is one-body versus N-body and grows with how
+>  * crowded the flight path is. Under the accuracy ladder (nr_02 D.19) that
+>  * is ARCADE, and arcade is honest here because it never claimed to be
+>  * real. **He may never be given an advantage the physics would deny him** —
+>  * if he cannot win under these rules, the FIGHT is wrong, not the rules.
+>  *
+>  * TRAP, declared and not yet paid. His render is NOT baked. Under the bake
+>  * law (nr_03 S.52) his idle pulse is deterministic, finite and lives in
+>  * its own rectangle, which is the exact definition of a bakeable surface.
+>  * It is drawn live here because a first cut that measures is worth more
+>  * than a first cut that is clever. Bake it once there is a reading.
+>  *
+>  * TEST. `render.noonTitan` and `physics.noonTitan` are bracketed. He is
+>  * `MsProbe`-visible from the first frame he exists, so the POCO can vote
+>  * before he grows a single feature.
+>  */
+@(top)+2 L48
+> // ── Constants — all named, none magic ───────────────────────────────────

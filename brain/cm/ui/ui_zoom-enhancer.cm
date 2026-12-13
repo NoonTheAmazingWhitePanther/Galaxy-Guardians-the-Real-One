@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @render+1  (2 blocks)
+#file ui_zoom-enhancer.js js/ui/ui_zoom-enhancer.js f8d5ade34a4592bcff245e652e39ad6b7f4ff6cb
+@(top)+1 L1-2
+> // → ui_zoom-enhancer.md#file
+> // @role: the AIMS magnifier — the crop is always centred on aim.x/y and the crosshair always sits at the box's exact centre, so it needs no special case for whichever profile is computing the aim
+@render+1 L51
+>     // → ui_zoom-enhancer.md#render

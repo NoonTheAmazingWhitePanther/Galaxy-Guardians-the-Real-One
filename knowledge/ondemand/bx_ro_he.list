@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard he
+# module | role
+he_burning-system.js|the unified burning system with BurnMap as the single authority on heat at any world position. Burn is a CONTINUOUS animation and not discrete stages — colour, emission and melting all read the same intensity
+he_raw.js|THE RAW PROFILE — every knob this file can justify driven to its most expensive,
+he_sweep.js|STAGE 3 — with a ceiling known, turn every knob that has a range AT THAT LOAD and record
+he_thermal-system.js|THE SINGLE HEAT PRODUCER. Structural death (pt_integrate.js),

@@ -1,0 +1,50 @@
+#part 2/4  @fit … @update+1  (6 blocks)
+#file de_selection-panel-extras.js js/debug/de_selection-panel-extras.js 848ff7d273016d1b2c0ad3b65bc013947df72157
+@fit L82-91
+>   /** "Fit" — center the offset back to the selection's true middle and
+>    *  zoom to exactly frame the whole selection rect ("zoom out to fit
+>    *  all the planets without leaving the rectangle... once the rectangle
+>    *  is visible, [that's] fit"). zoomT=1 is already defined (_zoomRange)
+>    *  as "the selection's bounding rect exactly fills the box" — the same
+>    *  target either way, so Fit is just jumping straight to it. For a
+>    *  selection too large to fully frame even at the zoomed-out floor,
+>    *  _zoomRange's own max-vs-min clamp already caps this at ZOOM_MIN
+>    *  (the closest achievable fit without breaking "always a bit zoomed").
+>    *  One-shot, not a hold — same treatment as toggleEye. */
+@resetView L99-101
+>   /** New selection started — back to centered/baseline so the view
+>    *  doesn't inherit wherever the LAST selection's pan/zoom was left.
+>    *  Called from DebugRouter.syncSelectionPanel's 0→N transition. */
+@toggleDirection L109-117
+>   /** Tap-toggle for one control (see HELD_KEY for the kind→key map). A
+>    *  tap on a control that isn't currently running starts it moving
+>    *  toward its extreme every frame from here on (update() below), until
+>    *  it either reaches that extreme naturally or a second tap on the
+>    *  SAME control stops it early — "offset remains as new center until
+>    *  declared different," no snap-back either way. Starting one
+>    *  direction clears its direct opposite (running both at once would
+>    *  just cancel to zero net movement) — everything else (e.g. panning
+>    *  AND zooming at once) is free to run together. */
+@_selectionWorldRect L130-137
+>   /** Live bounding rect of the current selection, WORLD-space, including
+>    *  each body's own radius. Computed independently here (not read off
+>    *  SelectionTool._rect) because _rect is never set for pointer-mode
+>    *  captures (single-tap picks) — this always works regardless of
+>    *  capture mode. This is the hard boundary the pan offset is clamped
+>    *  to, and the box ZOOM_MAX is computed from ("a planet will fill the
+>    *  zoom screen" — for one body this rect IS exactly that body's own
+>    *  bounding square). */
+@update L149-155
+>   /** Call once per rendered frame with REAL elapsed seconds (not the
+>    *  fixed physics timestep) — pan/zoom speed is a feel, not tied to
+>    *  simulation rate. Drives whichever directions are currently
+>    *  "running" (see toggleDirection) every frame regardless of pointer
+>    *  state — this is a toggle, not a hold. Auto-stops a direction exactly
+>    *  at its bound ("move all the way to maximum or minimum") since
+>    *  there's nothing left to animate toward once it's there. */
+@update+1 L169-173
+>         // Master knob (ManualOverrides.selectionPanSpeed, 0.1..2.0) —
+>         // 2.0 is the ORIGINAL fixed strength these two constants shipped
+>         // at, so the knob is a straight multiplier of that: /2.0 turns
+>         // the knob's own 0.1..2.0 range into a 0.05..1.0 multiplier.
+>         // Ships at 1.0 → 0.5× ("make it into 1.0, half of the current").

@@ -1,0 +1,73 @@
+#part 1/2  @(top)+1 … @auditKeys  (6 blocks)
+#file pr_prefs.js js/debug/profile/pr_prefs.js e8c5f059f18f98651afc1c1a43b8b0f73dade904
+@(top)+1 L1-39
+> /**
+>  * js/debug/profile/pr_prefs.js
+>  * ═══ THE PREFERENCE BUNDLE — everything this app remembers, in one file ══
+>  *
+>  * Noon, 2026-08-04: *"allowing import and export in real time through the
+>  * profiles from and into different browsers... All Preferences History (?
+>  * different sections we are saving and I forgot?)"*
+>  *
+>  * ═══ THE QUESTION MARK IS THE FEATURE ════════════════════════════════════
+>  *
+>  * *"...and I forgot?"* is the honest state of every preference system that
+>  * grew one key at a time, and this one has grown to **twenty-odd keys across
+>  * fifteen files**. Nobody holds that list. So this does not ask anyone to
+>  * remember it.
+>  *
+>  * **IT SCANS.** Every `localStorage` key the app owns is found at runtime by
+>  * prefix, and then checked against a REGISTRY of the ones we can describe.
+>  * The interesting output is not the match — it is the mismatch:
+>  *
+>  *   UNDECLARED  a key exists that the registry does not name. Something is
+>  *               being saved and nobody wrote down what. It still EXPORTS —
+>  *               losing a user's setting because a developer forgot to
+>  *               document it would be the worst possible reading of O.5.
+>  *
+>  *   MISSING     the registry names a key that does not exist yet. Not a
+>  *               fault: most are written only once the user touches that
+>  *               feature. It says "never set", which is information.
+>  *
+>  * ═══ WHY EXPORT/IMPORT AT ALL ════════════════════════════════════════════
+>  *
+>  * `localStorage` is per origin PER BROWSER. Chrome and the Spck WebView on the
+>  * same phone are two separate installs that share nothing — measured, GG 1.007:
+>  * Spck said `ms battery current, next in 2.1d` and Chrome said `never run` for
+>  * all three, on the same device, minutes apart.
+>  *
+>  * **So a bundle is not a nicety, it is the only bridge between two shells.**
+>  * And it is the only defence against a cleared browser taking every reading,
+>  * layout and knob the user has ever set.
+>  */
+@(top)+2 L41-42
+> // Every prefix this app has ever used. Three, because three different files
+> // picked three different conventions before anyone noticed.
+@(top)+3 L45-48
+> /**
+>  * THE REGISTRY. `key` may be an exact string or a prefix ending in `*`.
+>  * `kind` groups the export so a user can take one section without the rest.
+>  */
+@scanKeys L78-94
+> /**
+>  * Every key this app owns right now.
+>  *
+>  * TWO PASSES, AND THE SECOND ONE IS THE IMPORTANT ONE.
+>  *
+>  * The SCAN (`length` + `key(i)`) is how undeclared keys are DISCOVERED — it is
+>  * the only way to find something nobody wrote down. But enumeration is not
+>  * guaranteed: a restricted or shimmed `localStorage` can implement `getItem`
+>  * and `setItem` and omit `key`, and then the scan returns NOTHING while every
+>  * key is sitting right there.
+>  *
+>  * **An empty backup that reports success is the worst failure a backup feature
+>  * has.** So the registry is also PROBED directly with `getItem`, which needs no
+>  * enumeration at all. Discovery may fail; the declared set cannot be lost.
+>  *
+>  * `enumerable` is returned so a caller can say WHY a bundle looks thin.
+>  */
+@scanKeys+1 L108-109
+>   // THE GUARANTEE PASS. Exact keys only — a `*` entry is a family that can
+>   // only be discovered by enumeration, and saying so is better than guessing.
+@auditKeys L119
+> /** The audit: what is declared, what exists, and where the two disagree. */

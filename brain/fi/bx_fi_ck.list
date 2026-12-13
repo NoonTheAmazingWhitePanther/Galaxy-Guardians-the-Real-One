@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard ck
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ck.list
+ck_clip-probe.js|js/debug/checks/|187|f2b6|BLOCK,LADDER,RUNS,makePayload,readPayload,clipCaps,BLINDSPOT,runLadder,ClipProbe,default

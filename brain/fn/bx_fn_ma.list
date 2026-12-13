@@ -1,0 +1,33 @@
+#root js/core/maps/
+ma_field-grid.js 4:FieldGrid 18:resize 27:setBounds 34:_applyCellSize 41:clear 43:index 45:colOf 50:rowOf 55:contains 59:cellCenter 65:splat 69:sample2
+ma_map-rule.js 
+#root js/debug/ai/learn/
+ma_ai-examples.js 
+ma_ai-voices.js 43:voiceList 50:voiceRender
+#root js/debug/maps/
+ma_ai-recipes.js 
+ma_ai-templates.js 27:stamp 42:SECTIONS 49:queueMinutes
+ma_console-pages.js 13:index 14:index 16:count 17:page 18:pageId 19:pageName 20:pageNum 22:section 35:turn 49:goto 61:_announce 65:doNext 66:doNext 67:doPrev 68:doPrev
+ma_graph-pages.js 34:index 35:index 37:count 38:page 39:pageId 40:pageName 41:pageNum 43:pageOf 48:shows 53:countOn 57:turn 70:goto 82:_announce 86:doNext 87:doNext 88:doPrev 89:doPrev
+ma_panel-pages.js 23:index 24:index 26:count 27:page 28:pageId 29:pageName 30:pageNum 32:pageOf 37:shows 42:countOn 46:turn 59:goto 71:_announce 75:doNext 76:doNext 77:doPrev 78:doPrev
+#root js/heat/maps/dynamic/
+ma_burn-map.js 8:_r 22:cellSize 23:gridSize 24:grid 26:clear 41:queryHeat 47:writeSource 65:update 94:drawOverlay 99:debugDraw
+#root js/input/maps/static/
+ma_aims-cast.js 7:_satelliteCandidates 12:_panelCandidates 33:_distToRect 41:cast 56:allCandidates
+ma_aims-edge.js 13:_distToRelevantEdge 22:_axisSignHard 29:_axisTrouble 39:mode 40:automate 43:cycleMode 49:toggleAutomate 54:computeSign 73:clamp
+ma_aims-profiles.js 11:onDown 12:onMove 17:onUp 18:tick 30:onDown 35:onMove 41:onUp 45:tick 57:_place 64:onDown 65:onMove 66:onUp 67:tick 74:active 76:cycle 81:all
+ma_aims.js 
+#root js/materials/
+ma_base-material.js 
+#root js/physics/maps/dynamic/
+ma_gravity-field.js 
+#root js/physics/maps/static/
+ma_sun-grav-map.js 19:_r 31:enabled 32:nearR2 33:ready 34:coveragePct 39:_buildRow 56:update 87:sampleInto
+#root js/ui/maps/
+ma_gui-materializer.js 
+ma_gui-menubar.js 
+ma_html-gui-editor.js 
+ma_html-gui-mode.js 
+ma_knob-list.js 15:loaded 17:list 22:stats 23:getStat 25:readStat 40:load 100:governor 111:isManual 113:value 115:valueLabel 124:debugInfo
+ma_page-contexts.js 33:contextOf 94:_loadAdded 122:_saveAdded 139:_rebuild 142:mine 153:pages 157:pageById 205:pageFor 214:pageIdFor 216:defaultOf 223:isRemovable 228:whyNotRemovable 235:_slug 237:_freeId 244:_extraId 254:addPage 274:removePage 294:open 295:isOpen 302:toggle 303:closeAll 307:active 311:contexts 312:pages 316:debugInfo
+ma_panel-port.js 32:claim 47:release 52:hosted 54:_router 56:_resolve 64:_markHeld 72:setMembers 77:setMode 78:setArrange 79:setScale 81:_sizeOf 90:_box 103:_arrangeGrid 121:render 126:_renderInner 162:toPanelSpace 172:pick 183:pointerDown 190:pointerMove 196:pointerUp

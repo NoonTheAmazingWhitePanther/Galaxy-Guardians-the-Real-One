@@ -1,0 +1,21 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file tp_gui.js js/debug/maps/ai-templates/tp_gui.js 78e6ce102f17c75bc47898371e0e85252b28fab9
+@(top)+1 L2-19
+> /**
+>  * js/debug/maps/ai-templates/tp_gui.js
+>  * ═══ TEST TEMPLATES — THE GUI SECTION ════════════════════════════════════
+>  *
+>  * THESE ARE THE TEMPLATES WITH THE MOST `eye` ITEMS, AND THAT IS HONEST.
+>  *
+>  * The GUI is where W.CHECKUP's fourth failure kind lives — PICTURE — and it
+>  * is the one no gate in this repository touches. `renderMode` has a knob, a
+>  * button, a panel row and a console verb, all agreeing with each other, and
+>  * no renderer reads it. Every static check passes it. Only a picture catches
+>  * it, so these templates ask for pictures and say so.
+>  *
+>  * THE OTHER HONEST WARNING: the GUI has no draw-call counter. DrawCallCounter
+>  * wraps seven passes and every one is the WORLD. So `tp-gui-cost` measures a
+>  * DELTA in frame time and cannot yet attribute it. That is W.GUI60 T0 and it
+>  * is not built.
+>  *
+>  */

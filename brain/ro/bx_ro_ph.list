@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard ph
+# module | role
+ph_collisions.js|spatial hashing and collision resolution — inter-body and loose-vs-planet. Every particle read from a cell array is guarded, mass validated before division, impulse NaN-checked
+ph_creation.js|entity creation — particles, springs, ring spawning, and the debris split when a particle dies
+ph_tick.js|THE PHYSICS TICK, as a conductor — substep order, the world constants each phase reads, and one named bracket per phase. The work itself lives in tick/

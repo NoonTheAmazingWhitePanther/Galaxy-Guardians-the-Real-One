@@ -1,0 +1,4 @@
+#date 2026-09-15  #shard fi
+# anchor | file:line | kind
+fi_anim.js@_animTest|js/debug/ai/fidelity/fi_anim.js:10|m
+fi_anim.js@T|js/debug/ai/fidelity/fi_anim.js:13|f

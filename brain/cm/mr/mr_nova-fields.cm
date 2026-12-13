@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @explode+1  (3 blocks)
+#file mr_nova-fields.js js/core/maps/map-rule/mr_nova-fields.js a2fd40cbf7e07bbc91619518dbdf718020694473
+@(top)+1 L1-2
+> // → mr_nova-fields.md#file
+> // @role: NovaFields — chaotic transient gravity. Marks its own grid AND implants the push into ForceField
+@(top)+2 L7
+> // → mr_nova-fields.md#novafields
+@explode+1 L20
+>     // → mr_nova-fields.md#explode

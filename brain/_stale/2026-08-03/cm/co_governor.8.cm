@@ -1,0 +1,46 @@
+#part 8/11  @tick … @frameSkip+1  (11 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@tick L803
+>   // Call once per rAF, top of the main loop (next to RenderGov.tick()).
+@tick+1 L807-808
+>       // 1ms..100ms sanity window: throw away tab-switch stalls and
+>       // duplicate-timestamp zeros so they can't poison the percentile.
+@_eval+1 L827-833
+>     // ASYMMETRIC SNAP: the 10th-percentile estimate can read HIGH (timer
+>     // jitter makes some deltas shorter than the true vsync interval) but
+>     // essentially never LOW (load makes deltas longer, and p10 ignores
+>     // those). So: raw sitting up to 12% ABOVE a common rate is jitter —
+>     // snap down to it; raw sitting more than ~3% BELOW a common rate is
+>     // just a screen that genuinely isn't that rate — don't inflate the
+>     // target to something the display can't physically show.
+@_eval+2 L842-849
+>     // A monitor's refresh is a real display rate and does NOT drop just because
+>     // the app is overloaded. If raw snaps to a common rate, take it. If it's a
+>     // plausible display rate that's simply not in the list (≥45Hz), take the
+>     // rounded value. But if raw is BELOW 45 that is NOT a screen — it is the
+>     // app's ACHIEVED framerate under load (15/24/30). Never lower the target to
+>     // it: hold the last good display estimate. Letting achieved-fps masquerade
+>     // as the display rate is exactly what locked the target at 15 — the target
+>     // collapses, the governors relax to "hit" it, and the app never climbs back.
+@_eval+3 L852
+>     // else: overloaded — keep the previous this._hz (the true display rate).
+@hz L855
+>   // Detected screen refresh (Hz). This is what "stable max" means.
+@targetFps L858-859
+>   // The FPS every adaptive governor should hold. Manual override respected
+>   // like every other knob; AUTO = the detected screen rate.
+@BASE L886-891
+>   // Base cadence — skip count is "N out of BASE" frames.
+>   // Reads live from ManualOverrides so changing it via the panel
+>   // takes effect immediately, no extra wiring needed.
+>   // AUTO default is the DETECTED SCREEN RATE (ScreenGov), not a hardcoded
+>   // 60 — on a 120Hz display the skip fractions are per-120-frames, so the
+>   // cadence math is aligned to what the screen actually shows.
+@tick L905
+>   // Call once per rAF at the very top of the main loop
+@frameSkip L910
+>   // Raw skip count — "skip N out of BASE frames"
+@frameSkip+1 L915-917
+>   // To switch base cadence: ManualOverrides.set('renderSkipBase', 120)
+>   // Resets the accumulator automatically via the next tick — no burst,
+>   // since accum is always < 1 and the ratio simply changes smoothly.

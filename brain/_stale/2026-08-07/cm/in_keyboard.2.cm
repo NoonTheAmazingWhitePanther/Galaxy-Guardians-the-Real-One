@@ -1,0 +1,60 @@
+#part 2/2  @disable+3 … @disable+10  (8 blocks)
+#file in_keyboard.js js/input/in_keyboard.js 9244963fe126b0d2b50ba4cf14def3aa6b43e351
+@disable+3 L223-227
+> // NOTE: 'r' used to carry a SECOND copy of the camera reset above. It was
+> // unreachable — button 'dbg-glasses' owns hotkey 'r' and dispatchHotkey()
+> // consumes the key before InKeyboard ever sees it — and it was a duplicate of
+> // '0' besides. Deleted rather than relocated: the cleanest fix for a collision
+> // is the one that removes a redundancy instead of shuffling two live claims.
+@disable+4 L229
+> // Frame bodies
+@disable+5 L234-253
+> // ── THE PAN PAD'S KEYBOARD TWIN — WASD + Z (Noon 2026-07-26) ───────────────
+> //
+> // These are DEFAULT BINDINGS and they are the keyboard face of the pan pad:
+> // the four compass pads on WASD, and the pad's inert PRIME given a job on Z.
+> //
+> // W and S always worked. A and D DID NOT, and the reason is worth keeping:
+> // buttons 'dbg-closeall' and 'debug-btn' held hotkeys 'a' and 'd', and
+> // _onDown() asks ButtonRegistry FIRST and RETURNS the moment a hotkey is
+> // consumed — before the key is added to `held`. So the hold-binding was not
+> // out-voted, it was never reached. Worse, dispatchHotkey compares raw e.key,
+> // so 'A' never matched hotkey 'a' — fast-pan (shift/caps) worked while normal
+> // pan did not, which reads as a flaky keyboard rather than a collision.
+> // That parallel definitions file has since been DELETED (2026-07-26) and its
+> // hotkeys replaced by in_hotkey-map.js, which binds keys to droplist ACTIONS
+> // instead of to buttons. The seeded defaults there deliberately avoid every
+> // key InKeyboard owns, so the movement cluster cannot be shadowed again.
+> //
+> // DIAGONALS COME FREE. w and a are separate HOLD bindings and _tick() walks
+> // every held key each frame, so holding both moves both axes — the pad's
+> // eight compass directions from four keys, with no diagonal bindings at all.
+@disable+6 L267-272
+> // Z — THE PAN PAD'S UTILITY. The pad's prime is inert by law ("prime = don't
+> // move"), which left the centre of a movement cluster with nothing to do and
+> // no key to want. Z gives the pan pad a HOME: centre the view without touching
+> // zoom. Deliberately narrower than '0' (which also resets zoom) and than 'f'
+> // (which reframes to fit the bodies) — this is pan, and only pan, so the
+> // framing you chose survives being re-centred.
+@disable+7 L279
+> // Escape — close config menu
+@disable+8 L288
+> // Tab — toggle AIMS on/off
+@disable+9 L297-310
+> // ── THE HOTKEY COLLISION AUDIT (audit item 20, Noon 2026-07-24) ────────────
+> // Two systems share one keyboard namespace and neither knew about the other.
+> // _onDown() asks ButtonRegistry.dispatchHotkey() FIRST and returns the moment
+> // it consumes a key — before the key is ever added to `held`. So a registered
+> // button hotkey doesn't merely win a tie: it makes the InKeyboard binding on
+> // that key UNREACHABLE, hold-bindings included, with nothing logged.
+> //
+> // That silently killed pan-left ('a'), pan-right ('d') and camera-reset ('r').
+> // The capitals still worked, because dispatchHotkey compares raw e.key and
+> // 'A' never matches hotkey 'a' — so fast-pan worked while normal pan didn't,
+> // which reads as an intermittent fault rather than a collision.
+> //
+> // This does not pick a winner — that is a binding decision, not a repair. It
+> // names every collision once at boot so the choice is made with the facts.
+@disable+10 L326-327
+> // Exposed for the menubar Hotkeys tab, which reads bindings LIVE rather than
+> // keeping a second copy that could drift.

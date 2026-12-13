@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @cloneAsteroids+1  (4 blocks)
+#file fc_util.js js/core/future-cache/fc_util.js ca3444d0110f95e6c27eec939fb0f9727d9e2920
+@(top)+1 L1-2
+> // → fc_util.md#file
+> // @role: the cache's shared constants and helpers, lifted verbatim. A part of FutureCache, assembled by the barrel
+@(top)+2 L13
+> // → fc_util.md#hard-cap
+@(top)+3 L16
+> // → fc_util.md#wrap-max
+@cloneAsteroids+1 L38
+> // → fc_util.md#pstride

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_drawMixKnob  (4 blocks)
+#file pm_metrics.js js/debug/panel-master/pm_metrics.js e5b5847451c5a3f02d139207bdb893552864ed2b
+@(top)+1 L1-2
+> // → pm_metrics.md#file
+> // @role: the slider and knob geometry, and the three drawing helpers. ONE copy of the numbers render, hitTest and getBounds must all agree on
+@(top)+2 L8
+> // → pm_metrics.md#knob-r
+@_knobAngle+1 L15
+>   // → pm_metrics.md#knobangle
+@_drawMixKnob L25
+> // → pm_metrics.md#drawmixknob

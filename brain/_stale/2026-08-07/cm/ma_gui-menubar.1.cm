@@ -1,0 +1,84 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_gui-menubar.js js/ui/maps/ma_gui-menubar.js 0eb33d82aee660cc7d578e4583bd6b86d1d5fe67
+@(top)+1 L1-81
+> /**
+>  * ma_gui-menubar.js — THE TOP BAR of the HTML GUI Editor
+>  * ═══════════════════════════════════════════════════════════════════════════
+>  *
+>  * Noon's design, 2026-07-26. A normal desktop menubar: tab headers across the
+>  * top, each dropping a scrollable menu of grouped items. File · Edit · View ·
+>  * Preferences · School · Export · Import.
+>  *
+>  * ── WHY A MENUBAR AND NOT MORE SATELLITES ─────────────────────────────────
+>  *
+>  *   The sat ring is a RADIAL law: it answers "what can this ONE widget do",
+>  *   and its whole virtue is that it opens where your finger already is. A
+>  *   menubar answers a different question — "what can the DOCUMENT do" — and
+>  *   those acts (save, load, clean, export, mimic a screen) belong to no
+>  *   widget at all. Putting them on a ring would mean picking an arbitrary
+>  *   widget to hang the document off. So: two surfaces, two questions. The
+>  *   ring stays radial and per-widget; the bar is linear and per-document.
+>  *
+>  * ── THE BAND LAW (this file's one geometry rule) ───────────────────────────
+>  *
+>  *   The editor's control bar once floated at bottom+58px and sat on GRID
+>  *   AIRSPACE — legal grid the editor itself was covering, unreachable. That
+>  *   bug is written up in `ma_html-gui-editor.js` and must not be re-made at
+>  *   the top of the screen.
+>  *
+>  *   So the menubar does not float over the grid. It RESERVES a band, and the
+>  *   FIT LAW is told about it: `GuiEditor._measure()` pushes `_top0` down by
+>  *   `GuiMenubar.bandHeight()`, the row count recomputes, and the grid simply
+>  *   starts lower. Zero cells covered. The cost is honest and visible — about
+>  *   half a row — instead of a row that exists in the math and not on glass.
+>  *
+>  *   The DROPDOWN is different: it is transient, so it MAY cover grid, the
+>  *   same way the droplist and the sat ring already do. It closes on any
+>  *   outside tap.
+>  *
+>  * ── THE CONNECTION MARK, applied to menus (§32) ────────────────────────────
+>  *
+>  *   §32 exists because a dead button that looks alive costs more than a
+>  *   missing one: you tap it, nothing happens, and you don't know whether the
+>  *   act failed or the wiring did. InsertAButton paints ✓ / ✗ / ? from a
+>  *   declared probe() so a dead entry is visible BEFORE it is placed.
+>  *
+>  *   A menu is the worst possible place to break that law, because a menu is
+>  *   a PROMISE OF CAPABILITY — seven tabs of confident words imply seven tabs
+>  *   of working software. This one is mostly scaffolding today, by Noon's
+>  *   explicit instruction ("build just the toolbar… everything else is for
+>  *   the Todo for now"), and it says so on its face:
+>  *
+>  *     LIVE  — has a real handler. Normal text. It works.
+>  *     HELD  — no handler yet. Dimmed, marked ⋯, and tapping it does NOT
+>  *             silently no-op: it names itself in the update feed and says it
+>  *             is reserved. You always learn something from a tap.
+>  *
+>  *   The count of each is printed at the foot of every menu. When the ⋯ count
+>  *   reaches zero the scaffolding is gone, and nobody has to remember which
+>  *   items were real.
+>  *
+>  * ── WHAT IS LIVE TODAY ─────────────────────────────────────────────────────
+>  *
+>  *   File ▸ Clean ▸ Clean Page      strip to the permanent door
+>  *   File ▸ Clean ▸ Clean All       every page, same act
+>  *   File ▸ DEFAULTS                re-seed EVERY page to the default set
+>  *   File ▸ Save ▸ Save             force the layout store to disk
+>  *   Export ▸ Export Layouts (JSON) the editor's existing export
+>  *   Import ▸ Import Layouts (JSON) the editor's existing import
+>  *   View ▸ Day / Night             toggles the editor's own backdrop
+>  *
+>  *   DEFAULTS is here because of a real, diagnosed bug: pages seeded under an
+>  *   older default set keep it forever, and the old control-bar DEFAULT only
+>  *   ever fixed ONE page — so adopting a new default meant walking all eleven
+>  *   pages by hand, and nobody ever did. "Return to DEFAULTS" walks them.
+>  *
+>  *   CLEAN could not be `layouts[id] = {}`. `GuiEditor.layoutFor()` re-seeds
+>  *   the default set whenever a layout reads EMPTY, so a naive clean would be
+>  *   silently undone on the very next read. Clean therefore strips to the
+>  *   permanent door — non-empty, so it stays clean, and THE PERMANENT LAW is
+>  *   satisfied by construction rather than by luck.
+>  *
+>  * Everything else in this file is a named, marked reservation. The work is
+>  * filed in `docs/todo/js/ui/to_ui.md`.
+>  */

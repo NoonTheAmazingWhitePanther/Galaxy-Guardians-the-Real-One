@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file at_consts.js js/debug/auto-tuner/at_consts.js 86eaa3f6266e54486fa3aa457292294f61575f8d
+@(top)+1 L1-2
+> // → at_consts.md#file
+> // @role: its own vault key, the phase timings, the rescue thresholds, and THE WEIRD's ranges and safety law
+@(top)+2 L13
+> // → at_consts.md#live-exclude

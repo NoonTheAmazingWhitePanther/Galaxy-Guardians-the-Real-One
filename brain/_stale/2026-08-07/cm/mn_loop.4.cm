@@ -1,0 +1,52 @@
+#part 4/6  @mainLoop+29 … @mainLoop+39  (11 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@mainLoop+29 L293-295
+>   // Debug panels — inside shouldRender per your architecture rule.
+>   // GuiGovernor.shouldRenderCanvas() throttles the whole CANVAS block in HALT
+>   // so the DOM console + input keep the frame; it's a no-op in every other mode.
+@mainLoop+30 L297-305
+>   // THE BEAT IS SACRED: the head (frame, bodies, first trail segment)
+>   // renders on every pulse boundary no matter what RenderGov's skip says —
+>   // skipping now only lives INSIDE the pulse (deferred ops, decorations).
+>   // GuiGovernor HALT stays sovereign: a deliberate user hold outranks the law.
+>   // THE PIANO IS THE AUTHORITY (2026-07-17, Noon): shouldDraw() = a beat passed
+>   // AND key[beat % 60] is on. The old `|| _govRender` made RenderGov's frame
+>   // skip DEAD CODE — beatDue is true every beat, so the OR always won and the
+>   // skip decision was computed then discarded. Skip for rendering is now
+>   // declared explicitly on the piano; physics keeps its own 1/60 iteration.
+@mainLoop+31 L313
+>     // physics-page graph metrics (the STATISTICS 'physics' page reads these)
+@mainLoop+32 L316
+>     // The 66ms breakdown — where the live physics tick actually spends its time.
+@mainLoop+33 L320-321
+>     // Peak-hunting: per-frame cost of the systems that spike (choke) the frame.
+>     // .last (not .avg) so a single stall propagates into the trace and its max.
+@mainLoop+34 L325-327
+>     // The rest of the per-frame cost — so the whole 66ms is accountable. If
+>     // these all sum to far less than frameMs, the time is NOT in the code
+>     // (rAF throttle / GC), not a system we can cool.
+@mainLoop+35 L333-337
+>     // THE CLAMP TO 1 WAS THE SNAP. It pinned the tween at stateB the instant
+>     // the accumulator held more than one step — so on every ceiling-bound
+>     // frame the drawn scene sat still while real time ran on, then jumped when
+>     // the next integration landed. Bounded by _COAST_MAX, not by 1: past the
+>     // last computed state the same lerp becomes a constant-velocity coast.
+@mainLoop+36 L343
+>     // Ticks up to this draw are now represented on screen — start a fresh count.
+@mainLoop+37 L348-354
+>     // ── THE MAPS DRAWER (2026-07-18, Noon) ──────────────────────────────
+>     // Was: `InAims.debugDraw(ctx, true)` — a hard-coded `true`, which is not a
+>     // toggle but a decision taken once and never revisited, and which drew the
+>     // ONE map that happened to be wired while gravity, burn, impact and force
+>     // had no face at all. Now every 2D map answers to one switch list on the
+>     // MAPS console page. Still before the panels, so an overlay never paints
+>     // over the numbers you are reading off it.
+@mainLoop+38 L359-363
+>     // Zoom Enhancer magnifier box — was built and importable but never
+>     // actually init()'d or render()'d anywhere; aims-sat-zoom's toggle was
+>     // also unwired until this session. Only meaningful while AIMS is on
+>     // (matches its own doc comment); the ZoomEnhancer own `enabled` flag
+>     // additionally gates whether it actually draws anything.
+@mainLoop+39 L366-367
+>     // NOON — drawn as part of the world, before the focus mask, so a
+>     // selection dims him like everything else. Self-gates on `active`.

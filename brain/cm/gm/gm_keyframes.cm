@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file gm_keyframes.js js/ui/maps/gui-mode/gm_keyframes.js ce96fd7720f403c9e265099b8cadc5f8193a1e7d
+@(top)+1 L1-2
+> // → gm_keyframes.md#file
+> // @role: KEYFRAMES_CSS — injected once at init, referenced by name from a mode's dress code

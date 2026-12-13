@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard am
+# module | role
+am_debug.js|debugDraw, test and debugInfo — the read-only window on all of it
+am_layers.js|which depths are live and how they blend. setActiveLayers is NOT here — it writes _dirty, so it lives in am_map.js
+am_map.js|the collision map and THE DIRTY FLAG — rebuild plus every member that marks the map stale. Grouped by who WRITES, not by what it reads like
+am_pointer.js|bindPointer — the one door the real pointer events come through
+am_register.js|register, registerElement and setEnabled — putting a target on the map and turning it on or off
+am_resolve.js|_resolve — 83 lines turning a screen point into the target under the finger. The hot one
+am_state.js|the constants, the item registry, the numeric-id index, the live aim, and the two paint helpers. Everything module-scope that rebuild() does not write

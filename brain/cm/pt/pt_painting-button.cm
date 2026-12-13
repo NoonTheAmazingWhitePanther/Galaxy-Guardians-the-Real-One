@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @update  (3 blocks)
+#file pt_painting-button.js js/paint/pt_painting-button.js 296eca4a972ffccdfc4cb4a98f4086406c10d901
+@(top)+1 L1-2
+> // → pt_painting-button.md#file
+> // @role: wires the PAINTING button's VISUAL SYNC only. It used to add its own click listener on top of main.js's pointerdown and fired twice per tap for a net no-op; the toggle now lives in exactly one place
+@init+1 L13
+>     // → pt_painting-button.md#init
+@update L17
+>   // → pt_painting-button.md#paintingbutton

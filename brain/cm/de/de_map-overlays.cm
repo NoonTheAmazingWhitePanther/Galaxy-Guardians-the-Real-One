@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_drawRenter+1  (5 blocks)
+#file de_map-overlays.js js/debug/de_map-overlays.js 792e13fad93cb7fa91e10f8de98cec1582008a91
+@(top)+1 L1-2
+> // → de_map-overlays.md#file
+> // @role: THE MAPS DRAWER — one switch per overlay, replacing five dialects of "show the map". It is short only because the Singular Map Rule already forced every renter into the same shape
+@(top)+2 L7
+> // → de_map-overlays.md#hues
+@(top)+3 L11
+>   // → de_map-overlays.md#mapoverlays
+@render+1 L52
+>         // → de_map-overlays.md#render
+@_drawRenter+1 L70
+>     // → de_map-overlays.md#drawrenter

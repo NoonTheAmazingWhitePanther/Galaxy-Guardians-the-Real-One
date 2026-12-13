@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @init+3  (8 blocks)
+#file ge_shell.js js/ui/maps/gui-editor/ge_shell.js 27480c91cc7980b497459fe419daf4406ee82500
+@(top)+1 L1-7
+> /**
+>  * ge_shell — the editor window: open/close, the page book, init
+>  *
+>  * Part of GuiEditor. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L12-16
+> // VIEW_MS_MAX joined this import 2026-08-03. It is the SECOND declarator of
+> // `export const VIEW_MS_MIN = 25, VIEW_MS_MAX = 250;` in ge_util.js, and every
+> // export scanner in scripts/ was reading only the first — so the GG437 split
+> // lost it and nothing could see that it had. The Materializer threw
+> // `ReferenceError: VIEW_MS_MAX is not defined` on every widget tick.
+@_wh L36-38
+>   // THE FREE SIZE LAW's one reader: every consumer of a layout entry's
+>   // footprint goes through here. h absent → square (every saved layout
+>   // heals for free). Also the materializer's door — one geometry law.
+@rateOf L42-43
+>   // THE REFRESH LAW's one reader — clamped, defaulted, shared with the
+>   // materializer (one timing law, two consumers).
+@init L47
+>   // ── Lifecycle ──────────────────────────────────────────────────────────
+@init+1 L51-53
+>     // THE ORIENTATION LAW — settle the slot BEFORE the first read, or a boot
+>     // in landscape would load the portrait book and then save it back over
+>     // the landscape one on the first edit.
+@init+2 L62-63
+>     // Title bar — the page's mode. Sits BELOW the menubar's tab strip; both
+>     // fit inside the ORIGINAL pitch band, so the grid never moved for them.
+@init+3 L71-91
+>     // ── THE CONTROL BAR (Noon 2026-07-19d) — constant, only while the GUI
+>     // setup page is up. \u25c0 \u25b6 flip pages (the whole screen is grid now —
+>     // swipe can miss), and three words:
+>     //   CANCEL  — return ALL layouts to the baseline snapshot taken when the
+>     //             editor opened (or last APPROVE). Stays in the editor.
+>     //   APPROVE — the current state becomes the new baseline CANCEL returns
+>     //             to. (Changes are already auto-saved live — APPROVE is the
+>     //             promise CANCEL is measured against.)
+>     //   DEFAULT — this page only: back to the seeded default (the permanent
+>     //             debug door), faded out through the one tween.
+>     // ═══ THE RESERVATION (Noon 2026-07-21): the bar used to float at
+>     // bottom+58px — GRID AIRSPACE. The FIT LAW computes rows down to the
+>     // bottom bar's rect, so the last row was legal grid the editor itself
+>     // was sitting on, unreachable. In editor mode the bottom bar is dead
+>     // space anyway (root z90 covers #ui z50) — so the bar now lives ON the
+>     // bottom bar's rect, the space the law already paid for. Zero cells
+>     // covered; one geometry, untouched. The verbatim export sentence moved
+>     // to the top strip (pure text, pointer-events none — blocks nothing);
+>     // \ud83e\udd77 export / \ud83d\udce5 import joined the bar itself. THE DODGE: while a
+>     // widget drag is in flight the bar steps aside through the one Fade
+>     // Law tween, so a finger overshooting the last row never lands on it.

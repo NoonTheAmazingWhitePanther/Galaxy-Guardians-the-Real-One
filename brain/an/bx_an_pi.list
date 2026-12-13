@@ -1,0 +1,23 @@
+#date 2026-09-15  #shard pi
+# anchor | file:line | kind
+pi_core.js@beatMs|js/debug/piano/pi_core.js:57|f
+pi_core.js@beatsIn|js/debug/piano/pi_core.js:58|f
+pi_core.js@beatFit|js/debug/piano/pi_core.js:60|f
+pi_core.js@evenRates|js/debug/piano/pi_core.js:89|f
+pi_core.js@bucket|js/debug/piano/pi_core.js:101|f
+pi_core.js@topShares|js/debug/piano/pi_core.js:114|f
+pi_input.js@delivered|js/debug/piano/pi_input.js:61|m
+pi_input.js@used|js/debug/piano/pi_input.js:80|m
+pi_input.js@down|js/debug/piano/pi_input.js:86|m
+pi_input.js@rates|js/debug/piano/pi_input.js:93|m
+pi_input.js@held|js/debug/piano/pi_input.js:132|m
+pi_input.js@beat|js/debug/piano/pi_input.js:149|m
+pi_input.js@reset|js/debug/piano/pi_input.js:160|m
+pi_physics.js@frame|js/debug/piano/pi_physics.js:57|m
+pi_physics.js@rates|js/debug/piano/pi_physics.js:91|m
+pi_physics.js@held|js/debug/piano/pi_physics.js:126|m
+pi_physics.js@reset|js/debug/piano/pi_physics.js:135|m
+pi_texture.js@drew|js/debug/piano/pi_texture.js:56|m
+pi_texture.js@state|js/debug/piano/pi_texture.js:72|m
+pi_texture.js@held|js/debug/piano/pi_texture.js:108|m
+pi_texture.js@reset|js/debug/piano/pi_texture.js:117|m

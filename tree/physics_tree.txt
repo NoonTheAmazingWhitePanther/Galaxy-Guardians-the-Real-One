@@ -1,0 +1,10 @@
+physics/   SYANIN 1.013   6 folder rows
+#  ONE BRANCH of tree.txt. Routed from tree.txt at the repo root.
+#  FOLDERS ONLY. Filenames are in brain/bx_files.list.
+
+│   ├── physics/
+│   │   ├── maps/
+│   │   │   ├── dynamic/
+│   │   │   │   ├── gravity-field/
+│   │   │   └── static/
+│   │   ├── tick/

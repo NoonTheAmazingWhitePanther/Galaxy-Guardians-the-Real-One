@@ -1,0 +1,10 @@
+#date 2026-09-15  #version 1.013  #shard dl
+# module | role
+dl_camera.js|PAN PAD, ZOOM, SELECTION, and the IN AIMS profile pack — everything that moves or picks
+dl_core.js|the InDroplist object itself — register, the entry store, and the pan/zoom step constants. Declares, registers nothing
+dl_debug.js|the DEBUG face dial — the pending face, syncDebugDial, and the cell that drives the four pages. THE ORDER IS NOT HERE, it is dr_faces.js
+dl_keys.js|THE VIRTUAL KEYBOARD — ~90 keys, each its own placeable button, registered from the one table in in_virtual-keys so a key can never exist in the picker without existing in the wiring
+dl_painting.js|the painting cell
+dl_render-path.js|the three-state render path cell, plus the say-what-changed helper that names the path out loud
+dl_stats.js|USER STATS, GRAPH BAKE, and the stat-editor family — the door to the StatsLab surface
+dl_system.js|BENCHMARK, INFO, AI CONSOLE, FPS PIANO, WHEEL, PORT, CHECKLIST, LOADED, BATTERY — the system row

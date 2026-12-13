@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @init+2  (3 blocks)
+#file ui_config-menu.js js/ui/ui_config-menu.js 23329d8b95e8d6c2babb4644f6591dcede572362
+@(top)+1 L1-2
+> // → ui_config-menu.md#file
+> // @role: the physics tuning menu, reading and writing through the CONFIG router. It also carries THE HANDLE — publishing itself the way every other module does, which it never did, so every _ConfigMenu call was a no-op
+@init+1 L34
+>         // → ui_config-menu.md#init
+@init+2 L93
+>     // → ui_config-menu.md#configmenumodule

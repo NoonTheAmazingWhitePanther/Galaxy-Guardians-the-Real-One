@@ -1,0 +1,34 @@
+#date 2026-09-15  #shard fc
+# anchor | file:line | kind
+fc_pack.js@_packEntry|js/core/future-cache/fc_pack.js:7|m
+fc_pack.js@_materialize|js/core/future-cache/fc_pack.js:48|m
+fc_pack.js@peekAt|js/core/future-cache/fc_pack.js:84|m
+fc_play.js@playNext|js/core/future-cache/fc_play.js:8|m
+fc_play.js@recordLiveTick|js/core/future-cache/fc_play.js:53|m
+fc_play.js@_wrapGuard|js/core/future-cache/fc_play.js:63|m
+fc_play.js@invalidate|js/core/future-cache/fc_play.js:74|m
+fc_play.js@reset|js/core/future-cache/fc_play.js:81|m
+fc_query.js@bufferedAhead|js/core/future-cache/fc_query.js:6|m
+fc_query.js@playheadTick|js/core/future-cache/fc_query.js:12|m
+fc_query.js@frontierTick|js/core/future-cache/fc_query.js:14|m
+fc_query.js@bufferedRange|js/core/future-cache/fc_query.js:16|m
+fc_query.js@active|js/core/future-cache/fc_query.js:20|m
+fc_query.js@hasNext|js/core/future-cache/fc_query.js:24|m
+fc_query.js@hitRateLabel|js/core/future-cache/fc_query.js:28|m
+fc_query.js@phantomLabel|js/core/future-cache/fc_query.js:34|m
+fc_query.js@hitsMissesLabel|js/core/future-cache/fc_query.js:40|m
+fc_query.js@debugInfo|js/core/future-cache/fc_query.js:44|m
+fc_shadow.js@_shadowTick|js/core/future-cache/fc_shadow.js:15|m
+fc_shadow.js@_timedShadowTick|js/core/future-cache/fc_shadow.js:140|m
+fc_shadow.js@pump|js/core/future-cache/fc_shadow.js:146|m
+fc_shadow.js@fits|js/core/future-cache/fc_shadow.js:152|f
+fc_splice.js@spliceBodyIntoFuture|js/core/future-cache/fc_splice.js:5|m
+fc_splice.js@unspliceBody|js/core/future-cache/fc_splice.js:31|m
+fc_state.js@packed|js/core/future-cache/fc_state.js:30|m
+fc_state.js@_sig|js/core/future-cache/fc_state.js:32|m
+fc_state.js@_sigMatches|js/core/future-cache/fc_state.js:41|m
+fc_state.js@_entryBytes|js/core/future-cache/fc_state.js:51|m
+fc_state.js@_store|js/core/future-cache/fc_state.js:62|m
+fc_util.js@cloneBodies|js/core/future-cache/fc_util.js:19|f
+fc_util.js@cloneLoose|js/core/future-cache/fc_util.js:31|f
+fc_util.js@cloneAsteroids|js/core/future-cache/fc_util.js:34|f

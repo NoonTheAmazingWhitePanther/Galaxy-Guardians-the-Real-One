@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard ii
+# module | role
+ii_chain.js|the aim shim and the three pointer chains — who gets a down, a move and an up, and in what order. No state of its own
+ii_module.js|InputModule and the six rebound `let`s it writes — gesture mode, the aims charge, and the bulb. Together because an ES module binding cannot be rebound from another file
+ii_state.js|InputState — THE ONE canonical pointer. finalPointer is computed the same way every time so nothing has to decide for itself which pointer is the real one

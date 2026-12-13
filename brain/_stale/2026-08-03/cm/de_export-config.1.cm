@@ -1,0 +1,58 @@
+#part 1/4  @(top)+1 … @capture  (5 blocks)
+#file de_export-config.js js/debug/de_export-config.js 82985bee4e8ab9c1c493e3e28aff1a04aa3e4b5f
+@(top)+1 L1-19
+> /**
+>  * js/debug/de_export-config.js
+>  * EXPORT CONFIGURATION — the whole tuning state, in one paste. (Noon 2026-07-18)
+>  *
+>  * There is no devtools on the POCO. When a knob is wrong, the only way to find
+>  * out has been to open panels one at a time and read them off the glass. This
+>  * makes the machine say it all at once.
+>  *
+>  * WHY IT IS A DIFF AND NOT A DUMP. The obvious build is "print everything" —
+>  * every override, every config constant, every panel rect. That is thousands of
+>  * lines, and the interesting part (what did this device actually change?) is
+>  * buried in it. So the report leads with CHANGED: base value → current value,
+>  * for knobs that differ from the frozen defaults. Everything else is a count.
+>  * `full()` still exists for when the whole table is genuinely wanted.
+>  *
+>  * Defaults come from OVERRIDE_DEFAULTS, captured in co_governor.js at
+>  * declaration time — reading them live would report the current values as the
+>  * defaults and quietly show a diff of nothing.
+>  */
+@_num L28-36
+> // NO HARDCODED PROBE LIST (fixed 2026-07-18). The first version named the
+> // labels it wanted — and got two of them wrong: it asked for 'render' and
+> // 'debug' when the real labels are 'render.drawAll' and 'debug.panels', and it
+> // never asked for 'queops.tick' or 'dormancy.tick' at all. The report came back
+> // showing 0.4ms of physics and nothing else, which read like physics was the
+> // whole frame when in truth the rest of the frame simply wasn't in the list.
+> // A diagnostic that can silently omit the answer is worse than none, so it now
+> // asks MsProbe for EVERYTHING it has registered. A probe added next month
+> // appears here without an edit.
+@_num+1 L44-60
+>   // ── THE CAPTURE (2026-07-18, Noon) ──────────────────────────────────────
+>   // Not a rolling log of the past — a RECORDING OF THE NEXT N MILLISECONDS,
+>   // armed by the button and starting at the moment you press it.
+>   //
+>   // The difference matters for the thing this is actually for. A backward
+>   // history tells you what the app did while you were doing something else; it
+>   // has no defined start, so two of them are not comparable. A forward capture
+>   // has a known t=0 and a known duration, so "2 planets" and "140 planets" are
+>   // the same experiment run twice, and the numbers can be put side by side and
+>   // trusted. That is the only way a frame budget gets argued from evidence.
+>   //
+>   // Body count rides in every sample, because it is the independent variable.
+>   // (window.Sim.bodyCount was reporting null — read from `state` directly.)
+>   // Raised 60 → 120 with the 10s window (2026-07-18). Sample COUNT is the
+>   // resolution knob, not the interval: at 60 a 10-second run would sample
+>   // every 167ms, which is coarser than the 200ms+ frames we are hunting and
+>   // would alias the very stalls the longer window exists to catch.
+@_num+2 L73-77
+>   // CEILING RAISED 3000 → 10000 (2026-07-18, Noon). Three seconds at ~5fps is
+>   // about fifteen delivered frames — too few to tell a steady wall from a
+>   // burst of stalls, and short enough that one GC pause is the whole sample.
+>   // Ten seconds is ~600 vsyncs at 60Hz, which is the denominator the frame
+>   // ledger below needs before the delivery ratio means anything.
+@capture L90
+>   /** Arm a run. `then` fires with the finished snapshot. */

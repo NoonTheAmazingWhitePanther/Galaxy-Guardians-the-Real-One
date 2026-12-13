@@ -1,0 +1,5 @@
+#root js/debug/panel-master/
+pm_hit.js 7:hitTest 93:getBounds
+pm_layout.js 8:_mixerLayout 38:_fluid
+pm_metrics.js 15:_knobAngle 20:_fillColor 27:_drawMixKnob
+pm_render.js 10:render 98:_drawKnob 118:_drawIcons

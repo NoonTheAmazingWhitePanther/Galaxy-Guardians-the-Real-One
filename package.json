@@ -1,0 +1,48 @@
+{
+  "name": "syanin",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "SYANIN — a browser-based Canvas 2D soft-body physics engine and debug instrumentation platform. Zero runtime dependencies: nothing in js/ imports anything from here. This file exists for the GATES in scripts/, which are Node. NO VERSION FIELD: js/core/co_version.js is the single producer of the version (ru_08). This file carried 1.2.0 for four artifacts while the engine was at 1.007, which is what a second producer always does. NOTE THE NAME COLLISION: `npm run check` is the NODE gate chain and proves the code loads. THE CHECK is a device recipe, js/debug/maps/ai-recipes/rc_check.js, run on the POCO, and proves what the code costs. They are not the same run and neither substitutes for the other.",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "acorn": "^8.18.0",
+    "css-tree": "^3.1.0",
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "scripts": {
+    "check": "node scripts/run-gates.mjs",
+    "check:flow": "node scripts/check-flow-graph.mjs",
+    "check:flow:mutate": "node scripts/check-flow-graph.mjs --mutate",
+    "check:contexts": "node scripts/check-page-contexts.mjs",
+    "check:contexts:mutate": "node scripts/check-page-contexts.mjs --mutate",
+    "check:widgets": "node scripts/check-widget-ids.mjs",
+    "check:siblings": "node scripts/check-siblings.mjs",
+    "check:siblings:mutate": "node scripts/check-siblings.mjs --mutate",
+    "check:anchors": "node scripts/check-anchors.mjs",
+    "check:names": "node scripts/check-free-names-ast.mjs",
+    "check:animops": "node scripts/check-animops.mjs",
+    "check:boot": "node scripts/check-boot-graph.mjs",
+    "check:constellation": "node scripts/check-constellation.mjs",
+    "check:lines": "node scripts/check-line-cap.mjs",
+    "check:lines:all": "node scripts/check-line-cap.mjs --all",
+    "check:lines:mutate": "node scripts/check-line-cap.mjs --mutate",
+    "thinking": "node scripts/stamp-thinking.mjs",
+    "thinking:write": "node scripts/stamp-thinking.mjs --write",
+    "thinking:mutate": "node scripts/stamp-thinking.mjs --mutate",
+    "gates": "node scripts/run-gates.mjs",
+    "gates:crash": "node scripts/run-gates.mjs --crash",
+    "gates:mutate": "node scripts/run-gates.mjs --mutate",
+    "paths": "node scripts/check-gate-paths.mjs",
+    "check:gain": "node scripts/check-gain.mjs",
+    "check:veil": "node scripts/check-veil-roster.mjs",
+    "check:veil:mutate": "node scripts/check-veil-roster.mjs --mutate",
+    "veil": "node scripts/gen-veil.mjs",
+    "veil:dry": "node scripts/gen-veil.mjs --dry"
+  },
+  "dependencies": {
+    "css-tree": "^3.2.1"
+  }
+}

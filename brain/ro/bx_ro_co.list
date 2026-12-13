@@ -1,0 +1,24 @@
+#date 2026-09-15  #version 1.013  #shard co
+# module | role
+co_anim-ops.js|THE ANIMATION QUEUE — the list that advances indices and computes NOTHING. Kept out of QueOps because budgeting a +1 costs more than the +1; register() throws on a function so it stays that way
+co_atlas-ledger.js|THE ATLAS CENSUS — every baked surface's bytes in one place, against one declared ceiling. It DECIDES NOTHING: four allocators already held four private caps that never met, so the first missing thing is not a policy, it is a total
+co_color-palette.js|the planet palettes — six distinct colours per palette, generated from HSL hue shifts
+co_config.js|the centralised configuration constants, plus THE READ DOOR that puts them on window — a check that cannot be READ cannot be automated
+co_cycle-meter.js|THE 1000 LAW's ground truth — physics cycles counted at the accumulator drain, never derived. Three clocks, plus the banked remainder: time owed to physics and not yet spent
+co_dormancy.js|THE BARREL for js/core/dormancy/. Stage 1 reads FutureCache as a free oracle and publishes cold/wakeTick per body — it changes NOTHING in the live tick
+co_event-schedule.js|predict once, schedule, stop checking — a pair that will not meet for four hundred ticks sleeps until one tick before it does. Predicts EVENTS where FutureCache predicts STATE
+co_future-cache.js|THE BARREL for js/core/future-cache/. Physics computed ahead and replayed byte-identical — correct only while nothing mutates bodies between the playhead and the frontier
+co_gate.js|GATES — pass/skip on the SYNCHRONOUS path, one Map lookup per label. Keyed on MsProbe's dot-labels, so the measurement namespace IS the control namespace
+co_governor.js|THE BARREL and nothing else — 66 import sites depend on this path and this export set. Knobs are gv_knobs.js; the object that owns them is gv_overrides.js
+co_math.js|the pure math utilities, worker-safe — no state, no imports, nothing that needs a window
+co_mem-probe.js|THE MEMORY CENSUS — every byte this engine holds, split into five sections and reconciled against the real heap. EXACT where the bytes are countable, ESTIMATE where they are shaped, UNKNOWN where the runtime will not say. The remainder is printed rather than absorbed
+co_ms-probe.js|THE BARREL for js/core/ms-probe/. Assembled by descriptor, never Object.assign, because assign invokes getters and freezes them stale
+co_post-buffer.js|THE POST PROCESS BUFFER — the one seat between a finished result and the screen. It ALWAYS FETCHES, NEVER SENDS: a producer marks a result ready, this decides which beat it lands on, and prints what it decided
+co_prefs-store.js|USER PREFERENCES saved in real time — the knobs the person actually touched, panel geometry, the debug view. THE ORIGIN LAW: a machine write never persists
+co_quality-ladder.js|the accuracy law made executable — REJECT / TWEEN / ARCADE / SIMULATION / COMMIT. The same stand-in is honest or a lie depending only on what the app claims to be
+co_que-ops.js|the deferred-work queue assembled from js/core/que-ops/ — budgets MEASURED milliseconds, never operation counts, and reads its knobs through ManualOverrides
+co_render-pulse.js|THE FIXED BEAT and its blame ledger; ADAPT, M1 and RED live in render-pulse/. The beat is a DEADLINE — work inside the window may be skipped, the beat never
+co_scale.js|what one pixel IS — L metres per pixel, K kilograms per mass unit, T real seconds per engine second. Three constants and not two, because density is scale-invariant
+co_state-cache.js|THE VAULT — physics snapshots held for interpolation, sized from CONFIG.physics.VAULT_SIZE
+co_state.js|the live world — state, SUN, the palettes, and the backwards-compatibility re-exports ph_tick and en_asteroids still import directly
+co_version.js|THE VERSION — a version counts, a session id does not. Bumped only by scripts/bump-version.mjs; a history entry without one cannot be compared to anything

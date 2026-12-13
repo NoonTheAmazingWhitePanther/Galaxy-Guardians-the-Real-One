@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_mixerLayout+1  (3 blocks)
+#file pm_layout.js js/debug/panel-master/pm_layout.js dc01a3dcd37621f6726f94bd9f3682e69afe2eb5
+@(top)+1 L1-2
+> // → pm_layout.md#file
+> // @role: MIX_COLS, the mixer layout, and the fluid sizing — where things go, before anything is drawn
+@(top)+2 L6
+>   // → pm_layout.md#layout
+@_mixerLayout+1 L18
+>       // → pm_layout.md#mixerlayout

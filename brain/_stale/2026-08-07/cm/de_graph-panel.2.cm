@@ -1,0 +1,30 @@
+#part 2/2  @summaryValue … @computeLayout+2  (5 blocks)
+#file de_graph-panel.js js/debug/de_graph-panel.js abd4013e10c268aed70000f21caf0be9aa2ba639
+@summaryValue L115
+>   /** The pill shown when the panel is shrunk/minimized — the live number. */
+@onLongPress L123
+>   /** Chart-type step. Kept as the named API alias (droplist + editor call it). */
+@computeLayout L132-148
+>   /**
+>    * THE TAP (wired 2026-07-22). Chart cycling is a TAP on the graph now, not
+>    * a long press. The seam turned out to already exist: in_debug's panel drag
+>    * sets `_dragStarted` only once the finger passes 4px, so on pointer-up a
+>    * drag that never started IS a tap — no new timer, no new hit type, and no
+>    * risk of firing at the start of a real drag (which is exactly what the
+>    * earlier deferral was guarding against). in_debug also treats a graph's
+>    * whole rectangle as its drag handle, since a chart body has no scrollable
+>    * content to steal the gesture and a 28px title strip is a fiddly grab on a
+>    * phone. This method stays as the named entry point for the droplist and
+>    * the editor.
+>    *
+>    * A graph's rectangle is PLAIN — no line walk, no controls. It honours the
+>    * same states the base honours (shrunk / minimized), so pin/min/shrink and
+>    * the selection band keep working; only the expanded body is a free rect
+>    * sized by _userW/_userH (the drag-resize inheritance) instead of content.
+>    */
+@computeLayout+1 L160-161
+>       // A small fixed tile — title + number, no chart. Honours _userMinW/H so
+>       // group resize of minimized graphs still works.
+@computeLayout+2 L168-169
+>     // Expanded: a free rectangle. MIN keeps it grabbable; _userW/_userH are
+>     // whatever the user dragged (or the constructor's chart-friendly seed).

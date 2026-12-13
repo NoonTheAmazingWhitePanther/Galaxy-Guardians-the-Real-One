@@ -1,0 +1,61 @@
+#part 2/2  @(top)+2 … @audit  (13 blocks)
+#file in_key-health.js js/input/in_key-health.js d7b743efc66358ab1b33f8abec7bad2fc0673752
+@(top)+2 L69
+>   // key → { count, last, msg } for handlers observed throwing
+@(top)+3 L71
+>   // key → probe fn, declared by whoever bound it
+@probe L81
+>   /** Declare how to check a binding's target is really there. */
+@noteThrow L84
+>   /** A handler threw. Called from the wrapped call sites. */
+@clear L95
+>   /** Forget observed throws — after a fix, so the colour can go back to blue. */
+@claims L102-120
+>   /**
+>    * Every key claimed by any system, with who claims it.
+>    *
+>    * THREE claimants now: InKeyboard bindings, the HotkeyMap (key → droplist
+>    * action, which replaced the deleted definitions file), and any button that
+>    * registered a hotkey directly. The map is checked because it dispatches
+>    * FIRST in _onDown — so a map binding on a movement key would shadow it
+>    * exactly the way the old button hotkeys did, and must read RED.
+>    *
+>    * CASE IS SUBTLE AND GETTING IT WRONG INVENTS FALSE REDS. `dispatchHotkey`
+>    * compares RAW `e.key`, while InKeyboard normalises its map to lowercase:
+>    *   • single chars — case-SENSITIVE. Hotkey 'a' genuinely does NOT shadow
+>    *     InKeyboard's 'A' (fast-pan), because 'A' never equals 'a' on a raw
+>    *     compare. That is exactly why fast-pan kept working while normal pan
+>    *     was dead, and calling it a collision would be wrong.
+>    *   • named keys ('Delete', 'Escape', 'Tab') — case-INSENSITIVE. Here the
+>    *     raw key IS 'Delete', so a claim on 'Delete' really does consume it
+>    *     before an InKeyboard binding stored as 'delete' can run.
+>    */
+@state L132-141
+>   /**
+>    * THE VERDICT. One of 'blue' | 'grey' | 'red' | 'yellow'.
+>    * Order matters: unreachable beats buggy beats healthy, because the more
+>    * serious diagnosis is the one you need to see first.
+>    *
+>    * BOTH SIDES ARE PROBED. An InKeyboard binding declares its probe through
+>    * bind()'s 5th argument; a button declares its own through register({probe}).
+>    * Consulting only one side would have left the twelve button hotkeys reading
+>    * a confident BLUE forever, which is the gap this closes.
+>    */
+@state+1 L145-146
+>     // RED — more than one claimant, so whoever dispatches later can never run.
+>     // Order in _onDown is: HotkeyMap -> ButtonRegistry -> held-set/bindings.
+@state+2 L159-160
+>       // The droplist entry's OWN probe (§32) — the same one InsertAButton
+>       // paints ✓/✗ from. One declaration, two surfaces.
+@isProbed L170
+>   /** Was this key's claim probed at all? Blue without a probe is weaker blue. */
+@why L181
+>   /** Why it is that colour — for the tooltip and the Hotkeys table. */
+@tally L216
+>   /** Totals for a legend/footer. */
+@audit L230-234
+>   /**
+>    * Boot-time coverage line. Prints once so the honesty of BLUE is measurable
+>    * rather than assumed — an unprobed blue is "nothing known against it", and
+>    * the only way to know how much blue means is to count.
+>    */

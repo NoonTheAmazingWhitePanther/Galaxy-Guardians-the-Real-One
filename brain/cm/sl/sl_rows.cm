@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @load+1  (6 blocks)
+#file sl_rows.js js/debug/stats-lab/sl_rows.js 06ced664952968643f3f3c67afc02e761e8a7fd8
+@(top)+1 L1-2
+> // → sl_rows.md#file
+> // @role: the user's authored equations AND their persistence — two exported objects from ONE file, because `_rows` is rebound by clearRows and by load and a rebound binding cannot be written from two files. Two objects rather than one so the barrel can assemble them in the original member order
+@(top)+2 L5
+> // → sl_rows.md#rows
+@rows L9
+>   // → sl_rows.md#rows
+@updateRow+1 L37
+>     // → sl_rows.md#updaterow
+@clearRows+1 L74
+> // → sl_rows.md#persist
+@load+1 L87
+>         // → sl_rows.md#load

@@ -1,0 +1,51 @@
+#root js/debug/
+de_ai-console.js 
+de_ai-plan.js 48:begin 71:assume 82:gate 107:settle 145:skip 154:threw 164:_world 173:_check 196:report 210:n
+de_auto-tuner.js 
+de_bench-schedule.js 16:_blank 20:_read 33:_write 43:cycleDays 45:setCycle 52:mark 69:clear 76:status 93:overdue 97:dueLine 110:ledgerText 133:exportBlock
+de_benchmark.js 35:TARGET_FPS 84:_autoLadder 96:_raf 97:_waitFrames 109:stop 111:_cut 113:_liveStrip 117:signature 128:_setStatus 134:_timeLeft 135:_timeText 140:load 178:_fallbackToBase 183:_applyPreferences 194:_buildPreferences 213:save 228:_clearBodies 235:_viewRect 245:_spawnTo 272:_measure 284:_eligibleRotationKeys 299:tunableKeys 303:_rotationQueue 314:_session 319:sCut 320:tick 389:tierCount 390:modes 392:run 498:info 510:debugInfo
+de_button-rebind.js 36:_load 42:_save 56:_label 57:_gestureName 62:resolve 69:run 76:offer 84:close 86:isOpen 88:tick 93:render 97:S 98:font 175:handleDown 203:bindings 204:actions 205:unbind 208:_chrome 218:_button
+de_check-list.js 16:_load 26:_save 32:ensure 46:items 54:counts 60:isOpen 62:toggle 64:open 71:close 76:_mount 85:_render 160:_row 221:buildPlan 250:markAuto 258:sendToAi 288:_toast 296:getDebugInfo
+de_console-view.js 
+de_controls.js 
+de_draw-call-counter.js 4:_debugOn 23:beginFrame 30:countPass 41:endFrame 67:reset 92:PassProbe
+de_export-config.js 
+de_fps-counter.js 35:paint 40:tick 86:reset 102:debugInfo
+de_fps-detail.js 33:readState 66:isRaw 83:fmtDelta 97:sample 133:reset 140:debugInfo
+de_fps-piano.js 
+de_ghost-view.js 13:on 14:steps 15:stride 16:alpha 18:mode 20:render 28:_draw 83:getDebugInfo
+de_graph-bake.js 11:_makeCanvas 18:Bake 32:ready 33:progress 35:seconds 39:ensure 73:_queue 83:fn 94:_bakeOne 105:frameIndex 111:play 125:drawVeil 150:on 152:ensure 162:cycleFrames 169:secondsFor
+de_graph-panel.js 10:GraphPanel 37:refreshView 42:graphData 54:series 55:packs 65:summaryValue 72:onLongPress 80:computeLayout
+de_ink.js 53:accent 60:accentRgb 66:setAccent 79:resetAccent 85:_store 94:inkInfo
+de_knob-info.js 182:has 183:count
+de_knob-manual.js 17:has 18:count
+de_knob-master.js 43:bindKeys 55:onBlur 62:unbindKeys 72:open 74:show 78:onTap 79:onLong 91:hide 101:toggleDoubleClick 107:toggleShift 108:toggleCtrl 111:pinSelection 117:report
+de_map-overlays.js 18:names 24:isOn 25:toggle 26:allOff 28:activeCount 34:debugInfo 43:render 63:_drawRenter
+de_master-slider-renderer.js 13:_rrPath 30:isActive 43:computeBounds 83:render 154:hitTest 165:handlePointerDown 174:handlePointerMove 183:handlePointerUp 193:isDragging
+de_memos.js 12:_load 18:_writeNow 31:_schedule 45:_injectStyle 78:has 80:all 88:flush 90:clear 92:attach 104:syncPin 109:build
+de_ops-ledger.js 13:_bucketRec 29:registerDimension 33:registerCounter 37:sample 77:report 85:currentBucket 91:line 98:lines 104:dimensions 105:frames 107:getDebugInfo 113:reset
+de_panel-arrange.js 19:sample 24:clearTraj 26:_avgDir 34:gridSize 40:_rect 42:_overlap 49:settle 80:_eject 112:_glide 116:_step 137:cancel
+de_panel-info.js 17:init 24:toggle 31:_ensureDesc 49:descFor 54:_rowH 55:_rowY 57:contentHeight 62:_ensureCanvas 107:drawPage 113:btn 138:hitTest 149:copy 162:fontDelta
+de_panel-master.js 
+de_panel-snap-guides.js 17:makeCanvas 33:rebuild 73:_hitLines 88:getImage 110:isDup 148:invalidate 152:clear
+de_panel-style.js 21:clamp 22:num 31:apply 36:im 61:round1 64:headerIcons
+de_panel-trail.js 6:makeCanvas 25:_panelKey 32:_transformKey 38:_ensure 49:_applyTransform 62:_stamp 72:_rect 81:_hits 86:draw 160:invalidate
+de_panel.js 17:Panel
+de_physics-counter.js 4:_debugOn 58:active 60:add 65:total 71:reset
+de_router.js 
+de_sat-blobs.js 10:_view 25:isOpenFor 27:close 38:open 58:place 79:fits 107:paint
+de_selection-panel-extras.js 
+de_selection-vitals.js 6:compute 38:count 40:label 44:mass 45:radius 46:heatPct 47:speed 48:sunDist 49:sunTag 52:worldX 53:worldY
+de_slider-atlas.js 17:_clampScale 20:_sliderScale 24:_knobScale 28:_baseDpr 32:_dprSlider 33:_dprKnob 35:_mkCanvas 44:_rr 56:_bakeHorizontal 95:frameOffsetY 96:frameIndex 101:_bakeVertical 136:lineSrc 137:frameSrc 138:frameIndex 143:_bakeRotary 177:frameSrc 178:frameIndex 191:ensure 208:horizontal 209:vertical 210:rotary
+de_stat-charts.js 8:_bounds 19:_palette 29:drawLine 47:drawColumns 66:drawRows 85:drawPie 118:_barData 125:_empty 141:draw 145:next
+de_state.js 20:setDpr
+de_stats-editor.js 30:_el 37:_select 51:_sourceSelect 54:key 55:add 85:targetRow 98:close 102:open 133:redraw 151:write 153:line 159:rebuild
+de_stats-export.js 9:_row 16:device 27:run 28:g 39:readingsTsv 54:probesTsv 71:stampTsv 78:text 86:copy 99:download 124:sheet 142:mk
+de_stats-lab.js 
+de_stats.js 6:Ring 13:push 19:cur 21:series 27:summary 45:ring 51:push 53:tick 65:series 67:summary 72:debugInfo 75:r1 83:drawSparkline
+de_status-badges.js 8:showCard 26:closeCard 30:esc 34:_count 37:total 38:waiting 39:live 40:failed 42:ready 44:face 50:say 61:show 64:ledger 65:costOf 88:bootMs 89:sum 111:init 119:read 133:pct 135:face 142:say 152:show 154:mins
+de_tetris-fan.js 38:isOpen 40:close 49:toggle 55:_blob 98:open 104:feed 131:step 174:_openSort 175:mk 195:_openSizing 202:mk 220:_visible 222:_shelfPack 236:_arrangeSequential 253:_bakedLayout 264:_arrangeSorted 269:_arrangeCategorized 296:_ratioStep
+de_trail-profiles.js 17:applyProfile 25:resetAll 32:activeProfile 45:profiles
+de_trajectory-preview.js 26:enabled 28:beginIfChanged 46:update 119:getPathPoints 130:commit 164:cancel 169:_reset
+de_vsync-probe.js 42:drew 52:drawIntervals 65:beginFrame 95:endFrame 114:_pingContention 131:bands 133:pct 178:rings 204:ringMeans 208:m 217:reset 228:verdict 246:debugInfo 264:series
+de_work-wheel.js 

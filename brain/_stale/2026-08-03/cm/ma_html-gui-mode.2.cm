@@ -1,0 +1,68 @@
+#part 2/2  @(top)+5 … @_infoIntercept+2  (27 blocks)
+#file ma_html-gui-mode.js js/ui/maps/ma_html-gui-mode.js 1423f45ea35717ea3b496ca6bfb57297d67e03c2
+@(top)+5 L119
+>   // ── The three DEBUG FACES ────────────────────────────────────────────────
+@(top)+6 L122-125
+>     // THE REQUEST THAT STARTED THIS FILE: in console mode the right column
+>     // sits ON TOP of the console's own buttons — pan pad, AIMS and painter
+>     // taps land on the wrong surface. Hide them; the GUI stays free with
+>     // Zoom, FPS, Speed, the bottom bar, and the Debug button.
+@(top)+7 L135-138
+>     // Per Noon: pan pad NOT needed, AIMS NOT needed, painting NOT needed.
+>     // Selection stays (capturing while reading vitals is legitimate), and
+>     // the INFO BUTTON stays — it CLIMBS to row 4, under selection, since
+>     // the three empty slots above would otherwise strand it mid-air.
+@(top)+8 L150-152
+>     // The 4th face. The editor overlay owns the whole screen and shows the
+>     // grid itself — the live column steps entirely aside, debug-btn stays
+>     // as the way back around the cycle.
+@(top)+9 L162-163
+>     // Debug (ANY face) needs no painter — panels are for tuning, not
+>     // painting. Pan pad, selection and AIMS stay useful here (panels drag).
+@(top)+10 L167-168
+>       // The painter's slot (row 5) is empty — the INFO BUTTON CLIMBS into
+>       // it. The grid makes this one property, not a layout rewrite.
+@(top)+11 L173
+>   // Signal-driven today (no engine flag yet) — dressed and waiting.
+@(top)+12 L208
+>   // Transient signals — flash() dresses the page for the moment, then lifts.
+@(top)+13 L225
+> // ── Animations — injected once, used by name in mode defs. ─────────────────
+@init L244
+>   // ── Lifecycle ─────────────────────────────────────────────────────────
+@init+1 L247
+>     // Animations, once.
+@init+2 L254
+>     // The helper listens in CAPTURE so it can explain INSTEAD of activate.
+@signal L261
+>   // ── External signals for modes without engine flags yet ────────────────
+@resolve L269
+>   // ── The resolver — live flags, priority order, first match wins ────────
+@tick L294
+>   /** Once per frame from mainLoop. Flag reads only; DOM work on change. */
+@apply L300
+>   // ── The dresser ────────────────────────────────────────────────────────
+@apply+1 L307
+>     // 1. RESTORE everything previously touched — the honest baseline first.
+@apply+2 L317
+>     // 2. HIDE the mode's hidden set.
+@apply+3 L325
+>     // 3. DRESS per-element overrides.
+@apply+4 L347
+>     // The ℹ️ button always reflects itself, whatever the mode wears.
+@_snapshot+1 L357-359
+>     // Text is snapshotted lazily and only for elements a mode actually
+>     // rewrites — dynamic labels (fps, counts) are engine-owned and must
+>     // not be restored to a stale capture.
+@_makeInfoButton L364
+>   // ── INFORMATION MODE — the ℹ️ helper ───────────────────────────────────
+@_makeInfoButton+1 L366
+>     // The real element lives in index.html now. Found → wire it and done.
+@_makeInfoButton+2 L369
+>     // Fallback only — a stripped page still gets its helper.
+@_makeInfoButton+3 L376
+>     // Same right column, one slot below the painter — same CSS vars, no HTML edit.
+@_infoIntercept+1 L436
+>     // Walk up to the nearest DESCRIBED element.
+@_infoIntercept+2 L443
+>       // EXPLAIN, don't activate — the whole point of the helper.

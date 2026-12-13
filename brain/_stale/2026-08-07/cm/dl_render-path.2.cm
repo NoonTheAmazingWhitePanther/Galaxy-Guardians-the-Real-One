@@ -1,0 +1,7 @@
+#part 2/2  @hold … @hold  (1 blocks)
+#file dl_render-path.js js/input/droplist/dl_render-path.js e8f6c99eaf684aae330d0ede3b31fb982d4425e2
+@hold L76-79
+>   // LONG CHANGES. set(), not setMachine(): THE ORIGIN LAW — this door is the
+>   // user’s finger, so the choice is a real preference and should persist.
+>   // Returns true = THE HONEST LONG: we spoke, so the pulse and the swallowed
+>   // tap are both earned.

@@ -1,0 +1,56 @@
+#part 2/11  @renderPath+4 … @renderPath+17  (14 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@renderPath+4 L152-155
+>   // THE RESOLUTION GOVERNOR (go_resolution-governor.js) — dynamic res.
+>   // Drives renderScale's AUTO rung: sustained over-budget steps the WORLD
+>   // down a rung (UI never moves — the split), sustained headroom climbs
+>   // back, ceiling 1.0. Touching renderScale manually idles it entirely.
+@renderPath+5 L158-160
+>   // ── THE RESOLUTION FAMILY (2026-07-19, Noon: "user can decide for himself")
+>   // The world/UI split opened per-surface resolution. Each surface that the
+>   // split touched gets its own knob, all AUTO by default:
+@renderPath+6 L167
+>   // ═══ STARFIELD — the baked backdrop, fully dialable (Noon 2026-07-21) ═══
+@renderPath+7 L174
+>   // ═══ THE FILL DOT — soft-body planet fill baked (render sweep task 3, 2026-07-21) ═══
+@renderPath+8 L179-181
+>   // THE RENDER PULSE (render-pulse.js) — the fixed heartbeat of the frame.
+>   // 60 by default (16.6ms grid), raisable on the ladder 120/240/360/480.
+>   // TIME AUTHORITY: excluded from benchmark rotation and the live AutoTuner.
+@renderPath+9 L184
+>   // Input
+@renderPath+10 L187
+>   // QueOps
+@renderPath+11 L192-193
+>   // ── THE FIT (2026-07-18, Noon) ─────────────────────────────────────────
+>   // queOpsBudget counts OPERATIONS. These two budget WORK. See rules.md §19.
+@renderPath+12 L196-200
+>   // THE MS-ONLY GATE (Noon 2026-07-28). Two budgets used to gate one frame: a
+>   // measured millisecond fit, and a count of DECLARED costs. Declared cost is
+>   // a wish; measured cost is a fact — and the wish was refusing work the beat
+>   // could afford. 1 = only the clock closes the frame (default). 0 = legacy
+>   // both-gates, so captures taken before today stay reproducible.
+@renderPath+13 L202-205
+>   // The queue's overflow cap. Above it the tail is DISCARDED — a real
+>   // deletion inside a scheduler that promises "delayed, never dropped", and
+>   // it used to happen at a hardcoded 3000/500 with no counter and no warning.
+>   // Priority 0 is never a candidate. Read totalOverflowDropped to see it.
+@renderPath+14 L207-210
+>   // THE GHOST VIEW (Noon 2026-07-28) — draw the cached future over the live
+>   // world. bufferedAhead is a counter; this is the picture. It answers HOW FAR
+>   // the cache reaches in world distance, whether the future is smooth, and
+>   // whether the pump is being priced out — none of which a number shows.
+@renderPath+15 L216-219
+>   // THE DEFERRAL POLICY (Noon 2026-07-28). deferCount was written and never
+>   // read — the queue recorded its own starvation and ignored it. Only PRESSURE
+>   // deferrals count: an op waiting on its own cycleEvery or dueAt is on
+>   // schedule, not starving. Priority 0 is never promoted and never aged out.
+@renderPath+16 L222-224
+>   // THE SEPARATION. FutureCache is the cache and is standalone; QueOps only
+>   // arranges. 0 = the cache reaches as deep as its OWN ms budget allows.
+>   // 1 = legacy, the cache also honours QueOps.remaining() before each tick.
+@renderPath+17 L226-229
+>   // THE SUBSTEP COUNT WAS DEAD (Noon 2026-07-28). physicsSubsteps, its three
+>   // profile presets and the chaos-fed AUTO climb all computed a number that
+>   // config.SUBSTEPS never read. 1 = the live tick honours PhysicsGov.substeps
+>   // (default) · 0 = legacy, config.SUBSTEPS keeps whatever the config says.

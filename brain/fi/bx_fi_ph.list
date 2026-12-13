@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard ph
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ph.list
+ph_collisions.js|js/physics/|268|e22c|interBodyCollisions,looseVsPlanets
+ph_creation.js|js/physics/|260|d8e0|addNova,makeParticle,makeSpring,estimateParticleCount,spawnDeathBurst,splitDeadParticles
+ph_tick.js|js/physics/|154|2ff3|tickBodies

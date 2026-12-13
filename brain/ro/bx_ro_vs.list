@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard vs
+# module | role
+vs_constants.js|THE CONSTANTS of js/ui/virtual — every literal this folder declares, and the comment that is its documentation
+vs_dynamics.js|THE DYNAMICS of js/ui/virtual — the folder's constants promoted to knob addresses
+vs_model.js|VIRTUAL SCREEN GEOMETRY — how the last render is shown at a size it was
+vs_port.js|THE VIRTUAL SCREEN PORT — up to three preview windows showing the last

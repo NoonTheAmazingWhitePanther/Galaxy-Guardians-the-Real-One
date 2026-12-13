@@ -1,0 +1,71 @@
+#part 2/3  @R … @_intoField  (25 blocks)
+#file in_virtual-keyboard.js js/input/in_virtual-keyboard.js fe612fd96cd3833febd4bc3b541df6bddc60e94d
+@R L84-87
+> // ── THE KEY TABLE ─────────────────────────────────────────────────────────
+> // [ id, unshifted, shifted, keyCode, width ] — width in grid cells, default 1.
+> // `unshifted` doubling as the label keeps the table readable; specials carry
+> // an explicit label instead.
+@R+1 L100
+> /** Non-printing / named keys. label is what the button wears. */
+@R+2 L118
+> /** Sticky modifiers — see the header. */
+@R+3 L126
+> // Build the flat registry: id -> def
+@R+4 L152-154
+> // ── VISUAL LAYOUT — used by the KEYS picker and PLACE FULL KEYBOARD ────────
+> // Rows of key ids. This is the SHAPE, separate from the registry, so the
+> // keyboard can be re-shaped without touching a single key definition.
+@R+5 L163-170
+> // THE WRAP ORDER — the same keys as one sequence, for grids too narrow to
+> // hold a real keyboard. The POCO's grid is EIGHT columns wide; a QWERTY row
+> // is fourteen. So on the target device a true keyboard cannot fit, and
+> // clipping it would silently drop the right-hand third — enter, backspace and
+> // backslash among them. Wrapping at the real column count places every key
+> // instead, in an order that still reads: letters alphabetical (findable
+> // without QWERTY muscle memory, which is useless once the shape is gone),
+> // then digits, then punctuation, then the controls you reach for most.
+@R+6 L180
+>   // ── sticky modifier state ───────────────────────────────────────────────
+@R+7 L183
+>   // ── THE STRING ──────────────────────────────────────────────────────────
+@onCommit L186
+>   /** Subscribe to committed lines (Enter). Returns an unsubscribe fn. */
+@hotkeyFor L193-198
+>   /**
+>    * The KEY STRING this id would send — the same string InKeyboard and
+>    * ButtonRegistry index their bindings by, so KeyHealth can be asked about a
+>    * virtual key. Shift-independent on purpose: the health of 'a' is the health
+>    * of the binding named 'a', regardless of whether the pad currently wears A.
+>    */
+@hotkeyFor+1 L204-206
+>     // Specials: InKeyboard normalises to lowercase ('escape', 'tab'), while
+>     // ButtonRegistry compares raw e.key ('Delete'). Report the lowercase form
+>     // and let KeyHealth check both registries for it.
+@ids L210
+>   /** Every key id, for registration. */
+@label L214
+>   /** What the button should WEAR right now — shift/caps aware. */
+@isOn L222
+>   /** Is a modifier armed (for the button's lit state)? */
+@_upper L230
+>   /** Letters follow shift XOR caps; digits/punct follow shift only. */
+@ascii L236
+>   /** The ASCII code this key would send right now. */
+@_mk L244
+>   // ── THE WIRE ────────────────────────────────────────────────────────────
+@_field L257
+>   /** A focused text field, or null. See THE FOCUS RULE in the header. */
+@press L272
+>   /** POINTERDOWN — keydown. Modifiers toggle here and dispatch nothing else. */
+@press+1 L287
+>     // A focused field owns the keystroke — insert, don't dispatch.
+@release L296
+>   /** POINTERUP — keyup. Sticky modifiers clear AFTER the key they modified. */
+@_clearSticky L308
+>   /** Shift/Ctrl/Alt are one-shot; Caps is a latch and survives. */
+@_edit L311
+>   // ── THE STRING's editor ─────────────────────────────────────────────────
+@commit L324
+>   /** ENTER — hand the finished string to every subscriber, then empty it. */
+@_intoField L336
+>   /** Direct insertion — the only thing that works on a real field. */

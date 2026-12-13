@@ -1,0 +1,6 @@
+#root js/debug/ai/carry/
+cy_chunk.js 4:ggHash 14:carryId 16:HEAD 17:FOOT 21:carryChunks 31:push 58:carryJoin
+cy_class.js 26:classifyKey 40:splitPrefs 43:walk 55:classifyStore
+cy_import.js 8:_carryLanding 41:arm 55:tell 110:doRestore
+cy_panel.js 7:_carryPanel 39:paint
+cy_post.js 26:b64 35:ggZip 46:ggSeal 59:_carryPost 61:say

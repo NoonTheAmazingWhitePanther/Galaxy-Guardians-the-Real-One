@@ -1,0 +1,30 @@
+#part 2/2  @(top)+3 … @normalizeOrdinal+1  (5 blocks)
+#file co_version.js js/core/co_version.js ca9a46740243f4fbed47d105448f62a4739567d6
+@(top)+3 L76-81
+> /**
+>  * Every era this project has shipped under, oldest first. Kept because a
+>  * corpus spanning a rename needs to know the rename happened — otherwise a
+>  * reader six months from now finds two unrelated version schemes in one
+>  * dataset and has no way to learn they are the same lineage.
+>  */
+@(top)+4 L87
+> /** `PirateHorse 1.000` — the one string every other place quotes. */
+@(top)+5 L91-95
+> /**
+>  * Machine-comparable and MONOTONIC ACROSS ERAS. Sorts and subtracts.
+>  * SuperHorsePirate 1.000 -> 21000, which is correctly greater than
+>  * PirateHorse 1.023 -> 11023 even though 0 is less than 23.
+>  */
+@normalizeOrdinal L99-108
+> /**
+>  * REPAIR A LEGACY ORDINAL ON READ. Every row stored before 2026-08-06 holds a
+>  * bare `MAJOR·10³ + SERIAL` with no era, so anything below 10⁴ is era 1 by
+>  * definition and is lifted into the new space.
+>  *
+>  * This runs on read rather than migrating the stored data, deliberately: a
+>  * migration that rewrites the history bank can only be run once and can only
+>  * be got wrong once. A read-time repair is idempotent, reversible, and works
+>  * on a vault carried in from a browser that never saw this code.
+>  */
+@normalizeOrdinal+1 L115
+> /** When this build was stamped. Written by bump-version.mjs. */

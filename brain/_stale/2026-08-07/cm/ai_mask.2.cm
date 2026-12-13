@@ -1,0 +1,6 @@
+#part 2/2  @_maskRead+2 … @_maskRead+2  (1 blocks)
+#file ai_mask.js js/debug/ai/ai_mask.js 039c147840f5cb939811a599cfde4f4dcee57cef
+@_maskRead+2 L160-162
+>     // A CONTROLLER THAT HAS NOT DECIDED YET IS NOT A SETTLED READING, and the
+>     // difference is invisible in the number alone. Say it rather than let a
+>     // 60/60 taken half a second after `mask m1` be written down as a verdict.

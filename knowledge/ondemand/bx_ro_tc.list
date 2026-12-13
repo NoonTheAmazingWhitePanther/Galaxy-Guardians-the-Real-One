@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard tc
+# module | role
+tc_probe.js|THE RE-TEST — synthetic taps at randomized human-like timing against real recorded regions, verdict Yes/No/Maybe/Skip per region
+tc_routes.js|THE ROUTE RECORDER — captures real pointer points during an opt-in window and divides the screen into regions from what was actually touched, not a guessed grid

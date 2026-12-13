@@ -1,0 +1,12 @@
+#root js/debug/panel/
+pn_build.js 8:buildLines 149:heat 151:distMode 154:fmtTiming 155:fmtDist 162:fmt 167:emit
+pn_data.js 8:getData 13:_resolveValue
+pn_flags.js 
+pn_hit.js 9:hitTest
+pn_layout.js 9:computeLayout
+pn_mixer.js 8:_mixChannels 29:isMixer 33:captureRatioBaseline 48:applyRatioScale 60:clearRatioBaseline
+pn_parse.js 8:_parseLines
+pn_pointer.js 6:handlePointerDown 122:handlePointerMove 188:handlePointerUp 198:_updateSlider
+pn_refresh.js 4:cycleRefreshRate 11:isDue 16:markRendered 20:shouldRender
+pn_state.js 4:toggleSection 12:scroll 17:pin 28:unpin 34:togglePin 39:_onManualChange 45:toggleMinOrientation 53:toggleMinimize
+pn_summary.js 6:summaryValue 27:summaryLabel 32:isManual 36:manualLabel 40:summaryExtra 48:_profilesFor 54:_getActiveProfileIdx

@@ -1,0 +1,53 @@
+#part 4/5  @selResetOthers+3 … @selResetOthers+11  (9 blocks)
+#file mn_boot.js js/main/mn_boot.js 458f2c12cd163b0a1268371ca0b135776f53377c
+@selResetOthers+3 L469-472
+>   // THE GUI MODE MAP — the one-pager law (ma_html-gui-mode.js). Dresses
+>   // the HTML GUI per mode, creates the ℹ️ Information button, and cures
+>   // the console-mode interference (right column hidden while the console
+>   // owns the screen). Buttons are all wired by this point.
+@selResetOthers+4 L474-475
+>   // THE GUI EDITOR — the 4th debug face (long-press debug ×4). Builds its
+>   // overlay now; DebugRouter.setGuiEditMode opens/closes it via window.
+@selResetOthers+5 L477-479
+>   // ── THE AI CONSOLE (Noon 2026-07-26) — built lazily on first open, but the
+>   // handle must exist NOW: the droplist entry probes window._AiConsole to
+>   // decide whether the widget is offerable in the editor at all.
+@selResetOthers+6 L481-482
+>   // Handles THE ROUND TRIP reads. `layout` and `probe` report on these, and
+>   // a report that can't see them is a report that quietly lies by omission.
+@selResetOthers+7 L487-491
+>   // THE WARMUP IS INVISIBLE OTHERWISE. GravityField.active gates the whole
+>   // Ewald path and only turns true once the budget-sliced build completes —
+>   // so a probe taken too early measures the legacy all-pairs fallback and
+>   // reports 0.9fps for a grid that delivers 4.4fps thirty frames later. Two
+>   // measurements of the same config differed 5x for exactly this reason.
+@selResetOthers+8 L497-515
+>   // ═══ THE SPAWN DOOR (Noon 2026-07-26) ══════════════════════════════════
+>   //
+>   // Every measurement of this engine so far has been at ZERO BODIES, because
+>   // there was no way to ask for a population from a command line. So
+>   // physics.tick read 0.023ms, drawAll.bodies 0.008ms and drawAll.revert
+>   // 0.002ms all session — three probes measuring an empty scene, and the
+>   // three most likely to invert under load. This is a soft-body physics
+>   // engine that has only ever been profiled with no soft bodies in it.
+>   //
+>   // DELEGATES, does not reimplement. Benchmark._spawnTo already spawns inside
+>   // the camera's world-rect at any zoom, insets by radius so the whole blob is
+>   // born visible, gives each body its orbital velocity around the Sun, stops
+>   // at the live-particle ceiling, and invalidates the FutureCache. A second
+>   // spawner would be a second set of those decisions, and two of anything
+>   // drift apart — the console's queue and the recipe runner already taught
+>   // that lesson once today.
+>   //
+>   // Returns the count actually REACHED, which can be below the ask when the
+>   // particle ceiling bites. The caller is told rather than left to assume.
+@selResetOthers+9 L528-529
+>   // The count, so a probe report and a ladder can both read it without
+>   // reaching into state.
+@selResetOthers+10 L536
+>   // ✅ NEW SYSTEMS — export to window for debugging
+@selResetOthers+11 L542-545
+>   // finalPointerX/Y (InputState) — the one canonical "where the effective
+>   // click/drag is right now" value: the aim while AIMS is on, the real
+>   // pointer while it's off. Exposed globally so nothing has to reach into
+>   // input.module.js's internals to read it. See rules.md §8.

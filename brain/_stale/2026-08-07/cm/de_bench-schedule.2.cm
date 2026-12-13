@@ -1,0 +1,16 @@
+#part 2/2  @dueLine … @exportBlock  (3 blocks)
+#file de_bench-schedule.js js/debug/de_bench-schedule.js 61650dbfaf7da0eba7579dcb089de3cec534ad6c
+@dueLine L157-160
+>   /**
+>    * dueLine() → one short sentence, or ''
+>    * For the console greeting and, later, the warm-up card stack.
+>    */
+@ledgerText L174-176
+>   /**
+>    * ledgerText() → the table.
+>    */
+@exportBlock L200-203
+>   /**
+>    * exportBlock() → the block to paste back for the agenda.
+>    * Machine-readable first line, human table under it.
+>    */

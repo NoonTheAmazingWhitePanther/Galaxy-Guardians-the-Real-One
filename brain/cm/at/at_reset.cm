@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @factoryReset  (2 blocks)
+#file at_reset.js js/debug/auto-tuner/at_reset.js 353decec4f3ae643fde4a7d650c07b1146e55a47
+@(top)+1 L1-2
+> // → at_reset.md#file
+> // @role: factoryReset and debugInfo — putting every knob back, and the read-only window on what the tuner thinks
+@factoryReset L9
+>   // → at_reset.md#reset

@@ -1,0 +1,62 @@
+#part 4/6  @_smooth+2 … @setResolution  (18 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@_smooth+2 L376-383
+>       // ⚠ RECT-LIMITED COPY, and the reason is subtle enough to state.
+>       // `this.smoothed.set(dst)` copied the WHOLE scratch buffer. That was
+>       // correct only while every pass wrote every cell. Now that passes write
+>       // just the rect, the rest of `_scratch` still holds whatever a previous
+>       // tick left there — under a DIFFERENT rect. A whole-buffer copy would
+>       // stamp that staleness over smoothed cells that are supposed to be zero,
+>       // and it would read as a field that remembers where planets used to be.
+>       // Copy the rect only; outside it, smoothed is already correct.
+@_smooth+3 L390-391
+>     // The blur just pushed energy into the halo, so the live box must now
+>     // include it. Conservative on purpose: too big only costs work.
+@absorb L395
+>   /** ABSORB one smoothed channel at world (x,y) — bilinear. */
+@absorb+1 L400
+>     // sample2 reads two channels; pair with itself when only one is wanted
+@absorb2 L404
+>   /** ABSORB a smoothed vector channel pair (e.g. momentum x/y). */
+@anchorSpan L417
+>   /** THE ALIGNMENT LAW's single anchor — one span for every grid. */
+@latticeN L420-424
+>   // THE ONE RUNG. Every renter's n before its own resBias — the single dial
+>   // that used to be eleven cellSize constants. Live-changeable: refreshAll
+>   // pushes _applyResolution every tick, so turning this resizes every lattice
+>   // on the next pass. A resize voids deposits and clears the grid, so expect a
+>   // rebuild hitch when you turn it — fine for tuning, not a per-frame control.
+@anchorWatch L431-437
+>   /**
+>    * THE ALIGNMENT LAW, enforced live: if the sun moved or the span knob
+>    * changed, every renter re-anchors (bounds re-applied, deposits void,
+>    * version bumped so owners rebuild). Three compares when nothing changed.
+>    * Called from refreshAll AND from the physics renters' own updates, so
+>    * physics grids stay honest even with mapRuleOn = 0.
+>    */
+@anchorWatch+1 L448
+>   /** Live census for the FIELDS panel — how much of physics the law holds. */
+@ledger L451-455
+>   // ═══ PRIME 2 — THE FIELD LEDGER (Noon 2026-07-20h). Measure BEFORE
+>   // laddering: per renter — grid dims, buffer weight, measured ms split by
+>   // phase (decay / smooth), idle share, and live content. Reading the
+>   // ledger RESETS each renter's measurement window, so numbers are always
+>   // "since last read". window._MapRule.ledgerText() prints the table.
+@refreshAll L498
+>   /** Advance every renter's decay + smoothing to `tick`. One call per live tick. */
+@refreshAll+1 L504-505
+>       // THE FIELD LADDER: per-renter dial folded into the bias; the global
+>       // mapRuleRes still multiplies on top. No knob (gravity) → untouched.
+@refreshAll+2 L519
+>     // LEDGER live feed for the FIELDS panel: sleepers + rolling field cost
+@refreshAll+3 L531
+>     // POCO eyes without devtools: the ledger's would-be top row, live.
+@declare L535
+>   /** Declare a renter under the law. Re-declaring returns the existing one. */
+@names L545-546
+>   /** Public roster — the Maps console enumerates switches from this, so a new
+>    *  renter gets an overlay toggle by existing, with no edit anywhere else. */
+@list L549
+>   /** Skip registry — the Skip Action Panels bind here; skipping stays visible. */
+@setResolution L559
+>   /** Governor hand: resolution multiplier for one renter (tessellation dial). */

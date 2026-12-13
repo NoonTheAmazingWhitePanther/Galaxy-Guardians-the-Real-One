@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @drawRoundedRect  (4 blocks)
+#file cn_metrics.js js/debug/controls/cn_metrics.js 95d17d8b50bf5241fee901680309d7435fe3357f
+@(top)+1 L1-2
+> // → cn_metrics.md#file
+> // @role: every size constant in one place, plus drawRoundedRect — the one shared drawing helper
+@(top)+2 L5
+> // → cn_metrics.md#btn-w
+@knobR L11
+> // → cn_metrics.md#knobr
+@drawRoundedRect L20
+> // → cn_metrics.md#drawroundedrect

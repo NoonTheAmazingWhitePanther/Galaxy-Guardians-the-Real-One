@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file co_cycle-meter.js js/core/co_cycle-meter.js a3872f63aa202a4390488a61423cd0e7b26e616b
+@(top)+1 L1-2
+> // → co_cycle-meter.md#file
+> // @role: THE 1000 LAW's ground truth — physics cycles counted at the accumulator drain, never derived. Three clocks, plus the banked remainder: time owed to physics and not yet spent

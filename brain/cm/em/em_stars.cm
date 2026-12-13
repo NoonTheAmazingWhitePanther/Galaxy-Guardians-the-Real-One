@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file em_stars.js js/rendering/effects-module/em_stars.js 565b8621d330baccc7bb0899984c2d2f131f8129
+@(top)+1 L1-2
+> // → em_stars.md#file
+> // @role: drawStars — playback only. Twinkle and parallax are knobs that never trigger a re-bake, which is the whole point of baking
+@(top)+2 L7
+>     // → em_stars.md#drawstars

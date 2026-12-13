@@ -1,0 +1,110 @@
+// → ma_ai-examples.md#file
+// @role: THE EXAMPLES — one worked command per form, written once. The FACT half of the tutorial
+//
+// ONE PRODUCER PER EXAMPLE, ru_08. Twenty voices do NOT get twenty copies of
+// these. A voice rewrites the sentence AROUND a command; the command itself is
+// byte-identical everywhere, because 110 examples x 20 voices is 2200 hand-
+// written strings and 2200 places for one renamed flag to drift in silence.
+//
+// HAND-AUTHORED DATA, NOT A GENERATED FILE. A good example needs judgement and
+// a generator cannot supply it. THIS SET IS A SEED derived from the use: strings
+// in ai_util.js and it has NOT had an editorial pass — the lines are structurally
+// valid and gate-clean, they are not yet good teaching. Rewrite them freely.
+//
+// check-examples.mjs holds this file to the verb table: an example naming a verb
+// that does not exist, or a verb with no example, is a FAIL. A tutorial that can
+// go stale in silence is worse than no tutorial.
+
+export const AI_EXAMPLES = [
+  { verb: 'help', line: 'help', does: 'List every command, or explain one' },
+  { verb: 'legend', line: 'legend', does: 'Opens the full-screen guide — tap LEGEND to jump anywhere, or switch FAST/NORMAL/FULL for how much detail you want' },
+  { verb: 'split', line: 'split', does: 'Splits into two panes — useful when a queue runs long and you want to watch byte progress fill in without losing the test transcript' },
+  { verb: 'probe', line: 'probe', does: 'Measure N frames OR maxSec, whichever comes first' },
+  { verb: 'ab', line: 'ab renderScale 0.5 1.0', does: 'Run the knob at A then B and print the delta' },
+  { verb: 'curve', line: 'curve renderScale 0.5 1.0', does: 'N values INTERLEAVED over N rounds, fitted' },
+  { verb: 'report', line: 'report', does: 'The decision ledger for the last list: what answered, what was skipped, and which earlier step cost it' },
+  { verb: 'rest', line: 'rest', does: 'Idle the engine to cool the device, then re-measure the floor' },
+  { verb: 'floor', line: 'floor', does: 'What can this device resolve right now? Repeats a burst with nothing changed; the spread IS the floor' },
+  { verb: 'knob', line: 'knob renderScale value', does: 'Read a knob, set it, or release it back to AUTO' },
+  { verb: 'knob', line: 'knob renderScale auto', does: 'Read a knob, set it, or release it back to AUTO' },
+  { verb: 'knob', line: 'knob renderScale', does: 'Read a knob, set it, or release it back to AUTO' },
+  { verb: 'knobs', line: 'knobs', does: 'List every knob in the catalog (optionally filtered)' },
+  { verb: 'buttons', line: 'buttons', does: 'List every widget the GUI Editor can place' },
+  { verb: 'ledger', line: 'ledger', does: 'THE FIELD LEDGER — per-renter grid dims, weight, ms, idle share' },
+  { verb: 'smooth', line: 'smooth', does: 'WHAT THE BLUR COSTS — smoothing ms per renter, and what the zero-smoothing renters hold and never write' },
+  { verb: 'tree', line: 'tree', does: 'Slowest N MsProbe labels by average ms' },
+  { verb: 'sim', line: 'sim', does: 'window' },
+  { verb: 'layout', line: 'layout', does: 'Orientation, grid cols/rows, live page, widget census' },
+  { verb: 'spawn', line: 'spawn 8', does: 'Ask the engine for N planets (uses the live spawn door)' },
+  { verb: 'reset', line: 'reset', does: 'Reset the simulation (window' },
+  { verb: 'js', line: 'js expr', does: 'Escape hatch — evaluate against window' },
+  { verb: 'copy', line: 'copy', does: 'Copy the last report block to the clipboard' },
+  { verb: 'cls', line: 'cls', does: 'Clear the transcript (history and knobs untouched)' },
+  { verb: 'recipes', line: 'recipes', does: 'List every named recipe and the command lines it runs' },
+  { verb: 'run', line: 'run <recipe-id>', does: 'Run a recipe — its lines execute in order, visibly' },
+  { verb: 'sweep', line: 'sweep', does: 'Wiring test — move each knob low/high and report the ones that changed nothing' },
+  { verb: 'panels', line: 'panels <tile|scale|show|reset>', does: 'Fix every debug panel to one size and tile them across the screen' },
+  { verb: 'export', line: 'export', does: 'Save the whole transcript as a' },
+  { verb: 'gap', line: 'gap', does: 'Read or set the pause between queued commands (the slider sets it too)' },
+  { verb: 'stop', line: 'stop', does: 'Abort the rest of a running TODO list after the current command' },
+  { verb: 'clip', line: 'clip caps', does: 'D' },
+  { verb: 'clip', line: 'clip assist', does: 'D' },
+  { verb: 'clip', line: 'clip apply', does: 'D' },
+  { verb: 'flow', line: 'flow all', does: 'THE ROUTE, NOT THE LEADERBOARD — every probed step in the order the frame takes it, cost PER FRAME (not per call), and what it skipped' },
+  { verb: 'flow', line: 'flow why', does: 'THE ROUTE, NOT THE LEADERBOARD — every probed step in the order the frame takes it, cost PER FRAME (not per call), and what it skipped' },
+  { verb: 'flow', line: 'flow ask', does: 'THE ROUTE, NOT THE LEADERBOARD — every probed step in the order the frame takes it, cost PER FRAME (not per call), and what it skipped' },
+  { verb: 'coverage', line: 'coverage', does: 'THE COVERAGE LEDGER — what MsProbe accounts for and what is hiding inside each parent' },
+  { verb: 'intent', line: 'intent empty', does: 'DECLARE THE RUN — marks a fact ASSUMED so the planner opens the gate, and says so' },
+  { verb: 'avg', line: 'avg', does: 'THE HELD AVERAGE IN REPEATS — N sub-means, so a steady cost can be told apart from a smeared spike' },
+  { verb: 'stamp', line: 'stamp', does: 'THE STAMPER’S INPUT — what gen-stamp' },
+  { verb: 'bench', line: 'bench', does: 'THE MS BATTERY CALENDAR — three loads, when each last ran, and how long until it is due' },
+  { verb: 'rates', line: 'rates', does: 'THE RATE SWEEP — drives screenTargetFps across every rate and reports what the glass actually delivered, and whether each one divides the panel evenly' },
+  { verb: 'bands', line: 'bands ]', does: 'The WHOLE frame: lag / js / gap, and whether lag is ours or the browser’s' },
+  { verb: 'residue', line: 'residue purge', does: 'Knobs stuck MANUAL — governors that cannot steer' },
+  { verb: 'residue', line: 'residue purgeall', does: 'Knobs stuck MANUAL — governors that cannot steer' },
+  { verb: 'residue', line: 'residue', does: 'Knobs stuck MANUAL — governors that cannot steer' },
+  { verb: 'stars', line: 'stars', does: 'THE STAR ATLAS BUDGET — requested vs granted frames/scale and the megabytes' },
+  { verb: 'pixels', line: 'pixels', does: 'RENDER PATH SHOOTOUT — drawImage vs pixel verse, on THIS device' },
+  { verb: 'predict', line: 'predict', does: 'THE EVENT SCHEDULE — committed predictions, when they fire, and the P that bought them' },
+  { verb: 'scale', line: 'scale', does: 'THE SCALE — what one pixel IS in metres, the star it implies, and real gravity at a distance' },
+  { verb: 'warm', line: 'warm', does: 'Wait until the gravity grid is WARM before measuring' },
+  { verb: 'profile', line: 'profile |import|replace]', does: 'THE PROFILE PAGE — who you are, hours worked, and EVERY preference this app keeps' },
+  { verb: 'caps', line: 'caps', does: 'WHAT THIS SHELL CAN DO — share, clipboard, downloads, file picker, secure context' },
+  { verb: 'frame', line: 'frame', does: 'WHERE THIS WINDOW SITS — centre, size, viewport' },
+  { verb: 'history', line: 'history', does: 'THE HISTORY BANK — every template run, with its version, its floor and its delta' },
+  { verb: 'version', line: 'version', does: 'The build' },
+  { verb: 'template', line: 'template', does: 'TEST TEMPLATES — a recipe that declares its PRECONDITIONS and what no command can decide' },
+  { verb: 'share', line: 'share all', does: 'SHARE WITH CLAUDE — arm the run for the → CLAUDE button' },
+  { verb: 'share', line: 'share brief', does: 'SHARE WITH CLAUDE — arm the run for the → CLAUDE button' },
+  { verb: 'share', line: 'share now', does: 'SHARE WITH CLAUDE — arm the run for the → CLAUDE button' },
+  { verb: 'fidelity', line: 'fidelity test', does: 'THE FIDELITY REGISTER — real vs approximated vs cached, per channel, with UNKNOWN where no counter exists' },
+  { verb: 'fidelity', line: 'fidelity raw', does: 'THE FIDELITY REGISTER — real vs approximated vs cached, per channel, with UNKNOWN where no counter exists' },
+  { verb: 'fidelity', line: 'fidelity anim', does: 'THE FIDELITY REGISTER — real vs approximated vs cached, per channel, with UNKNOWN where no counter exists' },
+  { verb: 'mask', line: 'mask', does: 'THE RESKIP READING — keys on, reskip %, and the fps the mask is asking for' },
+  { verb: 'man', line: 'man on', does: 'THE MAN LOCK — automation may only write manual overrides while this is OPEN' },
+  { verb: 'man', line: 'man off', does: 'THE MAN LOCK — automation may only write manual overrides while this is OPEN' },
+  { verb: 'man', line: 'man log', does: 'THE MAN LOCK — automation may only write manual overrides while this is OPEN' },
+  { verb: 'carry', line: 'carry |max 8]', does: 'THE CLIPBOARD PORT — for shells with no reachable files' },
+  { verb: 'ink', line: 'ink', does: 'THE PALETTE DOOR — the canvas accent every debug surface draws with, changed live and kept across reloads' },
+  { verb: 'power', line: 'power', does: 'THE BATTERY NEED — first call anchors, second call divides' },
+  { verb: 'prime', line: 'prime', does: 'THE PRIME TEST — the largest particle count this device holds at its OWN refresh, read from the glass and never assumed' },
+  { verb: 'hour', line: 'hour | hour stop', does: 'THE LONG RUN — arms a silent window, samples once a second, and says NOTHING until it closes' },
+  { verb: 'mx', line: 'mx |prune |drop runId]', does: 'THE MEASURE CACHE — the index of finished runs: title, subtitle, short description, stamp, and BETTER or WORSE than the last run of the same template' },
+  { verb: 'page', line: 'page runId', does: 'ONE PAGE INTO THE COPY BLOCK' },
+  { verb: 'grow', line: 'grow best quality', does: 'THE LONG RUN, 5-10 minutes' },
+  { verb: 'hello', line: 'hello knobs', does: 'HELLO WORLD — THE RAW TEST' },
+  { verb: 'hello', line: 'hello restore', does: 'HELLO WORLD — THE RAW TEST' },
+  { verb: 'hello', line: 'hello', does: 'HELLO WORLD — THE RAW TEST' },
+  { verb: 'learn', line: 'learn', does: 'Indexes every command and names the ones with no worked example yet' },
+  { verb: 'learn', line: 'learn probe', does: 'Explains one command with lines you can type as they are printed' },
+  { verb: 'learn', line: 'learn voice zebra', does: 'Changes who is explaining. The commands themselves never change' },
+  { verb: 'pianos', line: 'pianos', does: 'Reads VsyncProbe and PhysicsPiano together' },
+  { verb: 'todo', line: 'todo add fix the seam', does: 'Appends a line to the repo todo without leaving the console' },
+  { verb: 'bytes', line: 'bytes', does: 'Prints the session as three short strings, small enough for a phone clipboard' },
+  { verb: 'bytes', line: 'bytes base', does: 'Stores the current state so later runs report a delta against it' },
+  { verb: 'bytes', line: 'bytes read K1', does: 'Decodes a string from anywhere, and refuses one made on a different build' },
+  { verb: 'touch', line: 'touch capture 8', does: 'Records real pointer routes for 8 seconds \u2014 use the app normally, do not aim at anything' },
+  { verb: 'touch', line: 'touch probe', does: 'Divides the recording into regions by where you actually touched and re-taps each at randomized timing, reporting Yes/No/Maybe/Skip' },
+];
+
+export default AI_EXAMPLES;

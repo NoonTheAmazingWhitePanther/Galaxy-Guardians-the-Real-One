@@ -1,0 +1,55 @@
+#part 5/8  @mergePlanes … @tickBodies+6  (8 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@mergePlanes L563-569
+> /**
+>  * PLANE MERGE — bodies born on brush planes (1..N-1) come home to plane 0.
+>  * Per tick: tick down mergeSoft ramps, tick down mergeDelay counters, and
+>  * for due bodies check clearance against the prime plane. Clear (or out of
+>  * patience) → plane 0, particles follow, mergeSoft arms the soft landing.
+>  * O(offPlane × bodies) and offPlane drains to zero — effectively free.
+>  */
+@mergePlanes+1 L580-582
+>     // Clearance vs the prime plane: no plane-0 body inside touch + margin.
+>     // Bodies merged earlier in this same pass already read as plane 0 here,
+>     // so two overlapping brush planets never merge on the same tick.
+@tickBodies+1 L605-616
+>   // ── THE SUBSTEP COUNT WAS DEAD (Noon 2026-07-28) ──────────────────────
+>   // PhysicsGov.substeps exists, has three profile presets (16/6/2), has a
+>   // registered knob (physicsSubsteps), has a panel label, and is fed live by
+>   // PhysicsCounter's collision/spring counters through feedChaos() so it can
+>   // climb 4→16 during collision-heavy moments. Nothing ever wrote it into
+>   // config.SUBSTEPS. The whole adaptive-fidelity chain computed a number and
+>   // discarded it: a previous session fixed the FEEDING and never wired the
+>   // CONSUMER.
+>   //
+>   // Live path only. FutureCache deliberately overwrites config.SUBSTEPS to run
+>   // a cheaper dirty ghost sim, then restores it — syncing during ghost mode
+>   // would stomp that override on every ghost tick.
+@tickBodies+2 L626
+>   // ✅ NEW: Update burning particle physics (real-time sun attraction)
+@tickBodies+3 L629
+>   // ✅ NEW: Update body heat from BurnMap (continuous heat state)
+@tickBodies+4 L637-640
+>   // Phase probes: accumulate raw ms across substeps, commit ONE sample per
+>   // tick. Live path only — ghost stepping (FutureCache) is measured as a
+>   // whole by physics.cacheTick; letting ghosts feed these children would make
+>   // them sum past their physics.tick parent.
+@tickBodies+5 L648-659
+>   // ── DAMPING IS PER TICK, NOT PER SUBSTEP (Noon 2026-07-28) ────────────
+>   // The integrator multiplies velocity by `damping` inside the substep loop,
+>   // so the real per-tick factor was damping^SUBSTEPS. At the shipped default
+>   // of exactly 1.0 that is 1.0 and nothing shows — which is why this survived.
+>   // Set DAMPING to 0.99 with 8 substeps and the true drag is 0.99^8 = 0.923,
+>   // eight times too strong, AND it changes whenever the substep count moves.
+>   // That makes SUBSTEPS an accuracy knob that silently edits the physics.
+>   //
+>   // The nth root restores the declared value: (damping^(1/n))^n === damping.
+>   // At DAMPING 1.0 this is exactly 1.0, so today's behaviour is bit-identical
+>   // and the fix costs one Math.pow per tick. `physicsDampingPerTick` 0 keeps
+>   // the legacy compounding for A/B.
+@tickBodies+6 L666-670
+>   // Instant-vaporize boundary: touching the sun's actual visible surface.
+>   // Gradual heat zone: the full burn radius — now the single source of
+>   // truth, same value BurnMap uses for body.heat. No more *4 hack; this
+>   // WAS silently 4x smaller than the visual glow, which is why bodies
+>   // barely ever heated up despite sitting inside the glow.

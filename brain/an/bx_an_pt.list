@@ -1,0 +1,35 @@
+#date 2026-09-15  #shard pt
+# anchor | file:line | kind
+pt_coast.js@resolveCoastJumps|js/physics/tick/pt_coast.js:9|f
+pt_coast.js@fn|js/physics/tick/pt_coast.js:50|m
+pt_gravity.js@resetGravityPathMix|js/physics/tick/pt_gravity.js:22|f
+pt_gravity.js@gravityPathMix|js/physics/tick/pt_gravity.js:27|f
+pt_gravity.js@prepGhostFar|js/physics/tick/pt_gravity.js:34|f
+pt_gravity.js@applyGravity|js/physics/tick/pt_gravity.js:68|f
+pt_integrate.js@updateCOM|js/physics/tick/pt_integrate.js:10|f
+pt_integrate.js@integrateBody|js/physics/tick/pt_integrate.js:32|f
+pt_loose.js@tickLoose|js/physics/tick/pt_loose.js:19|f
+pt_painting-button.js@init|js/paint/pt_painting-button.js:9|m
+pt_painting-button.js@update|js/paint/pt_painting-button.js:18|m
+pt_painting-state.js@toggle|js/paint/pt_painting-state.js:15|m
+pt_painting-state.js@isAllowed|js/paint/pt_painting-state.js:24|m
+pt_painting-state.js@togglePauseWhilePainting|js/paint/pt_painting-state.js:28|m
+pt_painting-state.js@isBlockingPhysics|js/paint/pt_painting-state.js:33|m
+pt_painting-state.js@toggleSpray|js/paint/pt_painting-state.js:37|m
+pt_painting-state.js@cycleSpread|js/paint/pt_painting-state.js:42|m
+pt_painting-state.js@sprayRadius|js/paint/pt_painting-state.js:48|m
+pt_painting-state.js@sprayCount|js/paint/pt_painting-state.js:49|m
+pt_painting-state.js@status|js/paint/pt_painting-state.js:52|m
+pt_phase.js@phaseOpen|js/physics/tick/pt_phase.js:11|f
+pt_phase.js@phaseOn|js/physics/tick/pt_phase.js:19|f
+pt_phase.js@lap|js/physics/tick/pt_phase.js:21|f
+pt_phase.js@skip|js/physics/tick/pt_phase.js:28|f
+pt_phase.js@phaseClose|js/physics/tick/pt_phase.js:33|f
+pt_planes.js@mergePlanes|js/physics/tick/pt_planes.js:7|f
+pt_split.js@splitChangedBodies|js/physics/tick/pt_split.js:11|f
+pt_split.js@staleIf|js/physics/tick/pt_split.js:34|m
+pt_split.js@fn|js/physics/tick/pt_split.js:38|m
+pt_split.js@compactDead|js/physics/tick/pt_split.js:47|f
+pt_springs.js@solveSprings|js/physics/tick/pt_springs.js:8|f
+pt_view.js@bumpStamp|js/physics/tick/pt_view.js:7|f
+pt_view.js@springView|js/physics/tick/pt_view.js:9|f

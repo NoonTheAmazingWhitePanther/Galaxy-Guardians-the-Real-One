@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file ma_panel-pages.js js/debug/maps/ma_panel-pages.js fa39cc60417f951401b489f9011c87018f0c0d22
+@(top)+1 L1-2
+> // → ma_panel-pages.md#file
+> // @role: THE PAGES — the panel surface is a book, not one table. Only the current page is laid out, stamped, hit-tested or fed data, so a page of 4 panels costs 4 panels and not a book of 23
+@(top)+2 L14
+>   // → ma_panel-pages.md#pages

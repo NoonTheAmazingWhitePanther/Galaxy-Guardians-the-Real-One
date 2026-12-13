@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_draw_flares  (2 blocks)
+#file su_ring-frames.js js/rendering/sun/su_ring-frames.js b1ed8830f93e98d10849b9f89a2238d43f7a3019
+@(top)+1 L1-2
+> // → su_ring-frames.md#file
+> // @role: per-frame ring painters for the sun's flare / god-ray / ray atlases
+@_draw_flares L5
+>   // → su_ring-frames.md#ring-frames

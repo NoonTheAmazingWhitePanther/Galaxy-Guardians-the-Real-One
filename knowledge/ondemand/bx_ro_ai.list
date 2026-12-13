@@ -1,0 +1,36 @@
+#date 2026-09-15  #version 1.013  #shard ai
+# module | role
+ai_bytes.js|BYTES — the whole session as three short strings, small enough for a phone clipboard
+ai_carry.js|THE CARRY VERB — when the files cannot be reached, the clipboard is the port. A twenty-minute CHECK produces a transcript that is real, correct, and permanently stuck on the device unless something carries it out
+ai_clip.js|the `clip` verb — D.3. Measures what a copy survives, in AUTO or ASSISTED, and writes the answer into the page cap. A part of AiConsole, assembled by the barrel
+ai_curve.js|THE BARREL for js/debug/ai/curve/ — held averages, the noise floor, the smooth curve. One verb per file; a part is allowed to be split again, it just gets its own folder
+ai_fidelity.js|THE FIDELITY METER, and the test that proves it is telling the truth. To let a user choose their physics you must first SHOW them what they have — the sun's gravity has been read from an interpolated map for ~92% of particles for weeks
+ai_flow.js|the `flow` verb — the frame's route, its verdict, and what to do about it. A part of AiConsole, assembled by the barrel
+ai_frame.js|where the console sits, how big it is, and remembering — position and size are user preferences like every other change. THE CENTRE IS THE CENTRE: the middle of the slab is the middle of the screen, not a bottom pin
+ai_grow.js|GROW — one profile, one load, one target rate, measured for minutes and reported once on a
+ai_gui.js|the console's layout verbs — knobs, buttons, panels and the grid. A part of AiConsole, assembled by the barrel; bodies were MOVED, not rewritten
+ai_hello.js|HELLO WORLD — the raw test. Archives your hand-tuning, resets the engine to code
+ai_help.js|the verb catalogue, printed. A part of AiConsole, assembled by the barrel
+ai_history.js|THE HISTORY BUTTON — every run kept, sorted five ways, filtered by facets the bank itself reports so a dropdown can never offer a value with nothing behind it. THE COLUMN THAT MATTERS refuses to answer most often: WORKED and BROKE need twice the noise floor, everything else is UNKNOWN
+ai_ink.js|THE INK VERB — the palette door, reachable from a thumb. de_ink.js has held setAccent since it was written and nothing called it, which is a door with no handle
+ai_learn.js|LEARN — the tutorial that lives inside the console. Every command, one worked example each,
+ai_man.js|THE MAN LOCK, in the console — the tick and the ledger for the gate that lives in gv_overrides.js setMachine(). Two commands and one obvious button, because a safety gate you have to go looking for is not a safety gate
+ai_mask.js|THE RESKIP READING — ADAPT, M1 and RED shipped reachable only from the piano footer, so a thumb could drive them and a recipe could not. The same fault as queOpsPostLane in a different costume
+ai_measure.js|the console door onto the long run and the page cache. A part of
+ai_ops.js|run control, recipes, warming and settling. A part of AiConsole, assembled by the barrel
+ai_pianos.js|THE PIANOS VERB — reads the draw, sim and pointer clocks in one block and answers the only question the trio was built for: are they independent
+ai_power.js|THE BATTERY READING — a verb and not a line in `sim`, because battery is not a sample but a DIFFERENCE between two moments. getBattery reports whole percent, so a short window reads the same number twice and calls the app free
+ai_prime.js|THE PRIME TEST — the largest particle count this device holds at its OWN refresh, found by ladder
+ai_profile.js|THE PROFILE PAGE — name, time worked, versions seen, every key this app owns declared or not, and export/import bundles for another browser. The honest limit is stated here rather than discovered
+ai_say.js|everything that puts text on the page. A part of AiConsole, assembled by the barrel
+ai_share.js|SHARE WITH CLAUDE — one button that builds the report, confirms, and hands the file to Android's share sheet. Three things are NOT possible and are stated before the code, first among them that no web API can lock the sheet to one app
+ai_shell.js|the window itself — state, build, submit, dispatch. A part of AiConsole, assembled by the barrel
+ai_split.js|THE split VERB — toggles the two-pane transcript, and is the one console method _hiRecord calls after every completed run
+ai_stamp.js|what leaves the device — stamps, the bench calendar, intent. A part of AiConsole, assembled by the barrel
+ai_stats.js|sampling, the statistics face, probe and A/B. A part of AiConsole, assembled by the barrel
+ai_templates.js|THE MORE BUTTON — pick tests, queue them, run them, share them. A queue is the chosen scripts concatenated into the SAME _runList a pasted plan uses: no second runner, no special path, and STOP still works
+ai_todo.js|THE TODO BUTTON — the todos that former sessions banked and nobody tested, oldest build first. CHECKLIST is present tense and resets with the session; this is past tense and must not, which is why CARRY leads the report and not the item count
+ai_touch.js|THE touch VERB — capture, probe, report. Wraps TouchRoutes and TouchProbe for the console; owns no clustering or jitter math of its own
+ai_tree.js|MsProbe readings — the tree, the ledger, the coverage. A part of AiConsole, assembled by the barrel
+ai_util.js|the console's shared constants and helpers, lifted verbatim. A part of AiConsole, assembled by the barrel
+ai_world.js|the verbs that touch the simulation. A part of AiConsole, assembled by the barrel

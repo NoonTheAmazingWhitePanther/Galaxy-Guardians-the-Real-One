@@ -1,0 +1,54 @@
+#part 2/3  @(top)+2 … @(top)+7  (6 blocks)
+#file ma_html-gui-editor.js js/ui/maps/ma_html-gui-editor.js 4ea6ec63885fcb96b800fd391a8bd5bbdae26d60
+@(top)+2 L78-95
+> // ═══ THE ORIENTATION LAW (Noon 2026-07-26) ════════════════════════════════
+> // Portrait and landscape are TWO DIFFERENT SCREENS, not one screen rotated.
+> // The grid is right-anchored columns × top-anchored rows: portrait offers
+> // ~7 columns and ~13 rows, landscape offers ~14 and ~5. There is no honest
+> // mapping between them — a widget at row 11 simply has nowhere to be when
+> // only 5 rows exist.
+> //
+> // The old code tried anyway. _migrateCols() saw the column count change and
+> // shifted every layout by the delta, clamping anything that fell off. That
+> // clamp is LOSSY: rotate once and the rows collapse onto row 5; rotate back
+> // and the delta undoes the column shift but NOT the row collapse. A single
+> // round trip permanently flattened a layout Noon spent a session building.
+> //
+> // So: one BOOK per orientation. Each keeps its own layouts, its own debug
+> // door position, and its own column count — which also means _migrateCols
+> // only ever sees a delta of 0 across a rotation, and the lossy path is dead
+> // by construction rather than by patch. Arrange portrait; arrange landscape;
+> // both are remembered; neither can eat the other.
+@(top)+3 L97-100
+> // The legacy single book was authored entirely in portrait (the one-pager
+> // law is a portrait law), so it becomes THE PORTRAIT BOOK, once. The old
+> // keys are left untouched on disk — if this ever needs undoing, the original
+> // is still sitting there.
+@(top)+4 L102-110
+> // THE REFRESH LAW (Noon 2026-07-21): every live-value widget (readings, the
+> // update stack, knobs) carries its OWN refresh rate `t` in the layout entry.
+> // Absent = 100ms, THE CONSTANT. 25ms is the floor, 250ms the ceiling — set
+> // per widget from its sat ring (⏱). A dedicated 25ms-granularity clock in
+> // both the editor and the materializer walks the due times; widgets update
+> // whenever they are on screen, ALWAYS — a reading that doesn't read is not
+> // a reading.
+> // THE PERMANENT LAW's single source of truth is the DropList entry's
+> // `permanent: true` flag (in_droplist.js) — the editor only reads it.
+@(top)+5 L112-118
+> // ═══ THE FIXED DEBUG (Noon 2026-07-20j) — a CONSTANT of the engine ═══
+> // The debug pack sits at ONE position across EVERY page, always. Mode
+> // switches re-dress the whole screen, but the exit door never moves —
+> // otherwise reaching Console (or any face) becomes a hunt. Moving or
+> // resizing debug on ANY page moves it on ALL pages. Persisted separately.
+> // (Per-orientation now — see K_DEBUGPOS above. The bare key survives only as
+> // the migration source and is never written again.)
+@(top)+6 L120
+> // The pages — every mode whose GUI can be arranged. Titles are the law.
+@(top)+7 L135-141
+> /* ONE OBJECT, ASSEMBLED FROM PARTS.
+>  * 1,907 lines and 83 members in a single file is not editable on a phone.
+>  *
+>  * The runtime shape is unchanged: one object, one `this`. The export and
+>  * its path are untouched, so no consumer needs an edit. The assembler
+>  * refuses to start if two parts claim the same key.
+>  */

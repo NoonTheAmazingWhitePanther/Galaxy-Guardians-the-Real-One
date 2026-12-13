@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @_maskRead+1  (6 blocks)
+#file ai_mask.js js/debug/ai/ai_mask.js 039c147840f5cb939811a599cfde4f4dcee57cef
+@(top)+1 L1-50
+> /**
+>  * ai_mask — THE RESKIP READING (Noon 2026-08-06, GG443)
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which copies descriptors onto
+>  * one object, so `this` still reaches across the whole thing.
+>  *
+>  * ═══ WHY THIS VERB EXISTS ═══════════════════════════════════════════════
+>  *
+>  * GG442 built three mask controllers — ADAPT, M1 and RED — and shipped all
+>  * three reachable only from the piano footer. A thumb could drive them. A
+>  * RECIPE could not, and neither could anything that had to write down what
+>  * they settled at.
+>  *
+>  * That is the same fault as `queOpsPostLane` in a different costume. The post
+>  * lane was a feature nobody could switch on; the controllers are features
+>  * nobody could MEASURE. Both are invisible in exactly the same way: nothing
+>  * throws, nothing fails, and the transcript simply has no row for it.
+>  *
+>  * `window._Red` and `window._AutoM1` already exist and carry the comment
+>  * "reachable from window. A check that cannot be READ cannot be automated."
+>  * This verb is that sentence finished. `js window._Red.enable(2)` would have
+>  * worked, but the recipe book's own law (ma_ai-recipes.js) says it plainly:
+>  * add the verb rather than hide the work inside a closure — a verb can be
+>  * typed, composed and learned; a closure can only be invoked.
+>  *
+>  * ═══ THE NUMBER THIS VERB IS FOR ════════════════════════════════════════
+>  *
+>  *     RESKIP % = (60 - keysOn) / 60
+>  *
+>  * The share of the sixty-beat grid this device refuses to paint. It is the
+>  * ONE reading that says what a device actually needs, because it is the
+>  * device's own verdict rather than ours: nobody set it, a controller walked
+>  * there and stopped. 0% is a device that never runs out of frame. 50% means
+>  * half the beats go dark to hold the other half steady.
+>  *
+>  * THE PAINT RATE THAT FOLLOWS FROM IT is hz x keysOn/60 — the frame rate the
+>  * mask is actually asking for, which is NOT the frame rate achieved. Both are
+>  * printed, because the gap between them is the whole story: a mask asking for
+>  * 30 and a device delivering 22 has not converged, whatever it settled at.
+>  *
+>  * ═══ ONE MASK, ONE WRITER ═══════════════════════════════════════════════
+>  *
+>  * The arbitration below is COPIED from de_fps-piano.js and must stay copied.
+>  * ADAPT and M1 release each other, because both write all sixty keys and two
+>  * writers on one array produce a pattern neither chose. RED layers, so it
+>  * releases nothing. A hand pattern (`all`, `nth`) is a declaration and stops
+>  * both methods; RED survives it and drops its own receipt.
+>  *
+>  * If the piano's rules ever change, this file is the second place to change.
+>  */
+@_method L57
+> /** Which method owns the sixty keys right now, in one word. */
+@cmd_mask+1 L68
+>     // ── DRIVE ────────────────────────────────────────────────────────────
+@cmd_mask+2 L105
+>     // ── READ ─────────────────────────────────────────────────────────────
+@_maskRead L109-113
+>   /**
+>    * The block. Called by cmd_mask after every action as well as bare, so a
+>    * recipe line that CHANGES the mask still leaves a reading in the
+>    * transcript — a set with no reading is the thing GG442 paid for.
+>    */
+@_maskRead+1 L152-154
+>       // RELEASED IS THE WARNING LIGHT. High and rising means RED is layered
+>       // over something that rewrites the board constantly, and the two are
+>       // working against each other rather than composing.

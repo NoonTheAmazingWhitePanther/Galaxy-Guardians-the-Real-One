@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file cn_type.js js/debug/controls/cn_type.js 9b9e11ae0c1b1bf28f7b136ffcb03ba41e6885da
+@(top)+1 L1-2
+> // → cn_type.md#file
+> // @role: ControlType — the enum every control and every panel row is keyed by

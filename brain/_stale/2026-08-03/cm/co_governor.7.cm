@@ -1,0 +1,59 @@
+#part 7/11  @renderPathName+2 … @update+1  (11 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@renderPathName+2 L657-660
+> // ── Trails ────────────────────────────────────────────────────────────────
+> // Governs the position-history stamp trail (main trail shape) and the phosphor
+> // glow ring (soft persistence). All knobs are plain user settings read live
+> // from ManualOverrides — no AUTO/MANUAL adaptation, just direct control.
+@enabled L662-669
+>   // THE WYSIWYG TRAIL LAW (Noon 2026-07-21): the trail IS the phosphor — the
+>   // accumulator's faded past frames, the pixels the game itself drew. The
+>   // stamp system (maxTrails/density/alpha/speedScale/skip/shrink/bloom — one
+>   // arc+fill DRAW PER STAMP, ~7 draw calls per planet) is deleted; those
+>   // knobs are gone from the registry. Editing the trail = editing these
+>   // three dials. BOOSTED as the one surviving trail: glowDepth now reaches
+>   // 64 (free at any length in FEEDBACK mode) and glowFade 0.98 for long
+>   // comet memory.
+@accumFeedback L673-676
+>   // Phosphor strategy. 1 = FEEDBACK: two buffers, exponential decay, two
+>   // full-screen blits per frame at ANY trail length. 0 = RING: the original
+>   // N-buffer power-curve rebuild, up to trailDepth+1 blits per frame. Kept
+>   // switchable so the two can be A/B'd on the POCO — see re_accumulator.js.
+@debugInfo+1 L693
+> // ── Physics Auto-Adaptation (moved from physics-governor.js) ──────────────
+@debugInfo+2 L700-702
+>   // AUTO tick-skip always stays 0 — physics correctness comes first, unlike
+>   // render where auto-skipping a draw is harmless. This is a manual-only
+>   // performance knob; feedChaos() never touches it.
+@BASE L725-726
+>   // Base cadence — skip count is "N out of BASE" physics ticks.
+>   // Independent from RenderGov.BASE — tuned separately from render.
+@frameSkip L731
+>   // Raw skip count — "skip N out of BASE physics ticks"
+@shouldTick L736-740
+>   // Fractional, evenly-distributed tick skip — identical math to
+>   // RenderGov.shouldRender(). Gates ONLY the substep-consuming loop in
+>   // main.js; physicsAccumulator keeps banking real dt every frame
+>   // regardless of this, so a skipped tick never loses simulation time —
+>   // it just gets caught up in a bigger batch on the next allowed tick.
+@fractionLabel L753
+>   // Label for panel display: "1/60", "0/60" (no skip), etc.
+@tickedLabel L759
+>   // Inverse — ticks actually run out of base, e.g. skip=1 → "59/60"
+@update+1 L779-794
+> // ── Render Auto-Adaptation (moved from render-governor.js) ────────────────
+> // ── Screen Refresh Governor ─────────────────────────────────────────────────
+> // THE target. Detects the display's actual refresh rate instead of assuming
+> // 60 — a 90/120/144Hz screen deserves its full rate, and every adaptive
+> // governor should hold THAT, not a hardcoded number. Quality-first doctrine:
+> // adaptive controllers start at their ceiling and decrease until the frame
+> // rate is stable at the screen's real maximum ("perfect the visual to the
+> // maximum a screen can do").
+> //
+> // Detection: rAF deltas are collected every frame; under load a delta
+> // reflects the LOAD, not the screen — but the FASTEST sustained frames
+> // always reveal the true refresh interval. So: 10th-percentile of the
+> // recent delta window → Hz → snapped to the nearest common rate when
+> // it's within 15%, else the raw rounded value. Re-evaluated every ~2s,
+> // so plugging into an external monitor or a phone dropping to battery-
+> // saver 60Hz gets picked up live.

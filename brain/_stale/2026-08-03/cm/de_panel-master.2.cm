@@ -1,0 +1,46 @@
+#part 2/2  @_drawIcons+15 … @getBounds+1  (20 blocks)
+#file de_panel-master.js js/debug/de_panel-master.js d23fd3af2c77e6fc1edf6e8b4195af91832efc9b
+@_drawIcons+15 L330
+>         // Value label below knob
+@_drawIcons+16 L335
+>         // Title top-left
+@_drawIcons+17 L340
+>         // Summary value — centred in text zone, not full panel width
+@_drawIcons+18 L352
+>         // Manual label bottom-left, clipped to text zone
+@_drawIcons+19 L362
+>         // Icons
+@_drawIcons+20 L367-370
+>       // ── EXPANDED — vertical slider on right edge ──────────────────────
+>       // If minimizedKnob config exists, this slider drives that same
+>       // variable directly (e.g. frame skip) instead of the generic
+>       // decorative panelMasterValue multiplier.
+@_drawIcons+21 L384
+>       // Minimize button ▼
+@_drawIcons+22 L400
+>       // Track
+@_drawIcons+23 L406
+>       // Fill
+@_drawIcons+24 L413
+>       // Thumb
+@_drawIcons+25 L424
+>       // Value label — real bound value if connected, else the multiplier
+@hitTest+1 L453
+>       // Master → ratio knob over all channels
+@hitTest+2 L457-458
+>       // Channel knobs — individual drag lands in slice 2; for now they're
+>       // visual, so a tap on one just no-ops (doesn't grab the panel).
+@hitTest+3 L471
+>       // Pin button only hittable when debug is on
+@hitTest+4 L477
+>       // Expand button
+@hitTest+5 L482
+>       // Orientation toggle — top-left 18×18 area
+@hitTest+6 L487
+>       // Knob hit area — exclude bottom-right corner (resize grip)
+@hitTest+7 L500
+>     // Expanded — minimize button
+@hitTest+8 L508
+>     // Expanded — slider track
+@getBounds+1 L532
+>       // Knob is inside the panel — no external bounds needed

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_paintMaster+1  (2 blocks)
+#file cv_master.js js/debug/console-view/cv_master.js 0e101fdee174885c06a2347bb77c5d3b42590eb9
+@(top)+1 L1-2
+> // → cv_master.md#file
+> // @role: the master control. A part of ConsoleView, assembled by the barrel
+@_paintMaster+1 L36
+>   // → cv_master.md#master

@@ -1,0 +1,13 @@
+#part 2/2  @invalidate … @pressure+1  (4 blocks)
+#file co_que-ops.js js/core/co_que-ops.js 8cee6dd87c6a7d8e2be0b4fc9746122f859e6ee3
+@invalidate L123-125
+>   // Toss a pending keyed op explicitly (Rule 3): the caller knows the
+>   // work is garbage now (planet died, panel closed). Returns true if a
+>   // pending op was found and binned.
+@setOrderPolicy L133
+>   // Order policy — selectable queue ordering; see ORDER_POLICIES above.
+@totalEnqueued L140
+>   // Lifetime ledger — monotonic since boot; the panel's long-run truth.
+@pressure+1 L153-154
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

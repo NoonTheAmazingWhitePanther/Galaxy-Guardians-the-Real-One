@@ -1,0 +1,72 @@
+#part 1/4  @(top)+1 … @(top)+1  (1 blocks)
+#file re_accumulator.js js/rendering/re_accumulator.js 55b2be31d29047efb5e006f3b35cdde69b3f2382
+@(top)+1 L1-69
+> /**
+>  * js/rendering/re_accumulator.js
+>  * Persistent Frame Accumulation — Ring Buffer Trail System.
+>  *
+>  * N offscreen canvases in a ring. Each frame the oldest becomes
+>  * the new stage, composited over by all newer layers with a
+>  * power-curve alpha fade. Renderer draws fresh scene on top.
+>  * Old content dies by natural overwrite — no clears, no pops.
+>  *
+>  * SIMPLIFIED: removed the per-layer resolution ramp (downsample older
+>  * trail layers into a scratch canvas, then upsample back — an extra
+>  * draw-call pair per ramped layer). Every layer is now exactly what it
+>  * is: the real full-resolution frame from N ticks ago, redrawn onto the
+>  * next stage as-is. Trail layers and the prime render are the same
+>  * quality, always. One draw call per layer, no scratch blob, no ramp
+>  * math. (This also resolves the earlier open finding that the ramp
+>  * formula documented here didn't match what beginFrame actually
+>  * composited — moot now, there's no ramp to document.)
+>  *
+>  * MEMORY: fixed at init. N canvases, never grows.
+>  * STAMPS: impossible past trailDepth frames — ring rotation kills them.
+>  * POPS:   impossible — no hard clears anywhere.
+>  *
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * FEEDBACK MODE (2026-07-18, Noon: "fix the ring first")
+>  *
+>  * The ring rebuilds the ENTIRE phosphor stack from scratch every frame:
+>  * `window` full-screen drawImage calls, each with a camera-reprojection
+>  * transform. At glowDepth 16 on a 720×1600 device that is 16 full-screen
+>  * SCALED blits per frame plus the flip — and it costs exactly the same with
+>  * zero planets on screen, which is the shape of a floor that doesn't move
+>  * with planet count.
+>  *
+>  * It is also redundant. Last frame's stage ALREADY contains the composite of
+>  * layers 1..N-1. Re-deriving it is O(N) work to reproduce something we just
+>  * threw away.
+>  *
+>  * The reason it was O(N) is the fade CURVE: pow(age,1.4) is a power curve,
+>  * and a power curve is not incrementally composable — you cannot age it one
+>  * step without rebuilding it. An EXPONENTIAL decay is, exactly:
+>  *
+>  *     stage = bg + accum·d + scene        (2 blits, any trail length)
+>  *
+>  * so trail length becomes FREE. glowDepth 16 costs the same as glowDepth 2.
+>  * Two buffers instead of sixteen: ~9MB instead of ~74MB on the POCO.
+>  *
+>  * Ping-pong, not copy: the two buffers swap roles each frame (the existing
+>  * _head rotation already does this), so there is no accum←stage copy — the
+>  * stage simply becomes next frame's accum. 2 full-screen blits per frame,
+>  * constant, versus up to 17.
+>  *
+>  * WHY THIS DOESN'T REOPEN THE STAMP HOLE: the classic feedback bug is
+>  * destination-out fading, where 8-bit rounding leaves permanent residue that
+>  * never reaches zero. This does not do that. Each frame paints the OPAQUE
+>  * background first and composites the prior frame OVER it at alpha d, so
+>  * every pixel is a contraction toward the background colour: v ← bg·(1−d) +
+>  * v·d, whose only fixed point is bg. It converges, and rounding lands on bg
+>  * rather than stalling above it. The no-hard-clears / no-pops guarantee is
+>  * kept for the same reason it was before — nothing is ever cleared, the old
+>  * content is simply outvoted.
+>  *
+>  * THE ONE HONEST COST: the ring reprojects each layer under its OWN camera,
+>  * so every layer is resampled exactly once. Feedback reprojects an already-
+>  * reprojected buffer, so during a SUSTAINED pan or zoom the resampling
+>  * compounds and the phosphor goes progressively softer. It self-heals the
+>  * moment the camera settles, and phosphor is a blur to begin with — but it
+>  * is a real difference and it is why RING is kept, one knob away, for A/B
+>  * and for the Raw rung of the render chain.
+>  */

@@ -1,0 +1,18 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 417-431
+@gg-stamp */
+/* .aims-sat / .paint-sat CSS used to live here. Removed — canvas-drawn
+   now (js/modules/ui/canvas-satellites.js). The same geometry (radius
+   0.70×pad+7.5px, angles -15°/10°/35°, fanned left) is preserved exactly,
+   just expressed as JS constants (_polarLeft()) instead of calc(). */
+#debug-btn.active  {
+    background: rgba(30, 60, 90, 0.9);
+    border-color: rgba(130, 210, 255, 0.5);
+    color: rgba(130, 210, 255, 0.95);
+    box-shadow: 0 0 12px rgba(130, 210, 255, 0.2), 0 4px 12px rgba(0,0,0,0.4);
+}
+.pan-cell { display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, 0.25); font-size: 9px; pointer-events: none; }
+.pan-cell.center { background: rgba(255, 255, 255, 0.03); border-radius: 4px; }
+#pan-pad:hover .pan-cell:not(.center) { color: rgba(255, 255, 255, 0.45); }
+
+/* ========================================

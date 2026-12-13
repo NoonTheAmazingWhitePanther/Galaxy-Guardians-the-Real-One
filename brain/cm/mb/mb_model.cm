@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_model+1  (3 blocks)
+#file mb_model.js js/ui/maps/menubar/mb_model.js f727918f2b5c02bbe55891bec70825d1f8241021
+@(top)+1 L1-2
+> // → mb_model.md#file
+> // @role: _model — the menu tree itself. What the menubar offers, with no opinion about how it is drawn
+@_model L4
+>   // → mb_model.md#model
+@_model+1 L13
+>               // → mb_model.md#model

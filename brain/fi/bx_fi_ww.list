@@ -1,0 +1,11 @@
+#date 2026-09-15  #version 1.013  #shard ww
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ww.list
+ww_card.js|js/debug/work-wheel/|139|241e|card
+ww_input.js|js/debug/work-wheel/|58|daae|input
+ww_knobs.js|js/debug/work-wheel/|48|b8d4|knobs
+ww_life.js|js/debug/work-wheel/|127|1cb1|life
+ww_measure.js|js/debug/work-wheel/|84|c152|measure
+ww_render.js|js/debug/work-wheel/|152|c589|render
+ww_state.js|js/debug/work-wheel/|36|67c3|state
+ww_util.js|js/debug/work-wheel/|13|4811|LS_PREFIX,BAKE_LADDER,LADDER

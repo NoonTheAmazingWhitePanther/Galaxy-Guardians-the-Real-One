@@ -1,0 +1,56 @@
+#part 1/2  @(top)+1 … @_applyBaseVisibility+1  (8 blocks)
+#file gm_shell.js js/ui/maps/gui-materializer/gm_shell.js 05eef91b3e96ac9922e8111fef134de7b91badae
+@(top)+1 L1-7
+> /**
+>  * gm_shell — the materializer itself: live flag, init, page resolution
+>  *
+>  * Part of GuiMaterializer. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@init+1 L26-32
+>     // THE ONE WAY (Noon 2026-07-20g): after loading, the grid layouts ARE
+>     // the GUI. Always. The base HTML buttons exist as a hidden SAFETY
+>     // RESERVE only — never shown by default, ever. The old persisted
+>     // switch was a trap: one BASE tap or one failsafe trip wrote '0' and
+>     // every later boot obeyed the ghost. No persistence now — LIVE is
+>     // unconditional at boot; BASE (control bar) and the auto-failsafe are
+>     // SESSION-ONLY reserves and the next boot is LIVE again regardless.
+@init+2 L41-47
+>     // ── THE LOADING VEIL (Noon 2026-07-20c). The veil is STATIC HTML now —
+>     // index.html paints it before any JS breathes, and body.gg-booting
+>     // keeps every GUI element invisible and inert beneath it (styles.css).
+>     // The startup choreography (GuiModeMap's hide-then-show) happens under
+>     // total cover. This module only ADOPTS the veil and decides the moment
+>     // of release: veil fades out and gg-booting lifts in the same breath,
+>     // so whatever is decided to be on screen fades in gently, all of it.
+@init+3 L50-51
+>     // The pulse: cheap flag reads; DOM touched only on page change or state
+>     // drift. 300ms is plenty for buttons — this is not a per-frame system.
+@init+4 L53-58
+>     // THE REFRESH LAW's live clock (Noon 2026-07-21): live-value widgets
+>     // (readings, the update stack, knobs) update whenever they are on
+>     // screen, ALWAYS — on their OWN per-widget rate (⏱ in the editor,
+>     // layout `t`, 25–250ms, default 100), never hostage to the 300ms mode
+>     // pulse or to _syncStates' shared try/catch. 25ms granularity; each
+>     // pass is due-checks plus targeted DOM writes for whatever came due.
+@relayout L71-82
+>   // ── THE ROTATION REBUILD (Noon 2026-07-26) ──────────────────────────────
+>   // Every widget is positioned in ABSOLUTE PIXELS, computed once inside
+>   // _render() from GuiEditor's measured frame. _render() only fires when the
+>   // page id changes — so a rotation left the entire live GUI pinned to
+>   // coordinates from a screen that no longer exists: half of it stranded off
+>   // the edge, the rest overlapping the bars it was carefully placed to avoid.
+>   //
+>   // The fix is not a reflow, because there is nothing to reflow — it is a
+>   // rebuild. Drop the page memo so the next pulse sees a "change" and lays
+>   // the widgets out again against the frame that is actually on screen. The
+>   // existing fade path handles the swap, so the screen dissolves into its new
+>   // arrangement rather than snapping.
+@failsafe L90-92
+>   // THE FAILSAFE — revive the base buttons and stand down. LAST resort:
+>   // _tick only calls this after THREE consecutive failures; a single widget
+>   // failing is logged, skipped, and live continues (THE ONE WAY holds).
+@_applyBaseVisibility+1 L103-104
+>     // The page's REAL layout, or null when nothing is presenting (LIVE off,
+>     // or a STAND_DOWN mode). Null means every base returns — see THE TWIN LAW.

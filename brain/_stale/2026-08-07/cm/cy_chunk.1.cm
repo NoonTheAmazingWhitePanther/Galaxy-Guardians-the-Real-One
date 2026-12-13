@@ -1,0 +1,74 @@
+#part 1/2  @(top)+1 … @carryChunks+2  (6 blocks)
+#file cy_chunk.js js/debug/ai/carry/cy_chunk.js f1e70014d593805179cde66259618a300fabf4ac
+@(top)+1 L1-51
+> /**
+>  * js/debug/ai/carry/cy_chunk.js
+>  * THE CHUNKER — pure, no DOM, no clipboard. Testable in Node.
+>  *
+>  * ═══ WHY THIS EXISTS (Noon 2026-08-06, GG443) ═══════════════════════════
+>  *
+>  * Noon develops inside the Spck WebView on one Android phone. In that shell:
+>  * `share` has no picker, `download` writes to a location the OS will not
+>  * disclose, and a file search for `gg-*.txt` returns nothing. The exports are
+>  * real, they are written, and they are unreachable. Twenty minutes of THE
+>  * CHECK produces a transcript that cannot leave the device.
+>  *
+>  * Except by CLIPBOARD. That path works. It has exactly one constraint: the
+>  * PASTE TARGET truncates. Not the copy — the paste. A chat input silently
+>  * keeps the first N characters and drops the rest, and the loss is invisible
+>  * because what arrives is well-formed text that simply stops.
+>  *
+>  * So the fix is not a bigger copy. It is a copy that KNOWS IT IS PARTIAL and
+>  * says so on both ends:
+>  *
+>  *     COPY 1/5  ->  tap  ->  clipboard holds part 1  ->  button becomes 2/5
+>  *
+>  * Five taps, five pastes, five messages. Whatever the user does with them is
+>  * their business; what matters is that nothing is lost SILENTLY, and that a
+>  * reader on the far end can prove whether a part is missing.
+>  *
+>  * ═══ THE HEADER IS THE WHOLE POINT ══════════════════════════════════════
+>  *
+>  * Each part carries:
+>  *
+>  *     ##GG-CARRY 2/5 v1 id=A7F3 c=3c9a1b2e n=5 t=9f01aa##
+>  *     ...payload...
+>  *     ##GG-END 2/5 next=COPY 3/5##
+>  *
+>  *   id   the same on every part of one payload, so two interleaved carries
+>  *        cannot be spliced together by accident
+>  *   c    hash of THIS part — catches a truncated paste
+>  *   t    hash of the WHOLE payload — catches a missing part
+>  *   n    how many parts there are, stated in every part, so part 3 alone is
+>  *        enough to know parts 1, 2, 4 and 5 exist
+>  *
+>  * A reader given parts out of order, or given four of five, can say so
+>  * exactly. THAT is the difference between a workaround and a channel.
+>  *
+>  * ═══ NEVER SPLIT A LINE IF A LINE CAN BE HELPED ═════════════════════════
+>  *
+>  * Chunking is line-greedy: fill until the next line would overflow, then cut.
+>  * A transcript split mid-number reads as a different number. Only a single
+>  * line longer than the whole budget is hard-split, and that case is marked
+>  * with a trailing `\` so the joiner knows to weld rather than newline.
+>  */
+@ggHash L53
+> /** FNV-1a, 32-bit, hex. Small, dependency-free, and enough to catch a cut. */
+@carryId L63
+> /** Four hex chars, enough to tell two carries apart in one session. */
+@carryChunks L70-78
+> /**
+>  * Split `text` into wrapped parts, each at most `max` characters INCLUDING
+>  * its header and footer. Returns [{ i, n, body, wrapped, chars }].
+>  *
+>  * The two-pass shape is deliberate: part count appears inside every header,
+>  * so the bodies must be settled before any header can be written. Pass one
+>  * finds the bodies against a conservative overhead estimate; pass two wraps
+>  * them with the now-known n.
+>  */
+@carryChunks+1 L84-86
+>   // Overhead is bounded and small; reserve generously rather than compute it
+>   // exactly, because underestimating produces a part that breaks the promise
+>   // in its own header — the one failure this file must never ship.
+@carryChunks+2 L90
+>   // ── PASS 1 · BODIES ────────────────────────────────────────────────────

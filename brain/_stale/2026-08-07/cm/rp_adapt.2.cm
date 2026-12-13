@@ -1,0 +1,43 @@
+#part 2/2  @_applyStride … @debugInfo+1  (8 blocks)
+#file rp_adapt.js js/core/render-pulse/rp_adapt.js 04d6a355b32e4258154a7f7570c460ef3670ac21
+@_applyStride L75-84
+> /**
+>  * Write a mask holding exactly `keep` keys, spread evenly across the 60.
+>  *
+>  * NOT RenderPulse.everyNth(). `i % n` is even only when n divides 60, and 7
+>  * does not: it lands 9 keys at 0,7,…,56 and then wraps to 0, leaving a
+>  * four-beat hole once every second. One periodic double-gap per second is
+>  * precisely the signature of judder, and it would have been introduced by the
+>  * fix for judder. Bresenham spreads the remainder instead, so the worst gap is
+>  * never more than one beat wider than the best.
+>  */
+@lastSample L97
+>   /** The evidence behind the current pattern. Null until the first decision. */
+@toggle+1 L118-121
+>   /**
+>    * One frame. Costs a compare when off, and a compare plus an array push on
+>    * the painted frames of an open phase when on. Called from frameGovernors.
+>    */
+@toggle+2 L125-128
+>     // SAMPLE ON PAINTS ONLY. beatsMissed is written by markRendered, so on a
+>     // skipped frame it still holds the previous paint's value — sampling every
+>     // frame would count one reading many times and pull the average toward
+>     // whatever the slowest frame happened to be.
+@toggle+3 L138-141
+>     // The phase closes on TIME, not on a full window. At a stride of 8 a
+>     // 10-sample window needs over a second of paints to fill; waiting for it
+>     // would let the phase clock drift and the controller would answer late.
+>     // A short sample is still a sample — it is recorded as one.
+@toggle+4 L152-158
+>         // `at` IS NOT AN IDENTITY. It is a rounded millisecond, and two
+>         // decisions can land inside the same one — which is not hypothetical:
+>         // check-auto-m1.mjs used `at` to tell one decision from the next and
+>         // silently missed ~40% of them, reading the SECOND decision as if it
+>         // were the first. The test failed intermittently and the code was
+>         // fine. A record whose whole purpose is replayability has to be
+>         // distinguishable from the record before it, so `seq` counts.
+@toggle+5 L173
+>     // New phase, new window, fresh evidence.
+@debugInfo+1 L195-196
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

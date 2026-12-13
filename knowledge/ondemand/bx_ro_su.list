@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard su
+# module | role
+su_blit.js|the sun atlas blit and its device-pixel cap
+su_knobs.js|the sun's knob readers, clamped at the read
+su_ring-frames.js|per-frame ring painters for the sun's flare / god-ray / ray atlases
+su_tentacle-loop.js|THE RECORDED TENTACLE LOOP — random tentacles baked as a repeating sequence, which is what makes them AnimOps work. The first attempt baked the shape but left the stochastic spawn running, which is the half that had to be fixed

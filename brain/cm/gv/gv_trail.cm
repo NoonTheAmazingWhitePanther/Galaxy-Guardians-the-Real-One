@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gv_trail.js js/core/governor/gv_trail.js 71215a4e9f9e02fd159d2c34b0cb0dfc569acd4f
+@(top)+1 L1-2
+> // → gv_trail.md#file
+> // @role: TrailGov — the stamp trail and the phosphor ring. Plain user settings, no adaptation
+@(top)+2 L5
+> // → gv_trail.md#trailgov

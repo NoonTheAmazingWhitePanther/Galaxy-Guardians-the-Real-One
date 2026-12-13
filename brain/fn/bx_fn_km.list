@@ -1,0 +1,14 @@
+#root js/debug/knob-manual/
+km_power.js 
+km_surface.js 
+km_systems.js 
+#root js/debug/knob-master/
+km_catalog.js 46:deriveSpec 56:entryOf 62:built 63:orphans 64:count 70:build 109:list 113:panels 125:value 130:isManual 135:isDefault
+km_desc.js 28:_clip 45:_descDraw
+km_input.js 42:now 44:clearTimer 55:bind 57:down 67:move 81:up 93:cancel 95:active 96:dragging 97:key
+km_master.js 67:gainToFrac 73:fracToGain 109:build 158:save 180:load 195:sections 196:section 199:gain 200:setGain 206:frac 207:setFrac 209:rootGain 210:setRootGain 216:label 221:report
+km_page.js 84:baseDpr 88:S 89:FONT 90:MONO 104:openSet 113:saveOpen 123:frac 139:sectionsOf 155:scroll 156:setScroll 161:showDesc 162:hideDesc 163:descKey 169:toggle 176:isOpen 177:collapseAll 179:contentHeight 197:_metrics 201:isOpen 205:layout 239:hitHeader 261:hitMaster 291:masterDrag 298:masterReset 301:hit 314:draw
+km_pin.js 30:emit 32:save 39:load 57:dropped 59:has 60:list 61:count 64:toggle 71:pinAll 78:clear 84:move 94:onChange
+km_probe.js 65:label 66:mapped 68:isOn 71:toggle 78:allOff 79:count 89:badge 101:calls
+km_select.js 51:emit 55:shift 56:ctrl 59:setReal 66:toggleVirtual 72:virtualOn 74:clearVirtual 77:requireDouble 78:setRequireDouble 120:armed 123:has 124:list 125:size 126:clear 128:onChange
+km_strip.js 26:_header 88:_knob 110:_cell

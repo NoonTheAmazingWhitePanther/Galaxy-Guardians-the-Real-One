@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_syncFinalPointer  (4 blocks)
+#file ii_chain.js js/input/input/ii_chain.js e7e046c333b38b85c09f7a32c26fe2b5b9b951ed
+@(top)+1 L1-2
+> // → ii_chain.md#file
+> // @role: the aim shim and the three pointer chains — who gets a down, a move and an up, and in what order. No state of its own
+@_aimShim L12
+> // → ii_chain.md#aimshim
+@_aimChainDown L21
+> // → ii_chain.md#aimchaindown
+@_syncFinalPointer L47
+> // → ii_chain.md#syncfinalpointer

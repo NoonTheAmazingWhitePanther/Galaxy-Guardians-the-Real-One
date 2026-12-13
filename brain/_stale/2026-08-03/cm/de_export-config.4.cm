@@ -1,0 +1,32 @@
+#part 4/4  @sheet … @triggerSheet+1  (4 blocks)
+#file de_export-config.js js/debug/de_export-config.js 82985bee4e8ab9c1c493e3e28aff1a04aa3e4b5f
+@sheet L443-451
+>   /**
+>    * THE SHEET — the export as selectable text, over everything.
+>    *
+>    * The one path that cannot be taken away: a plain textarea, pre-selected.
+>    * Long-press gives Android's own Copy / Share / Save-to menu, which reaches
+>    * Files, Drive, Keep, or straight into a chat. No clipboard permission, no
+>    * secure context, no download manager. Works in a WebView, works on http,
+>    * works when everything else is blocked.
+>    */
+@mk+1 L492-493
+>         // Web Share reaches Files / Drive / a chat app directly, and unlike the
+>         // download path it IS implemented in most WebViews.
+@mk+2 L506-512
+>   /**
+>    * RECORD & EXPORT — arm a capture, and open the sheet when it finishes.
+>    * The delivery is deferred into the completion callback on purpose: exporting
+>    * at the moment of the press would hand you a JSON whose capture array is
+>    * empty, which is exactly the sort of confidently-wrong artifact this whole
+>    * panel exists to avoid.
+>    */
+@triggerSheet+1 L530-537
+>   // ── THE BUTTON (2026-07-18) ─────────────────────────────────────────────
+>   // The panel engine has no "run this function" row — every control writes a
+>   // VALUE through resolveVariable's dot-path setter (`obj[last] = v`). Rather
+>   // than teach de_panel.js a new control type for one button, the action is a
+>   // property whose SETTER does the work: a plain toggle row bound to
+>   // `ExportConfig.trigger` presses it, and no panel code changes at all.
+>   // Each resets itself after a beat so the bulb returns to off and can be
+>   // pressed again — a latched button you can only press once is a trap.

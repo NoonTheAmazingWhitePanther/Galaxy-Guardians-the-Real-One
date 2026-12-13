@@ -1,0 +1,55 @@
+#part 5/11  @renderPath+36 … @set  (11 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@renderPath+36 L414-415
+>   // Minimized-panel attributes — SEPARATE from the opened panel's, so both
+>   // states can possess different looks (mixer channel/master knob size + font).
+@renderPath+37 L419
+>   // ── PLANET BRUSH (the metaverse planting tool) ──
+@renderPath+38 L428-432
+>   // ── SELECTION PANEL — master knob drives the zoom box's pan/zoom speed ──
+>   // Range 0.1..2.0, where 2.0 is the ORIGINAL fixed pan/zoom strength
+>   // (PAN_FRACTION_PER_SEC/ZOOM_UNITS_PER_SEC in selection-panel-extras.js
+>   // as originally shipped — "extra play" above the default). Ships at
+>   // 1.0, i.e. half of that — "make it into 1.0 (half of the current)".
+@renderPath+39 L435-439
+>   // ── SELECTION FOCUS — the blur mask (ui_selection-focus.js) ──────────
+>   // Ships at 1 (VEIL) rather than 0, because the cost is CONDITIONAL: it
+>   // is paid only while something is captured, and there is no capture in
+>   // normal play. 2 (BLUR) adds a downscale read of the frame and a second
+>   // full-screen blit — affordable on a desktop, unmeasured on the POCO.
+@renderPath+40 L443
+>   // ── GRAVITY GRID (the weight map — one for the Sun, many for the planets) ──
+@renderPath+41 L451
+>   // ── CYCLE PANEL — the chosen law ──────────────────────────────────────────
+@renderPath+42 L454-457
+>   // ── UNDO (Ctrl+Z) ─────────────────────────────────────────────────────────
+>   // Every knob edit flows through set()/reset(), so recording the prior state
+>   // here captures the full history with one hook. Bulk operations (profile
+>   // apply / reset) set _suppressUndo so they land as nothing to step back into.
+@_recordUndo+1 L468-470
+>     // Coalesce a continuous edit of the SAME key (a knob drag fires set() every
+>     // frame; a held +/- button ramps) into ONE entry that keeps the value from
+>     // before the burst began. Otherwise one undo would revert one micro-step.
+@residue L488-501
+>   // ═══ THE RESIDUE AUDIT (Noon 2026-07-26) ═════════════════════════════════
+>   //
+>   // A knob left MANUAL is a governor that cannot steer. Eight of them were
+>   // found pinned in one session, and one was actively self-defeating:
+>   // resGovFloor = 1 made the Resolution Governor's FLOOR its own CEILING, so
+>   // it could never reduce anything it was built to reduce. None of that is
+>   // visible from a panel, because a pinned knob looks exactly like a knob
+>   // whose AUTO value happens to be that number.
+>   //
+>   // residue() lists every manual knob with its origin. THE ORIGIN LAW says a
+>   // knob is a user preference only when a HUMAN set it; anything tagged
+>   // 'machine' — an A/B leg, a tuner trial, a WEIRD dice roll, a benchmark
+>   // rung — was never meant to persist and is exactly the vault residue that
+>   // silently becomes a permanent boot state.
+@purgeResidue L519-523
+>   /**
+>    * Release residue back to AUTO. Default releases only what a human never
+>    * chose ('machine' and 'unknown'), because a real user preference is not
+>    * residue and must survive an audit. purgeAll releases everything.
+>    */
+@set L535
+>   // set() — marks as manual and updates value. Used by Governor buttons.

@@ -1,0 +1,8 @@
+#part 2/2  @_laneAdmits+1 … @_laneAdmits+1  (1 blocks)
+#file qo_lane.js js/core/que-ops/qo_lane.js 71b0293833ff31ca869171af13098104e6f8c67c
+@_laneAdmits+1 L86-90
+> // ── THE READING (C.5) ─────────────────────────────────────────────────────
+> // Live per-frame truth about the second opening. `openedPct` is the number to
+> // watch: if the lane almost never opens the frame has no spare remainder and
+> // the backlog is not a scheduling problem, it is a workload problem — and the
+> // honest answer is that this feature will not help you.

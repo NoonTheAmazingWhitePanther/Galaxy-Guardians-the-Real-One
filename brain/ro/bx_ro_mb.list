@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard mb
+# module | role
+mb_bind.js|_openBind — the rebinding dialog, plus _say, the one place this file talks back
+mb_fill.js|_fill — the page body for an ordinary tab
+mb_hotkeys.js|_fillHotkeys — the hotkeys page. The largest single member and the one most likely to grow
+mb_metrics.js|BAND and TAB_H — RESERVE BAND FOR HIT-TARGETS, NOT FOR INK, and the story of why it is 48
+mb_model.js|_model — the menu tree itself. What the menubar offers, with no opinion about how it is drawn
+mb_mount.js|mount, the injected CSS, open/close/toggle, and the tab strip repaint
+mb_state.js|the three pieces of live state — root element, open tab, night flag — and the band height derived from them

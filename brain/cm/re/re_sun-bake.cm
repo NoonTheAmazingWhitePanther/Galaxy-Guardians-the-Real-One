@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_bake+1  (5 blocks)
+#file re_sun-bake.js js/rendering/re_sun-bake.js 2daea58aa013f387ddf884a8ec20611ec16fee12
+@(top)+1 L1-2
+> // → re_sun-bake.md#file
+> // @role: THE BAKED SUN — the glow stack becomes one sprite. Its cost is load-independent, which is why an empty field never helped: four fresh radial gradients per frame is the frame on a WebView without GPU raster
+@_bakePx L9
+> // → re_sun-bake.md#bakepx
+@_bakePx+1 L16
+> // → re_sun-bake.md#span-mult
+@q+1 L36
+>     // → re_sun-bake.md#keyof
+@_bake+1 L55
+>     // → re_sun-bake.md#bake

@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @originOf  (5 blocks)
+#file ai_util.js js/debug/ai/ai_util.js 179775afb8d2a32da952118bd2ea0499861dfb25
+@(top)+1 L1-2
+> // → ai_util.md#file
+> // @role: the console's shared constants and helpers, lifted verbatim. A part of AiConsole, assembled by the barrel
+@(top)+2 L24
+> // → ai_util.md#default-max-ms
+@(top)+3 L28
+> // → ai_util.md#bestnoise
+@(top)+4 L31
+> // → ai_util.md#verbs
+@originOf L91
+> // → ai_util.md#originof

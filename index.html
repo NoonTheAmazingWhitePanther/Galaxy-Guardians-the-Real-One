@@ -3,16 +3,57 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Galaxy Guardians</title>
+<title>SYANIN</title>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="gg-booting">
+<!-- THE LOADING VEIL (Noon 2026-07-20c) — static HTML so it exists at the
+     very FIRST paint, before any JS runs. Everything else boots invisible
+     (body.gg-booting, styles.css); the materializer lifts both together
+     when loading truly ends, and whatever is decided to be on screen fades
+     in gently. The inline timer is the last-resort failsafe: if boot ever
+     hangs, the veil dies and the buttons appear anyway — never a locked
+     black screen. -->
+<div id="gg-loading-veil" aria-hidden="true">
+  <!-- THE ROSTER (Noon 2026-08-31) — NO src ATTRIBUTE, ON PURPOSE.
+       data-veil-count is the number of NUMBERED films in assets/veil/,
+       ve_boot-01.mp4 .. ve_boot-NN.mp4, contiguous, zero-padded to two.
+       data-veil-floor is the unnumbered one and is index 0 of the roster —
+       it is also the fallback if a picked film will not load.
+
+       WHY THE src MOVED INTO JS. Randomising with src still in the markup
+       means the browser starts fetching the floor before the picker speaks,
+       and preload="auto" on a 700 kB file is real bytes on the POCO, thrown
+       away N-1 times out of N. The film was NEVER JS-free anyway: the script
+       below is what calls play(), and what removes the element when play is
+       refused. The veil ITSELF — div, scrim, title, poster — is still pure
+       first-paint HTML and is untouched.
+
+       ONE PRODUCER (ru_08). The picker below is the only writer of this
+       element's src. Nothing else in the repo names these files.
+
+       THE COUNT IS AN ADDRESS, NOT A DESCRIPTION (ru_11). Drop a film in the
+       folder and this number is stale, not wrong — the roster shrinks to what
+       is declared, silently. scripts/check-veil-roster.mjs is what makes that
+       loud, and scripts/gen-veil.mjs is what fixes it at close. -->
+  <video id="gg-veil-film" autoplay muted loop playsinline preload="auto"
+         disablepictureinpicture disableremoteplayback tabindex="-1"
+         data-veil-floor="assets/veil/ve_boot-loop.mp4"
+         data-veil-count="6"
+         poster="data:image/gif;base64,R0lGODlhAQABAIAAAAQHDAAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=="></video>
+  <div id="gg-veil-scrim"></div>
+  <div class="gg-veil-title">GALAXY GUARDIANS</div>
+  <div class="gg-veil-sub">LOADING</div>
+  <div id="gg-veil-build" class="gg-veil-corner gg-veil-left">&mdash;</div>
+  <div id="gg-veil-pct" class="gg-veil-corner gg-veil-right">0%</div>
+</div>
+<script>(function(){var f=document.getElementById('gg-veil-film');if(!f)return;var floor=f.getAttribute('data-veil-floor')||'assets/veil/ve_boot-loop.mp4';var n=parseInt(f.getAttribute('data-veil-count'),10);if(!(n>0))n=0;var k=Math.floor(Math.random()*(n+1));var pick=k===0?floor:floor.replace(/[^/]+$/,'ve_boot-'+(k<10?'0':'')+k+'.mp4');var fell=false;f.addEventListener('error',function(){if(fell||f.src.indexOf(floor)>=0){f.remove();return;}fell=true;f.src=floor;f.load();var q=f.play();if(q&&q.catch)q.catch(function(){f.remove();});});f.src=pick;var live=function(){if(!f.paused&&f.currentTime>0)f.classList.add('gg-live');};f.addEventListener('playing',live);f.addEventListener('timeupdate',live);var p=f.play();if(p&&p.catch)p.catch(function(){f.remove();});})();setTimeout(function(){document.body.classList.remove('gg-booting');var v=document.getElementById('gg-loading-veil');if(v){v.style.opacity='0';v.style.pointerEvents='none';setTimeout(function(){v.remove();},1000);}},10000);</script>
 <canvas id="c"></canvas>
 <div id="cursor"></div>
-<div id="hint">HOLD·CHARGE — RELEASE·SPAWN — SCROLL·ZOOM — RIGHT-DRAG·PAN — F·FIT — SPACE·PAUSE</div>
+<div id="hint" class="gg-stage">HOLD·CHARGE — RELEASE·SPAWN — SCROLL·ZOOM — RIGHT-DRAG·PAN — F·FIT — SPACE·PAUSE</div>
 
 <!-- TOP LEFT -->
-<div id="speed-bar" role="toolbar" aria-label="Simulation Speed">
+<div id="speed-bar" role="toolbar" aria-label="Simulation Speed" class="gg-stage">
   <div class="sp-btn" id="sp-fast">▲</div>
   <div id="sp-track"><div id="sp-fill"></div><div id="sp-thumb"></div></div>
   <div class="sp-btn" id="sp-slow">▼</div>
@@ -21,11 +62,38 @@
 </div>
 
 <!-- Top Middle Fps Counter -->
+<div id="fpsCounter" role="toolbar" aria-label="Frames per second" class="fps-counter gg-stage">0 FPS</div>
 
-<div id="fpsCounter" role="toolbar" aria-label="Frames per second" class="fps-counter">0 FPS</div>
+<!-- Detail line — EMPTY and hidden while the presentation path is raw. -->
+<div id="fpsDetail" aria-live="off" class="fps-detail gg-stage"></div>
+
+<!-- AUTOMATIC — DEACTIVATED 2026-07-24 (Noon). The self-tuning governor's
+     tick was never built (the button only ever set a flag), and the whole
+     benchmark popup cluster has two owners fighting over one class. Rather
+     than leave a button that claims to do something, this is now a plain
+     NOTICE — no role="button", no handler, pointer-events off in CSS. It
+     keeps id="auto-btn" on purpose so every existing visibility sync
+     (mode map, syncBenchVisibility, the droplist state proxy) still finds
+     it and nothing silently breaks around it.
+     TODO: rebuild the Benchmark + Automate Governor system entirely. -->
+<div id="auto-btn" class="dead-notice gg-stage" aria-disabled="true">Benchmark Not Available</div>
+
+<!-- THE WEIRD — three dice, three intensities of random evolution. Each
+     press rolls one evaluated round: 3 random knobs, random math, group
+     verdict, group revert on loss. Also fires by itself inside AUTOMATIC. -->
+<div id="weird-bar" aria-label="Random Evolution Dice" class="gg-stage">
+  <div class="weird-die" data-die="1" title="Weird — random evolution ×1" role="button">🎲1</div>
+  <div class="weird-die" data-die="2" title="Weirder — random evolution ×2" role="button">🎲2</div>
+  <div class="weird-die" data-die="3" title="Weirdest — random evolution ×3" role="button">🎲3</div>
+</div>
+
+<!-- BEST PREFERENCES / benchmark button (under FPS counter, shown when debug is on) -->
+<div id="bench-btn" title="Benchmark this device & save best preferences" aria-label="Best Preferences" role="button" class="gg-stage">BEST PREFERENCES</div>
+<!-- Benchmark history strip: runs completed + score/improvement (shown when prefs exist) -->
+<div id="bench-info" aria-hidden="true" class="gg-stage"></div>
 
 <!-- TOP RIGHT -->
-<div id="zoom-bar" role="toolbar" aria-label="Camera Zoom">
+<div id="zoom-bar" role="toolbar" aria-label="Camera Zoom" class="gg-stage">
   <div class="zm-btn" id="zm-in" title="Zoom In">+</div>
   <div id="zm-track"><div id="zm-fill"></div><div id="zm-thumb"></div></div>
   <div class="zm-btn" id="zm-out" title="Zoom Out">−</div>
@@ -34,52 +102,184 @@
 </div>
 
 <!-- PAN PAD (Below Zoom Bar) -->
-<div id="pan-pad" aria-label="Directional Pan Control">
+
+<!-- ═══ THE GUI GRID — the one-pager's placement table (Noon 2026-07-19) ═══
+     The ENTIRE screen is divided into a matching grid of --pad-size cells
+     (+ --grid-gap), column/row counts computed in main.js resize() as
+     --grid-cols / --grid-rows so the table always fits the screen exactly.
+     THE TABLE IS ALWAYS OFF: pointer-events none — touches fall through
+     empty cells to the canvas like the grid doesn't exist. Only a PRESENTED
+     button re-enables pointer-events on its own scope; a hidden button is
+     display:none — invisible AND inactive, one switch, never out of sync.
+     Widgets declare (grid-column, grid-row); the GuiModeMap may move them
+     per mode (this is how the ℹ️ climbs when slots above it empty out). -->
+<div id="gg-grid" aria-hidden="false" class="gg-stage">
+<div id="pan-pad" aria-label="Directional Pan Control" class="gg-stage">
   <div class="pan-cell" dir="-1,-1">↖</div><div class="pan-cell" dir="0,-1">↑</div><div class="pan-cell" dir="1,-1">↗</div>
   <div class="pan-cell" dir="-1,0">←</div><div class="pan-cell center"></div><div class="pan-cell" dir="1,0">→</div>
   <div class="pan-cell" dir="-1,1">↙</div><div class="pan-cell" dir="0,1">↓</div><div class="pan-cell" dir="1,1">↘</div>
 </div>
 
-<!-- DEBUG BUTTON – Mirrors Pan Pad style and position -->
-<button id="debug-toggle-btn">~</button>
+<div id="selection-btn" title="Toggle Selection Tool" aria-label="Toggle Selection Tool" role="button" class="gg-stage">⬚</div>
 
-<div id="ui" role="toolbar" aria-label="Planet & Gravity Controls">
-  <span class="lbl">SIZE</span>
+<div id="aims-btn" title="Toggle AIMS Input" aria-label="Toggle AIMS" role="button" class="gg-stage">✒️</div>
+
+<div id="painting-btn" title="Toggle Painting Mode" aria-label="Toggle Painting" role="button" class="gg-stage">🎨</div>
+
+<div id="info-btn" title="Information Mode — tap anything and it explains itself" aria-label="Information Mode" role="button" class="gg-stage">ℹ️</div>
+</div>
+
+
+<!-- DEBUG TOGGLE (Below Pan Pad) -->
+<div id="debug-btn" title="Toggle Debug Panels (hold to switch console/panel mode)" aria-label="Toggle Debug" role="button" class="gg-stage">〰️</div>
+
+<!-- DEBUG SATELLITES — canvas-drawn now, not HTML. See
+     js/modules/ui/canvas-satellites.js and rules.md §8: satellites are
+     "virtual space" like debug panels, not real DOM elements with an
+     AIMS exception bolted on. -->
+
+<!-- SELECTION TOOL (Below Debug Button — top of the AIMS/Painting/Selection
+     trio). No satellites of its own; tap toggles on/off, hold cycles
+     Box/Polygon/Pointer mode (wired in main.js — previously had NO wiring
+     anywhere, tapping did nothing). -->
+<!-- selection-btn moved into #gg-grid below -->
+
+<!-- AIMS TOGGLE (Below Selection Button) -->
+<!-- aims-btn moved into #gg-grid below -->
+
+<!-- AIMS SATELLITES — canvas-drawn now, see canvas-satellites.js -->
+
+<!-- PAINTING TOGGLE (Below AIMS Button — lowest of the trio; the Master
+     Slider's top edge is anchored to this button's + its fan's bottom
+     edge, see master-slider-renderer.js) -->
+<!-- painting-btn moved into #gg-grid below -->
+
+<!-- INFORMATION MODE — the ℹ️ helper (ma_html-gui-mode.js owns its behavior).
+     Toggled on: tap anything and it explains itself in a centered panel
+     instead of activating. Right-column resident, so it hides with the
+     column whenever a mode clears that flank (console, statistics, bench). -->
+<!-- info-btn moved into #gg-grid below -->
+
+<!-- PAINTING SATELLITES — canvas-drawn now, see canvas-satellites.js -->
+
+<!-- BENCHMARK LIVE STRIP — plain text above the bottom bar while a run is on.
+     No animation. The 🔴 (clear) button in the bar below stops the run and
+     resets the screen to a clean slate. -->
+<div id="bench-live" aria-hidden="true">Benchmarking... 🔴 Stop.</div>
+
+<div id="ui" role="toolbar" aria-label="Planet & Gravity Controls" class="gg-stage">
+  <span class="lbl">📐</span>
   <input type="range" id="size-slider" min="1" max="10" value="5" step=".5">
-  <button id="clear-btn">CLR</button>
-  <button id="config-btn">⚙️</button>
+  <button id="clear-btn">🔴</button>
+  <button id="config-btn">🛠️</button>
   <span class="lbl" id="pcount">—</span>
   <span class="divider"></span>
-  <span class="lbl">☀ GRAV</span>
+  <span class="lbl">GRAVITY</span>
   <input type="range" id="grav-slider" min="0.05" max="2" value="1" step="0.05">
   <span id="grav-val">1.0×</span>
 </div>
 
 <!-- CONFIG MENU -->
 <div id="config-menu" role="dialog" aria-modal="true">
-  <div class="cfg-title">⚙️ PHYSICS TUNING</div>
-  <div class="cfg-row"><label>GRAVITY CONST</label><input type="range" id="cfg-grav" min="40" max="240" value="120" step="2"><span id="cfg-grav-val">120</span></div>
-  <div class="cfg-row"><label>SPRING STIFFNESS</label><input type="range" id="cfg-spring" min="0.1" max="1.2" value="0.40" step="0.01"><span id="cfg-spring-val">0.40</span></div>
-  <div class="cfg-row"><label>DAMPING</label><input type="range" id="cfg-damp" min="0.96" max="1.0" value="1.0" step="0.001"><span id="cfg-damp-val">1.000</span></div>
-  <div class="cfg-row"><label>SUBSTEPS</label><input type="range" id="cfg-substeps" min="4" max="16" value="8" step="1"><span id="cfg-substeps-val">8</span></div>
-  <div class="cfg-row"><label>COLLISION RADIUS</label><input type="range" id="cfg-collr" min="0.8" max="2.0" value="1.15" step="0.01"><span id="cfg-collr-val">1.15</span></div>
-  <div class="cfg-row"><label>PARTICLE RADIUS</label><input type="range" id="cfg-pr" min="1.5" max="5.0" value="2.8" step="0.1"><span id="cfg-pr-val">2.8</span></div>
-  <div class="cfg-reset" id="cfg-reset-btn">⟳ RESET DEFAULTS</div>
+  <div class="cfg-tabs">
+    <div class="cfg-tab active" data-tab="physics">Physics</div>
+    <div class="cfg-tab" data-tab="display">Display</div>
+    <div class="cfg-tab" data-tab="sound">Sound</div>
+    <div class="cfg-tab" data-tab="performance">CPU/GPU</div>
+    <div class="cfg-tab" data-tab="hotkeys">Hotkeys</div>
+    <div class="cfg-tab" data-tab="about">About</div>
+    <div class="cfg-tab" data-tab="multiplayer">Multiplayer</div>
+  </div>
+
+  <div id="cfg-content-physics" class="cfg-content active">
+    <div class="cfg-row"><label>GRAVITY CONST</label><input type="range" id="cfg-grav" min="40" max="240" value="120" step="2"><span id="cfg-grav-val">120</span></div>
+    <div class="cfg-row"><label>SPRING STIFFNESS</label><input type="range" id="cfg-spring" min="0.1" max="1.2" value="0.40" step="0.01"><span id="cfg-spring-val">0.40</span></div>
+    <div class="cfg-row"><label>DAMPING</label><input type="range" id="cfg-damp" min="0.96" max="1.0" value="1.0" step="0.001"><span id="cfg-damp-val">1.000</span></div>
+    <div class="cfg-row"><label>SUBSTEPS</label><input type="range" id="cfg-substeps" min="4" max="16" value="8" step="1"><span id="cfg-substeps-val">8</span></div>
+    <div class="cfg-row"><label>COLLISION RADIUS</label><input type="range" id="cfg-collr" min="0.8" max="2.0" value="1.15" step="0.01"><span id="cfg-collr-val">1.15</span></div>
+    <div class="cfg-row"><label>PARTICLE RADIUS</label><input type="range" id="cfg-pr" min="1.5" max="5.0" value="2.8" step="0.1"><span id="cfg-pr-val">2.8</span></div>
+    <div class="cfg-reset" id="cfg-reset-btn">⟳ RESET DEFAULTS</div>
+  </div>
+
+  <div id="cfg-content-display" class="cfg-content">
+    <div class="cfg-row"><label>RESOLUTION</label><input type="range" id="cfg-res" min="0.5" max="2" value="1" step="0.25"><span id="cfg-res-val">1.0x</span></div>
+    <div class="cfg-row"><label>FRAME CAP</label><input type="range" id="cfg-fps-cap" min="30" max="240" value="60" step="30"><span id="cfg-fps-cap-val">60</span></div>
+    <div class="cfg-row"><label>FRAME SKIPPING</label><input type="range" id="cfg-skip" min="1" max="4" value="1" step="1"><span id="cfg-skip-val">1</span></div>
+    <div class="cfg-row"><label>DAY/NIGHT CYCLE</label><input type="checkbox" id="cfg-daynight"></div>
+    <div class="cfg-row"><label>SHOW STARS</label><input type="checkbox" id="cfg-stars" checked></div>
+    <div class="cfg-row"><label>SHOW SUN CORONA</label><input type="checkbox" id="cfg-corona" checked></div>
+    <div class="cfg-row"><label>SHOW ORBITS</label><input type="checkbox" id="cfg-orbits"></div>
+    <div class="cfg-row"><label>PARTICLE BLOOM</label><input type="range" id="cfg-bloom" min="0" max="2" value="1" step="0.1"></div>
+    <div class="cfg-row"><label>TRAIL FADE</label><input type="range" id="cfg-trail-fade" min="0" max="1" value="0.5" step="0.1"></div>
+    <div class="cfg-row"><label>GLOW INTENSITY</label><input type="range" id="cfg-glow" min="0" max="2" value="1" step="0.1"></div>
+    <div class="cfg-row"><label>UI OPACITY</label><input type="range" id="cfg-ui-alpha" min="0.2" max="1" value="0.88" step="0.01"></div>
+  </div>
+  <div id="cfg-content-sound" class="cfg-content">
+    <div class="cfg-row"><label>MASTER VOLUME</label><input type="range" id="cfg-vol-master" min="0" max="1" value="0.5" step="0.01"></div>
+    <div class="cfg-row"><label>SFX VOLUME</label><input type="range" id="cfg-vol-sfx" min="0" max="1" value="0.7" step="0.01"></div>
+    <div class="cfg-row"><label>MUSIC VOLUME</label><input type="range" id="cfg-vol-music" min="0" max="1" value="0.3" step="0.01"></div>
+    <div class="cfg-row"><label>COLLISION SOUNDS</label><input type="checkbox" id="cfg-sfx-coll" checked></div>
+    <div class="cfg-row"><label>AMBIENT HUM</label><input type="checkbox" id="cfg-sfx-ambient" checked></div>
+  </div>
+  <div id="cfg-content-performance" class="cfg-content">
+    <div class="cfg-metrics" id="system-metrics">
+      <div class="metric-row"><span>OS</span><span id="sys-os">Loading...</span></div>
+      <div class="metric-row"><span>Browser</span><span id="sys-browser">Loading...</span></div>
+      <div class="metric-row"><span>Cores</span><span id="sys-cores">Loading...</span></div>
+      <div class="metric-row"><span>Memory</span><span id="sys-mem">Loading...</span></div>
+      <div class="metric-row"><span>Battery</span><span id="sys-batt">Loading...</span></div>
+      <div class="metric-row"><span>Voltage</span><span id="sys-volt">N/A</span></div>
+    </div>
+  </div>
+  <div id="cfg-content-hotkeys" class="cfg-content">
+    <div class="hotkey-list">
+      <div class="hk-row"><kbd>SPACE</kbd><span>Pause/Resume</span></div>
+      <div class="hk-row"><kbd>F</kbd><span>Fit View</span></div>
+      <div class="hk-row"><kbd>+</kbd> / <kbd>-</kbd><span>Zoom In/Out</span></div>
+      <div class="hk-row"><kbd>R</kbd><span>Reset View</span></div>
+      <div class="hk-row"><kbd>[</kbd> / <kbd>]</kbd><span>Sim Speed</span></div>
+      <div class="hk-row"><kbd>~</kbd><span>Toggle Debug</span></div>
+      <div class="hk-row"><kbd>Mouse Wheel</kbd><span>Zoom</span></div>
+      <div class="hk-row"><kbd>Right Click</kbd><span>Pan</span></div>
+    </div>
+  </div>
+  <div id="cfg-content-about" class="cfg-content">
+    <div class="about-container">
+      <div class="about-header">
+        <div class="about-title">GALAXY GUARDIANS</div>
+        <div class="about-version">MODULAR ENGINE v2.2.0</div>
+      </div>
+      <div class="about-section">
+        <div class="section-label">ARCHITECTURE</div>
+        <p>Built on a custom ES6 Modular Core designed for high-performance physics simulations and real-time astronomical rendering.</p>
+      </div>
+      <div class="about-section">
+        <div class="section-label">OPTIMIZATIONS</div>
+        <p>Zero-GC Spatial Hashing, Fast Integer Grid Collision, and Multi-step Verlet Integration.</p>
+      </div>
+      <div class="about-footer">
+        Developed by NoonTheAmazingWhitePanther<br>
+        © 2026 • Open Source Simulation
+      </div>
+    </div>
+  </div>
+  <div id="cfg-content-multiplayer" class="cfg-content">
+    <div class="cfg-info">🔗 Multiplayer features coming soon...</div>
+  </div>
 </div>
 
-<!-- SCRIPTS (Exact load order required) -->
-<script src="js/config.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/camera.js"></script>
-<script src="js/physics.js"></script>
-<script src="js/asteroids.js"></script>
-<script src="js/rendering.js"></script>
-<script src="js/input-ui.js"></script>
-<script src="js/main.js"></script>
-<script src="js/config-debug.js"></script>
-<script src="js/debug.js"></script>
-<script src="js/que-ops.js"></script>
-<script src="js/que-ops-easy.js"></script>
-<script src="js/id-registry.js"></script>
+<!-- 
+  ========================================================================
+  SCRIPTS: 2.0 MODULAR ARCHITECTURE
+  ========================================================================
+  The new main.js is an ES6 Module. It imports everything it needs.
+  Legacy flat files are commented out to prevent global scope conflicts.
+-->
+
+<!-- 🔥 CRITICAL: type="module" is required for ES6 import/export to work -->
+<script type="module" src="js/main.js"></script>
+
+
+
 </body>
 </html>

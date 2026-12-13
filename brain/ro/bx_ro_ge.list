@@ -1,0 +1,16 @@
+#date 2026-09-15  #version 1.013  #shard ge
+# module | role
+ge_band.js|WHERE THE PAD GRID STARTS — the one sum that answers it, in a file
+ge_debugpos.js|remembered positions for the debug faces. A part of GuiEditor, assembled by the barrel
+ge_drop.js|the droplist tab — what an empty cell can become. A part of GuiEditor, assembled by the barrel
+ge_fit.js|does it fit, can it move, can it change size or rate — every permission question a widget asks before it lands
+ge_grid.js|the grid itself — measuring, columns, cell geometry. The same --pad-size × --grid-cols table styles.css already owns, drawn visible
+ge_io.js|export, import, and splitting a book. A part of GuiEditor, assembled by the barrel
+ge_knobtick.js|the knob batch ticker. A part of GuiEditor, assembled by the barrel
+ge_layout.js|layout books — defaults, approve/revert, cleaning. A part of GuiEditor, assembled by the barrel
+ge_pin.js|pinning a widget across every page. A part of GuiEditor, assembled by the barrel
+ge_render.js|painting the grid and its empty cells. A part of GuiEditor, assembled by the barrel
+ge_sats.js|the satellite ring and its manual entry. A part of GuiEditor, assembled by the barrel
+ge_shell.js|the editor window — open/close, the page book, init. One page per mode the map dresses, swiped like the panel pages
+ge_util.js|the editor's shared constants and helpers, lifted verbatim. A part of GuiEditor, assembled by the barrel
+ge_widgets.js|building and wiring every widget kind. A part of GuiEditor, assembled by the barrel

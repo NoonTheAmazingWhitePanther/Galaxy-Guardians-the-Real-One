@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard ui
+# module | role
+ui_bake.js|Bake.layer(id, sig, w, h, paint) — draw once, blit every frame, repaint only when the signature changes. Built because the piano was paying ~3,000 font parses a second to draw sixty numbers that had not changed
+ui_canvas-satellites.js|the satellites, drawn on canvas and not HTML (§8). That removes the exception rather than managing it: HTML is always native touch, canvas is always AimsCast. A rendering migration, not a redesign
+ui_config-menu.js|the physics tuning menu, reading and writing through the CONFIG router. It also carries THE HANDLE — publishing itself the way every other module does, which it never did, so every _ConfigMenu call was a no-op
+ui_overlays.js|the charge indicator, orbit preview, fps readout and spawn helpers — the overlays drawn above the world
+ui_selection-focus.js|SELECTION FOCUS — the blur mask. It replaced a magnifier welded to hard screen centre, which under the default camera looked stuck to the Sun and was the second un-aimable box on screen during a selection
+ui_session-clock.js|THE SESSION CLOCK — an hour is enough, stand up. It lives in the engine because the thing that knows you are still working is the thing you are still working in; a phone alarm gets dismissed by reflex
+ui_sun-spread.js|the ONE satellite placement law — a 12-slot clock ring per anchor, 30° apart, walked from straight up until a free slot is found. Never a per-fan angle list again
+ui_update-feed.js|THE UPDATE STACK on the left edge — a new line slides in at the top, every standing line drops one and dims as it descends. Not one message at a time
+ui_update-pop.js|the update cards, grown by physics — each body is a closed spring mesh inflating from a left anchor, overshooting and jelly-settling. Collapse is the same springs in reverse, so build and let-go mirror exactly
+ui_warmup-flow.js|THE DAILY PHYSICAL — the boot warm-up offer and its three staged depths. Yes clears the slate first, every button and satellite off, so the measurement sees the sim and not the UI
+ui_webview-warn.js|THE TRAPPED-SHELL WARNING — in an in-app WebView share has no picker, download hides the file, and localStorage cannot leave. All three are true at once and none of them announce themselves
+ui_zoom-enhancer.js|the AIMS magnifier — the crop is always centred on aim.x/y and the crosshair always sits at the box's exact centre, so it needs no special case for whichever profile is computing the aim

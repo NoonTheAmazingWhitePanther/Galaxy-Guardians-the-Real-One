@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @init+1  (2 blocks)
+#file ui_webview-warn.js js/ui/ui_webview-warn.js 8bddd5711d73a9398cb0a1f410ca808567624c3e
+@(top)+1 L1-2
+> // → ui_webview-warn.md#file
+> // @role: THE TRAPPED-SHELL WARNING — in an in-app WebView share has no picker, download hides the file, and localStorage cannot leave. All three are true at once and none of them announce themselves
+@init+1 L27
+>     // → ui_webview-warn.md#init

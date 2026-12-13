@@ -1,0 +1,54 @@
+#part 2/2  @(top)+4 … @(top)+6  (3 blocks)
+#file co_future-cache.js js/core/co_future-cache.js 53c647da5eda874a854517787da94ff29ad11fef
+@(top)+4 L39-67
+> // ── PACKED SNAPSHOTS (2026-07-12, Noon: the 1024-depth enabler) ────────────
+> // An object-clone snapshot costs ~3MB/tick at 160 planets (≈3GB at depth
+> // 1024) and ~29k allocations per ghost tick. Packed, a tick stores:
+> //   · desc[]  — one shallow body descriptor per body ({...b} minus the
+> //     particle/spring arrays) — Dormancy/TrajectoryPreview read cx/cy/mass/
+> //     radius off these exactly as before, and splice pushes into them.
+> //   · pdata   — Float64Array, 5 values per particle (x y vx vy heat).
+> //     Float64 ON PURPOSE: playback must be byte-for-byte what the ghost
+> //     computed. fx/fy are zeroed at tick start — never stored.
+> //   · pdead / sbrk — Uint8 per particle / per spring. Spring NUMBERS are
+> //     static for a spring's whole life (only `broken` evolves).
+> // ≈ 8× smaller, ~180 allocations per tick instead of ~29k.
+> //
+> // STRUCTURE GENERATIONS: particle/spring arrays never change length in a
+> // body's life; structure changes only when bodies are born/die (splits,
+> // merges, spawns). Each such tick stores a full-clone KEYFRAME instead of a
+> // packed entry; packed entries in between share the keyframe's structure.
+> // Playback of a packed tick pairs descriptors with the CURRENT live graph
+> // by id and writes the floats into the existing particle objects in place —
+> // zero allocation on the play path, and body/particle object identity stays
+> // stable across played ticks (kinder to selection + trails than the old
+> // adopt-a-new-graph-every-tick flow). Any pairing surprise bails to a cache
+> // miss + invalidate — live physics recomputes, never corrupts.
+> //
+> // THE WORKING SET: the ghost no longer clones the whole world every tick.
+> // One persistent graph (_ws) lives at the frontier and keeps stepping;
+> // each tick packs a snapshot of it. _ws is (re)seeded from LIVE state only,
+> // and only when null — and null ⟺ buffer empty (invalidate/wrap/reset all
+> // null it), so a stale working set can never extend a live frontier.
+@(top)+5 L76-82
+> /* ONE OBJECT, ASSEMBLED FROM PARTS.
+>  * 734 lines and 41 members, read by 13 other modules.
+>  *
+>  * The runtime shape is unchanged: one object, one `this`. The export and
+>  * its path are untouched, so no consumer needs an edit. The assembler
+>  * refuses to start if two parts claim the same key.
+>  */
+@(top)+6 L93-105
+> // DESCRIPTORS ARE COPIED, NEVER READ.
+> //
+> // This was `Object.assign({}, ...PARTS)`. Object.assign INVOKES a getter and
+> // copies the RESULT, which does two silent things and one loud one:
+> //   - an accessor becomes a frozen data property, so it stops tracking state
+> //   - a getter reading `this._x` runs with `this` bound to its OWN part, not
+> //     to the assembled object, so it sees undefined
+> //   - and if that getter dereferences, module evaluation THROWS at boot
+> // de_work-wheel.js did throw: _driftF lives in ww_state.js and the getters
+> // that read it live in ww_knobs.js. Found 2026-08-02, GG438.
+> //
+> // getOwnPropertyDescriptors does not invoke anything, so the accessors stay
+> // accessors and resolve `this` against the finished object.

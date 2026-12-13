@@ -1,0 +1,73 @@
+#part 1/1  @(top)+1 … @importBundle  (7 blocks)
+#file pr_prefs.js js/debug/profile/pr_prefs.js 1b3f4f138469278ddab870a6be9973c445fe550d
+@(top)+1 L1-39
+> /**
+>  * js/debug/profile/pr_prefs.js
+>  * ═══ THE PREFERENCE BUNDLE — everything this app remembers, in one file ══
+>  *
+>  * Noon, 2026-08-04: *"allowing import and export in real time through the
+>  * profiles from and into different browsers... All Preferences History (?
+>  * different sections we are saving and I forgot?)"*
+>  *
+>  * ═══ THE QUESTION MARK IS THE FEATURE ════════════════════════════════════
+>  *
+>  * *"...and I forgot?"* is the honest state of every preference system that
+>  * grew one key at a time, and this one has grown to **twenty-odd keys across
+>  * fifteen files**. Nobody holds that list. So this does not ask anyone to
+>  * remember it.
+>  *
+>  * **IT SCANS.** Every `localStorage` key the app owns is found at runtime by
+>  * prefix, and then checked against a REGISTRY of the ones we can describe.
+>  * The interesting output is not the match — it is the mismatch:
+>  *
+>  *   UNDECLARED  a key exists that the registry does not name. Something is
+>  *               being saved and nobody wrote down what. It still EXPORTS —
+>  *               losing a user's setting because a developer forgot to
+>  *               document it would be the worst possible reading of O.5.
+>  *
+>  *   MISSING     the registry names a key that does not exist yet. Not a
+>  *               fault: most are written only once the user touches that
+>  *               feature. It says "never set", which is information.
+>  *
+>  * ═══ WHY EXPORT/IMPORT AT ALL ════════════════════════════════════════════
+>  *
+>  * `localStorage` is per origin PER BROWSER. Chrome and the Spck WebView on the
+>  * same phone are two separate installs that share nothing — measured, GG 1.007:
+>  * Spck said `ms battery current, next in 2.1d` and Chrome said `never run` for
+>  * all three, on the same device, minutes apart.
+>  *
+>  * **So a bundle is not a nicety, it is the only bridge between two shells.**
+>  * And it is the only defence against a cleared browser taking every reading,
+>  * layout and knob the user has ever set.
+>  */
+@(top)+2 L41-42
+> // Every prefix this app has ever used. Three, because three different files
+> // picked three different conventions before anyone noticed.
+@(top)+3 L45-48
+> /**
+>  * THE REGISTRY. `key` may be an exact string or a prefix ending in `*`.
+>  * `kind` groups the export so a user can take one section without the rest.
+>  */
+@scanKeys L78
+> /** Every key this app actually owns right now, found by scanning. */
+@auditKeys L90
+> /** The audit: what is declared, what exists, and where the two disagree. */
+@exportBundle L109-116
+> /**
+>  * Bundle up. `kinds` narrows it — Noon's "individual settings and or all
+>  * settings, with or without history and benchmarks already known."
+>  *
+>  * UNDECLARED KEYS ARE INCLUDED when no filter is given. A setting lost because
+>  * a developer forgot to document it is a worse outcome than a slightly untidy
+>  * bundle, every time.
+>  */
+@importBundle L132-140
+> /**
+>  * Restore. `mode` is 'merge' (default — only write keys that are absent) or
+>  * 'replace' (overwrite everything in the bundle).
+>  *
+>  * MERGE IS THE DEFAULT ON PURPOSE. An import that silently replaces a layout
+>  * the user just spent twenty minutes arranging on a phone is not a restore, it
+>  * is a loss — and it is unrecoverable, because the thing it overwrote was the
+>  * only copy. `replace` exists and must be asked for by name.
+>  */

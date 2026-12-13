@@ -1,0 +1,19 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 258-273
+@gg-stamp */
+/* .sfill kept as a cheap tinted trail behind the knob — one transform, no
+   width writes; scaleX from a 100%-wide base so it never reflows. */
+#gg-console .cslider .sfill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 100%;
+    transform-origin: left center; transform: scaleX(0);
+    border-radius: 7px; background: rgba(130,210,255,0.22);
+    pointer-events: none;
+}
+#gg-console .cslider .thumb {
+    position: absolute; top: 50%; left: 0; width: 22px; height: 18px;
+    margin: -9px 0 0 -11px;
+    background-repeat: no-repeat;
+    transform: translateX(0);
+    pointer-events: none;
+}
+

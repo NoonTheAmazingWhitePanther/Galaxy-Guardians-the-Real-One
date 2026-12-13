@@ -1,0 +1,19 @@
+#root js/rendering/
+re_accumulator.js 13:_make 32:_bufCount 36:_decay 42:init 62:resize 75:_bg 82:stageCtx 83:stageCanvas 88:_cleanZoneSprite 106:_bgRgbFor 122:_paintRegion 186:beginFrame 235:flip 265:clear 269:setFade 270:setClearCycle 272:setTrailDepth 279:setMode 286:setDpr 287:dpr 289:_ringBytes 295:debugInfo
+re_alpha-play.js 30:raw 35:alpha 39:isOn 45:framesToFull 54:carried 60:debugInfo
+re_bodies.js 21:drawBodies 32:drawBody 63:buildHull 78:drawNormal
+re_cull.js 42:bodyScreenBox 54:boxHitsRect 64:reset 70:shouldDraw 85:debugInfo
+re_debug-renderer.js 
+re_dot-atlas-renderer.js 39:_snapDensity 47:initBody 58:draw 101:clearAll
+re_dot-atlas.js 25:clampedPx512 26:spriteMB 27:reallocs 28:holds 29:holdPct 47:initCache 58:refresh 127:draw
+re_effects.js 
+re_noise-mask.js 89:isOn 96:load 121:off 128:_buildRuns 158:rects 175:_ageOfRun 191:headTurn 201:advance 228:pick 235:sync 261:noiseMaskTick
+re_partial.js 34:regionGrid 83:_ensure 94:regions 99:isOn 100:index 101:cycles 102:beat 104:fillMax 109:fill 118:beatsPerPicture 123:order 137:indices 161:rects 171:ageOf 183:headTurn 195:rect 209:advance 228:reset 230:debugInfo
+re_particle-management.js 7:batchArcs 21:renderParticles
+re_particles.js 11:drawLoose
+re_pixel-verse.js 4:makeLut 10:PixelVerse 22:_resetDirty 23:isDirty 25:markDirty 35:markAllDirty 37:clear 42:clearRect 50:pack 52:stamp 68:blend 98:move 111:applyLut 123:present 131:bench
+re_renderer.js 22:DrawAll
+re_sun-atlas.js 29:_budgetKB 32:maxDestPx 33:_devMult 35:_canvas 46:_framesFor 84:_keyOf 91:_bakeColour 93:ensureFromKnobs 125:_bake 178:debugInfo 199:clear
+re_sun-bake.js 10:_bakePx 19:_canvas 34:_keyOf 35:q 40:ensure 49:_bake 88:drawHalos 95:drawAmbient 105:debugInfo
+re_sun.js 22:getSolarColors 38:_getSunCache 40:q 107:_sunCounts 114:drawSun 122:drawHalo 142:drawFlare 175:drawGodRay 190:drawSolarTentacles 209:drawTentacle 239:drawSolarRays 248:drawRay
+re_tween-renderer.js 4:lerp 9:_buildMaps 23:_safeLerp 28:applyTween 138:revertTween

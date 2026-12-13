@@ -1,0 +1,49 @@
+#part 2/2  @even+4 … @syncRenderScale+1  (8 blocks)
+#file mn_viewport.js js/main/mn_viewport.js 00bc631e622262d60815f43a40d1c16fb0a0cc63
+@even+4 L92-96
+>   // EVERYTHING FITS, NO MATTER THE RESOLUTION (2026-07-19, Noon): saved
+>   // panel positions can come from a different window size or orientation —
+>   // re-clamp every panel so its drag handle is always reachable on the
+>   // CURRENT viewport. CSS space, so GUI/world rungs never move panels;
+>   // this only catches real geometry changes.
+@even+5 L98-100
+>   // THE GUI GRID (styles.css #gg-grid): divide the ENTIRE screen into
+>   // --pad-size cells, exactly. CSS can't count; this can. Pitch is
+>   // cell + gap; counts are how many whole cells fit inside the safe frame.
+@even+6 L122-135
+> // ═══ THE ROTATION SETTLE (Noon 2026-07-26) ═══════════════════════════════
+> // resize() alone was never enough, for two reasons.
+> //
+> // ONE — it only ever resized the CANVAS. The HTML GUI is absolute-positioned
+> // pixels baked at page-build time; nobody told it the screen had turned. So
+> // the buffer was correct and the buttons were somewhere else.
+> //
+> // TWO — the event lies. On Android, `orientationchange` fires BEFORE the
+> // browser has finished re-laying out, and `resize` fires several times mid-
+> // flight with metrics from halfway through the animation. Measuring on the
+> // first one gives a frame that was true for about 80ms. So: coalesce. Every
+> // signal restarts a short timer, and the work only runs once the dimensions
+> // have stopped moving. One settle, one measure, one rebuild — no thrash and
+> // no stale frame.
+@viewportSettled+1 L145
+>   // THE ORIENTATION LAW's hand-off, then the rebuild it makes necessary.
+@viewportSettled+2 L149-150
+>   // (Canvas satellites and the planet inspector key their caches off the
+>   // viewport size and re-derive themselves — nothing to call here.)
+@scheduleSettle+1 L165-167
+> // visualViewport is the only one that reports the URL bar collapsing and the
+> // keyboard opening — both change innerHeight without a classic resize on some
+> // Android builds. Harmless where it doesn't exist.
+@syncRenderScale L170-174
+> /**
+>  * Live re-apply. resize() only ever fired on a window event, so a knob change
+>  * would have sat inert until the device was rotated. One float compare per
+>  * frame when nothing moved — cheap enough to leave in the hot path.
+>  */
+@syncRenderScale+1 L178-183
+>   // Everything cached at the old dpr is now the wrong size. Panel chrome is
+>   // baked offscreen per panel and the trail composites them all onto one
+>   // surface, so both must be told; DotAtlas re-bakes itself off screen radius
+>   // and needs no hint. (Strictly only a GUI change moves these — the world/UI
+>   // split means a world rung leaves the main canvas alone — but a spurious
+>   // rebake is cheap and one path is simpler than two.)

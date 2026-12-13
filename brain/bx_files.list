@@ -1,0 +1,78 @@
+#date 2026-09-15  #version 1.013  #INDEX ONLY — the rows live in fi/
+# shard | file | modules | ~tok | folders
+ai|fi/bx_fi_ai.list|34|794|js/debug/ai/
+am|fi/bx_fi_am.list|7|250|js/input/maps/static/aims/
+at|fi/bx_fi_at.list|6|187|js/debug/auto-tuner/
+bo|fi/bx_fi_bo.list|1|82|js/boot/
+bt|fi/bx_fi_bt.list|4|146|js/main/boot/
+bu|fi/bx_fi_bu.list|1|100|js/buttons/
+by|fi/bx_fi_by.list|2|144|js/debug/ai/bytes/
+ca|fi/bx_fi_ca.list|1|85|js/camera/
+cf|fi/bx_fi_cf.list|6|199|js/config/base/ js/config/
+ck|fi/bx_fi_ck.list|1|123|js/debug/checks/
+cn|fi/bx_fi_cn.list|11|339|js/debug/controls/
+co|fi/bx_fi_co.list|22|871|js/core/
+cv|fi/bx_fi_cv.list|11|294|js/debug/ai/curve/ js/debug/console-view/
+cy|fi/bx_fi_cy.list|5|234|js/debug/ai/carry/
+de|fi/bx_fi_de.list|50|1422|js/debug/
+dg|fi/bx_fi_dg.list|4|168|js/rendering/debug-renderer/
+dl|fi/bx_fi_dl.list|8|232|js/input/droplist/
+dm|fi/bx_fi_dm.list|6|183|js/core/dormancy/
+dn|fi/bx_fi_dn.list|10|371|js/input/debug/down/
+dr|fi/bx_fi_dr.list|10|315|js/debug/router/
+ec|fi/bx_fi_ec.list|5|182|js/debug/export-config/
+ef|fi/bx_fi_ef.list|5|203|js/rendering/effects/
+em|fi/bx_fi_em.list|5|186|js/rendering/effects-module/
+en|fi/bx_fi_en.list|2|113|js/entities/
+fc|fi/bx_fi_fc.list|7|238|js/core/future-cache/
+fi|fi/bx_fi_fi.list|1|89|js/debug/ai/fidelity/
+fl|fi/bx_fi_fl.list|2|159|js/debug/flow/
+fp|fi/bx_fi_fp.list|16|995|js/debug/fps-piano/
+ge|fi/bx_fi_ge.list|14|448|js/ui/maps/gui-editor/
+gf|fi/bx_fi_gf.list|6|259|js/physics/maps/dynamic/gravity-field/
+gm|fi/bx_fi_gm.list|10|333|js/ui/maps/gui-mode/ js/ui/maps/gui-materializer/
+go|fi/bx_fi_go.list|5|220|js/core/governors/
+gr|fi/bx_fi_gr.list|2|135|js/debug/ai/grow/
+gv|fi/bx_fi_gv.list|15|453|js/core/governor/
+he|fi/bx_fi_he.list|4|175|js/heat/ js/debug/ai/hello/
+hi|fi/bx_fi_hi.list|2|130|js/debug/history/
+hs|fi/bx_fi_hs.list|1|91|js/debug/ai/history/
+id|fi/bx_fi_id.list|5|168|js/input/debug/
+ii|fi/bx_fi_ii.list|3|153|js/input/input/
+in|fi/bx_fi_in.list|14|382|js/input/
+km|fi/bx_fi_km.list|12|404|js/debug/knob-master/ js/debug/knob-manual/
+lg|fi/bx_fi_lg.list|2|121|js/debug/ai/legend/
+lw|fi/bx_fi_lw.list|69|1760|js/debug/ai/legend/wiki/
+ma|fi/bx_fi_ma.list|24|858|js/debug/ai/learn/ js/debug/maps/ js/input/maps/static/ js/materials/ js/heat/maps/dynamic/ js/core/maps/ js/physics/maps/dynamic/ js/ui/maps/ js/physics/maps/static/
+mb|fi/bx_fi_mb.list|7|211|js/ui/maps/menubar/
+misc|fi/bx_fi_misc.list|2|110|js/ui/ js/
+mn|fi/bx_fi_mn.list|9|330|js/main/
+mr|fi/bx_fi_mr.list|9|303|js/core/maps/map-rule/
+ms|fi/bx_fi_ms.list|6|208|js/core/ms-probe/
+mx|fi/bx_fi_mx.list|5|266|js/debug/measure/
+nt|fi/bx_fi_nt.list|5|174|js/entities/noon-titan/
+pa|fi/bx_fi_pa.list|1|92|js/debug/panels/
+ph|fi/bx_fi_ph.list|3|171|js/physics/
+pi|fi/bx_fi_pi.list|4|188|js/debug/piano/
+pm|fi/bx_fi_pm.list|4|151|js/debug/panel-master/
+pn|fi/bx_fi_pn.list|11|279|js/debug/panel/
+pr|fi/bx_fi_pr.list|2|140|js/debug/profile/
+pt|fi/bx_fi_pt.list|11|363|js/physics/tick/ js/paint/
+qo|fi/bx_fi_qo.list|6|308|js/core/que-ops/
+rc|fi/bx_fi_rc.list|5|183|js/debug/maps/ai-recipes/
+re|fi/bx_fi_re.list|18|554|js/rendering/
+rp|fi/bx_fi_rp.list|4|171|js/core/render-pulse/
+se|fi/bx_fi_se.list|5|182|js/debug/selection-extras/
+sh|fi/bx_fi_sh.list|4|160|js/debug/ai/share/
+sl|fi/bx_fi_sl.list|5|196|js/debug/stats-lab/
+sp|fi/bx_fi_sp.list|2|116|js/debug/ai/split/
+su|fi/bx_fi_su.list|4|191|js/rendering/sun/
+tc|fi/bx_fi_tc.list|2|126|js/debug/ai/touch/
+tp|fi/bx_fi_tp.list|5|211|js/debug/maps/ai-templates/
+tu|fi/bx_fi_tu.list|1|91|js/tuning/
+ui|fi/bx_fi_ui.list|12|337|js/ui/
+vs|fi/bx_fi_vs.list|4|227|js/ui/virtual/
+ww|fi/bx_fi_ww.list|8|242|js/debug/work-wheel/
+#
+# open ONE shard, chosen by module prefix. never open them all.
+# roles: ro/bx_ro_<prefix>.list (ondemand/ in the bundle)   symbols: an/   bodies: fn/

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file rc_core.js js/debug/maps/ai-recipes/rc_core.js 52f9d1d8864851d340485a77f4000a3e0508a117
+@(top)+1 L1-2
+> // → rc_core.md#file
+> // @role: the recipes that answer a question about the engine as it stands — baseline, the two walls, the field audit, the quality presets, the knob checkups
+@(top)+2 L5
+>   // → rc_core.md#core

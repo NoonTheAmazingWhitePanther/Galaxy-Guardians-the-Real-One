@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file de_ai-console.js js/debug/de_ai-console.js 0d72f13fe0134a475ecc5cfdf81a7ec5fa5d08f2
+@(top)+1 L1-2
+> // → de_ai-console.md#file
+> // @role: THE AI CONSOLE — command in, the POCO runs it, ONE COPYABLE BLOCK out. It exists because a collaborator working from a zip can only INFER, and inference has cost this project whole sessions
+@(top)+2 L28
+> // → de_ai-console.md#parts
+@(top)+3 L39
+> // → de_ai-console.md#asm

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @doRestore+1  (4 blocks)
+#file cy_import.js js/debug/ai/carry/cy_import.js e2db1439a901dafc5f363718aa3cdaeb51170be2
+@(top)+1 L1-2
+> // → cy_import.md#file
+> // @role: THE LANDING — where a carried vault comes back down on the other browser. A MIGRATION and not a backup: every key crosses, because the moment someone maintains a list of the important ones, the list is what breaks
+@_carryLanding L7
+>   // → cy_import.md#carry-import
+@doRestore L101
+>     // → cy_import.md#carrylanding
+@doRestore+1 L110
+>           // → cy_import.md#dorestore

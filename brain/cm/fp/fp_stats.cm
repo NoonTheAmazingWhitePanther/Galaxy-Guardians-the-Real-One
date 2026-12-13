@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_stats.js js/debug/fps-piano/fp_stats.js 6e09a7221816db86495858e3ff57868df55ffaea
+@(top)+1 L1-2
+> // → fp_stats.md#file
+> // @role: THE PIANO READOUT — classifies each of the sixty keys as drawn, deferred or unused, and assembles the numbers the STATISTICS panel prints

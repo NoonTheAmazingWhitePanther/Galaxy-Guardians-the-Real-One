@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard go
+# module | role
+go_governor-profiles.js|MAX / BALANCE / MIN for ManualOverrides — each sets every known key through set(), marking them manual. activeProfile reads null the moment one key diverges
+go_gui-governor.js|reserve the frame budget for the interface — while tuning, physics is just heat. This starves the simulation so the time goes to GUI and input instead
+go_master-governor.js|THE GLOBAL MASTER — the master channel in the DJ metaphor. Scales every per-panel master together while maintaining their ratios
+go_resolution-governor.js|dynamic resolution scaling — the largest single lever in the engine, quadratic in fill, with discrete rungs. Sustained over budget steps the WORLD's scale down one rung, never the UI's
+go_tween-governor.js|pause heavy calculation during tweens — physics, collisions, dot-atlas checks — for a duration derived from tween.duration / physSpeed, so the speed multiplier is accounted for

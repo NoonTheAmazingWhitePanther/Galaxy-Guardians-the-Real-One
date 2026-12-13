@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file rc_battery.js js/debug/maps/ai-recipes/rc_battery.js 9cde81aa7c289835f66825619169d19e4461216d
+@(top)+1 L1-2
+> // → rc_battery.md#file
+> // @role: THE MS BATTERY, the stamp reading, the thin chase and the whole battery — three loads, one cycle, ascending on purpose
+@(top)+2 L5
+>   // → rc_battery.md#battery

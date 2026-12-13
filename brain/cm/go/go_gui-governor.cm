@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @simRate  (2 blocks)
+#file go_gui-governor.js js/core/governors/go_gui-governor.js 69ab08a3e208fcb34a14a8183a88da72de2c486b
+@(top)+1 L1-2
+> // → go_gui-governor.md#file
+> // @role: reserve the frame budget for the interface — while tuning, physics is just heat. This starves the simulation so the time goes to GUI and input instead
+@simRate L14
+>   // → go_gui-governor.md#guigovernor

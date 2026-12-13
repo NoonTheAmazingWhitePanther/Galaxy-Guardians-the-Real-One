@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_selection-panel-extras.js js/debug/de_selection-panel-extras.js 83487999b3c2e899faa2fc98a12e6e4162257f84
+@(top)+1 L1-2
+> // → de_selection-panel-extras.md#file
+> // @role: the zoom box, eye toggle and vitals ticker of the selection panel — a one-off widget, deliberately outside the generic line system. layout() is the single source for both draw and hitTest

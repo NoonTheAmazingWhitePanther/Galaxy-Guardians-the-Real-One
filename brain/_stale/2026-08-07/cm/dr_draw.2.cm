@@ -1,0 +1,57 @@
+#part 2/3  @_ants … @_drawStatsSurface+2  (10 blocks)
+#file dr_draw.js js/debug/router/dr_draw.js 4633aea3aa16d58ad0dee91c339fb2fa01bda596
+@_ants L100-103
+>     // Marquee + selection share one look: the dashed cyan rectangle, with the
+>     // dashes MARCHING like chasing LEDs (time-driven lineDashOffset — drawAll
+>     // runs every rendered frame, so it animates for free). Constant screen
+>     // thickness/dash length at any zoom.
+@_ants+1 L116-117
+>     // Live marquee while dragging — drawn in panel-space so it hugs exactly
+>     // the panels it will catch, at any zoom/pan.
+@_ants+2 L124-125
+>     // Persistent selection — ONE rectangle through all the panels it got,
+>     // re-fitted live to their bounding box (lowest X → farthest, both axes).
+@_ants+3 L130-132
+>       // The selection IS a panel: headline band above the ants rectangle with
+>       // title + the full icon set, drag anywhere on the band moves the whole
+>       // group, and the BR grip scales every member proportionally.
+@_ants+4 L157
+>       // BR scale grip — ⊿ like every panel's sizing corner
+@_ants+5 L167-168
+>     // Global master slider stays OUTSIDE the transform — measured off DOM
+>     // buttons, fixed size forever (locked rule). It never zooms, never scales.
+@_ants+6 L172-192
+>   /**
+>    * THE ONE MASTER DOOR (audit item 6, Noon 2026-07-24).
+>    *
+>    * `masterEnabled` was being assigned RAW at three sites outside this file
+>    * — de_benchmark.js twice (force off for a run, restore after) and
+>    * ui_warmup-flow.js's _cleanSlate(). A raw assignment flips the flag and
+>    * skips everything toggleAll() does after it: standing the 4th face down,
+>    * the body classes, the panel chrome invalidation, the AIMS resync, and
+>    * ConsoleView.sync().
+>    *
+>    * That last one is why this exists. sync() is event-driven ONLY — four
+>    * call sites, nothing polls it — and it owns a 150ms setInterval. So a
+>    * benchmark started from the CONSOLE face left that timer refreshing DOM
+>    * for the entire run: the one measurement every performance decision in
+>    * this project rests on, taken on a machine the benchmark believed it had
+>    * cleaned. _cleanSlate() had the same hole, under a name that promises
+>    * the opposite.
+>    *
+>    * Idempotent — a no-op when already there — so "restore to whatever it
+>    * was" is safe to call unconditionally.
+>    */
+@_drawStatsSurface L218-221
+>   // The STATISTICS surface. Self-contained, raw device space. Draws the graphs
+>   // of the CURRENT GraphPages page (swipe turns the page — see in_debug.js),
+>   // each a live sparkline via Stats.drawSparkline. Pages without defs show an
+>   // honest empty state rather than pretending.
+@_drawStatsSurface+1 L226-228
+>     // drawAll runs with the context scaled by dpr (main.js). Reset to device
+>     // space so this surface owns its own sizing — WITHOUT this the *dpr math
+>     // below was applied twice and the box blew off-screen (WorkWheel does the same).
+@_drawStatsSurface+2 L238-240
+>     // THE USER PAGE (Noon 2026-07-22) — not a fixed subsystem; the StatsLab
+>     // surface, where the user's own grouped/compared readings render. Handed
+>     // off entirely so its row model owns the layout.

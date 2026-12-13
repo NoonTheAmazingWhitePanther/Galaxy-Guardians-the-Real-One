@@ -1,0 +1,140 @@
+{
+  "source": "js/debug/maps/ma_ai-recipes.js",
+  "sourceSha": "53cdb914ef37",
+  "outDir": "js/debug/maps/ai-recipes",
+  "barrelHeader": [
+    1,
+    37
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64). A DATA TABLE, split by section.\n//\n// RECIPES was one 567-line array. It is now four arrays concatenated in the\n// order they appeared — and ORDER IS THE CALENDAR ORDER the recipes are shown\n// and run in, so the spread order below is load-bearing. The POCO session's\n// own comment says it: run 'honest-baseline' FIRST, because every reading\n// taken before the residue purge was taken on a different engine.\n//\n// Do not sort these. Do not merge them. A new recipe goes at the end of the\n// section it belongs to, in the rc_ file named after that section.\n//\n// RECIPE and CHIPS are derived from the concatenation, exactly as before, so\n// they cannot fall out of step with it.",
+  "dropLines": [
+    39,
+    605,
+    610
+  ],
+  "dropNotes": {
+    "39": "the array opener — each section declares its own",
+    "605": "the array closer",
+    "610": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "rc_core.js",
+      "role": "the recipes that answer a question about the engine as it stands — baseline, the two walls, the field audit, the quality presets, the knob checkups",
+      "lines": [
+        {
+          "text": "export const CORE = ["
+        },
+        [
+          40,
+          228
+        ],
+        {
+          "text": "];"
+        }
+      ],
+      "exports": [
+        "CORE"
+      ],
+      "imports": []
+    },
+    {
+      "file": "rc_load.js",
+      "role": "THE LOAD LADDER — everything measured before this was at ZERO BODIES. These put soft bodies in a soft-body engine",
+      "lines": [
+        {
+          "text": "export const LOAD = ["
+        },
+        [
+          229,
+          299
+        ],
+        {
+          "text": "];"
+        }
+      ],
+      "exports": [
+        "LOAD"
+      ],
+      "imports": []
+    },
+    {
+      "file": "rc_poco.js",
+      "role": "THE POCO SESSION — the queued device tests as taps, because a test that is hard to run is a test that gets reasoned about instead",
+      "lines": [
+        {
+          "text": "export const POCO = ["
+        },
+        [
+          300,
+          458
+        ],
+        {
+          "text": "];"
+        }
+      ],
+      "exports": [
+        "POCO"
+      ],
+      "imports": []
+    },
+    {
+      "file": "rc_battery.js",
+      "role": "THE MS BATTERY, the stamp reading, the thin chase and the whole battery — three loads, one cycle, ascending on purpose",
+      "lines": [
+        {
+          "text": "export const BATTERY = ["
+        },
+        [
+          459,
+          604
+        ],
+        {
+          "text": "];"
+        }
+      ],
+      "exports": [
+        "BATTERY"
+      ],
+      "imports": []
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./ai-recipes/rc_core.js",
+        "names": [
+          "CORE"
+        ]
+      },
+      {
+        "from": "./ai-recipes/rc_load.js",
+        "names": [
+          "LOAD"
+        ]
+      },
+      {
+        "from": "./ai-recipes/rc_poco.js",
+        "names": [
+          "POCO"
+        ]
+      },
+      {
+        "from": "./ai-recipes/rc_battery.js",
+        "names": [
+          "BATTERY"
+        ]
+      }
+    ],
+    "body": [
+      "// ORDER IS CALENDAR ORDER. Do not sort.",
+      "export const RECIPES = [...CORE, ...LOAD, ...POCO, ...BATTERY];",
+      "",
+      "@@RANGE 607 608"
+    ],
+    "default": {
+      "name": "RECIPES",
+      "from": null
+    }
+  }
+}

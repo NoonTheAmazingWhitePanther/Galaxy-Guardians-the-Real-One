@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @draw+1  (4 blocks)
+#file de_panel-trail.js js/debug/de_panel-trail.js f7d4a909bccbd65865435af1894eae095a6eb6f6
+@(top)+1 L1-2
+> // → de_panel-trail.md#file
+> // @role: THE PANEL TRAIL — every panel onto one surface, ONE draw call. Text updates on an ms clock; the full walk only on a drag, a change, or movement
+@_stamp+1 L65
+>     // → de_panel-trail.md#stamp
+@_rect+1 L73
+>     // → de_panel-trail.md#rect
+@draw+1 L95
+>       // → de_panel-trail.md#draw

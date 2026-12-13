@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cn_renderer.js js/debug/controls/cn_renderer.js 1a734f2df09babcac9cd94fb648be89005d86df8
+@(top)+1 L1-2
+> // → cn_renderer.md#file
+> // @role: ControlRenderer — the switch. The ONE place that knows which type maps to which control, so a new control is one line here
+@(top)+2 L13
+> // → cn_renderer.md#controlrenderer

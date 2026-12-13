@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard by
+# anchor | file:line | kind
+by_codec.js@b36|js/debug/ai/bytes/by_codec.js:19|f
+by_codec.js@p36|js/debug/ai/bytes/by_codec.js:20|f
+by_codec.js@knobFingerprint|js/debug/ai/bytes/by_codec.js:35|f
+by_codec.js@encodeKnobs|js/debug/ai/bytes/by_codec.js:59|f
+by_codec.js@decodeKnobs|js/debug/ai/bytes/by_codec.js:84|f
+by_codec.js@encodeTests|js/debug/ai/bytes/by_codec.js:125|f
+by_codec.js@decodeTests|js/debug/ai/bytes/by_codec.js:137|f
+by_codec.js@encodeDelta|js/debug/ai/bytes/by_codec.js:158|f
+by_codec.js@checksum|js/debug/ai/bytes/by_codec.js:187|f
+by_map.js@_spec|js/debug/ai/bytes/by_map.js:42|f
+by_map.js@_mapBuild|js/debug/ai/bytes/by_map.js:61|m
+by_map.js@cat|js/debug/ai/bytes/by_map.js:62|f
+by_map.js@_mapCmd|js/debug/ai/bytes/by_map.js:106|m

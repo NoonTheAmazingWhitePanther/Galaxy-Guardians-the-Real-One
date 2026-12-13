@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_anySizeFits  (2 blocks)
+#file ge_fit.js js/ui/maps/gui-editor/ge_fit.js 17f0361d74fb9f24a3e26108497e7b1d3d2eae7c
+@(top)+1 L1-2
+> // → ge_fit.md#file
+> // @role: does it fit, can it move, can it change size or rate — every permission question a widget asks before it lands
+@_anySizeFits L42
+>   // → ge_fit.md#fit

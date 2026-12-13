@@ -1,0 +1,55 @@
+#part 1/2  @(top)+1 … @renderPanel+9  (10 blocks)
+#file dg_shell.js js/rendering/debug-renderer/dg_shell.js 9bc214dc76f14da77e18dec723fe32dc40828c93
+@(top)+1 L1-5
+> /**
+>  * js/rendering/debug-renderer/dg_shell.js
+>  * the panel shell — renderPanel, the pinned title line, and the chrome. Everything that draws the box the data sits in
+>  * Split from js/rendering/re_debug-renderer.js (53-359) by scripts/split-file.mjs.
+>  */
+@renderPanel+1 L39
+>     // ── SHRUNK: one-line title bar (panel style) — drawn live, no cache ──
+@renderPanel+2 L49
+>       // Title + live value, one liner
+@renderPanel+3 L59
+>       // 📌 at the right end
+@renderPanel+4 L68-76
+>     // ── Chrome layer — cached offscreen (background, border, amber) ───────
+>     // FIX: this cache used to be built at pw×ph RAW panel-space pixels —
+>     // never multiplied by dpr (blurry on every phone with dpr>1, which is
+>     // nearly all of them) and never invalidated when the debug view's
+>     // zoom changed (progressively blurrier the more you zoom in, since
+>     // the same low-res bitmap just gets stretched larger). Cache key now
+>     // includes both; canvas is sized at the actual EFFECTIVE resolution
+>     // (dpr × current zoom) so it's crisp at whatever zoom you're looking
+>     // at right now, not just at the zoom level it happened to be built at.
+@renderPanel+5 L101-105
+>     // Blit chrome
+>     // Explicit destination size (pw,ph, panel-space units) — the source
+>     // canvas is now built at dpr×zoom resolution (see above), not pw×ph
+>     // raw pixels, so drawImage needs telling what size to map it to
+>     // rather than using its native pixel dimensions directly.
+@renderPanel+6 L108-118
+>     // Golden TITLE line — the manual-edit indicator, shown INSIDE debug
+>     // too. Distinct from the amber whole-panel border (cached, above —
+>     // deliberately an outside-debug-only "pinned to the live tuning
+>     // surface" cue). This is the "is this panel background/auto, or has
+>     // it been touched" signal the amber border can't give while debug is
+>     // on, present whenever ANY control on this panel is manually
+>     // overridden (panel.pinned already tracks exactly that — see
+>     // Panel._onManualChange, which pins on the first manual touch).
+>     // Drawn live every frame (not part of the cached chrome above) because
+>     // it animates. Applies to minimized panels too, same as the old cached
+>     // version did, so it's drawn before the minimized early-return below.
+@renderPanel+7 L123-130
+>     // Selection panel's zoom box / ticker / eye toggle — "on top of" and
+>     // "beneath" the panel per direction, sized to match it exactly. Live
+>     // every frame, same reasoning as the gold title line just above: this
+>     // animates (scrolling ticker, live crop), so it can't live in the
+>     // cached chrome canvas. Applies to both minimized and expanded states
+>     // (drawn before the minimized early-return below), not to shrunk —
+>     // shrunk is a different, more extreme compact mode than what "Minimized
+>     // Panel with a Zoom Box Attached" was describing.
+@renderPanel+8 L136
+>       // Minimized — PanelMasterSlider draws text/knob on main ctx
+@renderPanel+9 L138
+>       // 🖌 edit brush — the minimized panel's OWN editor, bottom-left corner.

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file gm_descriptions.js js/ui/maps/gui-mode/gm_descriptions.js c37f1213a5afcf930c0edcf53bd44c4b38526aab
+@(top)+1 L1-2
+> // → gm_descriptions.md#file
+> // @role: DESCRIPTIONS — the info button's knowledge, keyed by ELEMENT ID, not by mode. What each control on the page is for. A mode may override an entry per id

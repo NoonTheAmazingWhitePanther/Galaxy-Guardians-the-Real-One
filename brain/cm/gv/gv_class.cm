@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @idle+1  (5 blocks)
+#file gv_class.js js/core/governor/gv_class.js f8bdabfe28fc197fbfeccb0dbdbd1bfdc861202e
+@(top)+1 L1-2
+> // → gv_class.md#file
+> // @role: the Governor class — what a debug panel button or slider actually drives
+@Governor L5
+> // → gv_class.md#governor
+@Governor+1 L15
+>     // → gv_class.md#constructor
+@multiply+1 L43
+>     // → gv_class.md#multiply
+@idle+1 L61
+>     // → gv_class.md#idle

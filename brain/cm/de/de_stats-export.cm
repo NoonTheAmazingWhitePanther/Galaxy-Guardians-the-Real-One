@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @device  (3 blocks)
+#file de_stats-export.js js/debug/de_stats-export.js b13048f6af1f5e9591fd30818ec762176e4b6459
+@(top)+1 L1-2
+> // → de_stats-export.md#file
+> // @role: the statistics leave the tab — TSV, because nobody diffs JSON on a phone. It pastes into a sheet as real columns, so the comparison happens where comparison tools already live
+@_row+1 L10
+>   // → de_stats-export.md#row
+@device L15
+>   // → de_stats-export.md#statsexport

@@ -1,0 +1,20 @@
+#date 2026-09-15  #shard vs
+# anchor | file:line | kind
+vs_model.js@presetById|js/ui/virtual/vs_model.js:19|f
+vs_model.js@sameAspect|js/ui/virtual/vs_model.js:21|f
+vs_model.js@plan|js/ui/virtual/vs_model.js:36|f
+vs_model.js@stripePlan|js/ui/virtual/vs_model.js:93|f
+vs_model.js@sliceAxis|js/ui/virtual/vs_model.js:147|f
+vs_model.js@verify|js/ui/virtual/vs_model.js:176|f
+vs_model.js@sumS|js/ui/virtual/vs_model.js:179|f
+vs_port.js@sectionById|js/ui/virtual/vs_port.js:26|f
+vs_port.js@setSource|js/ui/virtual/vs_port.js:44|m
+vs_port.js@source|js/ui/virtual/vs_port.js:45|m
+vs_port.js@config|js/ui/virtual/vs_port.js:47|m
+vs_port.js@configs|js/ui/virtual/vs_port.js:54|m
+vs_port.js@claim|js/ui/virtual/vs_port.js:56|m
+vs_port.js@release|js/ui/virtual/vs_port.js:72|m
+vs_port.js@hosted|js/ui/virtual/vs_port.js:73|m
+vs_port.js@render|js/ui/virtual/vs_port.js:75|m
+vs_port.js@_paint|js/ui/virtual/vs_port.js:89|m
+vs_port.js@debugInfo|js/ui/virtual/vs_port.js:153|m

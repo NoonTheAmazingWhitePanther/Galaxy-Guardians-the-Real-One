@@ -1,0 +1,44 @@
+#part 2/2  @spawn+1 … @draw  (14 blocks)
+#file ef_nova.js js/rendering/effects/ef_nova.js 98ea78e7c2796edc8230fe6aac602865e3bf37f0
+@spawn+1 L99
+>     // POOL LAW: cap simultaneous novas — oldest dies first (th_nova answer)
+@spawn+2 L111
+>     /* 4) cache: SPLICE, DON'T FLUSH — deliberately no invalidate */
+@_debris L117
+>   /** Honest debris — real loose particles through real physics. */
+@tickLife L138-143
+>   /**
+>    * Once per LIVE tick (ghost-gated at the call site in tick.js) — life
+>    * follows sim speed, so heat AND animation play at ×timeScale honestly.
+>    * Also hosts the panel's test-fire: + on the Test knob fires one and the
+>    * knob snaps back to AUTO.
+>    */
+@_ensureAtlas L162-164
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // ATLAS — the buffered animation frames, baked in ms slices via QueOps
+>   // ═══════════════════════════════════════════════════════════════════════
+@_ensureAtlas+1 L167-171
+>     // AUTO px derives from the WORLD's density, not a device-blind 192:
+>     // 96 × world dpr is exactly 192 at POCO-native dpr 2, and it rides the
+>     // resolution ladder both ways — the 0.5 rung bakes 96px frames (quarter
+>     // the atlas memory), the 2.0 rung earns 384. Quantized to 32 so only a
+>     // real rung change re-signs the atlas. Manual knob still wins outright.
+@_ensureAtlas+2 L177
+>     // MEMORY LAW — wanted frames clamped so the whole atlas fits the cap
+@_queueBake L216-217
+>   /** Chain of QueOps ops — novaBakePerOp frames each, metered by the shared
+>    *  frame ledger. Playback runs on whatever is baked so far. */
+@_bakeFrame L236
+>   /** One trail frame — the whole streak field at time t, drawn ONCE, ever. */
+@_bakeFrame+1 L246
+>     // shock ring — fast, thin, gone early
+@_bakeFrame+2 L256
+>     // core flash — the first quarter only
+@_bakeFrame+3 L268
+>     // the streak field — trails: head races out, tail chases, both fade
+@_bakeFrame+4 L279
+>       // color ramp: white-yellow head cooling to deep red with t and hue
+@draw L294-296
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // DRAW — world space, own pass, additive. One drawImage per nova.
+>   // ═══════════════════════════════════════════════════════════════════════

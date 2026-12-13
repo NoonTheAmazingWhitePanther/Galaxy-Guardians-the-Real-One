@@ -1,0 +1,27 @@
+#date 2026-09-15  #shard sl
+# anchor | file:line | kind
+sl_migrate.js@migrateFixedStats|js/debug/stats-lab/sl_migrate.js:9|m
+sl_read.js@read|js/debug/stats-lab/sl_read.js:11|m
+sl_read.js@readAll|js/debug/stats-lab/sl_read.js:26|m
+sl_read.js@cycleChart|js/debug/stats-lab/sl_read.js:40|m
+sl_read.js@series|js/debug/stats-lab/sl_read.js:49|m
+sl_read.js@describe|js/debug/stats-lab/sl_read.js:66|m
+sl_read.js@nm|js/debug/stats-lab/sl_read.js:67|f
+sl_rows.js@rows|js/debug/stats-lab/sl_rows.js:11|m
+sl_rows.js@addRow|js/debug/stats-lab/sl_rows.js:13|m
+sl_rows.js@updateRow|js/debug/stats-lab/sl_rows.js:32|m
+sl_rows.js@removeRow|js/debug/stats-lab/sl_rows.js:50|m
+sl_rows.js@moveRow|js/debug/stats-lab/sl_rows.js:60|m
+sl_rows.js@clearRows|js/debug/stats-lab/sl_rows.js:70|m
+sl_rows.js@_save|js/debug/stats-lab/sl_rows.js:77|m
+sl_rows.js@load|js/debug/stats-lab/sl_rows.js:81|m
+sl_rows.js@seedExamples|js/debug/stats-lab/sl_rows.js:94|m
+sl_sources.js@probeSources|js/debug/stats-lab/sl_sources.js:9|m
+sl_sources.js@engineSources|js/debug/stats-lab/sl_sources.js:13|m
+sl_sources.js@groupSources|js/debug/stats-lab/sl_sources.js:17|m
+sl_sources.js@sourceMenu|js/debug/stats-lab/sl_sources.js:23|m
+sl_sources.js@registerEngineSource|js/debug/stats-lab/sl_sources.js:30|m
+sl_util.js@_ring|js/debug/stats-lab/sl_util.js:14|f
+sl_util.js@_pushHist|js/debug/stats-lab/sl_util.js:19|f
+sl_util.js@_read|js/debug/stats-lab/sl_util.js:28|f
+sl_util.js@_combine|js/debug/stats-lab/sl_util.js:48|f

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @hostTap  (3 blocks)
+#file ww_input.js js/debug/work-wheel/ww_input.js daae978fa43fa9bfefcab3df75ff5e8076302ac7
+@(top)+1 L1-2
+> // → ww_input.md#file
+> // @role: taps on the wheel and on its host. A part of WorkWheel, assembled by the barrel
+@onDown+1 L9
+>     // → ww_input.md#ondown
+@hostTap L41
+>   // → ww_input.md#input

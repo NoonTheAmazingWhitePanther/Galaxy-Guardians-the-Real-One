@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @getImage+1  (4 blocks)
+#file de_panel-snap-guides.js js/debug/de_panel-snap-guides.js 856ed247bd3ca52a45ebdd94e329c3cf8c21f255
+@(top)+1 L1-2
+> // → de_panel-snap-guides.md#file
+> // @role: the alignment guides — VISUAL ONLY. It moves nothing; PanelArrange still owns snapping and ejection. It reuses that module's real values rather than inventing a second set of constants
+@(top)+2 L5
+> // → de_panel-snap-guides.md#master-slider-pad
+@rebuild+1 L40
+>       // → de_panel-snap-guides.md#rebuild
+@getImage+1 L99
+>     // → de_panel-snap-guides.md#getimage

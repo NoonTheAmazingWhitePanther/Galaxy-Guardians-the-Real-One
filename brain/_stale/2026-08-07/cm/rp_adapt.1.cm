@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file rp_adapt.js js/core/render-pulse/rp_adapt.js 04d6a355b32e4258154a7f7570c460ef3670ac21
+@(top)+1 L1-56
+> /**
+>  * js/core/render-pulse/rp_adapt.js
+>  * THE ADAPT KEY — the piano, played by measurement. (Noon, GG442)
+>  *
+>  * The FPS Piano lets you declare WHICH beats reach the screen. ALL, 1/2, 1/3,
+>  * 1/4 are hand-picked patterns: you guess a ratio, watch Δ, and guess again.
+>  * ADAPT closes that loop. It reads what the device is actually managing and
+>  * writes the pattern that matches it, so the cadence you get is the cadence
+>  * you declared instead of the one the load happened to leave you.
+>  *
+>  * ── WHY THIS IS CHEAP ─────────────────────────────────────────────────────
+>  * It measures NOTHING new. RenderPulse already publishes `beatsMissed` — the
+>  * beats consumed by the last painted frame, 1 meaning perfect cadence, 4
+>  * meaning three beats died for each frame you saw. That number IS the answer;
+>  * ADAPT only has to average it honestly and act on it. This file is a
+>  * controller over an existing signal, which is why it is 150 lines and not a
+>  * subsystem.
+>  *
+>  * ── THE LAW ───────────────────────────────────────────────────────────────
+>  * Every 3 seconds, pick a window size at random from {1, 3, 5, 7, 10}. Collect
+>  * that many `beatsMissed` readings from PAINTED frames. Average them. The
+>  * average, rounded, is the stride: how many beats each painted frame is really
+>  * eating. Write a mask that keeps exactly one key per stride, evenly spread.
+>  *
+>  * The result is a piano that stops asking for frames the device cannot give.
+>  * At stride 3 the mask turns 40 keys off — those beats no longer count as
+>  * STARVED (they were declined, not missed), the red goes away, and what is
+>  * left is a cadence that holds. You are not getting more frames. You are
+>  * getting the frames you get, ON TIME, which is the whole difference between
+>  * 20fps and 20fps that looks like 20fps.
+>  *
+>  * ── WHY THE WINDOW IS RANDOM, AND THE TRAP THAT COMES WITH IT ─────────────
+>  * A fixed window aliases against periodic cost — a 10-frame average taken on a
+>  * system with a 10-frame cycle measures one phase of that cycle forever. Re-
+>  * drawing the window from {1,3,5,7,10} every 3 seconds breaks the lock.
+>  *
+>  * But it introduces its own hazard, and GG439 was bitten by exactly this class
+>  * of thing twice: **when the sample set changes at the same moment the tuning
+>  * changes, a swing in the result cannot be attributed to either one.** You
+>  * cannot tell a controller responding from a window resampling. So every
+>  * decision keeps its evidence — `lastSample` holds the window size, the raw
+>  * readings, the beat indices they were taken at, the average, and the stride
+>  * that came out. A suspicious jump can be replayed against its own subset.
+>  * That is P.6: the check must not share the bug.
+>  *
+>  * ── WHAT IT WILL NOT DO ───────────────────────────────────────────────────
+>  * It never raises the stride above 8 — past that the pattern is so sparse the
+>  * remedy is fewer bodies, not fewer paints, and a controller that keeps
+>  * climbing is hiding the real problem. It yields instantly to the hand: any
+>  * manual key or ratio tap turns it off (see de_fps-piano.js). It does not
+>  * restore the mask it replaced when disabled — ALL is one tap away, and
+>  * silently reverting a pattern the user is looking at is worse than leaving it.
+>  *
+>  * FUTURE (filed, not built): the averaging window as a user slider — 5s / 10s
+>  * / 30s. Held at a fixed 3s until there is a measurement that wants it moved.
+>  */

@@ -1,0 +1,26 @@
+#part 3/3  @fits+4 … @fits+5  (2 blocks)
+#file fc_shadow.js js/core/future-cache/fc_shadow.js 2b28795b5f65a5007c916f6a613333a9829f6a30
+@fits+4 L253-255
+>     // Pressure for CacheGov AUTO: only a genuine replacement shortfall halves
+>     // the target. "Not full yet" is the normal state of a ×1 fill and must
+>     // never read as overload (that misread once collapsed 1000→1 every boot).
+@fits+5 L260-278
+>   // ── Candidate splice — the orbit preview IS the Future Cache ────────────
+>   // TrajectoryPreview walks the ALREADY-cached future (peekAt) to draw the
+>   // orbit line for freehand review, spending zero extra simulation on the
+>   // rest of the world. When the planet is actually confirmed, this method
+>   // folds that same precomputed path directly into the existing buffer —
+>   // NO invalidate(), no thrown-away frontier. Every tick still cached
+>   // (playhead, frontier] gets the new body pushed onto its `bodies` array,
+>   // reconstructed from `pathAt(tick)` via the caller-supplied factory.
+>   //
+>   // Honesty note: the OTHER bodies at those already-cached ticks do not yet
+>   // feel this body's pull (they were computed before it existed) — that is
+>   // the one bounded approximation this buys. It self-heals the instant the
+>   // frontier advances past the splice point: the next _shadowTick() seeds
+>   // from a buffer entry that already contains the real body, so every tick
+>   // computed from there on is the ordinary exact simulation, gravity and
+>   // collisions both ways, same as if the body had always been there.
+>   //
+>   // Returns the number of ticks actually patched (0 if none were still
+>   // cached — e.g. the hold ran longer than the whole buffered window).

@@ -1,0 +1,68 @@
+#part 1/1  @(top)+1 … @_moreSheet  (9 blocks)
+#file ai_templates.js js/debug/ai/ai_templates.js 40f48e52d4de1030c77be61dbc1741203155c3ac
+@(top)+1 L1-34
+> /**
+>  * js/debug/ai/ai_templates.js
+>  * ═══ THE MORE BUTTON — pick tests, queue them, run them, share them ══════
+>  *
+>  * Noon: *"able to choose it from the new More button... able to perform large
+>  * tests and to add them one after another. And to be able to share them."*
+>  *
+>  * ═══ WHAT A QUEUE IS, AND THE ONE THING IT ADDS ══════════════════════════
+>  *
+>  * A queue is the chosen templates' scripts concatenated and handed to the
+>  * same `_runList` a pasted plan uses — no second runner, no special path, and
+>  * STOP still works. It adds exactly three things, and each is there because
+>  * running four templates back to back is not the same as running one:
+>  *
+>  *   1. **THE PRECONDITIONS ARE PRINTED FIRST, ALL OF THEM, DEDUPED.** A long
+>  *      run is exactly where a precondition gets forgotten, and a reading
+>  *      quoted without its conditions is not a reading.
+>  *
+>  *   2. **`rest` IS INSERTED BETWEEN TEMPLATES ONCE THE RUN PASSES ~10
+>  *      MINUTES.** Heat is the binding budget on this hardware; a fourth
+>  *      template measured on a cooked device measures the device, not the
+>  *      change. The queue says where it inserted them.
+>  *
+>  *   3. **THE EYE ITEMS ARE COLLECTED AND PRINTED AT THE END** as numbered
+>  *      open questions. That block is the handover — today to Noon, and to the
+>  *      overseer layer when it exists, with no other part of this changing.
+>  *
+>  * ═══ WHY THE PICKER IS OURS AND THE SHARE SHEET IS NOT ═══════════════════
+>  *
+>  * This panel is drawn by us and styled like the console, because we own it.
+>  * The share sheet at the end is the OS's and cannot be styled or restricted —
+>  * see `ai_share.js` for why that is a browser security boundary and not a
+>  * missing feature.
+>  */
+@(top)+2 L38
+> // Past this many minutes, a queue starts cooling itself between templates.
+@cmd_template L48-55
+>   /**
+>    * template            list every template, grouped by section
+>    * template <id>       show one in full — script, needs and eye
+>    * template add <id>   append to the queue
+>    * template queue      what is staged, and what it will cost
+>    * template clear      empty it
+>    * template run        run the staged queue
+>    */
+@_tplRun L124-127
+>   /**
+>    * Build one plan from the queue and hand it to the ordinary runner.
+>    * Preconditions up front, rests between, eye items at the end.
+>    */
+@_tplRun+1 L136
+>     // ── THE PRECONDITIONS, FIRST AND DEDUPED ──────────────────────────────
+@_tplRun+2 L144
+>     // ── THE PLAN ──────────────────────────────────────────────────────────
+@_tplRun+3 L147-149
+>       // ONE RUN, ONE ARTEFACT. Templates deliberately carry no share line of
+>       // their own: inside a queue each would arm the button and only the last
+>       // would survive, so the queue owns the artefact and appends it once.
+@_tplRun+4 L158-161
+>     // ── THE HANDOVER ──────────────────────────────────────────────────────
+>     // Every eye item, numbered, tagged with the template that owns it. This
+>     // block is the socket the overseer layer plugs into: when a screen
+>     // recording can answer these, nothing above it changes.
+@_moreSheet L173
+>   // ═══ THE MORE SHEET ══════════════════════════════════════════════════════

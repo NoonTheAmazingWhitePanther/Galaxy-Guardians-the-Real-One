@@ -1,0 +1,27 @@
+#date 2026-09-15  #version 1.013  #shard ma
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ma.list
+ma_ai-examples.js|js/debug/ai/learn/|111|16cb|AI_EXAMPLES,default
+ma_ai-recipes.js|js/debug/maps/|17|3217|RECIPES,RECIPE,CHIPS,default
+ma_ai-templates.js|js/debug/maps/|53|931f|TEMPLATES,TEMPLATE,SECTIONS,queueMinutes,default
+ma_ai-voices.js|js/debug/ai/learn/|59|7a8d|AI_VOICES,voiceList,voiceRender,default
+ma_aims-cast.js|js/input/maps/static/|62|a229|AimsCast,default
+ma_aims-edge.js|js/input/maps/static/|83|532b|EDGE_MARGIN_PCT,AUTOMATE_CLAMP_INSET,AimsEdge,default
+ma_aims-profiles.js|js/input/maps/static/|85|f098|AimsProfiles,default
+ma_aims.js|js/input/maps/static/|27|6ffe|Aims
+ma_base-material.js|js/materials/|35|9f91|MATERIALS,DEFAULT_MATERIAL
+ma_burn-map.js|js/heat/maps/dynamic/|117|eaa5|BurnMap
+ma_console-pages.js|js/debug/maps/|72|1c72|PAGES,ConsolePages,default
+ma_field-grid.js|js/core/maps/|94|fb99|FieldGrid
+ma_graph-pages.js|js/debug/maps/|95|04e3|PAGES,GraphPages,default
+ma_gravity-field.js|js/physics/maps/dynamic/|26|5584|GravityField
+ma_gui-materializer.js|js/ui/maps/|24|ef3e|GuiMaterializer
+ma_gui-menubar.js|js/ui/maps/|31|ef47|GuiMenubar,default
+ma_html-gui-editor.js|js/ui/maps/|48|6a32|GuiEditor,default
+ma_html-gui-mode.js|js/ui/maps/|11|e8f0|GuiModeMap,default
+ma_knob-list.js|js/ui/maps/|130|f526|KnobList
+ma_map-rule.js|js/core/maps/|15|cd4e|MapRule,BodyFields,NovaFields,CollisionFields,ImpactField,ForceField,LooseFields,PlaneFields
+ma_page-contexts.js|js/ui/maps/|329|2a6d|CONTEXTS,CONTEXT_IDS,contextOf,ROLE_DEFAULT,ROLE_MODE,ROLE_FREE,LS_PAGES,PAGES,pages,pageById,ARCHIVED_PAGES,pageFor,pageIdFor,defaultOf,isRemovable,whyNotRemovable,addPage,removePage,FreePages,PageContexts
+ma_panel-pages.js|js/debug/maps/|82|fa39|PAGES,PanelPages,default
+ma_panel-port.js|js/ui/maps/|208|28a4|PanelPort,default
+ma_sun-grav-map.js|js/physics/maps/static/|100|548c|SunGravMap

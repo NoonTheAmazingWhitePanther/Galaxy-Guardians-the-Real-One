@@ -1,0 +1,47 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 45-88
+@gg-stamp */
+3. SHARED BAR DESIGN
+======================================== */
+#speed-bar, #zoom-bar, #ui {
+    position: fixed; z-index: 50; background: var(--ui-bg);
+    border: 1px solid var(--ui-border); border-radius: var(--ui-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    /* THE GLASS LAW (Noon 2026-07-26) — measured, four times.
+     *
+     * backdrop-filter on THESE THREE cost 6.7fps on the POCO: 37.7 -> 44.4.
+     * It was removed here rather than tuned, because the mechanism does not
+     * respond to tuning:
+     *
+     *   COST IS INVALIDATION FREQUENCY, NOT AREA AND NOT RADIUS.
+     *   blur(2px) and blur(18px) measured IDENTICALLY (39.0 vs 38.4). A
+     *   static blurred element is cached by the compositor and costs
+     *   nothing -- six of the sixteen blurred elements in this file are 0x0
+     *   and free. But an element whose CONTENT CHANGES EVERY FRAME forces a
+     *   full backdrop readback every frame, and that readback blocks the
+     *   compositor's commit, which delays the next rAF dispatch. So it lands
+     *   in VsyncProbe's `lag`, NOT in `js` -- no profiler attributes it to
+     *   your code, and MsProbe cannot see it at all.
+     *
+     * That is why the two 124x32 live bars cost FIVE TIMES the static
+     * 319x38 one despite being smaller: they repaint, so they re-read.
+     *
+     * The look is not deleted, only opted out of. Add `glass-live` to <body>
+     * to get it back on a device that can afford it -- and if you do, expect
+     * the cost to return in `lag`, invisibly, exactly as before. It masked
+     * the star-atlas and sunBake findings twice during the session that
+     * measured it. */
+    display: flex; flex-wrap: nowrap; white-space: nowrap;
+    align-items: center; justify-content: center; gap: 6px;
+    padding: var(--ui-pad); font-size: 11px;
+}
+
+/* THE OPT-IN. Off by default -- see THE GLASS LAW above. */
+body.glass-live #speed-bar,
+body.glass-live #zoom-bar,
+body.glass-live #ui {
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* ========================================

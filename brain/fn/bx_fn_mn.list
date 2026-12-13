@@ -1,0 +1,10 @@
+#root js/main/
+mn_aims-draw.js 8:_drawAimCursor 52:_drawAimsBulb 122:_aimsStatusText 131:_drawAimsStatus
+mn_boot.js 70:init
+mn_dom.js 
+mn_frame-steps.js 47:frameOpsLedger 48:frameResetAll 49:queopsTick 51:queopsPostTick 53:animopsTick 54:frameGovernors 76:physicsGravField 77:cacheTopUp 78:dormancyTick 79:frameCamera 83:frameInput 84:frameSelection 85:frameSelectionExtras 86:frameSelectionSync 87:debugUpdateData 88:renderCycleMeter 89:renderDrawAll 104:renderCharge 115:renderMapOverlays 116:renderZoomEnhancer 117:renderNoonTitan 118:renderSelectionFocus 119:debugPanels 123:renderWorkWheel 129:renderPianoPort 138:renderFlowPort 139:renderSatellites 140:renderSelection 141:renderAims 142:renderDomPaint 161:frameExportSample
+mn_loop.js 31:mainLoop
+mn_state.js 
+mn_step.js 20:maxStepsThisFrame 26:physicsTick 40:runPreCalc
+mn_veil.js 39:pct 47:declare 56:step 73:done 78:totalMs 86:report 97:_now 105:_paint
+mn_viewport.js 18:renderScale 25:guiScale 30:resize 38:even 74:viewportSettled 91:scheduleSettle 101:syncRenderScale

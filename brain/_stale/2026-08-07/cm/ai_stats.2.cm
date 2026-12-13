@@ -1,0 +1,45 @@
+#part 2/3  @cmd_ab … @leg+6  (9 blocks)
+#file ai_stats.js js/debug/ai/ai_stats.js c259ffc6bf0d442df0af8cd29f524406887a178e
+@cmd_ab L158-166
+>   /**
+>    * A/B — the verb this whole box exists for. Sets the knob to A, throws
+>    * away the settle frames, measures; repeats for B; restores the knob to
+>    * exactly what it was, origin included.
+>    *
+>    * SETTLE MATTERS. renderScale and guiScale force a resize() and a buffer
+>    * reallocation, so the frames straddling the change are garbage. They are
+>    * discarded, not averaged — averaging them in is how a measurement lies.
+>    */
+@cmd_ab+1 L182
+>     // Explicit argument wins — but detect it BEFORE clamping (see cmd_probe).
+@cmd_ab+2 L187-188
+>     // If the grid was live when the command started, it must be live for BOTH
+>     // legs, or the comparison is between two engines rather than two values.
+@leg+1 L192
+>       // setMachine, never set — THE ORIGIN LAW. A trial is not a preference.
+@leg+2 L194-197
+>       // RESTORE THE PRECONDITION, DO NOT MERELY WAIT. A geometry knob voids
+>       // the lattice on the frame AFTER it is written; twelve settle frames is
+>       // not a rebuild, and a readiness poll fired too early answers about the
+>       // build that is already dead. _stabilize() waits for the acknowledgement.
+@leg+3 L201-202
+>       // The settle discard is time-boxed too: at 1fps, 12 settle frames is
+>       // twelve seconds of waiting before the measurement even starts.
+@leg+4 L204-205
+>       // An anchor move during the settle can void the build all over again.
+>       // One bounded second chance, then let the bracket call it void.
+@leg+5 L210-218
+>       // BRACKET THE LEG. Two things move underneath an A/B without asking:
+>       // the gravity grid coming online (an 8x swing in the dominant cost) and
+>       // the body count decaying as things merge and fall in. Neither is the
+>       // knob. Record both ends so the verdict can refuse to be fooled.
+>       // THE ENDPOINTS CANNOT SEE THE MIDDLE. "A WARMUP→GRID" over a 27-second
+>       // leg says nothing about the 26 seconds in between, and at high column
+>       // counts the lattice rebuild may not outrun re-anchoring — leaving the
+>       // grid flickering GRID↔WARMUP all leg while gravity drops to legacy on
+>       // every dip. Count the frames the grid was actually live.
+@leg+6 L237-240
+>       // A THIN LEG CANNOT CARRY A VERDICT. Under load a leg may collect only a
+>       // handful of frames, and a 2fps difference between two 6-frame samples is
+>       // not a difference — it is a coin toss with extra steps. Say so instead
+>       // of printing a verdict that reads like a finding.

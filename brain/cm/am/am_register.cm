@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @registerElement+2  (4 blocks)
+#file am_register.js js/input/maps/static/aims/am_register.js e91ab2dfa8f832ac7900956e64c6ab482e6c2cb7
+@(top)+1 L1-2
+> // → am_register.md#file
+> // @role: register, registerElement and setEnabled — putting a target on the map and turning it on or off
+@(top)+2 L6
+>   // → am_register.md#register
+@registerElement+1 L35
+>     // → am_register.md#registerelement
+@registerElement+2 L50
+>           // → am_register.md#tap

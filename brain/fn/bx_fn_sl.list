@@ -1,0 +1,6 @@
+#root js/debug/stats-lab/
+sl_migrate.js 9:migrateFixedStats
+sl_read.js 11:read 26:readAll 40:cycleChart 49:series 66:describe 67:nm
+sl_rows.js 11:rows 13:addRow 32:updateRow 50:removeRow 60:moveRow 70:clearRows 77:_save 81:load 94:seedExamples
+sl_sources.js 9:probeSources 13:engineSources 17:groupSources 23:sourceMenu 30:registerEngineSource
+sl_util.js 14:_ring 19:_pushHist 28:_read 48:_combine

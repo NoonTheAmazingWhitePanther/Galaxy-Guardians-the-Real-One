@@ -1,0 +1,62 @@
+#part 5/6  @scene … @ghostScale  (17 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@scene L562
+>   /** Declare a watchable "little scene" — a sub-rect of the world. */
+@watchScene L565
+>   /** Benchmark eye: average of a smoothed channel over a scene's rect. */
+@watchScene+1 L582-591
+> // ═══════════════════════════════════════════════════════════════════════════
+> // BODY FIELDS — the first renter born under the law.
+> // One deposit per body COM per live tick, delta-law all the way:
+> //   weight   — body mass (absolute)
+> //   heat     — body heat (absolute)
+> //   momX/Y   — mass × COM displacement this tick (flow field)
+> //   threat   — presence count, DECAYING: recently-visited cells stay warm, so
+> //              absorbing `threat` around you is the awareness radius Noon
+> //              asked planets to own — without any per-planet grid.
+> // ═══════════════════════════════════════════════════════════════════════════
+@tick L616
+>   /** Once per LIVE tick, after COM update. Ghost ticks are refused. */
+@tick+1 L622-623
+>     // LEDGER: the whole write pass — PlaneFields clear+marks AND the body
+>     // deposits/retires — lands in bodyFields' paint window as ONE bracket.
+@tick+2 L637
+>       // kinetic — ½·m·(COM displacement this tick)²: the energy census.
+@tick+3 L649
+>     // retire the dead / despawned
+@tick+4 L659-665
+> // ═══════════════════════════════════════════════════════════════════════════
+> // THE RENTER FAMILY (Noon's separation rule, 2026-07-12): every concern gets
+> // its OWN grid — all grids alike, all obeying the Alignment Law, so tuning
+> // one's decay or resolution can never interfere with another's recursing
+> // iteration. Keep this as a rule: new concerns get new renters, never new
+> // channels on someone else's grid.
+> // ═══════════════════════════════════════════════════════════════════════════
+@tick+5 L667-669
+> /** NOVAS — chaotic transient gravity. `explode()` marks this grid AND
+>  *  implants the physical push into ForceField — forces generated across
+>  *  the other grids, exactly one absorption point in the tick. */
+@explode+1 L681
+>     // chaos: a handful of signed sub-pulses — coherent shockwave, not noise
+@explode+2 L687
+>     // the push: radial outward force ring implanted into the FORCE grid
+@explode+3 L697
+> /** COLLISION — ongoing contact presence per pair, decaying. Awareness only. */
+@mark+1 L711
+> /** IMPACT — one pulse somewhere. Fast decay; the flash, not the bruise. */
+@pulse+1 L725-727
+> /** FORCE — the command grid. Channels store ACCELERATION (force per unit
+>  *  mass); implant a command anywhere and every particle inside absorbs it as
+>  *  a real applied force in the tick, while `hot`. Cold field = zero cost. */
+@implant L739
+>   /** Implant a force command: acceleration (ax, ay) with radius falloff. */
+@absorbInto L747
+>   /** Absorb the smoothed acceleration at (x,y) into out {x,y}. */
+@ghostScale L752-758
+>   /**
+>    * GHOST HONESTY (th_nova law): a ghost tick must feel the field decayed
+>    * to ITS tick, not the live decay state — decay is a pure function of
+>    * tick index. Returns decay^ticksAhead; the caller computes it once per
+>    * ghost tick and multiplies the absorbed acceleration per particle.
+>    * Live ticks pass 0 → scale 1.
+>    */

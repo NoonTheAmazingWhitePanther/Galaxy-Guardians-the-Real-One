@@ -1,0 +1,27 @@
+#date 2026-09-15  #shard am
+# anchor | file:line | kind
+am_debug.js@debugDraw|js/input/maps/static/aims/am_debug.js:10|m
+am_debug.js@test|js/input/maps/static/aims/am_debug.js:63|m
+am_debug.js@debugInfo|js/input/maps/static/aims/am_debug.js:70|m
+am_layers.js@blendLayers|js/input/maps/static/aims/am_layers.js:8|m
+am_map.js@updateBounds|js/input/maps/static/aims/am_map.js:16|m
+am_map.js@unregister|js/input/maps/static/aims/am_map.js:23|m
+am_map.js@rebuild|js/input/maps/static/aims/am_map.js:31|m
+am_map.js@flushIfDirty|js/input/maps/static/aims/am_map.js:47|m
+am_map.js@setActiveLayers|js/input/maps/static/aims/am_map.js:51|m
+am_pointer.js@bindPointer|js/input/maps/static/aims/am_pointer.js:8|m
+am_register.js@register|js/input/maps/static/aims/am_register.js:10|m
+am_register.js@registerElement|js/input/maps/static/aims/am_register.js:32|m
+am_register.js@tap|js/input/maps/static/aims/am_register.js:49|m
+am_register.js@setEnabled|js/input/maps/static/aims/am_register.js:62|m
+am_resolve.js@_resolve|js/input/maps/static/aims/am_resolve.js:9|m
+am_state.js@ex|js/input/maps/static/aims/am_state.js:38|m
+am_state.js@ey|js/input/maps/static/aims/am_state.js:39|m
+am_state.js@moveTo|js/input/maps/static/aims/am_state.js:41|m
+am_state.js@fire|js/input/maps/static/aims/am_state.js:43|m
+am_state.js@down|js/input/maps/static/aims/am_state.js:47|m
+am_state.js@up|js/input/maps/static/aims/am_state.js:59|m
+am_state.js@move|js/input/maps/static/aims/am_state.js:69|m
+am_state.js@_getOrCreateNumericId|js/input/maps/static/aims/am_state.js:76|f
+am_state.js@_ensureLayer|js/input/maps/static/aims/am_state.js:84|f
+am_state.js@_paintItem|js/input/maps/static/aims/am_state.js:89|f

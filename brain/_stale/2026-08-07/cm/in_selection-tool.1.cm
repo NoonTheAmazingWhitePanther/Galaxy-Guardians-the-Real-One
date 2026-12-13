@@ -1,0 +1,67 @@
+#part 1/2  @(top)+1 … @cycleMode  (6 blocks)
+#file in_selection-tool.js js/input/in_selection-tool.js adda69e986ad542931f5813f27e707339f0df150
+@(top)+1 L1-43
+> /**
+>  * js/input/in_selection-tool.js
+>  * SELECTION TOOL — selection-btn, beneath painting-btn.
+>  *
+>  * TAP   → tool on/off (existing behaviour, gold when active).
+>  * HOLD  → cycles the CAPTURE MODE — Box → Polygon → Pointer → Box → ...
+>  *         Works even while the tool itself is OFF (mode is independent of
+>  *         enabled — you can dial in a mode before ever turning the tool on).
+>  *         The button's own glyph always reflects the current mode.
+>  *
+>  * MODES:
+>  *   box     — drag a rectangle (original behaviour). Release captures every
+>  *             body whose center falls inside it.
+>  *   polygon — free-form/lasso: drag traces an arbitrary path; release closes
+>  *             it and captures every body whose center falls inside via
+>  *             point-in-polygon (ray casting).
+>  *   pointer — no drag at all: each tap toggles the single nearest body
+>  *             under it in/out of the capture set — singular, one at a time.
+>  *
+>  * SUN RULE (unchanged, applies in every mode):
+>  *   Tapping directly on the Sun toggles sunFlag — a plain on/off flag, not
+>  *   a capture by itself. The Sun only actually counts as "captured" when
+>  *   sunFlag is on AND at least one planet is already captured (sunIncluded
+>  *   getter enforces this — "the Sun is never captured without planets
+>  *   captured first").
+>  *
+>  *   compressionAllowed mirrors sunIncluded: exposed as a flag for whatever
+>  *   downstream physics/gameplay code wants to permit closer sun↔planet
+>  *   interaction for a jointly-selected group. This module only tracks and
+>  *   exposes the flag — it does not itself implement any compression
+>  *   behavior, since that mechanic isn't defined elsewhere yet.
+>  *
+>  * LIVE TRACKING:
+>  *   Box and Polygon both follow up with the SAME bounding-box-of-captured-
+>  *   bodies behaviour once a capture exists (recomputed every frame from
+>  *   live cx/cy — grows/shrinks/follows as bodies move). Polygon's actual
+>  *   traced shape is only used at the moment of capture, as the hit-test;
+>  *   it doesn't stay drawn or live-deform afterward — a live-morphing
+>  *   polygon mesh isn't implemented, only the simpler bounding-box follow.
+>  *   Pointer mode instead draws a small ring around EACH captured body
+>  *   individually, since "singular" selection is about distinct picks, not
+>  *   an enclosing area.
+>  */
+@(top)+2 L57-65
+>   // ── THE SELECTION LAWS (2026-07-19, Noon) ────────────────────────
+>   //   1st law — Selection works only while TOGGLED ON (tap the button;
+>   //             long press still cycles mode, exactly as before).
+>   //   2nd law — Selection works only while the mode is NOT Individual
+>   //             (pointer). In Individual the tool is inert: taps fall
+>   //             through to normal play.
+>   //   3rd law — TOGGLING SELECTION ON resets every other button except
+>   //             AIMS (enforced at the button wiring in main.js — debug,
+>   //             painting, AUTOMATIC, benchmark all stand down).
+@(top)+3 L70
+>   // Box/Polygon: world-space rect while tracking captured bodies.
+@(top)+4 L73
+>   // Polygon only: the traced path, world-space points, while dragging.
+@active L86
+>   /** Laws 1 + 2 as one readable truth: on, and not Individual. */
+@cycleMode L97-100
+>   /**
+>    * Cycle Box → Polygon → Pointer → Box. Works regardless of `enabled`.
+>    * Switching modes always starts fresh — no mixed-mode capture state.
+>    */

@@ -1,0 +1,25 @@
+#part 1/1  @(top)+1 … @settle+2  (11 blocks)
+#file ui_update-pop.js js/ui/ui_update-pop.js b415dd2ca9ac615e89520e84c5c605f096ce70a3
+@(top)+1 L1-2
+> // → ui_update-pop.md#file
+> // @role: the update cards, grown by physics — each body is a closed spring mesh inflating from a left anchor, overshooting and jelly-settling. Collapse is the same springs in reverse, so build and let-go mirror exactly
+@(top)+2 L16
+> // → ui_update-pop.md#k
+@BlobCard L20
+> // → ui_update-pop.md#blobcard
+@mount+1 L82
+>     // → ui_update-pop.md#mount
+@collapse+1 L112
+>       // → ui_update-pop.md#collapse
+@step+1 L131
+>     // → ui_update-pop.md#step
+@_draw+1 L155
+>     // → ui_update-pop.md#draw
+@_roundedRectPoints+1 L176
+>   // → ui_update-pop.md#roundedrectpoints
+@_roundedRectPoints+2 L201
+> // → ui_update-pop.md#updatepop
+@settle+1 L305
+>         // → ui_update-pop.md#settle
+@settle+2 L313
+>       // → ui_update-pop.md#next

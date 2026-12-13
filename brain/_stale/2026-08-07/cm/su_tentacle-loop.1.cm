@@ -1,0 +1,65 @@
+#part 1/2  @(top)+1 … @(top)+3  (3 blocks)
+#file su_tentacle-loop.js js/rendering/sun/su_tentacle-loop.js 1a9fbbe36c4a95262ebfda02988ad36784be100d
+@(top)+1 L1-55
+> /**
+>  * js/rendering/sun/su_tentacle-loop.js
+>  * ═══ THE RECORDED TENTACLE LOOP (Noon, 2026-08-04) ═══════════════════════
+>  *
+>  *   "Since it is declared as random tentacles — if we run it for a few seconds
+>  *    and bake it as a sequence, it be repeating the same over and over again
+>  *    which fits AnimOps."
+>  *
+>  * GG441 got this half right and Noon caught the half it got wrong. The first
+>  * version baked ONE TENTACLE SHAPE across sway buckets and stamped it per
+>  * instance. That killed the gradient and the path — but it LEFT THE WHOLE
+>  * STOCHASTIC SYSTEM RUNNING: a `Math.random()` spawn roll every frame, a phase
+>  * advance and a life decay per instance, an array `splice` on death, and one
+>  * `drawImage` per living tentacle. **The expensive part was gone and the
+>  * restless part was not.**
+>  *
+>  * Noon's version records the system instead of reproducing it. **The
+>  * randomness happens ONCE, at bake time.** After that the family is a phase
+>  * atlas exactly like flares, rays and god rays: ONE blit, indexed by AnimOps,
+>  * count-independent, and genuinely at rest.
+>  *
+>  * ═══ WHY THE LOOP IS SEAMLESS, AND WHY IT IS NOT A CROSSFADE ═════════════
+>  *
+>  * The obvious way to loop a recording is to crossfade the tail into the head.
+>  * It ghosts, and on overlapping additive strokes it ghosts visibly.
+>  *
+>  * This does something exact instead. **The population is fixed and every
+>  * tentacle's age is taken modulo the loop:**
+>  *
+>  *     age = ((tick - birth) + LOOP) % LOOP        alive while age < life
+>  *
+>  * A tentacle born at tick 80 of a 96-tick loop simply continues at tick 0. The
+>  * whole picture becomes a pure function of `tick % LOOP`, so frame 0 and frame
+>  * LOOP are **the same frame by construction** — not blended into looking alike.
+>  * There is no seam to hide.
+>  *
+>  * THE ONE CONSTRAINT THIS IMPOSES: a life must fit inside the loop, or a
+>  * tentacle would still be alive when it is reborn and would appear twice. The
+>  * original decay range 0.010–0.020 gives lives of 75–150 ticks; the bake
+>  * clamps decay so the longest life is LOOP, which makes the slowest tentacles
+>  * die somewhat sooner than they used to. **That is a real difference in the
+>  * look and it is the price of an exact loop.**
+>  *
+>  * ═══ TEMPORAL RESOLUTION BEATS SPATIAL RESOLUTION HERE ═══════════════════
+>  *
+>  * This family is the memory-hungriest of the four, because a stochastic loop
+>  * needs enough frames to hold a whole lifetime. Every family's frame count
+>  * comes out of one byte budget, so pixels and frames compete directly.
+>  *
+>  * **Tentacles therefore cap the device multiplier at 1 while the other three
+>  * take it.** A tentacle is a soft gradient stroke drawn at alpha ≤ 0.65; going
+>  * from 128px to 256px roughly quarters the frame count, and a stuttering
+>  * tentacle is far more visible than a slightly soft one. This is a deliberate
+>  * ranking, written here so the next reader does not "fix" it.
+>  */
+@(top)+2 L59-61
+> // The loop, in engine ticks. 96 is ~1.6s at 60Hz — long enough that the eye
+> // does not catch the repeat, short enough that a full lifetime fits inside it
+> // without spending the whole atlas budget on one family.
+@(top)+3 L64-65
+> // Original spawn law: life starts at 1.5 and falls by `decay` per tick, so
+> // lifetime = 1.5 / decay. Clamped so the longest life is exactly the loop.

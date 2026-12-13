@@ -1,0 +1,64 @@
+#part 1/2  @(top)+1 … @drawNormal+2  (6 blocks)
+#file re_bodies.js js/rendering/re_bodies.js 3f3efb7c77b19ae68003bb13511237159489fc12
+@(top)+1 L1-9
+> /**
+>  * js/rendering/re_bodies.js
+>  * Prime Module: Soft-body planet rendering (hull, springs, particles, atmosphere).
+>  *
+>  * FIX (2026-06-14):
+>  * - Added NaN guard before ALL createRadialGradient calls.
+>  *   If body.cx or body.cy is not finite, skip gradient creation entirely.
+>  *   This prevents IndexSizeError (DOMException) from NaN coordinates.
+>  */
+@drawBody+1 L31-63
+>     // ── THE HULL IS NOW LAZY (2026-07-26) ─────────────────────────────────
+>     //
+>     // This used to read:
+>     //
+>     //     const alive = ps.filter(p => !p.dead);
+>     //     if (alive.length < 3) return;
+>     //     const hull = convexHull(alive);
+>     //     if (hull.length < 3) return;
+>     //
+>     // — an array allocation and a convex hull, per body, per frame, ABOVE the
+>     // cache gate. Both are consumed only by `drawNormal`, and `drawNormal` is
+>     // the expensive path that DotAtlas exists to AVOID: it fires only when a
+>     // billboard is actually due for a rebake. At 300 bodies the measured split
+>     // was ~264 `dotatlas.draw` calls per frame against ~6 `captureSprite`
+>     // rebakes — so roughly 258 bodies per frame built a hull, handed it to a
+>     // closure nobody called, and dropped it. Off-screen bodies were worse
+>     // still: `DotAtlasRenderer.draw` frustum-culls before it even looks at the
+>     // cache, so a body behind the camera paid for a hull that could not have
+>     // been drawn under any circumstances.
+>     //
+>     // So the work moves inside the closure and memoises. A blit-only frame now
+>     // allocates nothing here.
+>     //
+>     // ⚠ ONE DECLARED BEHAVIOUR CHANGE, stated rather than buried. The old
+>     // `hull.length < 3` guard returned from drawBody, so a degenerate body
+>     // never reached DotAtlas at all. Now it reaches DotAtlas and `drawNormal`
+>     // returns without painting, which means a blank sprite can be baked. This
+>     // requires ≥3 alive particles to be exactly COLLINEAR — a soft body held
+>     // by springs does not reach that state outside total collapse, and DotAtlas
+>     // self-heals on its next cadence refresh, so a blank could not persist.
+>     // Recorded because it is a real difference, not because it is expected to
+>     // be visible. **The POCO votes** — watch for a body that vanishes and
+>     // stays vanished rather than flickering back.
+@buildHull+1 L74-76
+>     // The cheap guard STAYS eager, because it is genuinely cheap: a count
+>     // loop, no allocation, no hull. It preserves the old early-out for a body
+>     // with too few live particles without paying for the shape of one.
+@drawNormal L83-86
+>     // Normal rendering function (called either directly or via caching layer).
+>     // Accepts an optional targetCtx so the dot-atlas cache can redirect this
+>     // SAME draw call onto an offscreen canvas and snapshot the real pixels —
+>     // no separate hand-drawn approximation to keep in sync.
+@drawNormal+1 L101
+>       // Hull fill
+@drawNormal+2 L106-111
+>       // THE FILL DOT (ef_body-glow-bake.js, render sweep task 3): the fill
+>       // gradient depends only on the palette triple, so it's a baked dot
+>       // clipped to the LIVE hull path — the gradient rebuild goes, the
+>       // deforming shape stays. This was the last hot per-frame gradient in
+>       // the body draw. A/B on `bodyFillBake` (RESOLUTIONS panel); the POCO
+>       // votes on fidelity at deformation extremes.

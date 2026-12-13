@@ -1,0 +1,50 @@
+#part 6/6  @mainLoop+42 … @mainLoop+50  (9 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@mainLoop+42 L566-570
+>     // Satellite buttons (dbg-sat / aims-sat / paint-sat) — canvas-drawn now,
+>     // not HTML (rules.md §8). Each gates its own visibility internally
+>     // (DebugRouter.masterEnabled / InAims.enabled / PaintingState.enabled),
+>     // so no extra condition needed here — same pattern as the panel draws
+>     // above. Drawn after panels so a satellite never renders under one.
+@mainLoop+43 L573-577
+>     // Selection Tool overlay — box/polygon marching-ants or pointer-mode
+>     // rings. Screen-space (converts world→screen internally via
+>     // CameraModule), same raw-canvas context as CanvasSatellites just
+>     // above. Self-gates on SelectionTool.enabled — no extra condition
+>     // needed here, same pattern as the satellite/panel draws around it.
+@mainLoop+44 L580-581
+>     // (The centred PLANET INSPECTOR magnifier was cut here — see
+>     // ui_selection-focus.js's header for why, and what took its place.)
+@mainLoop+45 L583-591
+>     // Selection zoom box / ticker / eye toggle now render as part of the
+>     // "selection" debug Panel itself (js/modules/debug/selection-panel-
+>     // extras.js, called from debug-renderer.js's renderPanel) — attached
+>     // directly above/below the panel so it moves and scales with it.
+>     // REFACTOR: this used to be a separate always-fixed-position DOM
+>     // overlay (planet-inspector.js) drawn here; per direction ("Zoom Box
+>     // needs to be on top of the Selection Panel... grouped for dragging
+>     // and everything else") it's now part of the panel's own rendering
+>     // instead, so there's nothing left to call from this file.
+@mainLoop+46 L593-597
+>     // Persistent aim reticle — visible for exactly as long as AIMS is
+>     // enabled, regardless of pointer state, so the aim's last position is
+>     // always visible ("always show... so the user knows", per direction).
+>     // Never visible while disabled. See _drawAimCursor's own header for
+>     // why it no longer draws a separate offset/bias line.
+@mainLoop+47 L600-603
+>     // DOM paints born in this loop obey the same gate as canvas paints
+>     // (rules.md: whatever is painted is painted inside shouldRender —
+>     // a must). Inputs and physics above stay constant; only the PAINT
+>     // skips with the frame.
+@mainLoop+48 L608-611
+>   // The frame's verdict: overran its pulse window? Name the phase that ate
+>   // it. This runs every frame, rendered or not — skipped frames get judged
+>   // too, that's the whole point.
+>   // History recorder — one integer compare per frame when the knob is 0.
+@mainLoop+49 L615-617
+>   // §27 — close the ROOT. frame.js is everything this callback cost; the
+>   // MSPROBE tree's children divide it, and (frame.js − Σchildren) is the
+>   // gap the law exists to expose.
+@mainLoop+50 L620-621
+>   // LAST LINE IN THE CALLBACK. Everything after this point belongs to the
+>   // browser, and the whole question is how long it keeps it.

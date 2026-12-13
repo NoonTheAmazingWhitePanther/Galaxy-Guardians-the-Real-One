@@ -1,0 +1,17 @@
+#date 2026-09-15  #version 1.013  #shard gv
+# module | role
+gv_cache.js|CacheGov — how much spare frame time FutureCache may spend precomputing. A budget, not a skip gate
+gv_class.js|the Governor class — what a debug panel button or slider actually drives
+gv_defaults.js|OVERRIDE_DEFAULTS — the frozen base snapshot, taken at load before anything can overwrite a default
+gv_dynamic-max.js|resolveDynamicMax — a knob whose ceiling tracks a governor's live BASE
+gv_gain.js|THE GAIN TREE — a master is a MULTIPLIER over a group, neutral at 1, and it is applied when a knob is READ and never written into it. Master Volume scales the panel masters; a panel master scales its knobs; ratios survive because nothing is ever baked
+gv_input.js|InputGov — pointermove throttle. Same Bresenham math counted per event, not per frame
+gv_knobs.js|THE KNOB TABLE — every tunable, its default, and the comment that is its documentation
+gv_overrides.js|ManualOverrides — the knob table plus undo, the residue audit, set/get/reset
+gv_physics.js|PhysicsGov — substeps, time scale, and the Bresenham physics tick-skip
+gv_promote.js|promote() — a folder's constants become knob addresses without becoming second copies
+gv_registry.js|the module registry and resolveVariable — a dotted path to a get/set pair
+gv_render-path.js|RENDER_PATHS, the three-state render path table, and the live record
+gv_render.js|RenderGov — the draw-skip gate, based against the detected screen rate
+gv_screen.js|ScreenGov — detects the display's real refresh rate. THE target every other governor holds
+gv_trail.js|TrailGov — the stamp trail and the phosphor ring. Plain user settings, no adaptation

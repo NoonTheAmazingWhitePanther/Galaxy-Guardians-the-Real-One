@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @scheduleSettle+1  (6 blocks)
+#file mn_viewport.js js/main/mn_viewport.js 1511944b34a90620ed83f7b9daa20b3139965c0d
+@(top)+1 L1-2
+> // → mn_viewport.md#file
+> // @role: the viewport — render scale, gui scale, resize, settle. Bodies unchanged; frame state reached through F
+@renderScale+1 L19
+>   // → mn_viewport.md#renderscale
+@guiScale L24
+> // → mn_viewport.md#guiscale
+@resize+1 L31
+>   // → mn_viewport.md#resize
+@even+1 L71
+> // → mn_viewport.md#settle-ms
+@scheduleSettle+1 L98
+> // → mn_viewport.md#syncrenderscale

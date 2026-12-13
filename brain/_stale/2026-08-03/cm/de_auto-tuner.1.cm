@@ -1,0 +1,66 @@
+#part 1/2  @(top)+1 … @_pickKey  (8 blocks)
+#file de_auto-tuner.js js/debug/de_auto-tuner.js 7ff4fa6a421a00b02c6c244d94c6d9c7936e0278
+@(top)+1 L1-33
+> /**
+>  * js/debug/de_auto-tuner.js
+>  * THE AUTOMATIC — the Governor gone completely automatic, live.
+>  *
+>  * One button and every knob belongs to the same system that runs the
+>  * benchmark — but here it tunes DURING PLAY, with whatever the user is
+>  * doing in the app as the workload. No scene takeover, no spawning, no
+>  * clearing: a benchmark without user interference, riding the real game.
+>  *
+>  * THE LOOP (delay + check-up, always):
+>  *   COOLDOWN — the mandated delay between knob switches.
+>  *   BASELINE — measure the live fps as it is right now.
+>  *   SWITCH   — pick ONE knob, remember its prior state, set a candidate.
+>  *   SETTLE   — the check-up pause; a fresh value gets a breath before
+>  *              anyone judges it.
+>  *   TRIAL    — measure again on the same workload.
+>  *   VERDICT  — kept only if it WINS by a margin; otherwise reverted to
+>  *              exactly what it was (manual value or the governor's hand).
+>  *
+>  * THE ITERATOR LAW (individual, per knob): every knob carries its own
+>  * tested-count. The next knob is ALWAYS one with the lowest count — the 0s
+>  * first, then the least-tested. The knob with the highest score was checked
+>  * last by definition; the search is always for the forgotten.
+>  *
+>  * THE VAULT IS ITS OWN: gg_auto_governor — never the benchmark's
+>  * best-preferences. Benchmark lists stay saved alone for best results;
+>  * this list is the real-time ruling, and it's what makes the QUICK FIX
+>  * possible: when live fps craters, the tuner applies its best-known wins
+>  * from memory instantly instead of exploring.
+>  *
+>  * Suspends itself while a real Benchmark runs or the sim is paused —
+>  * contaminated windows are never judged.
+>  */
+@(top)+2 L51-63
+> // ── THE WEIRD — random evolution, on purpose ──────────────────────────────
+> // Before any NNW sits on top of this, the random floor must be assured:
+> // rounds of random mathematical unknowns — random knobs, random ops,
+> // counting whatever they randomly want — that move WEIRD on purpose. Safety
+> // is the shape of the round, not the size of the move: exactly 3 variables
+> // per round, mutations clamped finite/positive, judged as a GROUP with the
+> // same delay + check-up laws, and reverted as a group when they lose.
+> // TIME AND STATE AUTHORITY — never touched live. These knobs own the
+> // clock (timescale, substeps) or the state history (snapshot vault):
+> // flipping them mid-play is what made the sim leap ~100 physics ticks and
+> // snap back to where it was, over and over — a stale-future/snapshot
+> // replay loop. The isolated benchmark may still test them; the live
+> // Automatic may not.
+@(top)+3 L80-81
+>   // THE INDIVIDUAL ITERATORS — key → { n: timesTested, best, delta }.
+>   // n is the iterator; best/delta are the live-found quick-fix memory.
+@load L97
+>   // ── Persistence — the Automatic List, saved alone ───────────────────────
+@toggle L120
+>   // ── On/off ──────────────────────────────────────────────────────────────
+@_livePool L141-142
+>   // The live pool — the benchmark's tunable space minus the time/state
+>   // authorities (see LIVE_EXCLUDE).
+@_flushFutures L147-149
+>   // The rollback fix, part 2: EVERY live knob change — apply, revert,
+>   // rescue, weird — flushes the FutureCache so no stale precomputed future
+>   // can replay against the new configuration.
+@_pickKey L154
+>   // ── The iterator law — lowest count first, 0s before everything ────────

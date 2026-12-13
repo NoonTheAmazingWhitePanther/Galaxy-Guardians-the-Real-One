@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard cy
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_cy.list
+cy_chunk.js|js/debug/ai/carry/|91|234e|ggHash,carryId,carryChunks,carryJoin,default
+cy_class.js|js/debug/ai/carry/|62|2d69|classifyKey,DEVICE_KNOBS,splitPrefs,classifyStore,default
+cy_import.js|js/debug/ai/carry/|150|ca4c|CARRY_IMPORT,default
+cy_panel.js|js/debug/ai/carry/|123|7010|CARRY_PANEL,default
+cy_post.js|js/debug/ai/carry/|140|efed|POST_HOSTS,ggZip,ggSeal,CARRY_POST,default

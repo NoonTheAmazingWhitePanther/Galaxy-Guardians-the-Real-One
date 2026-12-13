@@ -1,0 +1,50 @@
+#part 3/5  @toggleKey … @markRendered+2  (10 blocks)
+#file co_render-pulse.js js/core/co_render-pulse.js e3f7ee122053a8994bcf3c582592a591e0a593cb
+@toggleKey L158
+>   /** Flip one key. Returns its new state. */
+@everyNth L172
+>   /** Keep every Nth key (1 = all, 2 = every other…). The old "skip", but visible. */
+@shouldDraw L184
+>   /** The single render authority: a beat passed AND the piano allows it. */
+@beginFrame L187
+>   // ── Frame lifecycle ──────────────────────────────────────────────────────
+@beginFrame+1 L190-196
+>     // RE-ANCHOR ON A RATE CHANGE. beatIdx is floor((t - _t0) / interval), so
+>     // changing hz against a stale origin makes the index jump by thousands —
+>     // markRendered() would read that as a colossal starvation gap and the
+>     // piano would paint the whole board red for a one-frame bookkeeping
+>     // artifact. ScreenGov re-evaluates every ~2s and CAN move live (battery
+>     // saver dropping a 120Hz panel to 60, an external monitor plugged in), so
+>     // this is a real path, not a boot-time nicety. Restart the grid instead.
+@beginFrame+2 L209
+>     // A beat is due if a grid boundary passed since the last head render.
+@beginFrame+3 L212-213
+>     // The piano decides whether THIS beat reaches the screen. The beat itself
+>     // still happens either way — work continues, only the blit is withheld.
+@markRendered L220
+>   // The head rendered — this beat is honored.
+@markRendered+1 L226-228
+>     // Walk the beats that came and went with no blit. Capped: after a tab-away
+>     // or a debugger pause the gap can be thousands of beats, and that is a
+>     // suspended clock, not starvation — do not paint the whole board red for it.
+@markRendered+2 L239-258
+>   // ── QueOps' door (FIXED 2026-07-17, Noon) ────────────────────────────────
+>   // budgetLeft() at FRAME START returns the WHOLE window (~16.7ms at 60Hz),
+>   // because nothing has run yet. Handing that straight to setFrameCeiling
+>   // authorized QueOps to spend the entire pulse BEFORE physics and render
+>   // took their turn — so any backlog guaranteed an overrun, independent of
+>   // planet count (the queue is fed by system/debug ops, not bodies). That is
+>   // the fixed floor: 16ms queops + physics + render ≫ one beat.
+>   // It also silently OVERRODE the queOpsBudget knob upward every frame.
+>   // Now: QueOps gets a SHARE of what's left, never more than the knob asks.
+>   //
+>   // THE DRAW IS SACRED (2026-07-17, Noon). Rendering is a CONSTANT iteration
+>   // of the system: one blit pass every interval (16.7ms @60, 8.3ms @120),
+>   // forever, regardless of QueOps or anything else. The beat is timed off the
+>   // rAF timestamp — the vsync moment — not off wherever the loop happens to
+>   // reach the draw code, so the cadence can't drift with workload.
+>   //
+>   // To keep that promise, the render's own cost is MEASURED (rolling average
+>   // of the render+debug phases) and RESERVED off the top. Everyone else bids
+>   // for what's left. QueOps can never again spend the ms the draw needed —
+>   // it works in the gaps between beats, which is exactly its job.

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @updateBounds  (3 blocks)
+#file am_map.js js/input/maps/static/aims/am_map.js 9785201a0473b0678e1b1f2a2750813746ff32c6
+@(top)+1 L1-2
+> // → am_map.md#file
+> // @role: the collision map and THE DIRTY FLAG — rebuild plus every member that marks the map stale. Grouped by who WRITES, not by what it reads like
+@(top)+2 L5
+> // → am_map.md#map
+@updateBounds L15
+>   // → am_map.md#map

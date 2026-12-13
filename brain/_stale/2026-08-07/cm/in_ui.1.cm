@@ -1,0 +1,71 @@
+#part 1/2  @(top)+1 … @_handlePanPadMoveRaw  (23 blocks)
+#file in_ui.js js/input/in_ui.js 30e1e4dd79f98eb87dc639a2c84f89817499bd64
+@(top)+1 L1-4
+> /**
+>  * js/input/in_ui.js
+>  * Handles HTML DOM UI interactions.
+>  */
+@(top)+2 L14-19
+> // View-zoom (debug + panel mode): the zoom bar zooms the debug panel layer
+> // (pure view transform) instead of the camera. It does NOT resize panels —
+> // sizing lives ONLY in PANEL SETTINGS. Master slider is measured off DOM
+> // buttons, so it is NEVER affected — fixed size forever. Range allows real
+> // zoom-out AND zoom-in; FIT frames the ENTIRE debug screen (bounding box of
+> // every visible panel), zoom + pan together.
+@_bindDOMEvents+1 L32
+>     // Gravity Slider
+@_bindDOMEvents+2 L36-37
+>         // Gravity is part of what every future tick computes — anything
+>         // already cached ahead was computed under the old value.
+@_bindDOMEvents+3 L43
+>     // Speed Bar
+@_bindDOMEvents+4 L61
+>     // Zoom Bar
+@_bindDOMEvents+5 L85-87
+>     // Clear Button — 🔴. During a benchmark this is the STOP button: the run
+>     // aborts (nothing saved) and the clear below IS the clean slate — the
+>     // benchmark's own teardown skips restoring the pre-run scene when stopped.
+@_bindDOMEvents+6 L90-91
+>       // Reset the long-press guard at the START of every press, so a stale flag
+>       // (e.g. a long-press with no following click) can never skip a later tap.
+@_bindDOMEvents+7 L94-95
+>         // If a long-press just handled this button (registry onLongPress set the
+>         // guard), do NOT also run the tap-clear on the release click. (Noon 2026-07-17)
+@_bindDOMEvents+8 L101-103
+>         // (TrailsModule buffer reset removed — the module is retired and its
+>         // trailBufs was permanently empty; the vault clear above is what
+>         // actually resets the live stamp trail.)
+@_panelZoomMode L128-133
+>   // ── View-zoom (debug + panel mode) ────────────────────────────────────────
+>   // The zoom bar zooms the debug VIEW via DEBUG_STATE.viewZoom — a pure canvas
+>   // transform at blit time. No panel resizing, no chrome rebuild, no restyle:
+>   // panel layout and offscreen caches are untouched. Hit-testing (in-debug +
+>   // AIMS bounds) maps through the same factor. The master vertical slider is
+>   // measured off DOM buttons and drawn outside the transform: fixed, forever.
+@_applyViewZoom+1 L141-143
+>     // ZOOM FROM THE CENTER OF THE DEBUG TABLE: the pivot is the centroid of
+>     // every visible panel (screen space). Adjust the pan so that point stays
+>     // put while the scale changes — the table breathes around its own middle.
+@_panelViewFit L159-160
+>   // FIT → frame the ENTIRE debug screen: bounding box of every visible panel,
+>   // zoomed + panned to fit inside the viewport with a margin. No panels → home.
+@_panelViewFit+1 L184
+>     // Centre the box on screen: pan = screen-centre − box-centre×zoom.
+@handleDown L211
+>   // ── ROUTER HANDLERS ──
+@handleDown+1 L213
+>     // Sticky pan lock — all canvas touches become pan direction input
+@handleDown+2 L219
+>     // If clicking on any UI element, consume it.
+@handleDown+3 L222
+>     // Handle track drags
+@handleMove+1 L230
+>     // In locked mode route all moves to pan
+@handleUp+1 L244
+>     // In locked mode — keep pan active on release, don't deactivate
+@_handlePanPadMove L250
+>   // Pan Pad Logic
+@_handlePanPadUp+1 L272
+>     // If the pad was panning the debug view, land the AIMS tap-map exactly.
+@_handlePanPadMoveRaw L277
+>   // Move using raw x,y (not from event — used by locked mode and AIMS)

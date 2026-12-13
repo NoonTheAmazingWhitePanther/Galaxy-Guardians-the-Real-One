@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @refreshAll+1  (3 blocks)
+#file mr_maprule.js js/core/maps/map-rule/mr_maprule.js 6c142596b5056f93f71bd5459a2ea8d03d326804
+@(top)+1 L1-2
+> // → mr_maprule.md#file
+> // @role: MapRule — the landlord. Declares renters, owns the anchor and the lattice size
+@anchorSpan L12
+>   // → mr_maprule.md#maprule
+@refreshAll+1 L80
+>       // → mr_maprule.md#refreshall

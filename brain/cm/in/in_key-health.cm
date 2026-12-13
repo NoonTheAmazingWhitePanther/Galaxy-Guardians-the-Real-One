@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @state+1  (3 blocks)
+#file in_key-health.js js/input/in_key-health.js fd7ed8db190671a88d0543f78caaec69a275ab0d
+@(top)+1 L1-2
+> // → in_key-health.md#file
+> // @role: the four-colour keyboard — blue bound, grey unbound, red badly bound, yellow called but buggy. EVERY COLOUR NEEDS EVIDENCE: each state is derived from something checkable, never a hand-kept list
+@(top)+2 L5
+>   // → in_key-health.md#keyhealth
+@state+1 L48
+>     // → in_key-health.md#state

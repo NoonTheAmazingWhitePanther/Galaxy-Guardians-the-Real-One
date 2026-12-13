@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @getInterpolationData+1  (5 blocks)
+#file co_state-cache.js js/core/co_state-cache.js 4cfda1b31397241586f70e5fc18ea1e5813950b0
+@(top)+1 L1-2
+> // → co_state-cache.md#file
+> // @role: THE VAULT — physics snapshots held for interpolation, sized from CONFIG.physics.VAULT_SIZE
+@maxSize L10
+>     // → co_state-cache.md#statecache
+@captureSnapshot+1 L33
+>         // → co_state-cache.md#capturesnapshot
+@push+1 L78
+>         // → co_state-cache.md#push
+@getInterpolationData+1 L90
+>             // → co_state-cache.md#getinterpolationdata

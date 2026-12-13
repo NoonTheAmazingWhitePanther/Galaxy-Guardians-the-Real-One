@@ -1,0 +1,50 @@
+#part 1/1  @(top)+1 … @(top)+4  (4 blocks)
+#file co_version.js js/core/co_version.js f181f42792216e55329adf6706cc33ef8f1f3368
+@(top)+1 L1-41
+> /**
+>  * js/core/co_version.js
+>  * ═══ THE VERSION (Noon, 2026-08-04) ══════════════════════════════════════
+>  *
+>  *   "It is time to declare the first version... A Name of the version which is
+>  *    a string. And a 1 that is presented. Then the decimal point and count the
+>  *    numbers. Example be: PirateHorse 1.000 first version. Second zip be
+>  *    PirateHorse 1.001, the automated zip sequence."
+>  *
+>  * ═══ WHY A VERSION AND NOT A SESSION ID ══════════════════════════════════
+>  *
+>  * `GG441c` names a CONVERSATION. It tells you which chat produced a build and
+>  * nothing about the build. It is also invented by hand, which is why this
+>  * session shipped GG441, GG441b, GG441c and GG441d — four artefacts, one
+>  * session, and a naming scheme that cannot count.
+>  *
+>  * A version counts. Every zip is +1, mechanically, by
+>  * `scripts/bump-version.mjs`, and **a history entry without a version number
+>  * cannot be compared to anything** — which is the entire reason this file
+>  * exists at all. A test result that says "3.2ms" is worth very little; one
+>  * that says "3.2ms at PirateHorse 1.004, was 4.1ms at 1.003" is a finding.
+>  *
+>  * ═══ THE FORMAT ══════════════════════════════════════════════════════════
+>  *
+>  *     <NAME> <MAJOR>.<SERIAL>          PirateHorse 1.000
+>  *
+>  * NAME is a string and is chosen, not derived. MAJOR moves when Noon says so
+>  * and never automatically. SERIAL is zero-padded and increments once per zip,
+>  * forever, with no reuse and no gaps.
+>  *
+>  * PAD IS 3, MATCHING THE EXAMPLE (`1.000`). Noon's wording said "4 zeros" and
+>  * the example showed three digits after the point; the example is what a
+>  * reader will copy, so the example wins. Change `PAD` to 4 for `1.0000` if the
+>  * wording was the intent — one constant, one script, nothing else moves.
+>  *
+>  * ═══ IT IS ANNOUNCED FIRST, ALWAYS ═══════════════════════════════════════
+>  *
+>  * Noon: *"present the name of the current version every time I start the zip
+>  * reading by the AI. First thing."* So it is the first line of `ZIPSTAMP.txt`,
+>  * the first line of `readme.md`, and the first thing `version` prints.
+>  */
+@(top)+2 L48
+> /** `PirateHorse 1.000` — the one string every other place quotes. */
+@(top)+3 L52
+> /** Machine-comparable: 1.000 -> 1000, 1.004 -> 1004. Sorts and subtracts. */
+@(top)+4 L55
+> /** When this build was stamped. Written by bump-version.mjs. */

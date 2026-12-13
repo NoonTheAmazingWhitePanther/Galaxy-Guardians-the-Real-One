@@ -1,0 +1,16 @@
+#part 3/3  @(top)+8 … @(top)+8  (1 blocks)
+#file ma_html-gui-editor.js js/ui/maps/ma_html-gui-editor.js 4ea6ec63885fcb96b800fd391a8bd5bbdae26d60
+@(top)+8 L152-164
+> // DESCRIPTORS ARE COPIED, NEVER READ.
+> //
+> // This was `Object.assign({}, ...PARTS)`. Object.assign INVOKES a getter and
+> // copies the RESULT, which does two silent things and one loud one:
+> //   - an accessor becomes a frozen data property, so it stops tracking state
+> //   - a getter reading `this._x` runs with `this` bound to its OWN part, not
+> //     to the assembled object, so it sees undefined
+> //   - and if that getter dereferences, module evaluation THROWS at boot
+> // de_work-wheel.js did throw: _driftF lives in ww_state.js and the getters
+> // that read it live in ww_knobs.js. Found 2026-08-02, GG438.
+> //
+> // getOwnPropertyDescriptors does not invoke anything, so the accessors stay
+> // accessors and resolve `this` against the finished object.

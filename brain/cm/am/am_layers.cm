@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file am_layers.js js/input/maps/static/aims/am_layers.js 75eaac7c844ea6445857a8536429c7aff5d066f3
+@(top)+1 L1-2
+> // → am_layers.md#file
+> // @role: which depths are live and how they blend. setActiveLayers is NOT here — it writes _dirty, so it lives in am_map.js
+@(top)+2 L4
+>   // → am_layers.md#layers

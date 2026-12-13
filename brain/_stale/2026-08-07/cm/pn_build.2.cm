@@ -1,0 +1,11 @@
+#part 2/2  @emit+5 … @emit+7  (3 blocks)
+#file pn_build.js js/debug/panel/pn_build.js 155d0fb7e88f97bcd73f60ce213f3a73dd9a30ee
+@emit+5 L307
+>           // Sort groups by their own total descending if requested
+@emit+6 L319-320
+>             // Dynamic groups default to collapsed on first sight —
+>             // mark as seen so toggling works normally afterward
+@emit+7 L379-381
+>           // Keep the dial/slider in sync with its variable when the user isn't
+>           // actively dragging it, so external changes (undo, reset-to-profile,
+>           // profile apply) move the control visibly — not just its number.

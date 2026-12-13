@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @fill+1  (3 blocks)
+#file ge_drop.js js/ui/maps/gui-editor/ge_drop.js 7839a8eaf782d39e09588e82533425ed6f340d0e
+@(top)+1 L1-2
+> // → ge_drop.md#file
+> // @role: the droplist tab — what an empty cell can become. A part of GuiEditor, assembled by the barrel
+@(top)+2 L7
+> // → ge_drop.md#drop
+@fill+1 L35
+>       // → ge_drop.md#fill

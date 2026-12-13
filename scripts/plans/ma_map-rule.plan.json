@@ -1,0 +1,137 @@
+{
+  "source": "js/core/maps/ma_map-rule.js",
+  "sourceSha": "27c1f64b1b5f",
+  "outDir": "js/core/maps/map-rule",
+
+  "barrelHeader": [1, 37],
+
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE shape (S.66).\n//\n// ONE LATTICE, SEVEN RENTERS — the separation rule of 2026-07-12 was already\n// the file's structure; this split just gives each renter a file. A new\n// concern now means a new mr_ file next to its siblings, not another block\n// appended to an 839-line module.\n//\n// Renter (the class) and MapRule (the landlord) stay together in spirit but\n// live apart, because MapRule constructs a Renter and Renter reads back\n// MapRule.anchorSpan and MapRule.latticeN. That circle is real and it is\n// DEFERRED on both sides — every crossing is inside a method, never at module\n// evaluation. Do not move a MapRule read to the top level of mr_renter.js.\n//\n// `Renter` was never exported and is not exported here. It is imported by\n// mr_maprule.js alone.\n//\n// This path and this export set are unchanged, so all 17 import sites were\n// untouched.",
+
+  "dropLines": [38, 39, 40, 592],
+  "dropNotes": {
+    "38": "FieldGrid — re-declared in mr_renter.js, the only part that uses it",
+    "39": "SUN — re-declared in mr_renter.js and mr_maprule.js",
+    "40": "ManualOverrides — re-declared in the six parts that read a knob",
+    "592": "the mid-file GravityField import — re-declared in mr_body-fields.js, its only reader"
+  },
+
+  "parts": [
+    {
+      "file": "mr_renter.js",
+      "role": "the Renter class — THE ALIGNMENT LAW. One shared anchor, one span, private bounds forbidden",
+      "lines": [
+        [42, 411],
+        { "text": "\n// Renter was never exported from ma_map-rule.js and still is not. Its one\n// consumer is mr_maprule.js, which constructs it in declare()." },
+        { "text": "export { Renter };" }
+      ],
+      "exports": ["Renter"],
+      "imports": [
+        { "from": "../ma_field-grid.js", "names": ["FieldGrid"] },
+        { "from": "../../co_state.js", "names": ["SUN"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] }
+      ]
+    },
+    {
+      "file": "mr_maprule.js",
+      "role": "MapRule — the landlord. Declares renters, owns the anchor and the lattice size",
+      "lines": [[413, 580]],
+      "exports": ["MapRule"],
+      "imports": [
+        { "from": "../../co_state.js", "names": ["SUN"] },
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_renter.js", "names": ["Renter"] },
+        { "from": "./mr_force-field.js", "names": ["ForceField"] }
+      ]
+    },
+    {
+      "file": "mr_body-fields.js",
+      "role": "BodyFields — the first renter born under the law. One deposit per body COM per live tick",
+      "lines": [[582, 591], [593, 657]],
+      "exports": ["BodyFields"],
+      "imports": [
+        { "from": "../../../physics/maps/dynamic/ma_gravity-field.js", "names": ["GravityField"] },
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] },
+        { "from": "./mr_plane-fields.js", "names": ["PlaneFields"] }
+      ]
+    },
+    {
+      "file": "mr_nova-fields.js",
+      "role": "NovaFields — chaotic transient gravity. Marks its own grid AND implants the push into ForceField",
+      "lines": [[659, 695]],
+      "exports": ["NovaFields"],
+      "imports": [
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] },
+        { "from": "./mr_force-field.js", "names": ["ForceField"] }
+      ]
+    },
+    {
+      "file": "mr_collision-fields.js",
+      "role": "CollisionFields — ongoing contact presence per pair, decaying. Awareness only",
+      "lines": [[697, 709]],
+      "exports": ["CollisionFields"],
+      "imports": [
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] }
+      ]
+    },
+    {
+      "file": "mr_impact-field.js",
+      "role": "ImpactField — the impulse record",
+      "lines": [[711, 723]],
+      "exports": ["ImpactField"],
+      "imports": [
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] }
+      ]
+    },
+    {
+      "file": "mr_force-field.js",
+      "role": "ForceField — the one absorption point. Every other renter's push lands here",
+      "lines": [
+        { "text": "// `_ffScr` below is DECLARED AND NEVER READ — verified across the whole file\n// at the split, 2026-08-02. It travels because nothing is deleted (O.9); it is\n// a candidate for removal, not something the split quietly took away." },
+        [725, 763]
+      ],
+      "exports": ["ForceField"],
+      "imports": [
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] }
+      ]
+    },
+    {
+      "file": "mr_loose-fields.js",
+      "role": "LooseFields — density census. THE PAINT LAW: cleared and repainted every live tick",
+      "lines": [[765, 785]],
+      "exports": ["LooseFields"],
+      "imports": [
+        { "from": "../../co_governor.js", "names": ["ManualOverrides"] },
+        { "from": "./mr_maprule.js", "names": ["MapRule"] }
+      ]
+    },
+    {
+      "file": "mr_plane-fields.js",
+      "role": "PlaneFields — plane occupancy as a bitmask. NEVER smoothed, NEVER absorbed bilinearly",
+      "lines": [[787, 835]],
+      "exports": ["PlaneFields"],
+      "imports": [{ "from": "./mr_maprule.js", "names": ["MapRule"] }]
+    }
+  ],
+
+  "barrel": {
+    "reexport": [
+      { "from": "./map-rule/mr_maprule.js", "names": ["MapRule"] },
+      { "from": "./map-rule/mr_body-fields.js", "names": ["BodyFields"] },
+      { "from": "./map-rule/mr_nova-fields.js", "names": ["NovaFields"] },
+      { "from": "./map-rule/mr_collision-fields.js", "names": ["CollisionFields"] },
+      { "from": "./map-rule/mr_impact-field.js", "names": ["ImpactField"] },
+      { "from": "./map-rule/mr_force-field.js", "names": ["ForceField"] },
+      { "from": "./map-rule/mr_loose-fields.js", "names": ["LooseFields"] },
+      { "from": "./map-rule/mr_plane-fields.js", "names": ["PlaneFields"] }
+    ],
+    "imports": [{ "from": "./map-rule/mr_maprule.js", "names": ["MapRule"] }],
+    "body": [
+      "@@RANGE 837 838"
+    ]
+  }
+}

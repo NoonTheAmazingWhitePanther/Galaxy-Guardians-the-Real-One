@@ -1,0 +1,5 @@
+#part 1/1  @_num … @_num  (1 blocks)
+#file ec_num.js js/debug/export-config/ec_num.js babf1803fe26a9f5fd8c9bf273608a58df6a3627
+@_num L1-2
+> // → ec_num.md#file
+> // @role: _num — round a number to four places, leave anything else alone. The one helper every report line goes through

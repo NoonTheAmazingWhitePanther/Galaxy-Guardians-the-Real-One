@@ -1,0 +1,48 @@
+#part 2/2  @font+7 … @handleDown+3  (7 blocks)
+#file de_fps-piano.js js/debug/de_fps-piano.js 56e0035b17790f7102e811a5d2272bfddb0ae00d
+@font+7 L148-165
+>     // ── ONE GLOW, THREE ROWS (GG442) ─────────────────────────────────────
+>     //   row 1  the hand    — patterns you declare yourself
+>     //   row 2  the methods — ADAPT and M1, exclusive WITH EACH OTHER because
+>     //                        both write all 60 keys and two of those cannot
+>     //                        share a board
+>     //   row 3  RED         — not a method. It SUBTRACTS from whatever is
+>     //                        above it, so it composes with any of them, and
+>     //                        it lights independently.
+>     //
+>     // THE GLOW IS ONE FUNCTION FOR EVERY BUTTON. It used to be inlined per
+>     // row, which meant the lit state was defined three times and had already
+>     // started to drift — a button that looks active in a slightly different
+>     // way reads as a different KIND of thing, and the whole point of the rows
+>     // is that RED is a different kind of thing while ADAPT and M1 are not.
+>     // Colour carries that distinction now, and nothing else does: same halo,
+>     // same fill alpha, same border weight, same text lift. Green means a
+>     // method is holding the board; RED means the red-key layer is on top of
+>     // whatever that is.
+@drawBtn+1 L178-180
+>         // The halo. Drawn as a shadow rather than a second rounded rect so a
+>         // lit button reads at a glance on a phone in daylight, which a 1px
+>         // border does not.
+@drawBtn+2 L205-207
+>         // Only the spacing RED is ACTUALLY running at lights. Lighting the
+>         // whole row would say "RED is on" and lose the one thing the row
+>         // exists to show, which is WHICH of the four.
+@handleDown L218
+>   /** Intercept input while open. Returns true when consumed. */
+@handleDown+1 L221
+>     // Same density the rects were BUILT at — visible ⇔ touchable at every rung.
+@handleDown+2 L226-234
+>         // THE HAND OUTRANKS THE CONTROLLER. Every manual gesture releases
+>         // ADAPT first — otherwise your tap survives until the next 3-second
+>         // phase and is then silently overwritten, which reads as a broken
+>         // panel rather than as a governor doing its job.
+>         // ONE MASK, ONE WRITER. Turning either controller on releases the
+>         // other first; two of them stepping the same 60 keys would produce a
+>         // pattern neither one chose and no reading either could explain.
+>         // ADAPT and M1 release EACH OTHER and nothing else — RED layers over
+>         // whichever of them is holding, and over the hand patterns too.
+@handleDown+3 L238-241
+>         // A HAND PATTERN IS A DECLARATION, so it stops the methods. RED SURVIVES
+>         // it: tapping 1/3 and leaving RED on is a legitimate thing to want —
+>         // your pattern, corrected where it starves. RED drops its receipt on
+>         // its own the moment it sees the foreign write (rp_red.js _syncBase).

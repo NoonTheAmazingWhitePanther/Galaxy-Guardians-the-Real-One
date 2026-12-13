@@ -1,0 +1,63 @@
+#part 1/5  @(top)+1 … @(top)+13  (13 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 8fd9f42299141a6a7146a459acf7d215090950c2
+@(top)+1 L1-5
+> /**
+>  * js/core/governor/gv_knobs.js
+>  * THE KNOB TABLE — every tunable, its default, and the comment that is its documentation
+>  * Split from js/core/co_governor.js (131-452) by scripts/split-file.mjs.
+>  */
+@(top)+2 L7-12
+> // THE KNOB TABLE. This literal is the source de_knob-info.js is GENERATED
+> // from (O.6) — the trailing comment on each line IS the knob's documentation,
+> // so edit it here and re-run scripts/gen-knob-info.mjs.
+> //
+> // Pure data: no getters, no methods, nothing that runs. That is what lets
+> // gv_overrides.js spread it without invoking anything.
+@(top)+3 L14
+>   // Physics
+@(top)+4 L19-33
+>   // Render
+>   // ── RENDER SCALE (2026-07-18, Noon) ────────────────────────────────────
+>   // THE RESOLUTION KNOB, revived. RESOLUTION_MULT sat in co_config.js and was
+>   // referenced by nothing in 130 files — a dial wired to no shaft; it was
+>   // finally DELETED 2026-07-26, so this paragraph is history, not a map. resize()
+>   // used PIXEL_RATIO_CAP instead, which is a CEILING, not a control: it can
+>   // only ever clip a high-dpr device down to 2 and does nothing at all on a
+>   // device already at or below the cap.
+>   //
+>   // This is the control. Effective dpr = min(devicePixelRatio, cap) × scale,
+>   // so 1.0 always means "exactly what the system picked for this screen" and
+>   // the ladder moves either way from there. Down is the cheap direction and
+>   // it is quadratic: 0.5 draws a QUARTER of the pixels, which on a fill-bound
+>   // frame is the largest single lever in the engine. Up is for taking a clean
+>   // screenshot or for hardware that can afford supersampling.
+@(top)+5 L35-38
+>   // THE RESOLUTION GOVERNOR (go_resolution-governor.js) — dynamic res.
+>   // Drives renderScale's AUTO rung: sustained over-budget steps the WORLD
+>   // down a rung (UI never moves — the split), sustained headroom climbs
+>   // back, ceiling 1.0. Touching renderScale manually idles it entirely.
+@(top)+6 L41-43
+>   // ── THE RESOLUTION FAMILY (2026-07-19, Noon: "user can decide for himself")
+>   // The world/UI split opened per-surface resolution. Each surface that the
+>   // split touched gets its own knob, all AUTO by default:
+@(top)+7 L50
+>   // ═══ STARFIELD — the baked backdrop, fully dialable (Noon 2026-07-21) ═══
+@(top)+8 L57
+>   // ═══ THE FILL DOT — soft-body planet fill baked (render sweep task 3, 2026-07-21) ═══
+@(top)+9 L62-64
+>   // THE RENDER PULSE (render-pulse.js) — the fixed heartbeat of the frame.
+>   // 60 by default (16.6ms grid), raisable on the ladder 120/240/360/480.
+>   // TIME AUTHORITY: excluded from benchmark rotation and the live AutoTuner.
+@(top)+10 L67
+>   // Input
+@(top)+11 L70
+>   // QueOps
+@(top)+12 L75-76
+>   // ── THE FIT (2026-07-18, Noon) ─────────────────────────────────────────
+>   // queOpsBudget counts OPERATIONS. These two budget WORK. See rules.md §19.
+@(top)+13 L79-83
+>   // THE MS-ONLY GATE (Noon 2026-07-28). Two budgets used to gate one frame: a
+>   // measured millisecond fit, and a count of DECLARED costs. Declared cost is
+>   // a wish; measured cost is a fact — and the wish was refusing work the beat
+>   // could afford. 1 = only the clock closes the frame (default). 0 = legacy
+>   // both-gates, so captures taken before today stay reproducible.

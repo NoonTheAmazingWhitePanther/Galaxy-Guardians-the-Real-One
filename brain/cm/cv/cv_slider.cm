@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_captureBaseline  (3 blocks)
+#file cv_slider.js js/debug/console-view/cv_slider.js 1c65e77c225ca7f127b94f33632925737ad1158a
+@(top)+1 L1-2
+> // → cv_slider.md#file
+> // @role: the slider — open, animate, commit, paint. A part of ConsoleView, assembled by the barrel
+@_paintSlider+1 L104
+>     // → cv_slider.md#paintslider
+@_captureBaseline L130
+>   // → cv_slider.md#slider

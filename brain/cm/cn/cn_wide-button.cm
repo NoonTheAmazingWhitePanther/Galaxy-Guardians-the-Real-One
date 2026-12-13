@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cn_wide-button.js js/debug/controls/cn_wide-button.js 5a3daeb7712170ed8558d8a8e0dcecac50fc6743
+@(top)+1 L1-2
+> // → cn_wide-button.md#file
+> // @role: WideButtonControl — full-width buttons, with their own height and gap
+@(top)+2 L5
+> // → cn_wide-button.md#wide-btn-h

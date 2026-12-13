@@ -1,0 +1,13 @@
+#date 2026-09-15  #shard dg
+# anchor | file:line | kind
+dg_data.js@_drawData|js/rendering/debug-renderer/dg_data.js:12|m
+dg_data.js@_fit|js/rendering/debug-renderer/dg_data.js:73|f
+dg_data.js@_iconBtn|js/rendering/debug-renderer/dg_data.js:169|f
+dg_master.js@renderMasterSlider|js/rendering/debug-renderer/dg_master.js:6|m
+dg_shell.js@drawRoundedRect|js/rendering/debug-renderer/dg_shell.js:10|m
+dg_shell.js@renderPanel|js/rendering/debug-renderer/dg_shell.js:26|m
+dg_shell.js@_drawPinnedTitleLine|js/rendering/debug-renderer/dg_shell.js:147|m
+dg_shell.js@lerp3|js/rendering/debug-renderer/dg_shell.js:155|f
+dg_shell.js@_drawChrome|js/rendering/debug-renderer/dg_shell.js:178|m
+dg_util.js@_fitStr|js/rendering/debug-renderer/dg_util.js:3|f
+dg_util.js@makeCanvas|js/rendering/debug-renderer/dg_util.js:14|f

@@ -1,0 +1,28 @@
+#part 2/2  @(top)+2 … @(top)+2  (1 blocks)
+#file ma_aims.js js/input/maps/static/ma_aims.js b07090babb510c000943280932d6477493172161
+@(top)+2 L77-101
+> // THE BARREL (nr_03 S.64), OBJECT shape (S.66).
+> //
+> // THE REBINDING PROBLEM decided this grouping, not the section comments.
+> // An ES module binding is LIVE FOR READS and READ-ONLY FOR WRITES across
+> // files, so a module-scope `let` cannot be written from two parts. Every
+> // `let` here was mapped to its writers before a single line moved:
+> //
+> //     _map _mapW _mapH _screenW _screenH   written only by rebuild()
+> //     _idCounter                           written only by _getOrCreateNumericId()
+> //     _dirty                               written by updateBounds, unregister,
+> //                                          rebuild AND setActiveLayers
+> //
+> // So am_map.js holds `_dirty` and ALL FOUR of its writers, even though
+> // setActiveLayers reads as a layer concern and updateBounds as a registry
+> // one. That is S.65: where a binding must be rebound, it lives with its
+> // writers. Reads cross freely and are live.
+> //
+> // If you add a fifth writer of _dirty in another part, it will not throw —
+> // it will fail to compile as an assignment to a constant. Put the writer
+> // here, or hand it a function that sets the flag.
+> //
+> // Assembled by descriptor, not Object.assign: debugInfo is a getter.
+> // The barrel THROWS AT BOOT if two parts claim the same key.
+> //
+> // This path and this export are unchanged, so every import site was untouched.

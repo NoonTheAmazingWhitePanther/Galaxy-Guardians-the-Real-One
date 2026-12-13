@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_calc  (3 blocks)
+#file ms_entry.js js/core/ms-probe/ms_entry.js a48da22daa8bc1841db9db8499a44a6ee19a2b6d
+@(top)+1 L1-2
+> // → ms_entry.md#file
+> // @role: §27.1 THE LIST — gather dumb, calculate once. The hot path stores a float and bumps an index; everything else happens on the window walk
+@_record L16
+> // → ms_entry.md#record
+@_calc L22
+> // → ms_entry.md#calc

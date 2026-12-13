@@ -1,0 +1,16 @@
+#date 2026-09-15  #version 1.013  #shard in
+# module | role
+in_aims.js|the AIMS binding layer — synthesized events go into the SAME chain a real touch uses, so nothing downstream can tell an aim-driven event from a real one. Only the coordinates differ
+in_buttons.js|the HTML button leg of the priority chain — pointerdown and pointerup into ButtonRegistry's tap/long-press detection. Returns true only when a button was actually hit
+in_camera.js|camera pan, wheel zoom and pinch zoom. Keyboard camera bindings are NOT here — they live in in_keyboard.js, which is the single source for keys
+in_config-menu.js|input blocking for the config menu, pointer only. Escape lives in in_keyboard.js like every other key
+in_debug.js|THE BARREL for js/input/debug/. Routes pointer events to panels, their master sliders and every control type — hit-testing through the Panel class, so there is no panel-type branching
+in_droplist.js|THE BARREL for js/input/droplist/ — the registry of every function a grid cell can hold. Adding a widget is adding an entry here, never editor code
+in_hotkey-map.js|keys bound to droplist actions — one implementation reached from two surfaces. It replaced a never-imported file that was a SECOND implementation of behaviour that already had live owners elsewhere
+in_input.js|THE BARREL for js/input/input/. AIMS is a strict either/or and not a fallback: off means every touch is normal, on means every touch drives the active profile. The deferred-retry model is retired
+in_key-health.js|the four-colour keyboard — blue bound, grey unbound, red badly bound, yellow called but buggy. EVERY COLOUR NEEDS EVIDENCE: each state is derived from something checkable, never a hand-kept list
+in_keyboard.js|every keyboard listener, and the single source of truth for keys — held with timestamps, throttled hold tick, case-aware and combo-aware. The menubar Hotkeys tab reads these bindings LIVE rather than copying them
+in_planet.js|planet spawning — hold still to charge one big planet, hold and drag for the PLANT BRUSH, which paints into the NEXT plane round-robin so one stroke seeds every parallel physics string
+in_selection-tool.js|the selection tool — tap toggles it, hold cycles capture mode between box, polygon and pointer. Mode is independent of enabled, so a mode can be dialled in before the tool is ever turned on
+in_ui.js|the HTML DOM interactions — the plain-UI leg of the input priority chain
+in_virtual-keyboard.js|a real keyboard made of individually placeable grid buttons. THE ONE DOOR: a virtual key dispatches a genuine KeyboardEvent on window, the exact target in_keyboard.js listens on — no private input path

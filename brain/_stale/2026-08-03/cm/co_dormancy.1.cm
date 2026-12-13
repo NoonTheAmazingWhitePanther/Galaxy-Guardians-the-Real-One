@@ -1,0 +1,54 @@
+#part 1/4  @(top)+1 … @isCold  (6 blocks)
+#file co_dormancy.js js/core/co_dormancy.js 715eb4603a69c02b28b350458cccf63090a97b47
+@(top)+1 L1-27
+> /**
+>  * js/core/co_dormancy.js
+>  *
+>  * DORMANCY CLASSIFIER (Stage 1 — measurement only)
+>  * ================================================
+>  * The insight: FutureCache already holds a fully-coupled, real-physics
+>  * trajectory for every body over the next ~100 ticks. That future is a free
+>  * oracle. If we scan it, we know IN ADVANCE which bodies are about to have a
+>  * "major event" (a close approach to another body, or to the Sun) and which
+>  * are just coasting untouched.
+>  *
+>  * A body with no predicted event over the whole cached window is a candidate
+>  * to go "cold" — Stage 2 will let it skip integration and coast/tween between
+>  * cached steps instead. A cold body replaying cached motion is NOT fake
+>  * physics: it's real, already-computed, fully-coupled physics amortised. The
+>  * only error is if something it can strongly feel deviates from the cache
+>  * (a mispredicted collision, or a spawn/drag that already invalidates the
+>  * cache anyway) — so we wake a body BEFORE its predicted event, with margin.
+>  *
+>  * THIS FILE CHANGES NOTHING IN THE LIVE TICK. It only reads the cache and
+>  * publishes per-body {cold, wakeTick} + counts, so the real cold/hot ratio
+>  * and any missed events can be measured on-device before Stage 2 acts on it.
+>  *
+>  * Bodies are matched by ARRAY INDEX across the window — valid because any
+>  * spawn/despawn invalidates the cache (FutureCache.invalidate), so within one
+>  * buffered window the array order is stable.
+>  */
+@(top)+2 L33
+> // ── Fixed tunables (the live ones — margin / sun pad / horizon — are knobs) ──
+@centroid+1 L43
+>   // fall back to computing it (very early ticks before updateCOM has run)
+@declaredRadius L53-58
+> // Declared extent. makeBody() stores each body's `radius` from the size it was
+> // built at — a stable "central offset (cx,cy) + declared radius, no further"
+> // that does NOT sprawl when the jelly deforms, sheds particles, or flings one
+> // outlier. That sprawl was the source of the giant-star coherence: a single
+> // far particle blew up a max-distance radius. Fall back to a particle-derived
+> // radius only if a body somehow lacks a declared one (loose-derived, etc.).
+@declaredRadius+1 L80-89
+>   // ── Stage 2 — id-keyed (index-drift-safe) ─────────────────────────────
+>   // _states[] above is index-aligned WITHIN one classify() pass only (it
+>   // self-validates: a sampled snapshot whose body count doesn't match N is
+>   // excluded). But nothing re-validates it AFTER the pass — if a body dies
+>   // and the array compacts before the NEXT scan (self-throttled every
+>   // SCAN_INTERVAL_MS), _states[i] now refers to the wrong body at index i.
+>   // Stage 1 (classify + witness overlay) only ever READS this for visuals,
+>   // so a stale index was a cosmetic risk at worst. Stage 2 touches live
+>   // physics cadence, so it cannot take that risk — it looks up by the
+>   // body's stable .id instead, rebuilt fresh at the end of every classify().
+@isCold L93
+>   // Stage-2 hooks (unused for now, ready for the live tick to consult):

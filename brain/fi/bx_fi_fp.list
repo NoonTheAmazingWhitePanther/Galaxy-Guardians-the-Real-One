@@ -1,0 +1,19 @@
+#date 2026-09-15  #version 1.013  #shard fp
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_fp.list
+fp_actions.js|js/debug/fps-piano/|97|57b1|litOf,executeAction,setFillFromDrag,setAlphaFromDrag,alphaT,setCheckupFromTap
+fp_board.js|js/debug/fps-piano/|171|94cd|drawBoard
+fp_const.js|js/debug/fps-piano/|245|1106|TRAIL,KEY_CAP,KEY_LABEL,SUB_DIVS,ORDER_CHIPS,subGrid,SCREEN_RATES,SCREEN_MIN,SAVER_MAX,STANDARD_MIN,RATE_BANDS,SCREEN_MAX,SCREEN_UNCAPPED,INF_W,cleanDivisors,TITLE_ROW_H,HZ_ROW_H,KNOB_LABEL_H,KNOB_CHIP_H,KNOB_ROW_GAP,KNOB_MIN_W,WIN_MIN_W,WIN_MIN_H,DOC_PAD,SIDE,CELL_GAP,MIN_CELL,MAX_CELL,FILL_ROW_H,SIM_STRIP_Y,SIM_STRIP_H,SIM_ROW_GAP,SUB_MIN_W,simGrid,simBlockH,fillRowY,boardHeadH,simCount,SECTION_GAP,SECTION_PAD,SECTION_MIN_W,SECTION_H,ALPHA_H,BUTTON_H,BUTTON_GAP,CHIP_GAP,AUTO_W,VALUE_W,SLIDER_H,knobGrid,knobBlockH,TAB_ROW_H,HEAD_TOP,titleH,chromeH,TAP_SLOP,CHIP_SLOP,PAINT_STEP
+fp_doc.js|js/debug/fps-piano/|170|2fc8|drawDocument
+fp_header.js|js/debug/fps-piano/|123|893a|drawHeader
+fp_input.js|js/debug/fps-piano/|158|8134|handleDown,handleMove,handleUp
+fp_layout.js|js/debug/fps-piano/|193|c960|boardCols,boardShape,sectionColumns,buttonGrid,metricsForWidth,layout,controlLayout
+fp_paint.js|js/debug/fps-piano/|69|f9de|INK,scaler,fonter,roundRect,easeIn,easeOut,fadeAlpha,chip
+fp_piano.js|js/debug/fps-piano/|175|6d50|FpsPiano,default
+fp_port.js|js/debug/fps-piano/|208|9449|SECTIONS,sectionById,PianoPort,default
+fp_rects.js|js/debug/fps-piano/|216|c819|headerGeom,knobCells,simGeom,simCell,fillGeom,subCells,makeRects,hitRect,hitButton,pointer
+fp_screen.js|js/debug/fps-piano/|118|41b9|panelHz,sliderTop,clampHz,realHz,screenRate,isAuto,isUncapped,setUncapped,isOverReal,setScreenHz,autoScreenHz,toggleAuto,hzToT,realT,tToHz
+fp_state.js|js/debug/fps-piano/|128|e2e5|PS,invalidate,viewportChanged,viewport,GUI_GAP,freeSpan,resetWindow,ensureWindow
+fp_stats.js|js/debug/fps-piano/|68|aefa|slotState,stats
+fp_tabs.js|js/debug/fps-piano/|163|85dc|TABS,tabIndex,tabGeom,drawTabs,rowsFor,drawReader
+fp_temporal.js|js/debug/fps-piano/|172|ca43|clampDiv,subDiv,defaultSim,clampSim,buildOffsets,rebuildTemporal,applyPatternToPulse,syncFromPulse,applyPreset,setSubDiv,setSimFps,setTemporalCell,keyIsPainted

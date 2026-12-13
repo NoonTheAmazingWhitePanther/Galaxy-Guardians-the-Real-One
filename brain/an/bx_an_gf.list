@@ -1,0 +1,22 @@
+#date 2026-09-15  #shard gf
+# anchor | file:line | kind
+gf_consts.js@_mkFrame|js/physics/maps/dynamic/gravity-field/gf_consts.js:9|f
+gf_deposit.js@_deposit|js/physics/maps/dynamic/gravity-field/gf_deposit.js:8|m
+gf_deposit.js@_buildSlice|js/physics/maps/dynamic/gravity-field/gf_deposit.js:41|m
+gf_gather.js@sampleInto|js/physics/maps/dynamic/gravity-field/gf_gather.js:9|m
+gf_gather.js@near|js/physics/maps/dynamic/gravity-field/gf_gather.js:31|m
+gf_gather.js@splitR2|js/physics/maps/dynamic/gravity-field/gf_gather.js:33|m
+gf_gather.js@frontR2|js/physics/maps/dynamic/gravity-field/gf_gather.js:38|m
+gf_gather.js@gatherNear|js/physics/maps/dynamic/gravity-field/gf_gather.js:40|m
+gf_gather.js@_subShare|js/physics/maps/dynamic/gravity-field/gf_gather.js:100|m
+gf_gather.js@scanRing|js/physics/maps/dynamic/gravity-field/gf_gather.js:116|m
+gf_overlay.js@drawOverlay|js/physics/maps/dynamic/gravity-field/gf_overlay.js:7|m
+gf_state.js@_r|js/physics/maps/dynamic/gravity-field/gf_state.js:13|m
+gf_state.js@_cr|js/physics/maps/dynamic/gravity-field/gf_state.js:24|m
+gf_state.js@grid|js/physics/maps/dynamic/gravity-field/gf_state.js:36|m
+gf_state.js@enabled|js/physics/maps/dynamic/gravity-field/gf_state.js:64|m
+gf_state.js@active|js/physics/maps/dynamic/gravity-field/gf_state.js:66|m
+gf_state.js@_sleep|js/physics/maps/dynamic/gravity-field/gf_state.js:70|m
+gf_update.js@update|js/physics/maps/dynamic/gravity-field/gf_update.js:12|m
+gf_update.js@_collUpkeep|js/physics/maps/dynamic/gravity-field/gf_update.js:67|m
+gf_update.js@noteCollision|js/physics/maps/dynamic/gravity-field/gf_update.js:82|m

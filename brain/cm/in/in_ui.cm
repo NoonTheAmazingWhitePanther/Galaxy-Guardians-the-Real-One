@@ -1,0 +1,29 @@
+#part 1/1  @(top)+1 … @_handlePanPadMoveRaw+3  (13 blocks)
+#file in_ui.js js/input/in_ui.js 1e234eb55236abc3a0316d817af6360f00c60ae7
+@(top)+1 L1-2
+> // → in_ui.md#file
+> // @role: the HTML DOM interactions — the plain-UI leg of the input priority chain
+@(top)+2 L12
+> // → in_ui.md#view-zoom-min
+@_bindDOMEvents+1 L25
+>     // → in_ui.md#binddomevents
+@_panelZoomMode L107
+>   // → in_ui.md#inui
+@_applyViewZoom+1 L115
+>     // → in_ui.md#applyviewzoom
+@_panelViewFit+1 L154
+>     // → in_ui.md#panelviewfit
+@handleDown+1 L182
+>     // → in_ui.md#handledown
+@handleMove+1 L197
+>     // → in_ui.md#handlemove
+@handleUp+1 L211
+>     // → in_ui.md#handleup
+@_handlePanPadUp+1 L238
+>     // → in_ui.md#handlepanpadup
+@_handlePanPadMoveRaw+1 L258
+> // → in_ui.md#panpad
+@_handlePanPadMoveRaw+2 L263
+>       // → in_ui.md#pan-accel
+@_handlePanPadMoveRaw+3 L297
+>     // → in_ui.md#speed

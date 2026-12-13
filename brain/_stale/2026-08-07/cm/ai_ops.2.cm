@@ -1,0 +1,56 @@
+#part 2/3  @_iterate+2 … @_stabilize+1  (12 blocks)
+#file ai_ops.js js/debug/ai/ai_ops.js d1bfd69a03c09bb27d055d755ea142ef029016bb
+@_iterate+2 L177-180
+>     // THE PLAN. A list is not a queue of commands, it is a chain of steps that
+>     // inherit each other's preconditions. Classify it up front so a failure can
+>     // name what it costs downstream instead of letting six later steps run on a
+>     // world that cannot support them. See de_ai-plan.js.
+@_iterate+3 L184-186
+>       // STALE PRECISION IS NOT PRECISION. This device's floor moved 6x in
+>       // ~45s of measuring; a reading from two minutes ago says nothing about
+>       // now. Past FLOOR_TTL the plan is told "unknown" rather than a fossil.
+@_iterate+4 L210-212
+>         // The await is the whole point — probe/ab/sweep/run are async, and
+>         // firing the next line before the last one settled would measure the
+>         // recovery instead of the thing.
+@_iterate+5 L224-226
+>     // If the plan ENDS with `report`, it already printed. Printing again is
+>     // twice the tokens for the same ledger, and the first copy shows the final
+>     // step as "never reached" because it had not settled yet.
+@cmd_warm+1 L239-241
+>     // EVERY EXIT RUNS PHASE TWO. A grid that is already live, or legitimately
+>     // asleep at SMALL, still leaves an atlas baking — and those are exactly
+>     // the runs where a reader assumes warm did nothing and measures at once.
+@cmd_warm+2 L246-248
+>     // Waiting only ever helps in WARMUP. In the other three the grid is off or
+>     // asleep because it SHOULD be, and "try: warm 480" is an instruction to
+>     // wait for something that cannot arrive. Print the exit instead.
+@cmd_warm+3 L259-262
+>     // BUDGET IN FRAMES, NOT SECONDS. The build advances one slice per frame,
+>     // so warmup is a FRAME count — but while it is cold, gravity runs legacy
+>     // all-pairs at ~1fps, which means a 20-second allowance buys only ~20
+>     // frames and gives up just short. The clock is only a runaway guard.
+@cmd_warm+4 L270-272
+>       // A grid that LEAVES warmup mid-wait — bodies died back under the floor,
+>       // the knob flipped, the lattice re-anchored and voided the build — is no
+>       // longer warming. Report which, rather than timing out with a shrug.
+@cmd_warm+5 L275
+>       // Progress, because a silent 40-second wait is indistinguishable from a hang.
+@cmd_warm+6 L284-293
+>     // ── PHASE TWO: THE ATLAS (GG439) ──────────────────────────────────────
+>     // The grid being live says nothing about the sprite atlas, and a render
+>     // number taken mid-bake is a bake. Wait for a QUIET WINDOW — no
+>     // first-ever billboard for 700ms — rather than a target count, because
+>     // nobody outside DotAtlas knows how many are due.
+>     //
+>     // BOUNDED AND NON-FATAL. A body that never comes on screen never bakes,
+>     // so this must not be able to hang or to fail the step: it reports what
+>     // it saw and hands the decision to the reader. The gravity fact does not
+>     // depend on it — an unsettled atlas costs render accuracy, not physics.
+@_warmAtlas L297-300
+>   /**
+>    * Wait for the sprite atlas to stop baking, then say so either way.
+>    * Never throws, never fails the step, never waits longer than its budget.
+>    */
+@_stabilize+1 L323
+>       // Frames for update() to see the new knob and void the build if it will.

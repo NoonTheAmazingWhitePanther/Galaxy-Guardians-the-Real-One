@@ -1,0 +1,203 @@
+{
+  "source": "js/ui/maps/ma_html-gui-mode.js",
+  "sourceSha": "7c6ca6865eef",
+  "outDir": "js/ui/maps/gui-mode",
+  "barrelHeader": [
+    1,
+    42
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE + OBJECT (S.66).\n//\n// This file was half DATA and half BEHAVIOUR. The data — three element\n// groups, the info-button descriptions, the eleven mode dress codes and the\n// keyframes — is what actually gets edited when a mode changes, and it is now\n// three files you can open without scrolling past a 250-line switch.\n//\n// Adding a mode means one entry in gm_modes.js and, if it needs one, one in\n// gm_descriptions.js. Nothing in gm_map.js has to know.\n//\n// Assembled by descriptor, not Object.assign. The barrel THROWS AT BOOT if\n// two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    234,
+    480,
+    484
+  ],
+  "dropNotes": {
+    "43": "the import block — re-declared in the parts that use each name",
+    "234": "the object opener — the part declares its own literal",
+    "480": "the object closer",
+    "484": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "gm_groups.js",
+      "role": "the three element groups — the right column, the bench cluster, and CORE_KEEP, the one-pager spine no mode may hide",
+      "lines": [
+        [
+          49,
+          57
+        ],
+        {
+          "text": "\nexport { RIGHT_COLUMN, BENCH_CLUSTER, CORE_KEEP };"
+        }
+      ],
+      "exports": [
+        "RIGHT_COLUMN",
+        "BENCH_CLUSTER",
+        "CORE_KEEP"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gm_descriptions.js",
+      "role": "DESCRIPTIONS — the info button's knowledge, keyed by ELEMENT ID, not by mode. What each control on the page is for. A mode may override an entry per id",
+      "lines": [
+        [
+          59,
+          77
+        ],
+        {
+          "text": "\nexport { DESCRIPTIONS };"
+        }
+      ],
+      "exports": [
+        "DESCRIPTIONS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gm_modes.js",
+      "role": "THE MODES — eleven dress codes, each self-contained. This is the file you edit to change what a mode looks like",
+      "lines": [
+        [
+          79,
+          223
+        ],
+        {
+          "text": "\nexport { MODES };"
+        }
+      ],
+      "exports": [
+        "MODES"
+      ],
+      "imports": [
+        {
+          "from": "./gm_groups.js",
+          "names": [
+            "RIGHT_COLUMN",
+            "BENCH_CLUSTER",
+            "CORE_KEEP"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gm_keyframes.js",
+      "role": "KEYFRAMES_CSS — injected once at init, referenced by name from a mode's dress code",
+      "lines": [
+        [
+          225,
+          232
+        ],
+        {
+          "text": "\nexport { KEYFRAMES_CSS };"
+        }
+      ],
+      "exports": [
+        "KEYFRAMES_CSS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gm_map.js",
+      "role": "GuiModeMap — the live state and everything that applies a dress code to the page",
+      "lines": [
+        {
+          "text": "export const MAP = {"
+        },
+        [
+          235,
+          479
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MAP"
+      ],
+      "imports": [
+        {
+          "from": "../../../boot/bo_paster.js",
+          "names": [
+            "Paster"
+          ]
+        },
+        {
+          "from": "../../../debug/de_benchmark.js",
+          "names": [
+            "Benchmark"
+          ]
+        },
+        {
+          "from": "../../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../../../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../../../paint/pt_painting-state.js",
+          "names": [
+            "PaintingState"
+          ]
+        },
+        {
+          "from": "./gm_groups.js",
+          "names": [
+            "RIGHT_COLUMN",
+            "BENCH_CLUSTER",
+            "CORE_KEEP"
+          ]
+        },
+        {
+          "from": "./gm_descriptions.js",
+          "names": [
+            "DESCRIPTIONS"
+          ]
+        },
+        {
+          "from": "./gm_modes.js",
+          "names": [
+            "MODES"
+          ]
+        },
+        {
+          "from": "./gm_keyframes.js",
+          "names": [
+            "KEYFRAMES_CSS"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./gui-mode/gm_map.js",
+        "names": [
+          "MAP"
+        ]
+      }
+    ],
+    "body": [
+      "export const GuiModeMap = MAP;",
+      "",
+      "@@RANGE 482 482"
+    ],
+    "default": {
+      "name": "GuiModeMap",
+      "from": null
+    }
+  }
+}

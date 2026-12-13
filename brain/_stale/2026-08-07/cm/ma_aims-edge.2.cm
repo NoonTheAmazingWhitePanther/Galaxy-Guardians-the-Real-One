@@ -1,0 +1,52 @@
+#part 2/2  @_axisTrouble … @clamp  (6 blocks)
+#file ma_aims-edge.js js/input/maps/static/ma_aims-edge.js 7473221bf949e67b72ce9bb86e25491ae8e27671
+@_axisTrouble L81-86
+> // Automate's per-axis "how much trouble is this axis in," as a fraction:
+> // 0 = safely clear of its relevant edge, 1 = pushed a full margin's-worth
+> // PAST it (fully reversed territory). 0.5 lands exactly at the edge
+> // itself (offset scaled to zero there — "reaches end points at the
+> // side"). Values beyond [0,1] are clamped — being further past the edge
+> // than one full margin doesn't need to reverse any harder.
+@cycleMode L100
+>   /** Tap — cycles which axis is ELIGIBLE for edge-triggered reversal. Has no effect while automate is on (automate always makes both axes eligible together — see computeSign). */
+@toggleAutomate L107
+>   /** Hold — toggles automate, independent of (and overriding) the manual cycle. */
+@computeSign L113-132
+>   /**
+>    * THE shared computation. (anchorX, anchorY) = the point the offset
+>    * gets ADDED TO — the real thumb for Profile 3, the aim for
+>    * ZoomEnhancer's box (never the raw anchor tested directly — see the
+>    * cursor note in the header). (elemW, elemH) — the element's own
+>    * footprint on each axis, default 0 for a point (the crosshair); pass
+>    * BOX_SIZE for the zoom box. Returns { signX, signY } — a single
+>    * multiplier to apply to (baseOffsetX, baseOffsetY) respectively.
+>    *
+>    * Automate: ONE shared scale (`signX === signY` always), driven by
+>    * whichever axis is in the MOST trouble — not two independent per-axis
+>    * values. This is the fix: scaling X and Y separately could point the
+>    * offset in a different direction than it started; scaling both by the
+>    * same factor only ever changes its length, preserving the ratio/
+>    * direction — "the feeling be the same" — until it passes through
+>    * zero and reverses, still as one vector.
+>    *
+>    * Manual: unchanged shape — independent per-axis hard threshold,
+>    * restricted to whichever axis the user selected.
+>    */
+@computeSign+1 L144-148
+>     // Manual — only the ELIGIBLE axis/axes are ever tested for a trigger
+>     // at all; the other stays flat +1 regardless of position, since the
+>     // user never selected it. The eligible one(s) still return to +1 the
+>     // instant the cursor clears the margin — "return normal if I moved
+>     // away into the center where this could not be triggered."
+@clamp L157-167
+>   /**
+>    * The hard, unconditional guarantee — "the offset should never be
+>    * drawn outside of the screen," no exceptions, no mode check. The
+>    * scaling above handles the smooth, camera-like approach; this is the
+>    * backstop for whatever it doesn't quite catch (an unlucky combination
+>    * of a large offset and fast finger movement could still land a few px
+>    * outside the viewport for one frame). Clamps to
+>    * [AUTOMATE_CLAMP_INSET, extent-AUTOMATE_CLAMP_INSET] — "push it back
+>    * to where it needs to be, which is the last pixels of the map."
+>    * Applied always, in every mode — this one is not conditional.
+>    */

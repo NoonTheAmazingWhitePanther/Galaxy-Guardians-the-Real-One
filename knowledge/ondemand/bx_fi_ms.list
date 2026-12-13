@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard ms
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ms.list
+ms_anchor.js|js/core/ms-probe/|45|deab|ANCHORING
+ms_coverage.js|js/core/ms-probe/|57|f5f7|COVERAGE
+ms_entry.js|js/core/ms-probe/|58|a48d|WINDOW,PACK,_makeEntry,_record,_calc,_commit,_probes,_get
+ms_maps.js|js/core/ms-probe/|103|19d9|MAPS
+ms_read.js|js/core/ms-probe/|72|db92|READ
+ms_record.js|js/core/ms-probe/|64|3642|RECORD

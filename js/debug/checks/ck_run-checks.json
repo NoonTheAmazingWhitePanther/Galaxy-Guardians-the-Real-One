@@ -1,0 +1,513 @@
+{
+  "version": "1.002",
+  "note": "REFILLED AT 1.002. Every open item on the repository is here — the device debt (D), what is built and unreachable (B), the standing faults (W), what a gate could settle (G), and the rulings owed (R). An item with auto:false is EYE-ONLY on purpose: nothing in Node can decide it, and pretending otherwise would be the exact failure this list exists to prevent. W.11 CLEARED here. W.12 made honest, and reading it produced a worse finding than the crash. G.1 closed. R.1 is still unanswered; this refill is the second consecutive one and does not settle it.",
+  "eye": "EYE is DERIVED, never stored: de_check-list.js treats an item as EYE unless it has auto:true AND a non-empty cmd array. So an item with no cmd is automatically eye-only, and SEND TO AI BOT skips it. Nothing here needs to declare EYE.",
+  "schema": {
+    "id": "stable string, survives edits — the tick is stored against it",
+    "text": "what to check, one sentence",
+    "auto": "true only if a real command can decide it",
+    "cmd": [
+      "real command lines, verbs that exist, not pseudocode"
+    ],
+    "expect": "what correct output looks like, one sentence",
+    "settles": "what becomes known if this passes, and what becomes known if it fails"
+  },
+  "groups": [
+    {
+      "title": "0 · BOOT — before anything else",
+      "items": [
+        {
+          "id": "boot-loads",
+          "text": "The app boots at all. Contexts moved PAGES out of ge_util and three modules bind it; if that binding is wrong the editor is dead and nothing below matters.",
+          "auto": true,
+          "cmd": [
+            "version"
+          ],
+          "expect": "Prints FLYING GREEN 1.002, ordinal 31002, read from co_version.js — not from the filename.",
+          "settles": "PASS: 1.002 is a program. FAIL: 1.002 is a document, and nine subsystems' worth of claims stay claims."
+        },
+        {
+          "id": "boot-caps",
+          "text": "What this shell can actually do — read once, here, not at the moment of use.",
+          "auto": true,
+          "cmd": [
+            "caps"
+          ],
+          "expect": "Six rows. In the Spck WebView expect several to read no; that is data, not a fault.",
+          "settles": "PASS: later 'not supported' answers are attributable. FAIL: every later capability failure is ambiguous between shell and code."
+        }
+      ]
+    },
+    {
+      "title": "1 · THE OWED DEVICE RUN — first on the list for EIGHT artifacts",
+      "items": [
+        {
+          "id": "hello-knobs",
+          "text": "D.0 · See what is hand-set BEFORE resetting anything. Read-only. It changes nothing. The reason it has not run has never been written down.",
+          "auto": true,
+          "cmd": [
+            "hello knobs"
+          ],
+          "expect": "A list of hand-set knobs, or a statement that none are. Nothing is changed by this command.",
+          "settles": "PASS: every later measurement has a known starting tune. FAIL — or not run: every number this project holds is unattributable, because nobody knows what was dialled when it was taken."
+        },
+        {
+          "id": "hello-raw",
+          "text": "D.1 · The raw test — archive every hand-set knob, reset to code defaults, prove the reset took, drive the raw profile, find the ceiling.",
+          "auto": true,
+          "cmd": [
+            "hello",
+            "hello restore"
+          ],
+          "expect": "A ceiling figure measured from the glass, then the tuning put back.",
+          "settles": "PASS: the raw ceiling is a measured number. FAIL: the model's ceiling was arithmetic and stays arithmetic."
+        },
+        {
+          "id": "floor-first",
+          "text": "What can this device resolve right now? A battery run before a floor is a battery of unfalsifiable numbers.",
+          "auto": true,
+          "cmd": [
+            "floor 4 30"
+          ],
+          "expect": "A spread in ms. Every later delta is judged against twice this.",
+          "settles": "PASS: deltas below 2× the floor can be refused honestly. FAIL: every 'improvement' this project reports could be noise."
+        }
+      ]
+    },
+    {
+      "title": "2 · CONTEXTS — new at 1.002, never on glass",
+      "items": [
+        {
+          "id": "ctx-titles",
+          "text": "D.8 · Open each of the eight contexts and read the title. It now says 'Selection Square · Selection · 2/17' with Defaults badged • DEFAULT. Seventeen pages, not twelve.",
+          "auto": false,
+          "expect": "Eight contexts, seventeen pages, exactly one • DEFAULT badge per context.",
+          "settles": "PASS: the five new Defaults exist on a screen. FAIL: they exist only in Node, and R.2 answers itself — they never become addresses."
+        },
+        {
+          "id": "ctx-layout-survives",
+          "text": "D.9 · THE ONE THAT MATTERS. Arrange the Painting page, approve it, reload, open it again. ru_11 was written on the argument that a rename would have orphaned exactly this. Nothing was renamed, so this must pass.",
+          "auto": false,
+          "expect": "The arrangement you made comes back. Not a tidy factory page.",
+          "settles": "PASS: ru_11's reasoning holds and can be built on. FAIL: ru_11 is wrong, and it must be rewritten BEFORE anything else is built on it."
+        },
+        {
+          "id": "ctx-unknown-mode",
+          "text": "D.10 · Turn InAims on with a profile the table does not name. Used to land on `normal` — the global screen appearing under InAims.",
+          "auto": false,
+          "expect": "Lands on the InAims Default, not on the global page.",
+          "settles": "PASS: the one behaviour change Contexts makes is real. FAIL: pageFor's fallback is not doing what the module claims."
+        },
+        {
+          "id": "ctx-default-unremovable",
+          "text": "Node can decide this one: every context has exactly one Default and it refuses removal.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-page-contexts.mjs",
+            "node scripts/check-page-contexts.mjs --mutate"
+          ],
+          "expect": "70+ PASS / 0 FAIL, and every named mutation fires. FOURTH consecutive clean run needed.",
+          "settles": "PASS: the Default rule is enforced, not just written. FAIL: isRemovable is decoration."
+        }
+      ]
+    },
+    {
+      "title": "3 · THE MEASURE SESSION — 1.001, still never on glass",
+      "items": [
+        {
+          "id": "mx-short-run",
+          "text": "A short hour-run closes and writes pages. Prove the mechanism before committing an hour to it.",
+          "auto": true,
+          "cmd": [
+            "hour 2 title=shakedown probe=off console=off",
+            "hour stop"
+          ],
+          "expect": "A closed session that wrote pages, with probe and console both off in the record.",
+          "settles": "PASS: an hour is worth committing. FAIL: an hour would have been lost to find this out."
+        },
+        {
+          "id": "mx-silence",
+          "text": "During the run, nothing prints into the ring being measured. The console was once ~35% of all JS in a 120-frame window.",
+          "auto": false,
+          "expect": "A silent screen for the whole run.",
+          "settles": "PASS: the figures are of the app. FAIL: the figures are of the instrument (ru_01) and are void."
+        },
+        {
+          "id": "mx-board-fields",
+          "text": "The board states the run: title, probe state, console state, elapsed.",
+          "auto": false,
+          "expect": "All four legible without opening anything else.",
+          "settles": "PASS: a run can be identified after the fact. FAIL: a page of numbers with no provenance."
+        },
+        {
+          "id": "mx-page-paste",
+          "text": "D.3 · Paste one page out. 8000 characters is a guess this project has never checked against a clipboard.",
+          "auto": true,
+          "cmd": [
+            "mx",
+            "page <id> 1"
+          ],
+          "expect": "A page that reaches the clipboard whole and pastes somewhere real, uncut.",
+          "settles": "PASS: PAGE_CAP_DEFAULT is a number. FAIL: it is a wish, and every export budget derived from it is wrong."
+        },
+        {
+          "id": "mx-cap-slider",
+          "text": "The cap slider is the instrument for the paste test, which is why it exists.",
+          "auto": true,
+          "cmd": [
+            "mx cap"
+          ],
+          "expect": "The cap reads back and changes what a page emits.",
+          "settles": "PASS: the paste test can be walked. FAIL: the paste test has one fixed size and cannot find the ceiling."
+        },
+        {
+          "id": "mx-second-verdict",
+          "text": "One run is not a result. The same shakedown, twice.",
+          "auto": true,
+          "cmd": [
+            "hour 2 title=shakedown-2 probe=off console=off",
+            "hour stop"
+          ],
+          "expect": "Two verdicts that agree within the floor from floor-first.",
+          "settles": "PASS: the session is repeatable. FAIL: it is one number and the POCO has not voted."
+        }
+      ]
+    },
+    {
+      "title": "4 · THE PIANO GEOMETRY — argued from arithmetic only",
+      "items": [
+        {
+          "id": "piano-cell-constant",
+          "text": "D.4 · One cell size and one column count at every rate. Step the ladder with the Piano open.",
+          "auto": true,
+          "cmd": [
+            "knob screenTargetFps 5",
+            "knob screenTargetFps 15",
+            "knob screenTargetFps 30",
+            "knob screenTargetFps 60",
+            "knob screenTargetFps 120"
+          ],
+          "expect": "Cell size and column count do not move across the whole ladder.",
+          "settles": "PASS: finding 2 of the Piano session holds. FAIL: the geometry is rate-coupled and the whole finding is void."
+        },
+        {
+          "id": "piano-window-fit",
+          "text": "D.5 · Does the window clear the pads. Both sides, then rotate.",
+          "auto": false,
+          "expect": "Clear on both sides in both orientations.",
+          "settles": "PASS: 'inside, not beside' was the right reading. FAIL: it was not, and the layout argument needs redoing."
+        },
+        {
+          "id": "piano-hit-matches-paint",
+          "text": "D.6 · Tap a key near the left edge. The centring offset is shared between paint and hit-test.",
+          "auto": false,
+          "expect": "The key you touch is the key that lights.",
+          "settles": "PASS: fp_board and fp_rects still read one field. FAIL: they have come apart, and G.4's missing gate is why nobody knew."
+        },
+        {
+          "id": "piano-rotate",
+          "text": "Rotate mid-run with the Piano open.",
+          "auto": false,
+          "expect": "The Piano re-fits. No clipped column, no stale board.",
+          "settles": "PASS: the fit is computed, not cached at first paint. FAIL: it is cached."
+        },
+        {
+          "id": "piano-max-cell",
+          "text": "At the largest cell, the board still draws rather than reporting its own minimum.",
+          "auto": false,
+          "expect": "A drawn board.",
+          "settles": "PASS: the Piano page default arrangement is honest. FAIL: the page opens showing an error, which is worse than opening empty."
+        }
+      ]
+    },
+    {
+      "title": "5 · THE FLOW GRAPH — new at 1.002, boxes and routes, never on glass",
+      "items": [
+        {
+          "id": "flow-boots",
+          "text": "The Flow context exists and its Default opens with the graph already placed.",
+          "auto": false,
+          "expect": "Ninth context 'Flow'. One page, badged • DEFAULT, opening with a drawn graph and not an empty grid.",
+          "settles": "PASS: the graph is reachable by thumb. FAIL: it joins B.1 — built and unreachable."
+        },
+        {
+          "id": "flow-boxes-match-anchor",
+          "text": "Every box in the graph is an ANCHOR entry and every ANCHOR entry that the loop calls is a box.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-flow-graph.mjs",
+            "node scripts/check-flow-graph.mjs --mutate"
+          ],
+          "expect": "0 FAIL and every named mutation fires. THREE consecutive clean runs required before any reading is quoted.",
+          "settles": "PASS: the graph is of the program. FAIL: the graph is a drawing, and a drawing that looks like a measurement is worse than no graph."
+        },
+        {
+          "id": "flow-order-matches-loop",
+          "text": "ORDER in fl_model.js is the source order of MsProbe.call in mn_loop.js. A hand table that has drifted from the loop draws a route the frame does not take.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-flow-graph.mjs"
+          ],
+          "expect": "ORDER and the loop agree step for step, in sequence, with no extra and none missing.",
+          "settles": "PASS: the arrows are the frame. FAIL: the arrows are a memory of the frame, which is the ru_06 failure — the map sharing the bug with the territory."
+        },
+        {
+          "id": "flow-costs-itself",
+          "text": "ru_01. The graph repaints at FLOW_HZ, not per frame, and its own cost appears in its own graph as debug.flowGraph.",
+          "auto": false,
+          "expect": "A box labelled debug.flowGraph, with a number in it, visible in the graph it is drawing.",
+          "settles": "PASS: the instrument declares its own price. FAIL: the graph is invisible to itself, which is exactly the MsProbe-enabling-a-dead-path fault in a new coat."
+        },
+        {
+          "id": "flow-stall-agrees-with-piano",
+          "text": "Open the Flow page, then the Piano. The box the graph names as the stall is the row the Piano tops.",
+          "auto": false,
+          "expect": "Same label, two independent readings.",
+          "settles": "PASS: two witnesses agree and the verdict can be trusted. FAIL: one of them is lying and neither may be quoted until it is known which."
+        },
+        {
+          "id": "flow-gated-edges",
+          "text": "Steps behind Gate.pass draw as conditional, and a gate that is closed shows the route skipping the box rather than the box reading zero.",
+          "auto": false,
+          "expect": "A dashed or bypassed edge, not a 0.00 ms box.",
+          "settles": "PASS: absent and free are told apart. FAIL: a skipped step reads as a free step, which is the single most misleading thing this graph could do."
+        },
+        {
+          "id": "flow-verb",
+          "text": "NEW · `flow`, `flow why`, `flow ask` in the AI console. Same snapshot the Flow page draws (ru_08) so the two cannot disagree.",
+          "auto": true,
+          "cmd": [
+            "flow",
+            "flow why",
+            "flow ask"
+          ],
+          "expect": "flow lists the route in frame order with ms PER FRAME and calls-per-frame. flow why names the stall and the exact ms that must come off it to FIT. flow ask builds the paste block.",
+          "settles": "PASS: the console answers \"why is it stopping\" and not just \"what is biggest\". FAIL: the two surfaces disagree and neither is quotable."
+        }
+      ]
+    },
+    {
+      "title": "6 · PANELS — the claim that started the Free Frame argument",
+      "items": [
+        {
+          "id": "panels-cost",
+          "text": "The claim is that panels drop the FPS more than anything else. It has never been measured. debug.panels is a probed step in the loop and the graph draws it.",
+          "auto": false,
+          "expect": "A number for debug.panels, in ms, next to render.drawAll and physics.tick.",
+          "settles": "PASS: the panels rewrite is aimed at the real bottleneck. FAIL: eight artifacts of belief were aimed at the wrong subsystem, and the blueprint work would have been spent on the second-worst thing."
+        },
+        {
+          "id": "panels-boot-cost",
+          "text": "The claim is that panel BOOT options make load extremely slow. Boot is not in the frame loop, so the graph cannot see it. Timed at the veil instead.",
+          "auto": true,
+          "cmd": [
+            "version",
+            "caps"
+          ],
+          "expect": "Time from first paint to the console accepting input, taken twice.",
+          "settles": "PASS: boot cost is a measured figure. FAIL: 'extremely slow' stays a feeling and no target exists to beat."
+        }
+      ]
+    },
+    {
+      "title": "7 · BUILT AND UNREACHABLE",
+      "items": [
+        {
+          "id": "b1-no-caller",
+          "text": "B.1 · Nothing calls addPage, removePage or FreePages.toggle. The context machinery is complete and no thumb reaches it.",
+          "auto": false,
+          "expect": "Confirmed still true, or a droplist section that reaches all three.",
+          "settles": "PASS as still-true: the ruling holds — half a control is worse than none. Building it half settles nothing."
+        },
+        {
+          "id": "b2-archiveas",
+          "text": "B.2 · removePage hands back archiveAs and nobody files it. The ru_03 contract is untested because there is no caller.",
+          "auto": false,
+          "expect": "Untested, and known to be untested.",
+          "settles": "The first caller must archive on the same day it is written, or the one destructive act in the system ships unguarded."
+        }
+      ]
+    },
+    {
+      "title": "8 · STANDING FAULTS",
+      "items": [
+        {
+          "id": "w11-acorn",
+          "text": "W.11 · CLEARED at 1.002. package.json now declares acorn ^8.12.0. Five gate scripts depended on it and there was no package.json in the work member at all. check-page-contexts could not run on a clean machine.",
+          "auto": true,
+          "cmd": [
+            "npm install",
+            "node scripts/check-page-contexts.mjs"
+          ],
+          "expect": "acorn installs and check-page-contexts runs instead of ERR_MODULE_NOT_FOUND.",
+          "settles": "PASS: five gates become runnable by someone who is not Noon. FAIL: the declaration is wrong and the fault survives its own fix."
+        },
+        {
+          "id": "w12-crashers",
+          "text": "W.12 · Both gates now SKIP with a stated reason instead of throwing. check-dropped-imports had a SECOND fault worse than the crash: it looked for flat filenames in archives that hold js/ trees, so it would have checked ZERO files and exited 0. check-maprule-surface is a finished one-off, not a gate.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-dropped-imports.mjs",
+            "node scripts/check-maprule-surface.mjs"
+          ],
+          "expect": "No stack traces. dropped-imports exits NON-ZERO saying nothing was checked; maprule exits 0 saying it is a tombstone.",
+          "settles": "PASS: neither reads as a broken machine. NEITHER IS YET DOING ITS JOB — see the two new items below."
+        },
+        {
+          "id": "w13-cycle",
+          "text": "W.13 · gv_overrides ↔ gv_render-path import each other. FOUR near-misses across two sessions. ma_page-contexts.js was written with zero imports specifically to stay clear of it. Still uninvestigated.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-boot-graph.mjs"
+          ],
+          "expect": "The cycle named explicitly, with a ruling: safe and why, or broken and how.",
+          "settles": "PASS: five near-misses become zero. FAIL: the next module written near it is the sixth."
+        },
+        {
+          "id": "w14-gm-tick-canvas",
+          "text": "W.14 · gm_tick builds a new canvas element every render, so every claim-time guard in fp_port and WorkWheel is dead code — and fl_port's guard will be dead on arrival for the same reason.",
+          "auto": false,
+          "expect": "Either gm_tick reuses the element, or the guards are removed as the lies they are.",
+          "settles": "PASS: the no-op claim path works and the graph does not clear itself every editor repaint. FAIL: the flow graph flickers once per repaint and nobody can read it."
+        },
+        {
+          "id": "w15-siblings",
+          "text": "W.15 · Nine .js files have no .md sibling: ai_todo, tp_{physics,gui,system,render}, mn_veil, co_post-buffer, co_mem-probe, co_atlas-ledger. There is STILL no gate for ru_09, and the hand census was run wrong once by walking only the work member.",
+          "auto": false,
+          "expect": "Nine, counted across BOTH members. Not 423.",
+          "settles": "PASS: the debt is nine and known. FAIL: a hand census that can be run wrong is not enforcement — see G.1."
+        }
+      ]
+    },
+    {
+      "title": "9 · WHAT A GATE COULD SETTLE WITHOUT THE DEVICE",
+      "items": [
+        {
+          "id": "g1-ru09-gate",
+          "text": "G.1 · ru_09 has no gate. One script walking every .js in work and demanding a sibling .md in either member.",
+          "auto": false,
+          "expect": "A script that reports nine and fires on a mutation that deletes a tenth sibling.",
+          "settles": "PASS: the Sibling Law is enforced. FAIL: it is a rule kept by hand, and the hand has already been wrong once."
+        },
+        {
+          "id": "g4-board-producers",
+          "text": "G.4 · No gate holds the board's two producers together. fp_board paints and fp_rects hit-tests from board.ox. They agree today because they read one field; nothing stops a second centring term.",
+          "auto": false,
+          "expect": "A gate that fails when a second centring term is introduced to either side.",
+          "settles": "PASS: ru_08 is enforced at the board. FAIL: piano-hit-matches-paint is the only detector, and it is an eye test."
+        },
+        {
+          "id": "g5-unwrapper",
+          "text": "NEW · Free Frame needs an AST unwrapper for MsProbe.call('x', () => BODY) → BODY, across 43 sites. A // cannot do it: the work is inside the closure and commenting the line deletes the work.",
+          "auto": false,
+          "expect": "Not built. Awaiting R.7.",
+          "settles": "The play build and the debug build are different text. Whatever is built must carry ONE witness identical in both, or the bake is unfalsifiable — see ru_06."
+        },
+        {
+          "id": "g1-siblings-gate",
+          "text": "G.1 · CLOSED. check-siblings.mjs walks every .js in work and demands a .md in EITHER member. It independently reproduced the hand census: nine, and the same nine.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-siblings.mjs --pair ../<docs>",
+            "node scripts/check-siblings.mjs --pair ../<docs> --mutate"
+          ],
+          "expect": "2 PASS / 0 FAIL, 472/481 documented, declared debt 9. All 3 mutations fire. Refuses a one-member verdict without --solo.",
+          "settles": "PASS: the Sibling Law is enforced, and a TENTH undocumented file is a hard failure. The list may only shrink."
+        },
+        {
+          "id": "w12b-presplit-lost",
+          "text": "NEW · archive/2026/2026-08-02_presplit exists in NEITHER member. Twenty-five plans in scripts/plans reference originals that are gone from the whole constellation. ru_03 says nothing is deleted.",
+          "auto": true,
+          "cmd": [
+            "node scripts/check-dropped-imports.mjs"
+          ],
+          "expect": "25 plans skipped, 0 checked, non-zero exit. The two surviving pre-split trees hold 8 .js files and none of them match a plan.",
+          "settles": "The gate written the day a dropped import cost a boot has been unable to catch that class ever since, and now says so out loud. Restore the tree, or retire the 25 plans. RULING OWED."
+        }
+      ]
+    },
+    {
+      "title": "10 · RULINGS OWED — Noon only",
+      "items": [
+        {
+          "id": "r1-refill",
+          "text": "R.1 · Is the check list refilled at every close as part of ru_05, or only when there is something to say? Asked at 1.001, asked at 1.002, unanswered. The second answer was decided at GG436 and produced eleven silent artifacts.",
+          "auto": false,
+          "expect": "A ruling. This refill is the second consecutive one and does not constitute one.",
+          "settles": "Unanswered a third time, the empty-tray failure recurs by default rather than by decision."
+        },
+        {
+          "id": "r2-known-ids",
+          "text": "R.2 · Does KNOWN_1_001 in check-page-contexts gain the five new ids now, or after they survive a device run? Left deliberately at twelve.",
+          "auto": false,
+          "expect": "A ruling, and it depends on ctx-titles.",
+          "settles": "Five ids that have never booted are not yet addresses anyone's data lives at."
+        },
+        {
+          "id": "r3-nondefault-pages",
+          "text": "R.3 · 'Remove anything that is not Default' would delete nine mode pages, each a live localStorage layout key. ru_03 says nothing is deleted; ru_11 says an unreachable key is an orphaned arrangement.",
+          "auto": false,
+          "expect": "Archive-and-hide, or actual removal. Not both.",
+          "settles": "The wrong answer here silently empties a page the user built, with every gate green."
+        },
+        {
+          "id": "r4-era-rename",
+          "text": "R.4 · Era 4 / SYANIN. bump-version.mjs --era rewrites historical lineage entries (F.3, unfixed), so running it relabels eras 1–3.",
+          "auto": true,
+          "cmd": [
+            "node scripts/bump-version.mjs --dry-run"
+          ],
+          "expect": "It reports what it WOULD write to VERSION_LINEAGE. Read it before deciding.",
+          "settles": "Fix the script first, or hand-edit co_version.js. Running it as-is destroys the lineage of three eras."
+        },
+        {
+          "id": "r5-license",
+          "text": "R.5 · GPL-3 → MIT. Sole author, so relicensable. Prior GPL-3 releases stay GPL-3 permanently and cannot be retracted.",
+          "auto": false,
+          "expect": "A ruling plus a new repository setting.",
+          "settles": "MIT is required for the stated export goal: GPL-3 would infect any Godot/Unreal/Unity project consuming a GG export. That reason is stronger than 'it was a mistake'."
+        },
+        {
+          "id": "r6-name-rights",
+          "text": "R.6 · Copyright does not cover names. Names are trademark. Not legal advice — but the distinction changes what is actually filed.",
+          "auto": false,
+          "expect": "A ruling on what is being protected and where.",
+          "settles": "Filing the wrong instrument protects nothing."
+        },
+        {
+          "id": "r7-flow-order-source",
+          "text": "R.7 · Is ORDER a hand table gated against mn_loop.js (the ANCHOR pattern), or derived from source at build time? Built as a hand table because the ANCHOR precedent exists and a gate can hold it.",
+          "auto": false,
+          "expect": "Confirm or overturn.",
+          "settles": "A derived ORDER cannot drift but reads the loop twice; a hand table can drift but only where a gate is watching."
+        },
+        {
+          "id": "r8-ru12",
+          "text": "R.8 · Is 'the export is not the engine — what reads may not cross the boundary' a rule? Proposed as ru_12.",
+          "auto": false,
+          "expect": "A number and a wording, or a refusal.",
+          "settles": "Without it, the 116 reading-layer references have no stated reason to stay out of a Free Frame export."
+        }
+      ]
+    },
+    {
+      "title": "11 · WHAT THIS SESSION DID NOT ANSWER",
+      "items": [
+        {
+          "id": "ordinal-gap",
+          "text": "Ordinal 31001 is a gap in the ledger. The 1.001 close skipped step 11. ru_05: a gap in an append-only record is recoverable, a wrong line is not. Left standing, not back-filled.",
+          "auto": false,
+          "expect": "Still a gap. Confirm it has not been quietly filled.",
+          "settles": "A back-filled line would be indistinguishable from a real one, which is the worse failure."
+        },
+        {
+          "id": "free-frame-unfunded",
+          "text": "Free Frame plays back baked constants. The constants do not exist because nothing has run on the POCO. Bake from what.",
+          "auto": false,
+          "expect": "Blocked on hello-knobs, hello-raw, floor-first.",
+          "settles": "Until then, 'vibe turned into math' is vibe with decimal places."
+        }
+      ]
+    }
+  ]
+}

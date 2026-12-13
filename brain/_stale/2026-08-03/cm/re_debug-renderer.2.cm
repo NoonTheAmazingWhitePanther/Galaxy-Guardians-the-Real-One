@@ -1,0 +1,61 @@
+#part 2/3  @renderPanel+7 … @_drawChrome+2  (11 blocks)
+#file re_debug-renderer.js js/rendering/re_debug-renderer.js 6864df1ae951aacf73461f5ef50adf2137d2be46
+@renderPanel+7 L163-170
+>     // Selection panel's zoom box / ticker / eye toggle — "on top of" and
+>     // "beneath" the panel per direction, sized to match it exactly. Live
+>     // every frame, same reasoning as the gold title line just above: this
+>     // animates (scrolling ticker, live crop), so it can't live in the
+>     // cached chrome canvas. Applies to both minimized and expanded states
+>     // (drawn before the minimized early-return below), not to shrunk —
+>     // shrunk is a different, more extreme compact mode than what "Minimized
+>     // Panel with a Zoom Box Attached" was describing.
+@renderPanel+8 L176
+>       // Minimized — PanelMasterSlider draws text/knob on main ctx
+@renderPanel+9 L178
+>       // 🖌 edit brush — the minimized panel's OWN editor, bottom-left corner.
+@renderPanel+10 L186-195
+>     // ── Data layer — CACHED ON THE REFRESH CLOCK (the fps fix) ───────────
+>     // This used to redraw live every frame: every line a fillText, every
+>     // ellipsis-fit a binary search of measureText calls, per panel, per
+>     // frame, at dpr×zoom — while updateData() only refreshes the VALUES
+>     // every panel.refreshRate ms anyway. Now the text is drawn into the
+>     // panel's own offscreen canvas only when something actually changed
+>     // (_dataDirty from the refresh tick, scroll, size, scale, or a finger
+>     // on a control) and blitted otherwise. Values update exactly as often
+>     // as they ever did — the refreshRate was always the truth clock; the
+>     // drawing just finally respects it.
+@renderPanel+11 L230
+>     // PanelMasterSlider — interactive, draws on main canvas
+@_drawPinnedTitleLine L237-247
+>   /**
+>    * Two soft "shiny pixel" strands across the top of a pinned panel's
+>    * title bar — gold + white, continuously trading places with each other
+>    * ("flip"), round-capped, and fading softly at both horizontal ends
+>    * instead of cutting off hard. Replaces the old single solid 3px gold
+>    * bar (session note: "too big and wide").
+>    *
+>    * Lives outside the cached chrome canvas on purpose (see renderPanel) —
+>    * it reads performance.now() every call, so it has to actually run
+>    * every frame, not just when the chrome cache is rebuilt.
+>    */
+@_drawPinnedTitleLine+1 L253-256
+>     // Smooth back-and-forth, not a hard snap — one full flip cycle every
+>     // ~2.4s. t=0: strand A gold / strand B white. t=1: the reverse. The
+>     // continuous crossfade through the middle IS the "flip," done as a
+>     // soft blend rather than an instant swap (the "soften fading" part).
+@lerp3+1 L265-266
+>       // Fade in/out at both horizontal ends — a hard-edged strand still
+>       // reads as "too big and wide" even at 1px, a soft one doesn't.
+@_drawChrome L284-288
+>   // Chrome = background, border, amber border, buttons — cached
+>   // `scale` = dpr × current debug-view zoom (see renderPanel) — applied
+>   // once here so every draw call below can keep using pw/ph-relative
+>   // "logical" coordinates unchanged; the canvas itself was already sized
+>   // to cw×ch = pw×scale, ph×scale by the caller.
+@_drawChrome+1 L296-299
+>     // Background
+>     // TODO: Support custom panel backgrounds from panel.config.background.
+>     // Options: solid colour string, gradient descriptor, image URL.
+>     // Null (default) falls through to theme background.
+@_drawChrome+2 L311
+>     // Border

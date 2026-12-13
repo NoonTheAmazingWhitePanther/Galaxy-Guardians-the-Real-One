@@ -1,0 +1,3 @@
+#root js/debug/profile/
+pr_prefs.js 34:_match 37:scanKeys 60:auditKeys 77:_sizeOf 80:exportBundle 96:importBundle 111:keyReport
+pr_store.js 7:_blank 12:_read 18:_write 24:data 26:setName 34:begin 55:summary 72:reset

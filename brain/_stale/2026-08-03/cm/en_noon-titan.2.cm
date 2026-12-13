@@ -1,0 +1,62 @@
+#part 2/3  @(top)+3 … @tick+5  (12 blocks)
+#file en_noon-titan.js js/entities/en_noon-titan.js 98bada75c957758b409204a65976dfe955ef9d72
+@(top)+3 L65-92
+> // ── THE SIEGE — how a Titan is actually hurt ────────────────────────────
+> // THE WEAPON IS A PLANET, and the damage is REAL KINETIC ENERGY in his own
+> // rest frame: E = ½ m v_rel². Nothing here is scored, granted or scaled by
+> // difficulty. A slow drift bounces off him. A fast one opens him up.
+> //
+> // THE CONSEQUENCE, AND IT IS THE WHOLE DESIGN: the cheapest way to reach a
+> // killing speed is a GRAVITY ASSIST off the star he is standing over. It is
+> // not coded. It cannot be coded — it falls out of the solver that was
+> // already running. **The thing he is guarding is the thing that kills him**,
+> // and a player discovers that by doing orbital mechanics rather than by
+> // being told. That is the governing law of `js/fun/` — *Reality. Real. Vs
+> // Children Plays* — paying for itself the first time it is used.
+> //
+> // HONESTY (nr_03 S.7). He is treated as INFINITE MASS in the bounce, so the
+> // planet reflects and he does not recoil. That is **Fake**, declared here,
+> // with a stated cause: he is kinematic (he ignores forces by construction,
+> // which is what makes him free), and a kinematic body cannot take momentum.
+> // The DAMAGE is Real — measured energy, no fudge factor above the threshold.
+> // CALIBRATION, AND ITS HONESTY. These four numbers are DERIVED, not tuned —
+> // there has been no fight to tune them against yet. The derivation: circular
+> // velocity at his orbit is √(G·M/r) = √(0.8 × 182784 / 1008) ≈ 12.0 engine
+> // units, and a typical planet's summed particle mass is roughly 25–70. So an
+> // impact at orbital speed lands ~8 hp, and a gravity assist reaching ~25
+> // lands ~35. Three good slingshots, or a dozen careless nudges.
+> // **They are uncalibrated against real play.** When there is a fight to
+> // balance, they earn a ManualOverrides entry and a panel row (nr_01 O.6) —
+> // not before, because a knob added ahead of a measurement is a knob that
+> // will be set from suspicion.
+@_pick+1 L124
+>   // ── State ─────────────────────────────────────────────────────────────
+@provoke L144-149
+>   /**
+>    * THE ONLY DOOR IN (nr_03 S.59 — one door per state). Called when the
+>    * player touches the star: a tap inside the sun, a planet dropped into
+>    * the burn zone, a nova lit on its surface. Idempotent while he is
+>    * already awake — repeat provocation escalates rather than restarts.
+>    */
+@damage L171-174
+>   /**
+>    * Damage door — the ONE place hp changes (nr_03 S.59). Called by the
+>    * siege below, and available to anything else that earns the right.
+>    */
+@third L190
+>     // He only speaks when it actually cost him something — crossing a third.
+@banish L199
+>   /** Full stand-down — used by the clean-slate path and by a reset. */
+@tick L211
+>   // ── Tick ──────────────────────────────────────────────────────────────
+@tick+1 L218
+>     // Phase promotion: he speaks first, then he hunts.
+@tick+2 L224
+>     // ── Motion — parametric, Fake, and cheap ────────────────────────────
+@tick+3 L232-233
+>       // His own velocity, measured off his actual path rather than assumed
+>       // from the formula — so it stays true if the path ever changes.
+@tick+4 L238
+>     // ── Target + fire ───────────────────────────────────────────────────
+@tick+5 L250
+>     // Floating readouts expire on their own clock, not the frame's.

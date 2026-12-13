@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_drawData+2  (3 blocks)
+#file dg_data.js js/rendering/debug-renderer/dg_data.js 3bee11136c663333939932a09b5c586969a556f1
+@(top)+1 L1-2
+> // → dg_data.md#file
+> // @role: _drawData — 227 lines, the only member that knows about controls, stat charts and baked graph atlases
+@_drawData+1 L12
+>     // → dg_data.md#drawdata
+@_drawData+2 L37
+>           // → dg_data.md#bake

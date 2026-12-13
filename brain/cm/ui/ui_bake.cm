@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @resetCounters  (6 blocks)
+#file ui_bake.js js/ui/ui_bake.js 81ce84a377c242d840bad70c294b2dd85c201c5c
+@(top)+1 L2-5
+> /**
+>  * @role ui_bake — offscreen bake and blit. Draw once, blit every frame,
+>  * redraw only when a declared signature changes.
+>  */
+@(top)+2 L6
+> // → ui_bake.md#file
+@layer L14
+>   // → ui_bake.md#layer
+@drop L43
+>   // → ui_bake.md#drop
+@report L46
+>   // → ui_bake.md#report
+@resetCounters L58
+>   // → ui_bake.md#resetcounters

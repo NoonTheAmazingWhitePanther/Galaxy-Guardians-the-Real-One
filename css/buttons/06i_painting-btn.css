@@ -1,0 +1,38 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 348-382
+@gg-stamp */
+/* PAINTING BUTTON — bottom of the trio. FIX: was safe+pad*4+25.3px,
+   pushed down to clear the old satellite fan's reach — that made this
+   gap 13.3px while every other gap in the column (pan-pad→selection,
+   selection→aims) is a clean 6px. Not equally spaced, confirmed by
+   direct calculation. Restored to the SAME +6-per-step rhythm as the
+   rest of the column (selection: +6, aims: +12, painting: +18) — pan-pad
+   is the reference point this whole column's rhythm is built from.
+   Satellite fan clearance is no longer this button's problem to solve —
+   satellites are moving to canvas rendering (see rules.md), where they
+   layer over the HTML buttons instead of needing the buttons themselves
+   pushed out of the way. This is still the button the Master Slider
+   anchors its top edge to (master-slider-renderer.js), since it's the
+   lowest of the three. */
+#painting-btn {
+    /* grid placement — rightmost column; the mode map may move this */
+    grid-column: -2;
+    grid-row: 5;
+
+    width: var(--pad-size); height: var(--pad-size);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; line-height: 1;
+    cursor: pointer;
+    touch-action: none; user-select: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s, background 0.1s, border-color 0.2s;
+    padding: 0; margin: 0;
+    color: rgba(255,255,255,0.6);
+}
+#painting-btn:active { transform: scale(0.92); }
+

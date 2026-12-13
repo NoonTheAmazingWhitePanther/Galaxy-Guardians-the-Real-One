@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard he
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_he.list
+he_burning-system.js|js/heat/|129|800d|BurningSystem
+he_raw.js|js/debug/ai/hello/|100|8d18|RAW,HELLO_RAW
+he_sweep.js|js/debug/ai/hello/|112|9a63|HELLO_SWEEP
+he_thermal-system.js|js/heat/|71|8e86|SPACE_COLD_C,SUN_HOT_C,COLLISION_HEAT_C,ThermalSystem

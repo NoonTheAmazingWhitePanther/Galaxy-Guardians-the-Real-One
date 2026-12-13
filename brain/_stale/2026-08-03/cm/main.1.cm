@@ -1,0 +1,63 @@
+#part 1/6  @(top)+1 … @mainLoop+3  (11 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@(top)+1 L1-4
+> /**
+>  * js/main.js
+>  * FIXED: Imports unified governors.
+>  */
+@(top)+2 L44-45
+> // LOADED + BATTERY badges — imported for the side effect of registering
+> // window._BootBadge / window._BatteryBadge, which the droplist entries probe.
+@(top)+3 L47-49
+> // The hotkey map — keys bound to droplist ACTIONS. Replaced the deleted
+> // bu_button-definitions.js; imported for its side effect of loading the
+> // saved/seeded bindings before the first keypress can arrive.
+@(top)+4 L69
+> // ✅ NEW SYSTEMS (2026-07-07)
+@(top)+5 L88-97
+> // ── THE RESOLUTION LADDER (2026-07-18, Noon) ──────────────────────────────
+> // Rung 1.0 is whatever the system picked for this screen; everything else is a
+> // multiple of that, so the knob means the same thing on every device instead
+> // of encoding one phone's pixel ratio.
+> //
+> // COST IS QUADRATIC, which is the whole point. At 360×682 CSS with dpr 2 the
+> // buffer is 720×1364 = 982k pixels. Each rung down:
+> //     1.00 → 982k        0.75 → 552k        0.50 → 246k        0.25 → 61k
+> // Half the scale is a QUARTER of the fill. Nothing else in the engine moves a
+> // fill-bound frame that far with one tap.
+@init L104-110
+> /* THE FILE THAT OWNS THE LOOP STARTS THE LOOP.
+>  * init() used to end with requestAnimationFrame(mainLoop), which meant boot
+>  * had to reach back into main.js for the loop and main.js had to reach into
+>  * boot for init — a cycle that only worked because function declarations
+>  * hoist. Moving that one line here removes it: boot stages the world and
+>  * returns, and the loop is started by the module that defines it.
+>  */
+@frameOpsLedger L119-129
+> /* ── THE PROBED PHASES ── §46 THE ANCHOR ─────────────────────────
+>  * Every one of these was an inline arrow inside mainLoop, which is why 34 of
+>  * 55 labels resolved to the single address main.js@mainLoop: an anchor can
+>  * only name a symbol, and an anonymous arrow has no name to give. A stamp
+>  * written against that address could not say WHICH phase it measured.
+>  *
+>  * The arrows are unchanged — same body, same closure over module scope, same
+>  * return value. They are merely bound to a const now, so each phase has an
+>  * address of its own. The name is the label in camelCase, so the mapping
+>  * between a reading and its code is readable in both directions.
+>  */
+@renderDrawAll+1 L166-168
+>       // THE GHOST VIEW — FutureCache's already-computed future, drawn in world
+>       // space on top of the present. Self-gates on ghostViewOn; off, it costs
+>       // one boolean. Bracketed so its price is readable the moment it is on.
+@mainLoop+1 L208-210
+>   // THE VSYNC PROBE opens before ANYTHING else, because the number it wants
+>   // is how late we already are at this instant. Any work above it is work it
+>   // would silently absorb into "lag" and misattribute to the browser.
+@mainLoop+2 L213-217
+>   // §27 THE PROBE LAW — the developer/lean switch, synced first so every
+>   // probe below (including ph_tick's raw-accumulation) obeys this frame's
+>   // state. frame.js is the ROOT of the probe tree: children must sum to it;
+>   // any gap between the sum and frame.js is unprobed territory — the law's
+>   // ledger, not a guess.
+@mainLoop+3 L221
+>   // Resolution changes land here, before anything measures or draws a frame.

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_read  (4 blocks)
+#file sl_util.js js/debug/stats-lab/sl_util.js 59c7ae244215a2c26ff612f84fc3885bbf64cc49
+@(top)+1 L1-2
+> // → sl_util.md#file
+> // @role: the vault key, the engine source registry, the sparkline ring buffers, and the three helpers that turn a source pick into one finished number
+@(top)+2 L7
+> // → sl_util.md#engine
+@(top)+3 L10
+> // → sl_util.md#ring
+@_read L27
+> // → sl_util.md#read

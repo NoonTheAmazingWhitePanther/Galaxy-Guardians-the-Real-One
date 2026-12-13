@@ -1,0 +1,3 @@
+#root js/debug/history/
+hi_store.js 13:_read 17:_write 25:add 55:all 67:delta 109:sorted 116:date 117:size 118:version 119:duration 121:better 127:facets 129:uniq 136:backupDue 146:backupDone 148:clear 150:stats
+hi_todo.js 34:_read 38:_write 45:add 88:toggle 103:check 123:setSettle 134:bySettle 142:remove 147:all 149:byVersion 157:byCategory 164:stats

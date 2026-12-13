@@ -1,0 +1,57 @@
+#part 3/4  @runtime+4 … @download  (10 blocks)
+#file de_export-config.js js/debug/de_export-config.js 82985bee4e8ab9c1c493e3e28aff1a04aa3e4b5f
+@runtime+4 L277-279
+>       // Per-phase rolling averages straight off the pulse's own brackets.
+>       // `other` is everything between the last mark and endFrame — if the
+>       // unmeasured time is inside the loop at all, it lands here.
+@runtime+5 L282-285
+>       // THE SPLIT. `unmeasuredMs` above is one subtraction and says nothing
+>       // about WHERE the time went; these four reconstruct the period from
+>       // both ends of the callback, so lag+js+gap ≈ period and the residual
+>       // is the only thing left unexplained. `verdict` names the owner.
+@runtime+6 L287-288
+>       // Last 40 frames raw, so shape survives the export — a steady 200ms gap
+>       // and a 200ms gap that is really four 50ms stalls are different bugs.
+@runtime+7 L290-292
+>       // THE FIT — how full the beat got and who filled it. `costTable` is the
+>       // deferrable work of the application ranked by MEASURED total ms, so two
+>       // exports can be diffed to see what a change actually moved.
+@snapshot L310
+>   /** The compact report — this is what the button copies. */
+@snapshot+1 L323-326
+>       // Only present when recording is on, so an export with history OFF is
+>       // byte-identical to what it was before this feature existed.
+>       // Present only when a run has been recorded — an export with no capture
+>       // stays exactly the shape it was before this existed.
+@full L336
+>   /** Everything, including the untouched knobs and the config constants. */
+@copy L351-357
+>   /**
+>    * Copy to clipboard. On Android the async clipboard needs a user gesture and
+>    * a secure context; localhost counts, but a plain-http LAN address does not.
+>    * So there is a textarea + execCommand fallback, and if BOTH fail the text is
+>    * still pushed to the console feed — the point is that the report always
+>    * reaches you, even when the copy path is the thing that is broken.
+>    */
+@isWebView L394
+>   /** True when we are inside an Android WebView rather than a real browser. */
+@download L401-419
+>   /**
+>    * Download as a file. (FIXED 2026-07-18 — it did nothing on the POCO.)
+>    *
+>    * Two faults. Mine: the anchor was never appended to the document, and
+>    * several engines refuse to action a click on a detached node — no error,
+>    * no download, no clue. Fixed below.
+>    *
+>    * The device's: the UA carries the `wv` token, so this is an Android
+>    * WEBVIEW, not Chrome. A bare WebView has no download manager wired to it —
+>    * blob URLs and the `download` attribute are both inert unless the host app
+>    * registers a DownloadListener, which editor preview panes do not. The click
+>    * lands, nothing happens, nothing throws. That is not a bug we can fix from
+>    * inside the page.
+>    *
+>    * So it degrades honestly: try the real download, and if we know it cannot
+>    * work, say so out loud and fall back to the sheet — which DOES work in a
+>    * WebView, because selecting text and using Android's own copy/share menu
+>    * never needed a download manager in the first place.
+>    */

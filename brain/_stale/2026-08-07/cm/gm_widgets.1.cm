@@ -1,0 +1,60 @@
+#part 1/2  @(top)+1 … @_viewWidget  (10 blocks)
+#file gm_widgets.js js/ui/maps/gui-materializer/gm_widgets.js 33f728485bc41b3027cc7e36883c558a123aeb53
+@(top)+1 L1-7
+> /**
+>  * gm_widgets — materialising each widget kind into the DOM
+>  *
+>  * Part of GuiMaterializer. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@_buttonWidget+1 L48-50
+>     // THE TWO-GESTURE LAW (in_droplist.js): TAP = the act, LONG = the mode
+>     // switcher — and dialing works with the pack OFF (style changes, nothing
+>     // engages). This is the base debug-btn's tap/hold soul, now on every twin.
+@_buttonWidget+2 L58-68
+>         // AUDITED (Noon 2026-07-20j): on a GROWN pack, blind cycling fought
+>         // the pads (holding CONSOLE could dial elsewhere). LONG on a mode
+>         // pad dials THAT mode; blind cycle only on 1x1 packs.
+>         //
+>         // THE HONEST LONG (audit item 17). Both doors RETURN whether they
+>         // actually spoke, and that return was being thrown away. A non-mode
+>         // entry has no mode to cycle, so cycleMode() returned false — and
+>         // the button pulsed anyway AND set lpFired, which swallowed the tap
+>         // on release. Painting, info, fps-piano, benchmark and every stat
+>         // cell went dead under a slightly slow finger, while playing the
+>         // success animation. No act → no pulse, no lpFired: the tap lives.
+@_keyWidget L98-104
+>   // ── A KEY (Noon 2026-07-26) — its own widget because a key needs PRESS and
+>   // RELEASE as separate events. The generic button widget only acts on
+>   // pointerup, which would make every key tap-only: InKeyboard splits tap
+>   // from hold by DURATION, and the pan bindings are hold bindings, so a
+>   // release-only key could never pan. pointerdown → keydown, pointerup →
+>   // keyup, and `isHeld`/`pressure` read true in between exactly as they do
+>   // for a physical key.
+@_keyWidget+1 L115-120
+>     // ── THE FOUR COLOURS (Noon 2026-07-26) — blue bound · grey unbound ·
+>     // red badly bound (shadowed, unreachable) · yellow called-but-buggy.
+>     // Read from KeyHealth, which derives each verdict from the live registries
+>     // plus observed throws — so a key's colour is always evidence, never a
+>     // hand-kept list that drifted. GREY does not mean dead: an unbound virtual
+>     // key still sends its character into the string buffer.
+@up+1 L151-152
+>     // A finger sliding off a key must RELEASE it — otherwise a held key is
+>     // stuck down in InKeyboard's held-set with nothing left to clear it.
+@mk+1 L185-186
+>     // THE TWO-GESTURE LAW on a knob: TAP −/+ steps once, TAP center toggles
+>     // AUTO⇄MANUAL (a toggle IS a tap act), LONG on −/+ autorepeats the step.
+@step+1 L192-193
+>         // A knob whose hand won't resolve renders normally and does nothing
+>         // on tap — the `?.()` disease in `if` form. Name it once per knob.
+@stopRpt+1 L225-226
+>     // The catalog may not be harvested yet outside the editor — a placed
+>     // knob is reason enough to load it (lazy, once).
+@_viewWidget L232-237
+>   // Live truth on the face of every widget — colors and knob numbers.
+>   // ── A live READING / the UPDATE STACK — THE SEAMLESS LAW twin. One
+>   // continuous surface across its whole w×h footprint, dressed by the
+>   // editor's ONE view painter (GuiEditor.fillView — one visual law, two
+>   // consumers). Read-only, and pointer-events:none: a stats board must
+>   // never eat a touch meant for the sky beneath it.

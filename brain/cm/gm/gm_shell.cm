@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_resolvePage+1  (5 blocks)
+#file gm_shell.js js/ui/maps/gui-materializer/gm_shell.js 8b8e6e5cc8965dd026b869829fca8f52a56d9e63
+@(top)+1 L1-2
+> // → gm_shell.md#file
+> // @role: the materializer itself — live flag, init, page resolution. A part of GuiMaterializer, assembled by the barrel
+@init+1 L21
+>     // → gm_shell.md#init
+@relayout L45
+>   // → gm_shell.md#shell
+@_applyBaseVisibility+1 L62
+>     // → gm_shell.md#applybasevisibility
+@_resolvePage+1 L82
+>     // → gm_shell.md#resolvepage

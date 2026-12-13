@@ -1,0 +1,19 @@
+#part 4/4  @drawWitness … @drawWitness+4  (5 blocks)
+#file co_dormancy.js js/core/co_dormancy.js 715eb4603a69c02b28b350458cccf63090a97b47
+@drawWitness L368-375
+>   // ── Witness overlay (Stage 2 front-half) ────────────────────────────────
+>   // Draws each COLD body gliding between its two nearest cached keyframes at a
+>   // LOCKED alpha — a fixed step per frame, not scaled by real dt or sim speed,
+>   // so the tween always looks the same (the engine's fixed-timestep discipline,
+>   // applied to the visual). Pure overlay: reads cached COMs, never writes sim
+>   // state, so it can't fight cache playback. Called in world space from the
+>   // renderer's onBeforeRestore hook. This is the visual proof-of-motion before
+>   // Stage 2 lets the tween actually DRIVE (and skip integration for) cold bodies.
+@drawWitness+1 L388
+>     // Locked advance — constant per frame. Higher lock = slower, smoother glide.
+@drawWitness+2 L393
+>                               // coasts smoothly; easing here would pulse slow-fast-slow)
+@drawWitness+3 L406
+>       // the keyframe-to-keyframe segment (faint) — the path being interpolated
+@drawWitness+4 L411
+>       // the gliding marker at the locked-tween position

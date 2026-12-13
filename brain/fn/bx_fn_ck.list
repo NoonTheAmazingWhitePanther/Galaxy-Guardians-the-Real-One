@@ -1,0 +1,2 @@
+#root js/debug/checks/
+ck_clip-probe.js 29:makePayload 52:readPayload 80:clipCaps 120:runLadder 182:debugInfo

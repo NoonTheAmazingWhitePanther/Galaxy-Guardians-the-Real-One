@@ -1,0 +1,206 @@
+{
+  "source": "js/debug/de_panel-master.js",
+  "sourceSha": "a3be541c2fa8",
+  "outDir": "js/debug/panel-master",
+  "barrelHeader": [
+    1,
+    10
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// render was 309 lines — more than half the file — and it is the only member\n// that draws. hitTest and getBounds read the SAME geometry constants and must\n// keep agreeing with it (S.33), which is why pm_metrics.js holds those\n// constants once and all three import them rather than each carrying a copy.\n//\n// Assembled by descriptor, not Object.assign, so an accessor added later\n// cannot be silently flattened.\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    11,
+    12,
+    63,
+    542,
+    544
+  ],
+  "dropNotes": {
+    "11": "the import block — re-declared in the parts that use each name",
+    "63": "the object opener — each part declares its own literal",
+    "542": "the object closer",
+    "544": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "pm_metrics.js",
+      "role": "the slider and knob geometry, and the three drawing helpers. ONE copy of the numbers render, hitTest and getBounds must all agree on",
+      "lines": [
+        [
+          14,
+          61
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// None of these is on the barrel.\nexport {\n  SLIDER_W, SLIDER_PAD, THUMB_H, MINIMIZE_BTN_SIZE,\n  KNOB_R, KNOB_PAD_RIGHT, ARC_START, ARC_END,\n  _knobAngle, _fillColor, _drawMixKnob,\n};"
+        }
+      ],
+      "exports": [
+        "SLIDER_W",
+        "SLIDER_PAD",
+        "THUMB_H",
+        "MINIMIZE_BTN_SIZE",
+        "KNOB_R",
+        "KNOB_PAD_RIGHT",
+        "ARC_START",
+        "ARC_END",
+        "_knobAngle",
+        "_fillColor",
+        "_drawMixKnob"
+      ],
+      "imports": []
+    },
+    {
+      "file": "pm_layout.js",
+      "role": "MIX_COLS, the mixer layout, and the fluid sizing — where things go, before anything is drawn",
+      "lines": [
+        {
+          "text": "export const LAYOUT = {"
+        },
+        [
+          65,
+          124
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "LAYOUT"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pm_render.js",
+      "role": "render — 309 lines, the only member that draws",
+      "lines": [
+        {
+          "text": "export const RENDER = {"
+        },
+        [
+          126,
+          434
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "RENDER"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable",
+            "resolveDynamicMax"
+          ]
+        },
+        {
+          "from": "./pm_metrics.js",
+          "names": [
+            "SLIDER_W",
+            "SLIDER_PAD",
+            "THUMB_H",
+            "MINIMIZE_BTN_SIZE",
+            "KNOB_R",
+            "KNOB_PAD_RIGHT",
+            "ARC_START",
+            "ARC_END",
+            "_fillColor",
+            "_drawMixKnob"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pm_hit.js",
+      "role": "hitTest and getBounds — the other readers of the same geometry. If these stop agreeing with render, the slider drags where it is not drawn",
+      "lines": [
+        {
+          "text": "export const HIT = {"
+        },
+        [
+          436,
+          541
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "HIT"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveDynamicMax"
+          ]
+        },
+        {
+          "from": "./pm_metrics.js",
+          "names": [
+            "SLIDER_W",
+            "SLIDER_PAD",
+            "MINIMIZE_BTN_SIZE",
+            "KNOB_R",
+            "KNOB_PAD_RIGHT"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./panel-master/pm_layout.js",
+        "names": [
+          "LAYOUT"
+        ]
+      },
+      {
+        "from": "./panel-master/pm_render.js",
+        "names": [
+          "RENDER"
+        ]
+      },
+      {
+        "from": "./panel-master/pm_hit.js",
+        "names": [
+          "HIT"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['LAYOUT', LAYOUT], ['RENDER', RENDER], ['HIT', HIT]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[PanelMasterSlider] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const PanelMasterSlider = _asm;"
+    ],
+    "default": {
+      "name": "PanelMasterSlider",
+      "from": null
+    }
+  }
+}

@@ -1,0 +1,3 @@
+#root js/debug/ai/grow/
+gr_plan.js 51:score 59:score 67:score 77:score 88:score 97:score 122:growParse 167:growVisualKnobs
+gr_search.js 19:_growQuality 34:_growLeg 61:_growFloor 77:_growProbe 116:_growSearch

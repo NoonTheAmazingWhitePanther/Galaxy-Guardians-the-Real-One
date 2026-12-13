@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file co_dormancy.js js/core/co_dormancy.js 5339df820499a4eea1ed9a7c9ce145c1a79e0650
+@(top)+1 L1-2
+> // → co_dormancy.md#file
+> // @role: THE BARREL for js/core/dormancy/. Stage 1 reads FutureCache as a free oracle and publishes cold/wakeTick per body — it changes NOTHING in the live tick

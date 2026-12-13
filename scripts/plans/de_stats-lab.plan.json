@@ -1,0 +1,279 @@
+{
+  "source": "js/debug/de_stats-lab.js",
+  "sourceSha": "351f3ddfeec2",
+  "outDir": "js/debug/stats-lab",
+  "barrelHeader": [
+    1,
+    52
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// THE REBINDING put persistence with the rows. `_rows` is a module-scope\n// `let`, rebound in clearRows (line 240) and again in load (line 414), and an\n// ES module binding is read-only across files — so its declaration and both\n// writers share sl_rows.js. That file exports TWO objects, ROWS and PERSIST,\n// so the barrel can assemble them in the original member order — persistence\n// came last in the source and comes last here. Everything else only READS _rows, and reads cross\n// freely.\n//\n// migrateFixedStats is 73 lines that exist to run ONCE, turning the old fixed\n// Stats rings into authored rows. It gets its own file so it can be deleted\n// as one file the day the migration is done.\n//\n// Assembled by descriptor, not Object.assign. The barrel THROWS AT BOOT if\n// two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    53,
+    54,
+    126,
+    434,
+    438
+  ],
+  "dropNotes": {
+    "53": "the import block — re-declared in the parts that use each name",
+    "126": "the object opener — each part declares its own literal",
+    "434": "the object closer",
+    "438": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "sl_util.js",
+      "role": "the vault key, the engine source registry, the sparkline ring buffers, and the three helpers that turn a source pick into one finished number",
+      "lines": [
+        [
+          56,
+          61
+        ],
+        {
+          "text": ""
+        },
+        [
+          71,
+          124
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// `_rows` is NOT here — it is rebound, so it lives with its writers in\n// sl_rows.js. None of these is on the barrel.\nexport { LS_KEY, _engine, RING, _hist, _ring, _read, _combine };"
+        }
+      ],
+      "exports": [
+        "LS_KEY",
+        "_engine",
+        "RING",
+        "_hist",
+        "_ring",
+        "_read",
+        "_combine"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sl_sources.js",
+      "role": "what the source dropdown offers — probe sources, engine sources, the grouped menu, and the door a module registers a source through",
+      "lines": [
+        {
+          "text": "export const SOURCES = {"
+        },
+        [
+          127,
+          170
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "SOURCES"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "./sl_util.js",
+          "names": [
+            "_engine"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sl_rows.js",
+      "role": "the user's authored equations AND their persistence — two exported objects from ONE file, because `_rows` is rebound by clearRows and by load and a rebound binding cannot be written from two files. Two objects rather than one so the barrel can assemble them in the original member order",
+      "lines": [
+        [
+          63,
+          69
+        ],
+        {
+          "text": "\nexport const ROWS = {"
+        },
+        [
+          172,
+          241
+        ],
+        {
+          "text": "};"
+        },
+        {
+          "text": "\n// PERSIST is a SECOND export from this file rather than a second file: load()\n// rebinds `_rows` (line 414 of the original) and so must share a module with\n// the declaration. Keeping it separate lets the barrel put it back where it\n// was in the member order — after migrateFixedStats, not before read()."
+        },
+        {
+          "text": "export const PERSIST = {"
+        },
+        [
+          400,
+          433
+        ],
+        {
+          "text": "};"
+        },
+        {
+          "text": "\nexport { _rows };"
+        }
+      ],
+      "exports": [
+        "ROWS",
+        "PERSIST",
+        "_rows"
+      ],
+      "imports": [
+        {
+          "from": "./sl_util.js",
+          "names": [
+            "LS_KEY",
+            "_hist"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sl_read.js",
+      "role": "reading a row live — one row, all rows, the sparkline series, the chart cycle, and the human description",
+      "lines": [
+        {
+          "text": "export const READ = {"
+        },
+        [
+          242,
+          324
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "READ"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "./sl_util.js",
+          "names": [
+            "_engine",
+            "RING",
+            "_hist",
+            "_ring",
+            "_read",
+            "_combine"
+          ]
+        },
+        {
+          "from": "./sl_rows.js",
+          "names": [
+            "_rows"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "sl_migrate.js",
+      "role": "migrateFixedStats — 73 lines that run ONCE, turning the inherited fixed Stats rings into authored rows. Delete this file, not a region, when it is done",
+      "lines": [
+        {
+          "text": "export const MIGRATE = {"
+        },
+        [
+          326,
+          398
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MIGRATE"
+      ],
+      "imports": [
+        {
+          "from": "../de_stats.js",
+          "names": [
+            "Stats"
+          ]
+        },
+        {
+          "from": "./sl_util.js",
+          "names": [
+            "_engine"
+          ]
+        },
+        {
+          "from": "./sl_rows.js",
+          "names": [
+            "_rows"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./stats-lab/sl_sources.js",
+        "names": [
+          "SOURCES"
+        ]
+      },
+      {
+        "from": "./stats-lab/sl_rows.js",
+        "names": [
+          "ROWS",
+          "PERSIST"
+        ]
+      },
+      {
+        "from": "./stats-lab/sl_read.js",
+        "names": [
+          "READ"
+        ]
+      },
+      {
+        "from": "./stats-lab/sl_migrate.js",
+        "names": [
+          "MIGRATE"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['SOURCES', SOURCES], ['ROWS', ROWS], ['READ', READ], ['MIGRATE', MIGRATE], ['PERSIST', PERSIST]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[StatsLab] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const StatsLab = _asm;",
+      "",
+      "@@RANGE 436 436"
+    ],
+    "default": {
+      "name": "StatsLab",
+      "from": null
+    }
+  },
+  "_fix_2026-08-03": "Dropped imports restored after the device boot failure; see scripts/check-dropped-imports.mjs."
+}

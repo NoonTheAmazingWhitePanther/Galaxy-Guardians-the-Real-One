@@ -1,0 +1,43 @@
+#part 3/4  @(top)+20 … @(top)+24  (5 blocks)
+#file ma_ai-recipes.js js/debug/maps/ma_ai-recipes.js db116e02661d94717ffef915089c5d0e737024f7
+@(top)+20 L347-359
+>     // Wall two is load-INDEPENDENT: it is there at zero planets, so it
+>     // cannot be the JS gravity cost. The trail/phosphor surface is a
+>     // full-screen composite that runs whether or not anything is on it -
+>     // first suspect, easiest to rule in or out. Deliberately at zero:
+>     // adding bodies lets wall one back in and muddies the answer.
+>     //
+>     // TWO legs on purpose, and the pair is the finding. trailEnabled is the
+>     // master gate: OFF skips the entire trail pass, so leg one prices the
+>     // WHOLE surface. trailGlowDepth only thins the phosphor ring inside a
+>     // pass that still runs, so leg two prices the DECORATION. Big move on
+>     // one and not the other tells you whether to optimise the pass or
+>     // delete the glow - and if leg one moves nothing at all, the trail is
+>     // exonerated and the next suspect is the sun composite.
+@(top)+21 L373-377
+>     // THE WARM IS NOT OPTIONAL. The gravity grid falls back to a legacy
+>     // path until populated, so a probe fired straight after spawn measures
+>     // an engine that will not exist a second later. And the question is NOT
+>     // "is the near ring expensive" - it is "what ACCURACY does the near
+>     // ring buy for that cost". Read both legs' coverage, not just the ms.
+@(top)+22 L393-397
+>     // 76 cols is a 152x152 grid, never swept while anything was in it. The
+>     // pitches are not arbitrary: 128 is the median already serving three
+>     // maps and the standing candidate for the single dynamic grid, so this
+>     // sweep is also the evidence deciding whether ONE GRID can adopt it
+>     // without a physics regression.
+@(top)+23 L412-419
+>     // A drawImage of a cached sprite should be nanoseconds. 0.237ms means
+>     // it is not behaving like a blit. Candidates: oversized sprites
+>     // (billboardScale), fractional destination coords, per-call scaling
+>     // (bakeK != 1), and a non-GPU-resident source. billboardScale and
+>     // renderScale move the first and third. If NEITHER moves the per-call
+>     // cost, the source is not GPU-resident and that is a different fix.
+>     // Run AFTER the hull went lazy (2026-07-26) so this reads the blit
+>     // alone and not the hull work that used to sit above it.
+@(top)+24 L436-440
+>     // Three counts on purpose. The two paths scale DIFFERENTLY: drawImage is
+>     // charged per call, the pixel verse per pixel touched, so a single count
+>     // can make either look like the winner. The crossover - if there is one -
+>     // is the actual finding, and it is where the RENDER PATH button should
+>     // flip automatically once there is a number behind it.

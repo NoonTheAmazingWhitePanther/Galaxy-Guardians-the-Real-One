@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_actions.js js/debug/fps-piano/fp_actions.js af7bdc9302fa97544ae5e7ab2672ad1f426d0a1a
+@(top)+1 L1-2
+> // → fp_actions.md#file
+> // @role: THE PIANO VERBS — one table from an action string to the thing it does, and one table from an action string to whether it is lit

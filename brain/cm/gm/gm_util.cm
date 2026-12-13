@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gm_util.js js/ui/maps/gui-materializer/gm_util.js 4291ca392616854b2d79986120c0b4bcc7daf2ee
+@(top)+1 L1-2
+> // → gm_util.md#file
+> // @role: the materializer's shared constants and helpers, lifted verbatim
+@(top)+2 L18
+> // → gm_util.md#base-twin

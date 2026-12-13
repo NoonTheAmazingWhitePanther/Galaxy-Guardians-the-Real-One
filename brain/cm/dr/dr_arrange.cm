@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @arrangeToggle  (3 blocks)
+#file dr_arrange.js js/debug/router/dr_arrange.js a7cb0a5bbf7870d6f25be9880733f83c039bb06a
+@(top)+1 L1-2
+> // → dr_arrange.md#file
+> // @role: tetris arrangement — where a panel goes when it cannot stay where it was dropped. A part of DebugRouter, assembled by the barrel
+@toPanelY+1 L14
+>     // → dr_arrange.md#arrangetetris
+@arrangeToggle L65
+>   // → dr_arrange.md#arrange

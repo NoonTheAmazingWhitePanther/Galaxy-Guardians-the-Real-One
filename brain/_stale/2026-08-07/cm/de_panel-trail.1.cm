@@ -1,0 +1,70 @@
+#part 1/2  @(top)+1 … @_stamp  (6 blocks)
+#file de_panel-trail.js js/debug/de_panel-trail.js 73cdbfa2f5624c3e21482568a6a4bb5a93746eb0
+@(top)+1 L1-49
+> /**
+>  * js/debug/de_panel-trail.js
+>  * THE PANEL TRAIL — every panel, one surface, ONE draw call.
+>  *
+>  * THE LAW (Noon, 2026-07-14):
+>  *   "A Trail System for the panels will absolute all drawings and
+>  *    calculations into one draw call. All updates are text only, at ms
+>  *    times. Unless a drag, a change, or any movement occurs."
+>  *
+>  * WHAT WAS HAPPENING
+>  *   DebugRenderer already caches each panel's chrome and data into its own
+>  *   offscreen canvas — good — but drawAll still walked all 22 panels EVERY
+>  *   rendered frame and paid, per panel, per frame:
+>  *     · computeLayout()          (PanelStyle.apply + the whole line walk)
+>  *     · 2× drawImage             (chrome blit + data blit, at dpr×zoom)
+>  *     · PanelMasterSlider.render (LIVE text + knobs, uncached)
+>  *     · the gold pinned title line (LIVE)
+>  *   That is ~44 texture blits and 22 layout passes per frame to show numbers
+>  *   that only CHANGE every refreshRate ms. The refresh clock was always the
+>  *   truth clock; the drawing never respected it at the panel-set level.
+>  *
+>  * WHAT THE TRAIL IS
+>  *   ONE offscreen canvas the size of the real canvas, holding the whole panel
+>  *   layer already composed, with the debug view transform (dpr · pan · zoom)
+>  *   BAKED IN. Per frame the main canvas gets exactly one blit of it.
+>  *
+>  *   A panel re-stamps into the trail ONLY when its key changes — position,
+>  *   size, minimized/shrunk/pinned state, scroll, scale, or _dataDirty (which
+>  *   the refresh clock raises every refreshRate ms). Nothing changed → nothing
+>  *   is drawn, at any cost, and the trail from the last frame is simply shown
+>  *   again. That is the trail: the layer PERSISTS, like a phosphor trail, and
+>  *   is only disturbed where something actually moved.
+>  *
+>  * OVERLAP IS HANDLED, NOT IGNORED
+>  *   Clearing one panel's rect punches a hole through whatever sits under it.
+>  *   So a dirty panel clears the UNION of its old and new rect, then every
+>  *   visible panel intersecting that union is re-stamped in z-order. In
+>  *   practice that is 1–2 panels, not 22.
+>  *
+>  * WHAT STAYS LIVE (deliberately NOT in the trail)
+>  *   Marching ants, the selection band, snap guides — they animate every frame
+>  *   by design and would force a full rebuild every frame if trailed. They
+>  *   keep drawing straight to the main canvas, on top of the blit.
+>  *
+>  * THE HONEST COST
+>  *   A pan or zoom changes the baked transform → full rebuild, every frame of
+>  *   the gesture. That is exactly what today already costs, so the gesture is
+>  *   no worse; everything BETWEEN gestures becomes one drawImage.
+>  */
+@makeCanvas+1 L67
+>   // live readout (bound by surface.json)
+@_panelKey L73-81
+>   /**
+>    * Everything that decides what a panel LOOKS like. Change it → re-stamp.
+>    *
+>    * The key is read BEFORE a stamp (to detect dirt) and stored AFTER one
+>    * (when the flags have been consumed) — so a stamped panel's stored key
+>    * always has the dirty bits at 0, and the next frame compares clean
+>    * against clean. Reading _dataDirty here must therefore be side-effect
+>    * free; it is.
+>    */
+@_transformKey L89
+>   /** The baked transform. Any change here invalidates the ENTIRE surface. */
+@_applyTransform L107
+>   /** Put the trail context into the SAME panel-space the main ctx uses. */
+@_stamp L121
+>   /** Stamp one panel into the trail. This is the ONLY place panels rasterize. */

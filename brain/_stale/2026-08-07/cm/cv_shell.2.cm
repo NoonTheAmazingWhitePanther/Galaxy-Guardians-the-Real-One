@@ -1,0 +1,33 @@
+#part 2/2  @setScale … @_waitForConfig+1  (6 blocks)
+#file cv_shell.js js/debug/console-view/cv_shell.js f10cf92c05a5416e1b989322217b623c7ea4f2d0
+@setScale L141-149
+>   // ── Layout — fit between the debug buttons and the bottom bar ─────────────
+>   // Three gaps, all equal to GAP (the screen's --safe rhythm), measured live
+>   // so the console + its master always fit, at any screen size / rotation:
+>   //   1. debug toggle button  →  console top      (never overlaps the buttons)
+>   //   2. scrolling list       →  console master   (.master margin-top)
+>   //   3. console master       →  bottom bar (#ui)  (never overlaps the bar)
+>   // 👓 ratio — the console follows the same ×1/×2/×3 scale as the panels.
+>   // Implemented with CSS zoom (scales every px style at once); _layout divides
+>   // the JS-owned top/height by the zoom so the box still fits the viewport.
+@_layout+1 L165-168
+>     // TOP: clear debug-btn (the 〰️ toggle — the only top-left button left,
+>     // now that the mode button is gone and its job moved to a long-press on
+>     // this one), by GAP. Falls back to the CSS stack height if it isn't laid
+>     // out yet.
+@_layout+2 L178-179
+>     // BOTTOM: keep GAP above the bottom bar (#ui). Measured live, so the bar's
+>     // real height / wrapping / safe-area never lets it overlap the master.
+@_layout+3 L188-189
+>     // zoom multiplies rendered size — divide the JS geometry so the zoomed
+>     // box lands exactly between the buttons and the bottom bar.
+@_layout+4 L194
+>     // MIDDLE gap: same GAP between the scrolling list and the master box.
+@_waitForConfig+1 L207-213
+>   // Walk every panel's `buttons` lines → one row each, deduped, regrouped by
+>   // SUBJECT (Noon's console law, 2026-07-12): frame skipping is pulled out of
+>   // its home panels into ONE dedicated subject pinned above everything; every
+>   // other subject sorts alphabetically, rows sort alphabetically inside their
+>   // subject, and subjects are COLLAPSIBLE — collapsed by default, header shows
+>   // AUTOMATED, or MANUAL when any knob inside carries a manual override, so a
+>   // subject you won't change never even opens. Collapse state persists.

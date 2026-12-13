@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file pt_phase.js js/physics/tick/pt_phase.js dcc5b1e49045ce6f62cb4ae4802da8f3feda598e
+@(top)+1 L1-2
+> // → pt_phase.md#file
+> // @role: THE ONE CLOCK — every physics bracket opens and closes here, so the number of performance.now() calls per frame is a property of this file and not of the tick

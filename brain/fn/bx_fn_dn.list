@@ -1,0 +1,11 @@
+#root js/input/debug/down/
+dn_blobs.js 7:openResizeBlobs 11:onTap 24:toggle 25:onTap 29:onTap
+dn_chrome.js 8:chromeStage
+dn_claim.js 8:capture 13:block 18:consume 24:claim 30:claimHard 37:syncAims 41:beginPanelDrag
+dn_controls.js 9:controlsStage 16:bodyStage
+dn_extras.js 7:extrasStage
+dn_global.js 10:workWheelStage 18:globalMasterStage
+dn_knobs.js 51:dpr 60:viewport 70:toCanvas 82:knobsStage 158:knobsMove 202:knobsUp 222:knobsCancel
+dn_marquee.js 11:allowed 20:marqueeClear 27:marqueeStage
+dn_master.js 10:resizeGripStage 23:knobDown 53:panelMasterStage
+dn_selection.js 8:inside 11:selectionStage

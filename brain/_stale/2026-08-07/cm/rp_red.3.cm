@@ -1,0 +1,45 @@
+#part 3/3  @tick+2 … @debugInfo+2  (7 blocks)
+#file rp_red.js js/core/render-pulse/rp_red.js 82f9e6dd8a8a3956ef04f0618379c8955a3a8fdb
+@tick+2 L245-261
+>     // ── UNOBSERVABLE IS NOT CLEAN (found by check-red.mjs) ────────────────
+>     // After a tab-away or a paused debugger the gap is thousands of beats.
+>     // The 240 cap correctly refuses to read that as starvation — but the
+>     // first draft then fell through to the fill branch, because `starved`
+>     // was 0. So RED came back from a suspended tab and CLIMBED, on the
+>     // strength of having watched nothing whatsoever.
+>     //
+>     // Zero starvation seen and zero starvation possible are different
+>     // states and only one of them is evidence. A frame RED could not
+>     // observe moves the mask in neither direction: it resyncs and waits
+>     // for a paint it can actually read.
+>     //
+>     // `gap < 1` is the same fault from the other side. RenderPulse RE-ANCHORS
+>     // its grid whenever hz changes — a battery saver dropping a 120Hz panel to
+>     // 60, an external monitor arriving — and beginFrame resets _t0, which
+>     // sends the beat index BACKWARDS. A negative gap is a restarted clock, and
+>     // it is no more readable than a suspended one.
+@tick+3 L266-271
+>     // ── CUT WHAT WENT RED ────────────────────────────────────────────────
+>     // Every ON beat between the last paint and this one was owed a frame and
+>     // did not get one. That is the pulse's own definition of red, and RED
+>     // takes it at face value with no averaging in between.
+>     // The 240 cap that makes this safe is the guard above, and it is the same
+>     // one markRendered uses on its own walk, for the same reason.
+@tick+4 L286-288
+>     // ── FILL BACK IF IT FITS ─────────────────────────────────────────────
+>     // Nothing was owed and missed reaching this paint, so there is room to try
+>     // one more. Oldest first — see the fill-back note above.
+@tick+5 L303-305
+>       // A cut spends the bank. Air earned before the frame broke is not air
+>       // that survived it — carrying it forward would let a key return on the
+>       // strength of calm that a starvation event has already disproved.
+@tick+6 L310-311
+>     // The shimmer meter. Measured on every painted frame including the quiet
+>     // ones, or a controller that had settled would still read as busy.
+@debugInfo+1 L327-329
+>       // How often a method above RED redefined the board underneath it. High
+>       // and rising means RED is layered over something that rewrites
+>       // constantly, and the two are working against each other.
+@debugInfo+2 L337-338
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

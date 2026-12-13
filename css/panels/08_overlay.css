@@ -1,0 +1,172 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 447-600
+@gg-stamp */
+8. OVERLAY ELEMENTS
+======================================== */
+#cursor {
+    position: fixed; width: 14px; height: 14px; border: 2px solid var(--ui-accent);
+    border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%);
+    transition: width 0.15s, height 0.15s; mix-blend-mode: screen; z-index: 150;
+}
+#cursor.holding { width: 8px; height: 8px; border-width: 3px; }
+#hint {
+    position: fixed; bottom: 6px; left: 50%; transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.35); font-size: 10px; pointer-events: none; z-index: 10;
+}
+.fps-counter {
+    position: fixed; top: var(--safe); left: 50%; transform: translateX(-50%);
+    display: inline-flex; align-items: center; justify-content: center; height: 32px;
+    padding: 0 14px; margin: 0; font-family: var(--ui-font); font-size: 19px; font-weight: 700;
+    line-height: 1; letter-spacing: -0.02em; color: var(--ui-accent);
+    text-shadow: 0 0 8px rgba(130,210,255,0.7), 0 0 16px rgba(130,210,255,0.4), 0 2px 4px rgba(0,0,0,0.5);
+    z-index: 60; pointer-events: none; white-space: nowrap;
+}
+.fps-counter.good { color: #7fff7f; text-shadow: 0 0 8px rgba(127,255,127,0.7), 0 0 16px rgba(127,255,127,0.4), 0 2px 4px rgba(0,0,0,0.5); }
+.fps-counter.okay { color: #ffd77f; text-shadow: 0 0 8px rgba(255,215,127,0.7), 0 0 16px rgba(255,215,127,0.4), 0 2px 4px rgba(0,0,0,0.5); }
+.fps-counter.low { color: #ff7f7f; text-shadow: 0 0 8px rgba(255,127,127,0.7), 0 0 16px rgba(255,127,127,0.4), 0 2px 4px rgba(0,0,0,0.5); }
+
+/* DETAIL LINE — sits directly beneath the FPS bar and is DISPLAY:NONE unless
+   something has been bent away from raw. Hidden is the default state in the
+   stylesheet, not a class the script has to remember to add: a first frame
+   that renders before any sample() would otherwise flash an empty box under
+   the counter. `.on` is added only when there is something to say. */
+.fps-detail {
+    position: fixed; top: calc(var(--safe) + 32px); left: 50%; transform: translateX(-50%);
+    display: none; align-items: center; justify-content: center; height: 18px;
+    padding: 0 10px; margin: 0; font-family: var(--ui-font); font-size: 11px; font-weight: 500;
+    line-height: 1; letter-spacing: 0.01em; color: rgba(200, 228, 255, 0.72);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.75);
+    z-index: 60; pointer-events: none; white-space: nowrap;
+}
+.fps-detail.on { display: inline-flex; }
+
+/* BEST PREFERENCES — benchmark trigger, centred just below the FPS counter.
+   REMOVED FROM SCREEN for now: it overlaps the UpdateFeed line. The wiring
+   stays intact — the benchmark is still reachable via the Tetris fan 🏆 —
+   and !important beats the .on toggle, so nothing can re-show it until this
+   rule is deleted. */
+/* AUTOMATIC — governor live self-tuning toggle, directly beneath the FPS
+   text. Same glass language as the bench button; green when engaged. */
+#auto-btn {
+    display: none !important;
+    position: fixed;
+    top: calc(var(--safe) + 36px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: none;
+    align-items: center; justify-content: center;
+    height: 22px; padding: 0 12px;
+    font-family: var(--ui-font); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ui-accent);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 11px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    cursor: pointer; white-space: nowrap;
+    touch-action: none; user-select: none;
+    transition: transform 0.1s, background 0.1s, color 0.2s;
+}
+#auto-btn.on      { display: inline-flex !important; }
+#auto-btn:active  { transform: translateX(-50%) scale(0.94); }
+#auto-btn.engaged { color: #8fe08f; border-color: rgba(143,224,143,0.6); }
+
+/* THE DEAD NOTICE (Noon 2026-07-24) — #auto-btn is no longer a button. The
+   AUTOMATIC governor never had a tick, so the button engaged a flag nobody
+   read. It now carries "Benchmark Not Available" as a reminder and must not
+   look or behave like anything tappable: no pointer, no press transform, no
+   engaged green. It keeps its id so every existing visibility sync still
+   finds it. Remove this block when the Benchmark/Automate rebuild lands. */
+#auto-btn.dead-notice {
+    cursor: default;
+    pointer-events: none;
+    touch-action: auto;
+    color: rgba(255,255,255,0.42);
+    border-style: dashed;
+    border-color: rgba(255,255,255,0.18);
+    box-shadow: none;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+    text-transform: none;
+}
+#auto-btn.dead-notice:active  { transform: translateX(-50%); }
+#auto-btn.dead-notice.engaged { color: rgba(255,255,255,0.42); border-color: rgba(255,255,255,0.18); }
+
+/* THE WEIRD — three dice in a row beneath AUTOMATIC. Same glass; a die
+   flashes gold while its round is being judged. */
+#weird-bar {
+    position: fixed;
+    top: calc(var(--safe) + 64px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: none;
+    gap: 6px;
+}
+#weird-bar.on { display: flex; }
+.weird-die {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 22px; padding: 0 10px;
+    font-family: var(--ui-font); font-size: 11px; font-weight: 700;
+    color: var(--ui-accent);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 11px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    cursor: pointer; white-space: nowrap;
+    touch-action: none; user-select: none;
+}
+.weird-die:active  { transform: scale(0.94); }
+.weird-die.rolling { color: #ffd77f; border-color: rgba(255,215,127,0.6); }
+
+#bench-btn {
+    display: none !important;
+    position: fixed;
+    top: calc(var(--safe) + 92px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: none;
+    align-items: center; justify-content: center;
+    height: 22px; padding: 0 12px;
+    font-family: var(--ui-font); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--ui-accent);
+    background: var(--ui-bg);
+    border: 1px solid var(--ui-border);
+    border-radius: 11px;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 3px 8px rgba(0,0,0,0.4);
+    cursor: pointer; white-space: nowrap;
+    touch-action: none; user-select: none;
+    transition: transform 0.1s, background 0.1s, color 0.2s;
+}
+#bench-btn.on     { display: inline-flex; }
+#bench-btn:active { transform: translateX(-50%) scale(0.94); }
+#bench-btn.busy   { color: #ffd77f; border-color: rgba(255,215,127,0.6); }
+
+/* Benchmark history strip — runs + score/improvement, just under the button. */
+#bench-info {
+    position: fixed;
+    top: calc(var(--safe) + 118px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: none;
+    font-family: var(--ui-font); font-size: 10px; font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(255,255,255,0.6);
+    white-space: nowrap;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+    pointer-events: none;
+}
+#bench-info.on   { display: block; }
+#bench-info .up  { color: #8fe08f; }
+#bench-info .dn  { color: #ffb37f; }
+/* ========================================

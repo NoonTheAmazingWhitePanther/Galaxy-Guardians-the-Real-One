@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_paintBadge  (3 blocks)
+#file cv_rows.js js/debug/console-view/cv_rows.js 7ce5dca02dce8218241677a321f84a910fae5553
+@(top)+1 L1-2
+> // → cv_rows.md#file
+> // @role: building rows and painting them — 193 lines, the largest part of the view
+@_buildRows+1 L11
+>     // → cv_rows.md#buildrows
+@_paintBadge L112
+>   // → cv_rows.md#rows

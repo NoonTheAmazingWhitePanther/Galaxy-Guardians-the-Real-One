@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file co_color-palette.js js/core/co_color-palette.js 71a81c39a1ea5b7db5ac6c0370c297d09c670741
+@(top)+1 L1-2
+> // → co_color-palette.md#file
+> // @role: the planet palettes — six distinct colours per palette, generated from HSL hue shifts
+@(top)+2 L5
+>   // → co_color-palette.md#colorpalette

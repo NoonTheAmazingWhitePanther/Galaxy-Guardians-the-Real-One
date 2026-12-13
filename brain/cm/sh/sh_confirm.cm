@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_shareConfirm+1  (3 blocks)
+#file sh_confirm.js js/debug/ai/share/sh_confirm.js 6ebf7e025cf55d8411344b1c9a6f635b5baf751e
+@(top)+1 L1-2
+> // → sh_confirm.md#file
+> // @role: the share confirm panel
+@_shareConfirm L6
+>   // → sh_confirm.md#confirm
+@_shareConfirm+1 L27
+>       // → sh_confirm.md#shareconfirm

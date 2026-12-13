@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_paint.js js/debug/fps-piano/fp_paint.js a228d82ca7176191760806e04427455b3eaba561
+@(top)+1 L1-2
+> // → fp_paint.md#file
+> // @role: THE PIANO BRUSHES — rounded rects, the two easings, the fade envelope and the chip painter, with no knowledge of what is being drawn

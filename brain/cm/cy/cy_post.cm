@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @say+1  (6 blocks)
+#file cy_post.js js/debug/ai/carry/cy_post.js efed0605b265c97b120841e61ee2df479c3865d4
+@(top)+1 L1-2
+> // → cy_post.md#file
+> // @role: THE POST — one URL instead of five taps, when a network exists. The clipboard path stays as the floor; this beats it only because the far end is a model that can fetch a URL
+@(top)+2 L6
+> // → cy_post.md#post-hosts
+@ggZip L34
+> // → cy_post.md#ggzip
+@ggSeal L45
+> // → cy_post.md#ggseal
+@_carryPost L58
+>   // → cy_post.md#carry-post
+@say+1 L63
+>     // → cy_post.md#carrypost

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_dbgFace+1  (4 blocks)
+#file dl_debug.js js/input/droplist/dl_debug.js 453bd447a3230fcf35f2dc55c33b84906d3b0a65
+@(top)+1 L1-2
+> // → dl_debug.md#file
+> // @role: the DEBUG face dial — the three-face pending state, syncDebugDial, and the cell that drives them
+@_dbgOn+1 L7
+> // → dl_debug.md#dbgpending
+@syncDebugDial L17
+> // → dl_debug.md#syncdebugdial
+@_dbgFace+1 L28
+>   // → dl_debug.md#dbgface

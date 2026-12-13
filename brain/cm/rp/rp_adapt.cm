@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @toggle+1  (4 blocks)
+#file rp_adapt.js js/core/render-pulse/rp_adapt.js feda0ed6eb1731b89ff89e2b050be41b7cdf4914
+@(top)+1 L1-2
+> // → rp_adapt.md#file
+> // @role: THE ADAPT KEY — the piano played by measurement. It reads what the device is already managing and writes the matching pattern, so the cadence is the one you declared and not the one the load left you. Measures nothing new
+@_applyStride L21
+> // → rp_adapt.md#applystride
+@lastSample L34
+>   // → rp_adapt.md#pulseadapt
+@toggle+1 L58
+>     // → rp_adapt.md#tick

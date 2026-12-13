@@ -1,0 +1,66 @@
+#part 3/3  @_toggle … @_say  (16 blocks)
+#file ma_gui-menubar.js js/ui/maps/ma_gui-menubar.js bb57f0a77a0d451bc963d7668af35262a9912c1a
+@_toggle L323-325
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // OPEN / CLOSE
+>   // ═══════════════════════════════════════════════════════════════════════
+@_toggle+1 L332
+>     // Anchor under its own tab where there's room, clamped to the screen.
+@_fill L356-358
+>   // ═══════════════════════════════════════════════════════════════════════
+>   // THE FILL — where the connection mark is actually applied
+>   // ═══════════════════════════════════════════════════════════════════════
+@_fill+1 L414
+>             // NEVER a silent no-op. The tap teaches you what it is.
+@_fill+2 L422
+>     // The honest footer — how much of this menu is real.
+@_fillHotkeys L431-441
+>   /**
+>    * THE HOTKEYS TAB (Noon 2026-07-26) — every key binding, read LIVE from
+>    * InKeyboard and ButtonRegistry at open time.
+>    *
+>    * Never a hand-written table. A hotkey list maintained separately from the
+>    * bindings is a list that will drift, and it will drift about exactly the
+>    * thing you opened it to check. This one cannot: if a binding does not exist,
+>    * it does not appear, and if two systems claim one key the row says so in
+>    * red — which is the failure that silently killed pan-left and pan-right for
+>    * months, visible now the moment you look.
+>    */
+@_fillHotkeys+1 L461
+>     // MOVEMENT first — it is the cluster people come here to check.
+@_fillHotkeys+2 L469
+>     // THE LEGEND — four colours, stated once, at the top where it is read.
+@_fillHotkeys+3 L483-485
+>     // ── BIND A HOTKEY (Noon 2026-07-26) — the same picker that ADDS a button.
+>     // Keys bind to droplist ACTIONS, so anything placeable is also bindable,
+>     // and there is one implementation behind both.
+@line+1 L544-545
+>     // ── ACTIONS — the hotkey map. Tap a row to rebind it, hold-free: this is
+>     // the list Noon edits, so it comes before the read-only button namespace.
+@line+2 L567-569
+>     // The button side of the namespace — these are not InKeyboard bindings, so
+>     // they can never collide with themselves, but they OWN keys and you should
+>     // be able to see which.
+@line+3 L585-586
+>     // Tally across BOTH namespaces — button hotkeys are probed now too, so
+>     // counting only InKeyboard rows would under-report the coverage.
+@_openBind L597-609
+>   /**
+>    * THE BIND PICKER (Noon 2026-07-26) — "bind a hotkey like the add button".
+>    *
+>    * Two steps, in the same shape as InsertAButton: pick the ACTION from the
+>    * droplist (the one registry of acts, carrying its own probe so a dead
+>    * action is visible before you bind it), then pick the KEY from a keyboard.
+>    * Passing an id skips straight to the key step, which is what tapping an
+>    * existing row does.
+>    *
+>    * The key step REFUSES the keys InKeyboard already owns rather than letting
+>    * you create the exact collision this whole system was built to end — those
+>    * keys render red and unpickable, with the binding they'd shadow named.
+>    */
+@pickKey L625
+>     // ── STEP 2: the key ────────────────────────────────────────────────────
+@mk+1 L694
+>     // ── STEP 1: the action ─────────────────────────────────────────────────
+@_say L721
+>   /** One voice for the bar — the update feed if it exists, console otherwise. */

@@ -1,0 +1,31 @@
+#date 2026-09-15  #shard hi
+# anchor | file:line | kind
+hi_store.js@_read|js/debug/history/hi_store.js:13|f
+hi_store.js@_write|js/debug/history/hi_store.js:17|f
+hi_store.js@add|js/debug/history/hi_store.js:25|m
+hi_store.js@all|js/debug/history/hi_store.js:55|m
+hi_store.js@delta|js/debug/history/hi_store.js:67|m
+hi_store.js@sorted|js/debug/history/hi_store.js:109|m
+hi_store.js@date|js/debug/history/hi_store.js:116|m
+hi_store.js@size|js/debug/history/hi_store.js:117|m
+hi_store.js@version|js/debug/history/hi_store.js:118|m
+hi_store.js@duration|js/debug/history/hi_store.js:119|m
+hi_store.js@better|js/debug/history/hi_store.js:121|m
+hi_store.js@facets|js/debug/history/hi_store.js:127|m
+hi_store.js@uniq|js/debug/history/hi_store.js:129|f
+hi_store.js@backupDue|js/debug/history/hi_store.js:136|m
+hi_store.js@backupDone|js/debug/history/hi_store.js:146|m
+hi_store.js@clear|js/debug/history/hi_store.js:148|m
+hi_store.js@stats|js/debug/history/hi_store.js:150|m
+hi_todo.js@_read|js/debug/history/hi_todo.js:34|f
+hi_todo.js@_write|js/debug/history/hi_todo.js:38|f
+hi_todo.js@add|js/debug/history/hi_todo.js:45|m
+hi_todo.js@toggle|js/debug/history/hi_todo.js:88|m
+hi_todo.js@check|js/debug/history/hi_todo.js:103|m
+hi_todo.js@setSettle|js/debug/history/hi_todo.js:123|m
+hi_todo.js@bySettle|js/debug/history/hi_todo.js:134|m
+hi_todo.js@remove|js/debug/history/hi_todo.js:142|m
+hi_todo.js@all|js/debug/history/hi_todo.js:147|m
+hi_todo.js@byVersion|js/debug/history/hi_todo.js:149|m
+hi_todo.js@byCategory|js/debug/history/hi_todo.js:157|m
+hi_todo.js@stats|js/debug/history/hi_todo.js:164|m

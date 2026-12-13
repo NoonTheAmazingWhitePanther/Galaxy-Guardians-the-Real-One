@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @applyGravity  (5 blocks)
+#file pt_gravity.js js/physics/tick/pt_gravity.js 5647849457c08f861cb58d9abb7b289d04ac38ba
+@(top)+1 L1-2
+> // → pt_gravity.md#file
+> // @role: THE FOUR GRAVITY PATHS — sun map or sun exact, then grid, ghost-far cluster or the legacy all-pairs fallback; every path counts itself so the mix is reportable
+@(top)+2 L11
+> // → pt_gravity.md#ghostfaron
+@(top)+3 L17
+> // → pt_gravity.md#gsunmap
+@(top)+4 L19
+> // → pt_gravity.md#gnearchecks
+@applyGravity L67
+> // → pt_gravity.md#applygravity

@@ -1,0 +1,51 @@
+#part 1/4  @(top)+1 … @(top)+4  (4 blocks)
+#file ii_module.js js/input/input/ii_module.js d734daf5b0564dfd9d3fac254d034091f3980eba
+@(top)+1 L1-5
+> /**
+>  * js/input/input/ii_module.js
+>  * InputModule and the six rebound `let`s it writes — gesture mode, the aims charge, and the bulb. Together because an ES module binding cannot be rebound from another file
+>  * Split from js/input/in_input.js (111-192, 211-500) by scripts/split-file.mjs.
+>  */
+@(top)+2 L24-35
+> // AIMS charge delay — a real touch must be held this long before it's
+> // captured as AIMS input at all. Below this threshold, a touch that
+> // releases early is treated as if it never happened for AIMS purposes —
+> // no profile update, no chain fire. Gives the user a moment to "chill"
+> // before a touch commits, and a moment to bail on an accidental graze
+> // before it does anything. See rules.md §8 — this is a standing
+> // principle, not a one-off tuning knob for this feature alone.
+> //
+> // 99ms: increased from the original 25ms. Same reading convention as
+> // before — "0.099s" as a target value in seconds (99ms), not 0.099
+> // milliseconds (99 MICROseconds, which would again be shorter than a
+> // single frame at 60fps and functionally a no-op).
+@(top)+3 L40-53
+> // Which chain owns the CURRENT gesture, decided once on pointerdown and
+> // consulted on every subsequent move/up for it — 'normal' (a satellite/
+> // panel/button/UI/camera claimed it for real, on the real touch — AIMS
+> // never gets involved for the rest of this gesture), 'aims' (missed all
+> // of those, AIMS is on, so this is a charge→profile→aim gesture), or
+> // 'world' (missed all of those, AIMS is off, so this is a plain
+> // SelectionTool/InPlanet tap on the real position, exactly as before
+> // AIMS existed). Explicit tracking, not inferred from which handlers
+> // happen to self-gate true/false — that ambiguity is what let a real,
+> // precise tap on a satellite get swallowed by AIMS's charge timer
+> // instead of ever reaching the satellite at all. See rules.md §8: real
+> // pointer always gets first try at satellite buttons, panels, and
+> // canvas; AIMS never blocks a real, direct hit on any of them — it only
+> // ever engages for a touch that missed all of them.
+@(top)+4 L57-70
+> // ── AIMS Tap Bulb ─────────────────────────────────────────────────────────
+> // "Placing the cursor" (moving the aim via Trackpad/Joystick/Offset) can
+> // leave your actual finger somewhere far from wherever the aim ended up —
+> // Trackpad especially, since it's pure relative delta. The bulb solves
+> // that: after a captured gesture releases, a big, easy target appears
+> // right where your finger ALREADY is (real x,y, not the aim's), and
+> // tapping IT fires a fresh tap at the aim's position — "more manipulation
+> // after placing the cursor," without reaching back to wherever the aim
+> // visually sits. This is the one deliberate exception to "AIMS routes
+> // every touch through the active profile": hitting the bulb is checked
+> // with a REAL, NORMAL point hit-test (real finger x/y against the bulb's
+> // real x/y), overriding AIMS entirely for exactly this one tap — not a
+> // profile, not the charge delay, just "did a real touch land on this
+> // real button." See rules.md §8.

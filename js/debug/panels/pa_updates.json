@@ -1,0 +1,144 @@
+{
+ "id": "updates",
+ "title": "UPDATES",
+ "position": {
+  "x": 16,
+  "y": 460
+ },
+ "refreshRate": 400,
+ "minimized": true,
+ "summaryVariable": "UpdateFeed.debugInfo.standing",
+ "summaryLabel": "lines",
+ "page": "rendering",
+ "lines": [
+  {
+   "type": "header",
+   "text": "UPDATES",
+   "value": "UpdateFeed.debugInfo.pushed",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "— the stack —"
+  },
+  {
+   "type": "display",
+   "text": "pushed (lifetime)",
+   "value": "UpdateFeed.debugInfo.pushed"
+  },
+  {
+   "type": "display",
+   "text": "standing",
+   "value": "UpdateFeed.debugInfo.standing"
+  },
+  {
+   "type": "display",
+   "text": "rows (fits)",
+   "value": "UpdateFeed.debugInfo.rows"
+  },
+  {
+   "type": "display",
+   "text": "line height px",
+   "value": "UpdateFeed.debugInfo.lineH"
+  },
+  {
+   "type": "display",
+   "text": "top edge px",
+   "value": "UpdateFeed.debugInfo.topPx"
+  },
+  {
+   "type": "display",
+   "text": "dress",
+   "value": "UpdateFeed.debugInfo.mode"
+  },
+  {
+   "type": "divider",
+   "text": "— shape —"
+  },
+  {
+   "type": "buttons",
+   "text": "Stack Max",
+   "variable": "ManualOverrides.updStackMax.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 1,
+    "min": 1,
+    "max": 20
+   },
+   "desc": "How many lines may stand at once. Screen room caps this too."
+  },
+  {
+   "type": "buttons",
+   "text": "Font px",
+   "variable": "ManualOverrides.updFontPx.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 1,
+    "min": 8,
+    "max": 18
+   },
+   "desc": "Line height follows the font, so this also changes how many rows fit."
+  },
+  {
+   "type": "divider",
+   "text": "— motion —"
+  },
+  {
+   "type": "buttons",
+   "text": "Slide ms",
+   "variable": "ManualOverrides.updSlideMs.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 20,
+    "min": 60,
+    "max": 600
+   },
+   "desc": "Slide-in from the left and the drop-a-line, one rhythm."
+  },
+  {
+   "type": "buttons",
+   "text": "Hold ms",
+   "variable": "ManualOverrides.updHoldMs.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 200,
+    "min": 400,
+    "max": 8000
+   },
+   "desc": "How long a line nothing pushes survives before retiring itself."
+  },
+  {
+   "type": "buttons",
+   "text": "Fade ms",
+   "variable": "ManualOverrides.updFadeMs.value",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "step": 50,
+    "min": 100,
+    "max": 2000
+   },
+   "desc": "Fade-out on the way out — gentler than the arrival, on purpose."
+  }
+ ]
+}

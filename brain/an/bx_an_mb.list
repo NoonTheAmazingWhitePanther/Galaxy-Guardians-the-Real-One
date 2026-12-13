@@ -1,0 +1,22 @@
+#date 2026-09-15  #shard mb
+# anchor | file:line | kind
+mb_bind.js@_openBind|js/ui/maps/menubar/mb_bind.js:5|m
+mb_bind.js@head|js/ui/maps/menubar/mb_bind.js:12|f
+mb_bind.js@back|js/ui/maps/menubar/mb_bind.js:18|f
+mb_bind.js@pickKey|js/ui/maps/menubar/mb_bind.js:21|f
+mb_bind.js@mk|js/ui/maps/menubar/mb_bind.js:70|f
+mb_bind.js@ok|js/ui/maps/menubar/mb_bind.js:90|f
+mb_bind.js@_say|js/ui/maps/menubar/mb_bind.js:110|m
+mb_fill.js@_fill|js/ui/maps/menubar/mb_fill.js:5|m
+mb_hotkeys.js@_fillHotkeys|js/ui/maps/menubar/mb_hotkeys.js:5|m
+mb_hotkeys.js@wear|js/ui/maps/menubar/mb_hotkeys.js:25|f
+mb_hotkeys.js@mk|js/ui/maps/menubar/mb_hotkeys.js:61|f
+mb_hotkeys.js@line|js/ui/maps/menubar/mb_hotkeys.js:76|f
+mb_model.js@_model|js/ui/maps/menubar/mb_model.js:5|m
+mb_mount.js@mount|js/ui/maps/menubar/mb_mount.js:7|m
+mb_mount.js@_injectCss|js/ui/maps/menubar/mb_mount.js:43|m
+mb_mount.js@_toggle|js/ui/maps/menubar/mb_mount.js:218|m
+mb_mount.js@close|js/ui/maps/menubar/mb_mount.js:234|m
+mb_mount.js@isOpen|js/ui/maps/menubar/mb_mount.js:240|m
+mb_mount.js@_paintTabs|js/ui/maps/menubar/mb_mount.js:242|m
+mb_state.js@bandHeight|js/ui/maps/menubar/mb_state.js:10|m

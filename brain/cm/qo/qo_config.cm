@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @deadline+1  (3 blocks)
+#file qo_config.js js/core/que-ops/qo_config.js 532e0efe295591081fea47eb418723a9e6447ba4
+@(top)+1 L1-2
+> // → qo_config.md#file
+> // @role: declared config — cooling states, order policies, subjects. The exported object stays a facade in co_que-ops.js; these are the module functions it points at
+@(top)+2 L15
+> // → qo_config.md#order-policies
+@deadline+1 L33
+>   // → qo_config.md#subjects

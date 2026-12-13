@@ -1,0 +1,1235 @@
+/* @gg-stamp
+   SuperHorsePirate · authored 2026-08-13 · the Dark Window token sheet
+@gg-stamp */
+1b. THE DARK WINDOW
+========================================
+ONE PALETTE, DECLARED ONCE. Every floating window in this engine used to
+carry its own colours as inline cssText inside its own JS file — seventeen
+windows, seventeen private opinions about what dark is. They had drifted:
+the console's accent was rgb(127,216,255) and the Piano's rgb(130,210,255),
+three units apart on two channels, which is drift and not a decision.
+
+THE AI CONSOLE WINS. It was the window judged best, so its values are the
+tokens and every other window moves to meet it. A window that needs to look
+different should say so with a modifier class, never with a literal.
+
+NOT TOUCHED: --accent-color in 01_theme-vars.css. It dresses bars, pads and
+satellites, not windows. Folding the two is a separate ruling with a much
+wider blast radius, and nobody asked for it.
+
+CANVAS IS A MIRROR, NOT A READER. fp_paint.js draws to a 2D context and
+cannot read a custom property at paint time. Its INK table therefore holds
+copies of these numbers, and scripts/check-window-css.mjs fails when the
+copy stops matching. A mirror nobody checks is a mirror that lies. */
+
+:root {
+    /* the three colours everything else is built from */
+    --win-accent-rgb: 127, 216, 255;
+    --win-body-rgb: 8, 12, 20;
+    --win-well-rgb: 10, 16, 26;
+
+    /* surfaces */
+    --win-bg: rgba(var(--win-body-rgb), 0.94);
+    --win-bar-bg: rgba(var(--win-accent-rgb), 0.09);
+    --win-tools-bg: rgba(var(--win-well-rgb), 0.7);
+    --win-chips-bg: rgba(var(--win-well-rgb), 0.85);
+    --win-gap-bg: rgba(var(--win-well-rgb), 0.75);
+    --win-prompt-bg: rgba(var(--win-well-rgb), 0.96);
+    --win-keys-bg: rgba(4, 8, 14, 0.9);
+    --win-control-bg: rgba(var(--win-accent-rgb), 0.1);
+
+    /* edges — four weights, and no fifth */
+    --win-edge: rgba(var(--win-accent-rgb), 0.45);
+    --win-edge-strong: rgba(var(--win-accent-rgb), 0.32);
+    --win-edge-mid: rgba(var(--win-accent-rgb), 0.22);
+    --win-edge-faint: rgba(var(--win-accent-rgb), 0.14);
+
+    /* ink */
+    --win-accent-ink: #7fd8ff;
+    --win-text: rgba(205, 222, 240, 0.93);
+    --win-text-dim: rgba(190, 215, 240, 0.9);
+    --win-text-bright: rgba(200, 225, 250, 0.95);
+    --win-text-faint: rgba(170, 200, 225, 0.85);
+    --win-input-ink: #eaf4ff;
+
+    /* type — mono for transcripts, system for chrome */
+    --win-mono: 12px/1.45 ui-monospace, Menlo, Consolas, monospace;
+    --win-chrome-font: system-ui, sans-serif;
+
+    /* metrics */
+    --win-radius: 12px;
+    --win-btn-radius: 6px;
+    --win-shadow: 0 10px 34px rgba(0, 0, 0, 0.6);
+
+    /* the key caps — a physical control, so it keeps its own light */
+    --win-key-face: linear-gradient(180deg, #cfe6f6, #8fb4cc);
+    --win-key-ink: #0a1018;
+    --win-key-edge: rgba(0, 0, 0, 0.35);
+    --win-key-lift: 0 2px 0 rgba(0, 0, 0, 0.45);
+    --win-key-open-face: linear-gradient(180deg, #bdf5a0, #7fc45e);
+    --win-key-open-ink: #132008;
+    --win-key-shut-face: linear-gradient(180deg, #5a3030, #3a1e1e);
+    --win-key-shut-ink: #f0d8d8;
+}
+
+/* THE FRAME. position, left, top, width, height and display stay in JS:
+   they are STATE, written by a drag and read by the frame store. Only the
+   look lives here. */
+.gg-win {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    touch-action: manipulation;
+    border-radius: var(--win-radius);
+    background: var(--win-bg);
+    border: 1px solid var(--win-edge);
+    box-shadow: var(--win-shadow);
+    font: var(--win-mono);
+}
+
+.gg-win__bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 9px;
+    flex: 0 0 auto;
+    /* → 01b_window.md#bar-overflow
+     * VISIBLE, NOT HIDDEN. `hidden` here used to clip the button cluster
+     * outright at a narrow frame width — not scrollable-but-offscreen, GONE,
+     * with the close button among the casualties. The bar itself no longer
+     * needs to manage overflow: the title truncates itself (its own
+     * `overflow: hidden; text-overflow: ellipsis`) and .gg-win__barbtns below
+     * owns its own scroll. This rule only has to get out of both of their way. */
+    overflow: visible;
+    cursor: move;
+    background: var(--win-bar-bg);
+    border-bottom: 1px solid var(--win-edge-mid);
+    color: var(--win-accent-ink);
+    font: 700 11px/1.2 var(--win-chrome-font);
+    letter-spacing: 1px;
+}
+
+/* → 01b_window.md#barbtns
+ * THE SCROLLABLE CLUSTER, SEPARATE FROM THE DRAG-HANDLE TITLE. See
+ * ai_shell.md#barbtns for why this is its own element rather than the whole
+ * bar scrolling — the short version is that the title is a pointer-drag
+ * target and this is a native scroll target, and putting both gestures on one
+ * element is the kind of conflict only a real touchscreen can resolve. */
+.gg-win__barbtns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    /* No visible scrollbar on the happy path — a bar this short showing a
+     * scrollbar chrome at full window width would look broken; it only
+     * matters that the content is REACHABLE once it doesn't fit. */
+    scrollbar-width: none;
+}
+.gg-win__barbtns::-webkit-scrollbar { display: none; }
+
+.gg-win__title {
+    white-space: nowrap;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 2px 6px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: move;
+    touch-action: none;
+}
+
+.gg-win__hint {
+    opacity: 0.4;
+    font-weight: 400;
+}
+
+.gg-win__btn {
+    cursor: pointer;
+    padding: 3px 9px;
+    border-radius: var(--win-btn-radius);
+    font: 600 10px var(--win-chrome-font);
+    white-space: nowrap;
+    flex: 0 0 auto;
+    line-height: 1.6;
+    color: var(--win-text-dim);
+    background: var(--win-control-bg);
+    border: 1px solid rgba(var(--win-accent-rgb), 0.28);
+}
+
+.gg-win__tools {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 8px;
+    flex: 0 0 auto;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--win-tools-bg);
+    border-bottom: 1px solid var(--win-edge-faint);
+}
+
+.gg-win__log {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 8px 10px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--win-text);
+    -webkit-overflow-scrolling: touch;
+}
+
+.gg-win__chips {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 6px;
+    background: var(--win-chips-bg);
+    border-top: 1px solid var(--win-edge-faint);
+    -webkit-overflow-scrolling: touch;
+}
+
+.gg-win__chip {
+    flex: 0 0 auto;
+    cursor: pointer;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font: 600 10px var(--win-chrome-font);
+    color: var(--win-text-bright);
+    background: var(--win-control-bg);
+    border: 1px solid var(--win-edge-strong);
+}
+
+.gg-win__keys {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 3px;
+    overflow-x: auto;
+    padding: 6px;
+    background: var(--win-keys-bg);
+    border-top: 1px solid rgba(var(--win-accent-rgb), 0.18);
+    -webkit-overflow-scrolling: touch;
+}
+
+.gg-win__key {
+    flex: 0 0 auto;
+    cursor: pointer;
+    min-width: 34px;
+    text-align: center;
+    padding: 7px 9px;
+    border-radius: 5px 5px 7px 7px;
+    font: 600 10px var(--win-chrome-font);
+    color: var(--win-key-ink);
+    background: var(--win-key-face);
+    border: 1px solid var(--win-key-edge);
+    box-shadow: var(--win-key-lift);
+    user-select: none;
+}
+
+/* PRESSED IS A CLASS, NOT A STYLE WRITE. The old handler set transform and
+   boxShadow by hand on the way down and restored them by hand on the way
+   up, so a pointerup the browser never delivered left a key stuck down. */
+.gg-win__key--down {
+    transform: translateY(2px);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+}
+
+.gg-win__key--wide {
+    padding: 7px 8px;
+    font-weight: 700;
+    margin-right: 5px;
+}
+
+.gg-win__key--open {
+    color: var(--win-key-open-ink);
+    background: var(--win-key-open-face);
+}
+
+.gg-win__key--shut {
+    color: var(--win-key-shut-ink);
+    background: var(--win-key-shut-face);
+}
+
+.gg-win__row {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 9px;
+    background: var(--win-gap-bg);
+    border-top: 1px solid rgba(var(--win-accent-rgb), 0.12);
+    font: 10px var(--win-chrome-font);
+    color: var(--win-text-faint);
+}
+
+.gg-win__slider {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--win-accent-ink);
+}
+
+.gg-win__count {
+    color: var(--win-accent-ink);
+    font-weight: 700;
+    min-width: 52px;
+    text-align: right;
+}
+
+.gg-win__prompt {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 7px 9px;
+    border-top: 1px solid var(--win-edge-mid);
+    background: var(--win-prompt-bg);
+}
+
+.gg-win__caret {
+    color: var(--win-accent-ink);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+/* height is written by grow() every keystroke — that is state, and it stays
+   in JS. max-height is policy and belongs here. */
+.gg-win__input {
+    flex: 1;
+    background: transparent;
+    border: 0;
+    outline: none;
+    color: var(--win-input-ink);
+    resize: none;
+    font: var(--win-mono);
+    min-width: 0;
+    max-height: 28vh;
+    overflow: auto;
+}
+
+.gg-win__grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 22px;
+    height: 22px;
+    cursor: nwse-resize;
+    z-index: 5;
+    touch-action: none;
+    background: linear-gradient(135deg,
+            transparent 48%,
+            rgba(var(--win-accent-rgb), 0.55) 50%,
+            transparent 54%,
+            transparent 62%,
+            rgba(var(--win-accent-rgb), 0.55) 64%,
+            transparent 68%);
+}
+
+/* ── WAVE TWO · THE LIST WINDOW ─────────────────────────────────────────────
+THE CHECK LIST IS THE SECOND WINDOW IN. It is not a transcript: no prompt, no
+keys, no drag. It is a centred modal holding a scrolling list of rows that can
+be ticked. So it takes .gg-win unchanged for the frame and adds the parts a
+list needs — a scroll region, a row, a tick box, a tag.
+
+WHAT MOVED. Its own body was rgba(6,9,16,0.94) against the console's
+rgba(8,12,20,0.94); its border rgba(160,200,255,0.45) against the accent's
+rgba(127,216,255,0.45); its title #9fd4ff against #7fd8ff. Three near-misses,
+none of them a decision. The console wins all three, which is the whole point
+of the sheet.
+
+STATE COLOURS ARE NEW TOKENS, NOT NEW LITERALS. Done, pending and danger were
+spelled out eight times between them inside the JS. They are declared once
+here. They are NOT claimed to be the Piano's greens and ambers — the mirror
+check still lists those as unaligned, and folding them is a later ruling with
+its own blast radius. */
+
+:root {
+    /* state — one green, one amber, one red, and no fourth */
+    --win-ok-ink: #8ef0a8;
+    --win-ok-edge: rgba(140, 240, 168, 0.35);
+    --win-ok-fill: rgba(140, 240, 168, 0.06);
+    --win-ok-box: rgba(140, 240, 168, 0.25);
+    --win-warn-rgb: 255, 215, 127;
+    --win-warn-ink: #ffd77f;
+    --win-warn-edge: rgba(var(--win-warn-rgb), 0.45);
+    --win-danger-ink: #ffb3b3;
+    --win-danger-edge: rgba(255, 140, 140, 0.4);
+    --win-danger-fill: rgba(255, 140, 140, 0.12);
+    --win-danger-bg: rgba(60, 16, 16, 0.96);
+    --win-ok-bg: rgba(10, 32, 20, 0.96);
+
+    /* the muted pass — what a finished row reads like */
+    --win-text-muted: #7f8fa6;
+    --win-text-faded: #5d6b80;
+    --win-revert-ink: #c9a05f;
+    --win-row-bg: rgba(255, 255, 255, 0.025);
+}
+
+/* A MODAL IS NOT A DRAG. The console's position is state a finger writes; this
+   one is centred, always, and never moves — so it is policy and lives here. */
+.gg-win--modal {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99998;
+    width: min(560px, 92vw);
+    max-height: 82vh;
+    user-select: none;
+}
+
+.gg-win--modal .gg-win__bar,
+.gg-win--modal .gg-win__title {
+    cursor: default;
+    touch-action: manipulation;
+}
+
+/* the scrolling middle. .gg-win__log is a transcript — pre-wrap and padded;
+   a list pads its own rows, so this is a second region and not a modifier. */
+.gg-win__scroll {
+    flex: 1 1 auto;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    color: var(--win-text);
+}
+
+.gg-win__note {
+    padding: 8px 12px;
+    color: var(--win-text-faint);
+    border-bottom: 1px solid var(--win-edge-faint);
+}
+
+.gg-win__group {
+    padding: 10px 12px 4px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--win-accent-ink);
+    opacity: 0.85;
+}
+
+.gg-win__error {
+    padding: 16px;
+    color: var(--win-danger-ink);
+}
+
+.gg-win__count--ok {
+    color: var(--win-ok-ink);
+}
+
+.gg-win__count--warn {
+    color: var(--win-warn-ink);
+}
+
+.gg-win__btn--x {
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    background: none;
+    color: var(--win-text);
+    border-color: var(--win-edge-strong);
+    font-size: 13px;
+}
+
+/* THE ROW. Ticked is a class on the row, so every child reads its own faded
+   colour from the cascade instead of a ternary in the builder. */
+.gg-win__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 4px 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    border-radius: var(--win-btn-radius);
+    border: 1px solid var(--win-edge-mid);
+    background: var(--win-row-bg);
+}
+
+.gg-win__item--done {
+    border-color: var(--win-ok-edge);
+    background: var(--win-ok-fill);
+}
+
+.gg-win__check {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    font-size: 13px;
+    color: var(--win-ok-ink);
+    border: 1px solid var(--win-edge-strong);
+    background: transparent;
+}
+
+.gg-win__item--done .gg-win__check {
+    border-color: var(--win-ok-ink);
+    background: var(--win-ok-box);
+}
+
+.gg-win__itembody {
+    flex: 1;
+    min-width: 0;
+}
+
+.gg-win__itemtext {
+    color: var(--win-text);
+}
+
+.gg-win__item--done .gg-win__itemtext,
+.gg-win__item--done .gg-win__itemhow {
+    color: var(--win-text-muted);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+}
+
+.gg-win__itemnote {
+    margin-top: 3px;
+    font-size: 10px;
+    font-style: italic;
+    color: var(--win-text-faint);
+}
+
+.gg-win__itemhow {
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--win-text-dim);
+}
+
+.gg-win__item--done .gg-win__itemnote {
+    color: var(--win-text-faded);
+}
+
+.gg-win__revert {
+    margin-top: 3px;
+    font-size: 10px;
+    color: var(--win-revert-ink);
+}
+
+.gg-win__tag {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 1px 5px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    color: var(--win-accent-ink);
+    border: 1px solid var(--win-edge-strong);
+}
+
+.gg-win__tag--eye {
+    color: var(--win-warn-ink);
+    border-color: var(--win-warn-edge);
+}
+
+.gg-win__tagnote {
+    margin-left: 6px;
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--win-ok-ink);
+}
+
+.gg-win__foot {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px 14px;
+}
+
+.gg-win__action {
+    flex: 1;
+    padding: 8px;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: 0.5px;
+    border-radius: 8px;
+    color: var(--win-danger-ink);
+    background: var(--win-danger-fill);
+    border: 1px solid var(--win-danger-edge);
+}
+
+.gg-win__action--go {
+    flex: 2;
+    font-weight: 700;
+    color: var(--win-accent-ink);
+    background: var(--win-control-bg);
+    border-color: var(--win-edge);
+}
+
+/* THE TOAST is not a window and does not pretend to be one. It borrows the
+   family's ink so a failure message cannot read as a different application. */
+.gg-win__toast {
+    position: fixed;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    z-index: 99999;
+    padding: 9px 14px;
+    pointer-events: none;
+    border-radius: 10px;
+    font: var(--win-mono);
+    color: var(--win-ok-ink);
+    background: var(--win-ok-bg);
+    border: 1px solid var(--win-ok-edge);
+}
+
+.gg-win__toast--bad {
+    color: var(--win-danger-ink);
+    background: var(--win-danger-bg);
+    border-color: var(--win-danger-edge);
+}
+
+/* ── WAVE THREE · SHEETS, CARDS AND SCRIMS ─────────────────────────────────
+FIVE WINDOWS, ONE SHAPE, FIVE COPIES OF IT. The share confirm, the share
+paste, the profile bundle paste, the carry panel and the carry landing were
+written on different days and each grew its own copy of the same three ideas:
+a full-screen sheet with a title and a textarea, a small card floating on a
+dimmed backdrop, and a row of buttons where one is filled and the rest are
+outlined. Four of them even shared a `bst` local — the same button string,
+retyped per file.
+
+WHERE THEY DISAGREED THEY DISAGREED BY A HAIR. Sheet backgrounds were
+rgba(4,7,12,0.97) and rgba(4,7,12,0.98). Warning ink was #ffb4a8 in one file
+and #ffb4b4 in two others. Button radius was 7px on small buttons and 8px on
+big ones with nothing choosing between them. None of that was a decision, so
+none of it survives: the more opaque sheet wins because a full-screen sheet
+that shows the simulation through it is noise, and one warning ink is enough.
+
+STATE IS A CLASS HERE TOO. cy_import armed and disarmed its two restore
+buttons by rewriting cssText four times from a local string. Those are now
+--idle and --armed modifiers, so an arming path that forgets to disarm is a
+class left on, not a colour rebuilt from a variable that has since moved. */
+
+:root {
+    --win-scrim: rgba(4, 7, 12, 0.72);
+    --win-sheet-bg: rgba(4, 7, 12, 0.98);
+    --win-card-bg: rgba(var(--win-body-rgb), 0.98);
+    --win-field-bg: rgba(var(--win-body-rgb), 0.98);
+
+    /* the ink that sits ON the accent, not beside it */
+    --win-on-accent: #04202c;
+    --win-armed-ink: #8fffbe;
+    --win-armed-fill: rgba(120, 255, 170, 0.18);
+    --win-bad-ink: #ffb4b4;
+
+    --win-action-radius: 7px;
+    --win-field-radius: 8px;
+    --win-card-shadow: 0 12px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* the same "this window does not move" ruling the Check List already made */
+.gg-win--card .gg-win__bar,
+.gg-win--card .gg-win__title {
+    cursor: default;
+    touch-action: manipulation;
+}
+
+/* THE SCRIM. A backdrop is not a window — it is the dimming that makes one
+   read as modal, and the surface a tap outside the card lands on. */
+.gg-win__scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--win-scrim);
+}
+
+.gg-win--card {
+    width: min(92vw, 380px);
+    background: var(--win-card-bg);
+    box-shadow: var(--win-card-shadow);
+    line-height: 1.5;
+}
+
+/* THE SHEET. Full screen, no frame — a sheet that drew a border and a radius
+   against the screen edge would be drawing them off it. */
+.gg-win--sheet {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483001;
+    padding: 10px;
+    gap: 8px;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--win-sheet-bg);
+}
+
+.gg-win--over {
+    z-index: 2147483002;
+}
+
+/* a title line with no bar behind it — the sheet's own head */
+.gg-win__head {
+    flex: 0 0 auto;
+    line-height: 1.5;
+    color: var(--win-accent-ink);
+    font: 700 11px system-ui, sans-serif;
+}
+
+.gg-win__sub {
+    font-weight: 400;
+    color: var(--win-text-dim);
+}
+
+.gg-win__body {
+    padding: 11px 12px;
+}
+
+.gg-win__lead {
+    color: var(--win-accent-ink);
+}
+
+.gg-win__dim {
+    margin-top: 3px;
+    opacity: 0.72;
+}
+
+.gg-win__warn {
+    margin-top: 9px;
+    color: var(--win-bad-ink);
+}
+
+.gg-win__msg {
+    flex: 0 0 auto;
+    color: var(--win-text-faint);
+    font: 11px/1.45 system-ui, sans-serif;
+}
+
+.gg-win__msg--bad {
+    color: var(--win-bad-ink);
+}
+
+.gg-win__msg--ok {
+    color: var(--win-armed-ink);
+}
+
+.gg-win__msg--tall {
+    min-height: 3em;
+}
+
+.gg-win__field {
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--win-field-radius);
+    background: var(--win-field-bg);
+    color: var(--win-input-ink);
+    border: 1px solid var(--win-edge);
+    font: 11px/1.4 ui-monospace, monospace;
+}
+
+/* a row of buttons. .gg-win__row is the console's slider strip and carries a
+   background; this carries none, because it sits on whatever it is put on. */
+.gg-win__actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+}
+
+.gg-win__actions--end {
+    justify-content: flex-end;
+    padding: 9px 12px 12px;
+}
+
+.gg-win__actions--wrap {
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* BUTTON WEIGHTS. .gg-win__btn is the outlined default and already existed.
+   Everything below changes only its fill and its ink. */
+.gg-win__btn--primary {
+    padding: 6px 15px;
+    border-radius: var(--win-action-radius);
+    font: 700 11px system-ui, sans-serif;
+    letter-spacing: 0.5px;
+    color: var(--win-on-accent);
+    background: var(--win-accent-ink);
+    border-color: var(--win-accent-ink);
+}
+
+.gg-win__btn--ghost {
+    padding: 6px 15px;
+    border-radius: var(--win-action-radius);
+    font: 700 11px system-ui, sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.gg-win__btn--big {
+    padding: 10px 14px;
+    border-radius: var(--win-field-radius);
+    font: 700 12px system-ui, sans-serif;
+    text-align: center;
+    letter-spacing: 0;
+}
+
+.gg-win__btn--grow {
+    flex: 1 1 auto;
+}
+
+.gg-win__btn--danger {
+    color: var(--win-danger-ink);
+    background: rgba(255, 120, 120, 0.1);
+    border-color: rgba(255, 120, 120, 0.28);
+}
+
+/* DISARMED IS A LOOK, NOT A DISABLED ATTRIBUTE. The button still takes the
+   tap — it answers "press CHECK first" — so it must not read as dead. */
+.gg-win__btn--idle {
+    color: rgba(190, 215, 240, 0.5);
+    background: rgba(var(--win-accent-rgb), 0.08);
+    border-color: transparent;
+}
+
+.gg-win__btn--armed {
+    color: var(--win-on-accent);
+    background: var(--win-armed-ink);
+    border-color: var(--win-armed-ink);
+}
+
+/* the part counter — one dot per chunk, three states */
+.gg-win__dots {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.gg-win__dot {
+    min-width: 22px;
+    text-align: center;
+    padding: 3px 5px;
+    border-radius: 5px;
+    font: 700 10px ui-monospace, monospace;
+    color: rgba(190, 215, 240, 0.55);
+    background: rgba(var(--win-accent-rgb), 0.08);
+}
+
+.gg-win__dot--done {
+    color: var(--win-armed-ink);
+    background: var(--win-armed-fill);
+}
+
+.gg-win__dot--now {
+    color: var(--win-on-accent);
+    background: var(--win-accent-ink);
+}
+
+/* ========================================
+   WAVE FIVE — THE HISTORY SHEET
+   ========================================
+   A BOTTOM SHEET IS NOT THE SHEET. .gg-win--sheet is full screen and
+   therefore frameless — it would draw a border off the screen edge. This one
+   docks to the bottom, keeps a top radius and throws its shadow upward. Two
+   forms named separately rather than one form carrying an exception.
+
+   WHAT THE HISTORY PANEL'S OWN C TABLE SAID, AND WHAT IT SAYS NOW. Six
+   colours, five of them near-misses of tokens that already existed: cyan
+   #7fd8ff was exact; dim rgba(190,215,240,0.62) against --win-text-dim's
+   0.9; line 0.16 against --win-edge-faint's 0.14; warm #8ce99a against
+   --win-ok-ink #8ef0a8; cold #ffb4a8, which wave three had ALREADY ruled on
+   and folded into --win-bad-ink. The table is gone; the sheet wins each. */
+
+.gg-win__scrim--dock {
+    align-items: flex-end;
+}
+
+.gg-win--dock {
+    width: min(96vw, 460px);
+    max-height: 84vh;
+    border-radius: var(--win-radius) var(--win-radius) 0 0;
+    border-bottom: none;
+    box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.75);
+    background: var(--win-card-bg);
+    color: var(--win-text);
+}
+
+/* the bar of a window nobody drags */
+.gg-win__bar--still {
+    cursor: default;
+    letter-spacing: 1px;
+    font: 700 11px system-ui, sans-serif;
+}
+
+.gg-win__chip--on {
+    color: var(--win-on-accent);
+    background: var(--win-accent-ink);
+    border-color: var(--win-accent-ink);
+}
+
+/* THE FOLD — a group band that opens. Distinct from .gg-win__group, which is
+   a label and not a control; conflating them would put a cursor on a caption. */
+.gg-win__fold {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    margin: 12px 8px 0;
+    padding: 8px 10px;
+    border-radius: var(--win-field-radius);
+    background: rgba(var(--win-accent-rgb), 0.055);
+    border: 1px solid transparent;
+}
+
+.gg-win__fold--first {
+    margin-top: 4px;
+}
+
+.gg-win__fold--open {
+    background: rgba(var(--win-accent-rgb), 0.12);
+    border-color: var(--win-edge-faint);
+}
+
+.gg-win__foldtext {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.gg-win__foldname {
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--win-accent-ink);
+}
+
+.gg-win__foldmeta {
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--win-text-faint);
+}
+
+/* ONE RECORDED RUN. The verdict is a colour in two places — a left edge and a
+   word — so it is one modifier on the entry and one on the word, never a
+   colour computed twice. */
+.gg-win__entry {
+    margin: 6px 12px 0;
+    padding: 8px 10px;
+    border-radius: var(--win-field-radius);
+    background: var(--win-row-bg);
+    border-left: 2px solid var(--win-text-faint);
+}
+
+.gg-win__entry--worked { border-left-color: var(--win-ok-ink); }
+.gg-win__entry--broke  { border-left-color: var(--win-bad-ink); }
+
+.gg-win__entryhead {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+}
+
+.gg-win__entrytitle {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.gg-win__verdict {
+    flex: 0 0 auto;
+    font: 700 10px system-ui, sans-serif;
+    color: var(--win-text-faint);
+}
+
+.gg-win__verdict--worked { color: var(--win-ok-ink); }
+.gg-win__verdict--broke  { color: var(--win-bad-ink); }
+
+.gg-win__meta {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--win-text-faint);
+}
+
+.gg-win__meta--verdict {
+    opacity: 0.85;
+    color: var(--win-text-faint);
+}
+
+.gg-win__meta--verdict.gg-win__verdict--worked { color: var(--win-ok-ink); }
+.gg-win__meta--verdict.gg-win__verdict--broke  { color: var(--win-bad-ink); }
+
+.gg-win__index {
+    flex: 0 0 auto;
+    font-size: 10px;
+    color: var(--win-text-faint);
+}
+
+.gg-win__empty {
+    padding: 22px 14px;
+    text-align: center;
+    color: var(--win-text-faint);
+}
+/* the scroll body of a picker: rows carry their own margin, so the surface
+   pads only enough to keep them off the frame */
+.gg-win__scroll--pad {
+    padding: 6px 4px;
+}
+
+/* A DOCK THAT FILLS versus a dock that hugs. The History sheet is a browser —
+   it wants the same box whether there are two runs or two hundred. The
+   template picker is a list you close — it wants to be as tall as its
+   content. Same form, one modifier, rather than two forms. */
+.gg-win--dock--fill {
+    height: min(84vh, 760px);
+}
+
+/* THE PICK ROW — a choice you can take back, which is why the mark is drawn
+   and not a checkbox: ◉ and ○ read at a glance on a phone at arm's length. */
+.gg-win__pick {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 7px 9px;
+    margin: 2px 5px;
+    cursor: pointer;
+    border-radius: var(--win-field-radius);
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.gg-win__pick--on {
+    background: rgba(var(--win-accent-rgb), 0.13);
+    border-color: rgba(var(--win-accent-rgb), 0.34);
+}
+
+.gg-win__mark {
+    flex: 0 0 auto;
+    width: 15px;
+    text-align: center;
+    color: var(--win-accent-ink);
+}
+
+.gg-win__picktext {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.gg-win__picksub {
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+.gg-win__pickblurb {
+    margin-top: 2px;
+    font-size: 11px;
+    opacity: 0.5;
+}
+
+.gg-win__tally {
+    flex: 1 1 auto;
+    font-size: 11px;
+    opacity: 0.75;
+}
+
+/* ========================================
+   WAVE SEVEN — THE ALERT
+   ========================================
+   A WARNING IS NOT A WINDOW WEARING A DIFFERENT COLOUR. The trapped-shell
+   notice is amber on brown on purpose: it is the one surface in this engine
+   that says the machine is holding your work hostage, and it must not read as
+   ordinary chrome. So it does NOT take the blue palette.
+
+   EVERY NUMBER BELOW IS THE ONE ui_webview-warn.js ALREADY HAD. Nothing was
+   picked, adjusted or improved — the colours moved out of one module and into
+   the one place a second warning would look before inventing a second brown.
+   If any of them is wrong it was wrong before this file existed. */
+:root {
+    --win-alert-bg: rgba(20, 10, 6, 0.97);
+    --win-alert-edge: rgba(255, 190, 120, 0.5);
+    --win-alert-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+    --win-alert-ink: #ffca8f;
+    --win-alert-on: #20130a;
+    --win-alert-text: rgba(235, 225, 215, 0.92);
+    --win-alert-text-dim: rgba(235, 225, 215, 0.78);
+    --win-alert-text-faint: rgba(235, 225, 215, 0.6);
+}
+
+/* THE BANNER IS A SHAPE; THE SKIN IS A SEPARATE WORD. Two of these exist and
+   they are not variants of each other in meaning — one says the shell has
+   your work, the other says stand up. Same box, different voice, so the box
+   is declared once and each voice paints it. A second copy of the geometry
+   would drift the moment either moved.
+   NEITHER TAKES A SCRIM. There is nothing behind them to dim: the app is
+   running fine, and neither is asking to be the only thing on screen. */
+.gg-win--banner {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    z-index: 2147482001;
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px 13px;
+    border-radius: var(--win-radius);
+    box-shadow: var(--win-alert-shadow);
+}
+
+/* it pins to the top — it is not a suggestion */
+.gg-win--alert {
+    top: 10px;
+    background: var(--win-alert-bg);
+    border: 1px solid var(--win-alert-edge);
+}
+
+.gg-win__alerthead {
+    font: 700 12px system-ui, sans-serif;
+    color: var(--win-alert-ink);
+}
+
+.gg-win__alertbody {
+    font: 12px/1.55 system-ui, sans-serif;
+    color: var(--win-alert-text);
+}
+
+.gg-win__alertlead { color: var(--win-alert-ink); }
+.gg-win__alertsub { color: var(--win-alert-text-dim); }
+.gg-win__alertfine { color: var(--win-alert-text-faint); }
+
+.gg-win__alertrow {
+    display: flex;
+    gap: 7px;
+}
+
+.gg-win__btn--alert {
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: var(--win-field-radius);
+    font: 700 11px system-ui, sans-serif;
+    color: var(--win-alert-on);
+    background: var(--win-alert-ink);
+    border-color: var(--win-alert-ink);
+}
+
+/* ========================================
+   WAVE EIGHT — THE SESSION CLOCK
+   ========================================
+   THE SECOND BANNER, AND THE THIRD PALETTE. An hour is enough, stand up. It
+   is green because it is not a warning about the machine; it is a warning
+   about you, and it sits at the BOTTOM because it is asking rather than
+   telling. Same numbers ui_session-clock.js already carried.
+
+   #8fffbe IS NOT --win-ok-ink #8ef0a8. They are close and they are not the
+   same, and this is NOT the drift the sheet exists to end: one is the colour
+   of a test that passed, the other is the colour of a person being asked to
+   leave the chair. Merging them would make the engine congratulate you for
+   standing up. They stay two, on purpose. */
+:root {
+    --win-rest-bg: rgba(6, 12, 20, 0.97);
+    --win-rest-edge: rgba(143, 255, 190, 0.45);
+    --win-rest-ink: #8fffbe;
+    --win-rest-text: rgba(220, 235, 250, 0.92);
+}
+
+.gg-win--rest {
+    bottom: 12px;
+    background: var(--win-rest-bg);
+    border: 1px solid var(--win-rest-edge);
+}
+
+.gg-win__resthead {
+    font: 700 13px system-ui, sans-serif;
+    color: var(--win-rest-ink);
+}
+
+.gg-win__restbody {
+    font: 12px/1.55 system-ui, sans-serif;
+    color: var(--win-rest-text);
+}
+
+.gg-win__restsub { color: var(--win-text-dim); }
+.gg-win__restfine { color: var(--win-text-faint); }
+
+.gg-win__alertrow--wrap {
+    flex-wrap: wrap;
+}
+
+.gg-win__btn--rest {
+    flex: 1 1 auto;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: var(--win-field-radius);
+    font: 700 11px system-ui, sans-serif;
+    color: var(--win-on-accent);
+    background: var(--win-rest-ink);
+    border-color: var(--win-rest-ink);
+}
+
+/* the one that turns it off for good — quiet, but not hidden */
+.gg-win__btn--quiet {
+    padding: 8px 12px;
+    border-radius: var(--win-field-radius);
+    font: 700 11px system-ui, sans-serif;
+    color: var(--win-text-faint);
+    background: transparent;
+    border-color: transparent;
+}
+
+/* THE MEASURE BOARD. Four fields and a bar, and the reason it is four is that
+   the summaries that used to live here cost ~160ms in spikes — about 35% of
+   all JS in the very windows they were describing. Nothing here is allowed to
+   carry a running number; the board says what is being done, not what it came
+   to. It borrows .gg-win for its face, so it moves with the palette and has no
+   opinion of its own. */
+.gg-mx {
+    min-width: 260px;
+    max-width: 70vw;
+    padding: 8px 10px;
+    font: 11px var(--win-chrome-font);
+}
+
+.gg-mx__title {
+    font: 700 13px/1.25 var(--win-chrome-font);
+    color: var(--win-accent-ink);
+}
+
+.gg-mx__sub {
+    margin-top: 2px;
+    color: var(--win-text-dim);
+}
+
+.gg-mx__desc {
+    margin-top: 3px;
+    line-height: 1.3;
+    color: var(--win-text-faint);
+}
+
+/* the track is the well, the fill is the accent — the same two roles every
+   other strip in this sheet already uses, so a progress bar needs no third. */
+.gg-mx__track {
+    margin-top: 7px;
+    height: 6px;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--win-gap-bg);
+    border: 1px solid var(--win-edge-faint);
+}
+
+.gg-mx__fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 3px;
+    background: var(--win-accent-ink);
+}
+
+.gg-mx__foot {
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--win-text-faint);
+}
+
+
+/* ========================================

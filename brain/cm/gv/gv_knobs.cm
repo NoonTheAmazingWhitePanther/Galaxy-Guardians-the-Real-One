@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 57569023ff98eea33f2b6853e6427899edcf6995
+@(top)+1 L1-2
+> // → gv_knobs.md#file
+> // @role: THE KNOB TABLE — every tunable, its default, and the comment that is its documentation
+@(top)+2 L4
+>   // → gv_knobs.md#knobs

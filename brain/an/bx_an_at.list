@@ -1,0 +1,22 @@
+#date 2026-09-15  #shard at
+# anchor | file:line | kind
+at_reset.js@factoryReset|js/debug/auto-tuner/at_reset.js:10|m
+at_reset.js@debugInfo|js/debug/auto-tuner/at_reset.js:33|m
+at_state.js@load|js/debug/auto-tuner/at_state.js:25|m
+at_state.js@save|js/debug/auto-tuner/at_state.js:35|m
+at_state.js@toggle|js/debug/auto-tuner/at_state.js:47|m
+at_state.js@start|js/debug/auto-tuner/at_state.js:49|m
+at_state.js@stop|js/debug/auto-tuner/at_state.js:58|m
+at_state.js@_livePool|js/debug/auto-tuner/at_state.js:67|m
+at_state.js@_flushFutures|js/debug/auto-tuner/at_state.js:71|m
+at_step.js@_bump|js/debug/auto-tuner/at_step.js:9|m
+at_step.js@_rescue|js/debug/auto-tuner/at_step.js:18|m
+at_step.js@_enterPhase|js/debug/auto-tuner/at_step.js:35|m
+at_step.js@_step|js/debug/auto-tuner/at_step.js:43|m
+at_trial.js@_pickKey|js/debug/auto-tuner/at_trial.js:8|m
+at_trial.js@_candidateFor|js/debug/auto-tuner/at_trial.js:19|m
+at_trial.js@_revertTrial|js/debug/auto-tuner/at_trial.js:26|m
+at_trial.js@_revertWeird|js/debug/auto-tuner/at_trial.js:39|m
+at_weird.js@_mutate|js/debug/auto-tuner/at_weird.js:8|m
+at_weird.js@rollWeird|js/debug/auto-tuner/at_weird.js:35|m
+at_weird.js@_beginWeird|js/debug/auto-tuner/at_weird.js:49|m

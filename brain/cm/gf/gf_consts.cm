@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file gf_consts.js js/physics/maps/dynamic/gravity-field/gf_consts.js d7ec980307a2a2d6bac94eb18acffa84971d3ed1
+@(top)+1 L1-2
+> // → gf_consts.md#file
+> // @role: the softening, the base column count, the cell size, and the two scratch objects the deposit path reuses

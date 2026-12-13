@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @render+1  (3 blocks)
+#file nt_render.js js/entities/noon-titan/nt_render.js 16b24f83e6fb9c9476b6f3bc312bd9d47c98aa54
+@(top)+1 L1-2
+> // → nt_render.md#file
+> // @role: render and debugInfo — the only members that draw or report, and the only ones no tick depends on
+@render L7
+>   // → nt_render.md#render
+@render+1 L16
+>     // → nt_render.md#render

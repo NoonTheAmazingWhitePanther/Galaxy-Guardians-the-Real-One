@@ -1,0 +1,65 @@
+#part 1/4  @(top)+1 … @TARGET_FPS+4  (9 blocks)
+#file de_benchmark.js js/debug/de_benchmark.js 16fdcbd73345769ab67c83d2c0a59102888e5d2f
+@(top)+1 L1-39
+> /**
+>  * js/debug/de_benchmark.js
+>  * BEST PREFERENCES — device benchmark + persistence. (Rebuilt 2026-07-13.)
+>  *
+>  * THE SHAPE OF A RUN
+>  *   Sessions climb the planet ladder: 10 → 20 → 30 → … → 1000 (the 1000
+>  *   rule — 1000 planets is the ceiling and the score scale). Every planet
+>  *   spawns INSIDE THE SCREEN no matter the zoom (camera world-rect), so the
+>  *   benchmark always stresses what the player actually sees.
+>  *
+>  * WHAT A SESSION PERFECTS
+>  *   The four machines: QueOps, FutureCache, Dormancy, and the pixel maps
+>  *   (Map Rule + gravity grid). Each machine exposes its time / delay /
+>  *   amount / size knobs. Per knob the session:
+>  *     1. measures the AUTO base (the Automatics),
+>  *     2. sweeps the knob's ladder MANUALLY (the Manuals), reading fps +
+>  *        virtual cycles (the Rates) and the delta vs base (the Changes),
+>  *     3. RETURNS TO BASE (knob back to AUTO) before touching the next knob —
+>  *        every sweep is isolated, nothing stacks.
+>  *   Then the per-knob winners are composed, measured together, and the
+>  *   session verdict is MANUAL vs AUTO — whichever actually holds more frames.
+>  *
+>  * TIME LIMITS (the modes)
+>  *   WAKEUP      1 minute  — the pulse check.
+>  *   MODERATION  3 minutes — the working physical.
+>  *   FULL        5 minutes — the complete inspection.
+>  *   The deadline governs: a run climbs sessions until the clock, the fps
+>  *   floor, or the 1000 ceiling stops it. Cut short, never started mid-ladder.
+>  *
+>  * PURE FRAMES LAW (locked): the ENTIRE run measures at skip = 0. Frame
+>  * skipping is the last resort of live play, never of measurement.
+>  *
+>  * SCORE — the 1000 rule made literal: score = the heaviest session (planet
+>  * count) that still held the target frame rate. 320/1000 means 320 planets
+>  * held; 1000/1000 is the finish line.
+>  *
+>  * Version check without a version number: the variable-count signature
+>  * (count of user-changeable governor knobs). Match = same engine shape.
+>  */
+@(top)+2 L54-55
+> // ── The session ladder — the 1000 rule ────────────────────────────────────
+> // 10-planet steps to the 1000 ceiling. Every rung is a session.
+@(top)+3 L58
+> // ── The modes — time limits own the run ──────────────────────────────────
+@(top)+4 L65-68
+> // THE MARCH: 20 seconds per session, then the next rung — 10 done, 20 done,
+> // 30 done… A session sweeps as much as fits in its 20s (core knob order
+> // rotates per session so every knob gets its day), wraps its verdict, and
+> // the ladder moves. The last stretch is reserved for the verdict measure.
+@(top)+5 L72-73
+> // Target real frame rate, derived from the DETECTED refresh (ScreenGov):
+> // stable max refresh of the current screen × tolerance, never a hardcoded 60.
+@TARGET_FPS+1 L77
+> // Leanest sweep value still below this → the device is saturated; stop.
+@TARGET_FPS+2 L80
+> // Live-memory ceiling: stop spawning a session once total particles cross it.
+@TARGET_FPS+3 L83
+> // Pure Frames Law keys — pinned 0 for the whole run, excluded from rotation.
+@TARGET_FPS+4 L86-88
+> // ── THE SUBJECTS — the four machines and their knobs ─────────────────────
+> // Ladders ordered LEAN → RICH. Every knob here is a real ManualOverrides
+> // path consumed by its machine; reset(key) hands it back to the governor.

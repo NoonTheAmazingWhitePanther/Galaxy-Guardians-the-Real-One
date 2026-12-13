@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @drawOverlay+1  (3 blocks)
+#file gf_overlay.js js/physics/maps/dynamic/gravity-field/gf_overlay.js 909f002f228268092ced844032969fc51d3d3698
+@(top)+1 L1-2
+> // → gf_overlay.md#file
+> // @role: drawOverlay — the only member that draws, and the only one no frame depends on
+@drawOverlay L6
+>   // → gf_overlay.md#overlay
+@drawOverlay+1 L15
+>     // → gf_overlay.md#drawoverlay

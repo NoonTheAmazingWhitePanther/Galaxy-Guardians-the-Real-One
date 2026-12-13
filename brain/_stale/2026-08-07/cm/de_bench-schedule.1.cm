@@ -1,0 +1,76 @@
+#part 1/2  @(top)+1 … @overdue  (9 blocks)
+#file de_bench-schedule.js js/debug/de_bench-schedule.js 61650dbfaf7da0eba7579dcb089de3cec534ad6c
+@(top)+1 L1-42
+> /**
+>  * js/debug/de_bench-schedule.js
+>  * ═══ THE MS BATTERY SCHEDULE (Noon 2026-07-30) ═══════════════════════════
+>  *
+>  * Three MsProbe readings, at three loads, on a cycle of 1–7 days.
+>  *
+>  *   ms-0     no planets   — the floor. What the engine costs when it is
+>  *                           carrying nothing. The zero-planet screen the
+>  *                           project has owed since GG432.
+>  *   ms-85    85 planets   — the working load.
+>  *   ms-140   140 planets  — the stress load.
+>  *
+>  * WHY THREE AND NOT ONE. A single ms number is not a measurement of an
+>  * engine, it is a measurement of an engine at one load, and the two walls
+>  * (§18) are only visible as a DIFFERENCE: a cost that does not move between
+>  * 0 and 140 is the compositor floor, a cost that scales is ours. One reading
+>  * cannot tell those apart no matter how long it runs.
+>  *
+>  * WHY A CYCLE AND NOT A BUTTON. A benchmark you run when you remember to is
+>  * a benchmark that gets run after the regression, not before it. The cycle
+>  * makes the app say the sentence instead: "ms-140 is 9 days old."
+>  *
+>  * ── WHAT IS STORED, AND WHAT IS NOT ────────────────────────────────────────
+>  *
+>  * Stored: when each test last ran, the load it ACTUALLY REACHED, the device,
+>  * and the stampable/refused/no-address counts of that run.
+>  *
+>  * NOT stored: the milliseconds. Those belong in brain/ms/ and in the //~
+>  * lines above the functions, written by scripts/gen-stamp.mjs from the
+>  * export. This module is a calendar, not a results database — a second copy
+>  * of the readings here is how one number becomes two that disagree.
+>  *
+>  * REACHED, NOT ASKED. `spawn 140` can be cut short by the particle ceiling.
+>  * A row labelled 140 that only reached 96 is a lie that will later read as a
+>  * physics finding, so the reached count is what gets written and the asked
+>  * count travels beside it.
+>  *
+>  * OWN STORE, ON PURPOSE. PrefsStore is a vault of knob overrides and panel
+>  * geometry with an integrity declaration over both; a benchmark calendar is
+>  * neither, and wedging it in there would put a timestamp inside a structure
+>  * whose whole job is to refuse anything whose counts do not match.
+>  */
+@(top)+2 L47
+> /** The three tests. CONSTANTS — the loads are the experiment, not a taste. */
+@_read+1 L68-69
+>     // Private mode, quota, corrupt JSON. A calendar that throws is worse
+>     // than a calendar that forgets: fall back to blank and stay silent.
+@cycleDays L83
+>   /** The bar: 1–7 days. */
+@setCycle L86-89
+>   /**
+>    * setCycle(n) → n
+>    * Clamped to 1..7 rather than rejected. A slider cannot send 9.
+>    */
+@mark L97-101
+>   /**
+>    * mark(id, { asked, reached, device, stampable, refused, noAddress })
+>    * Called by `bench mark <id>` as the last line of each test recipe, so the
+>    * calendar is written by the same command language that ran the test.
+>    */
+@clear L119
+>   /** Forget one test, or all of them. */
+@status L127-134
+>   /**
+>    * status() → { cycleDays, rows: [...] }
+>    *
+>    * Never run is NOT overdue-by-infinity. It is `never`, reported as its own
+>    * state, because "run this for the first time" and "this reading is stale"
+>    * are different requests and collapsing them loses which one you are being
+>    * asked for.
+>    */
+@overdue L152
+>   /** The ids that want running now. What the boot card asks about. */

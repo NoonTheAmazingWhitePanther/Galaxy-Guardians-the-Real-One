@@ -1,0 +1,66 @@
+#part 1/2  @(top)+1 … @_placeKeyboard  (11 blocks)
+#file ge_layout.js js/ui/maps/gui-editor/ge_layout.js e34a221414f088e69457cb4b614767ed1ab78848
+@(top)+1 L1-7
+> /**
+>  * ge_layout — layout books: defaults, approve/revert, cleaning
+>  *
+>  * Part of GuiEditor. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@layoutFor L30-32
+>   // THE ONE DOOR to any page's layout — editor and materializer both use it.
+>   // A page never touched starts FULL (the default set) and always carries
+>   // its permanent door. Requires _measure() to have run (cols/rows truth).
+@layoutFor+1 L41-42
+>     // THE FIXED DEBUG — enforced on every read: exactly one debug pack, at
+>     // THE position. Pages drifted by older saves are corrected on sight.
+@_defaultLayout L62-68
+>   // ── THE DEFAULT SETS (Noon 2026-07-20): every page starts FULL — the
+>   // base HTML buttons re-inserted as their grid twins, so going LIVE loses
+>   // nothing. Left flank: debug pack, FPS Piano, benchmark. Right flank
+>   // (the base right column's tracks): pan, zoom, then the mode family —
+>   // selection pages get the three shapes as separated children, aims pages
+>   // the three profiles; every other page carries the packs. DEFAULT (the
+>   // control bar) returns a page to exactly this.
+@put+1 L74-75
+>     // Debug enters GROWN at THE FIXED position — with the base debug-btn
+>     // hidden in LIVE, this IS the diagnostic door, same spot on every page.
+@put+2 L80-81
+>     // no 'zoom' twin: the zoom-bar is TOP BAR — it stays base HTML, and a
+>     // grid duplicate would be two hands on one camera.
+@put+3 L94-104
+>   // ── THE SNAPSHOT PAIR, as named acts (Noon 2026-07-26) ──────────────────
+>   //
+>   // These were anonymous closures on the control bar, which is why the
+>   // menubar's File ▸ Save ended up wired to _save() — and _save() is very
+>   // nearly a NO-OP here, because every edit already auto-saves ("every change
+>   // auto-saves, always"). So the menu's "Save" saved what was already saved,
+>   // while the act that actually COMMITS — setting the baseline that CANCEL
+>   // returns to — had no menu entry at all. The menu had it inverted.
+>   //
+>   // Naming them fixes that and makes the bar buttons and the menu items the
+>   // same act reached two ways, rather than two implementations that can drift.
+@approve L106
+>   /** APPROVE — the current state becomes the baseline revert() returns to. */
+@revert L115
+>   /** CANCEL — every layout back to the last approved baseline. */
+@defaultsPage L124
+>   /** DEFAULTS, this page only — the scope pair to defaultsAll(). */
+@_placeKeyboard L138-153
+>   /**
+>    * PLACE A KEYBOARD from (c0,r0).
+>    *
+>    *   mode 'qwerty' — the true shape (KEY_ROWS). Honest, but a row is 14 wide
+>    *                   and the POCO's grid is 8, so it CLIPS on a narrow grid.
+>    *   mode 'fit'    — KEY_ORDER wrapped at the real column count. Every key
+>    *                   lands. This is the one that works on the target device.
+>    *
+>    * Placing ninety keys one tap at a time is a chore, so the shape is laid in
+>    * one act. It refuses rather than damages: an occupied cell is SKIPPED, never
+>    * overwritten — a widget you placed deliberately outranks keys poured in
+>    * bulk — and anything past the right edge or the last row is reported, not
+>    * silently dropped. That report matters: clipping a QWERTY row on an 8-wide
+>    * grid loses enter, backspace and backslash, and you would not notice until
+>    * you reached for one.
+>    */

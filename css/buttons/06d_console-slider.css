@@ -1,0 +1,16 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 245-257
+@gg-stamp */
+/* Console row slider — BAKED (Noon 2026-07-21). The track shows the atlas
+   LINE sprite; the thumb shows the atlas KNOB and moves by transform only
+   (GPU compositor, no reflow) instead of writing left/width every frame.
+   background-image + var(--satlas) is set once in JS from the boot bake. */
+#gg-console .cslider { padding: 2px 8px 6px; }
+#gg-console .cslider .track {
+    position: relative; height: 14px; border-radius: 7px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.10);
+    touch-action: none; cursor: pointer;
+    background-repeat: no-repeat; background-position: center;
+    background-size: 100% 6px;
+}

@@ -1,0 +1,58 @@
+#part 1/2  @(top)+1 … @(top)+4  (4 blocks)
+#file ma_html-gui-mode.js js/ui/maps/ma_html-gui-mode.js 1423f45ea35717ea3b496ca6bfb57297d67e03c2
+@(top)+1 L1-41
+> /**
+>  * js/ui/maps/ma_html-gui-mode.js
+>  * THE GUI MODE MAP — one page, every mode, no scrolling. (Noon 2026-07-19)
+>  *
+>  * PHILOSOPHY (the one-pager law). Galaxy Guardians is ONE page that fits the
+>  * screen exactly: no scrolling, no second page, no new tabs. Every mode the
+>  * engine can be in re-DRESSES that same page instead of navigating away from
+>  * it. First impression is the selling point — a stark, conjured surface where
+>  * every visible control belongs to the moment. Good engineering comes with
+>  * good philosophy: the HTML file is never edited and never lied to. This map
+>  * only writes INLINE style/text/title on existing elements, snapshots the
+>  * original before the first touch, and restores it byte-for-byte on the way
+>  * out. Honest, optional customization — the page underneath stays pure.
+>  *
+>  * WHAT A MODE IS. A named dress code for the HTML GUI layer: which elements
+>  * hide, and per element — text/emoji, font size, color, button size (scale),
+>  * animation, and arbitrary attributes. Thirteen modes now, more later; each
+>  * mode object is self-contained so adding one is adding an entry, not code.
+>  *
+>  * HOW THE CURRENT MODE IS FOUND. resolve() reads live engine flags in
+>  * priority order (first match wins). Modes that have no engine flag YET
+>  * (PANEL EDITING, PANEL CONNECTIONS, RESET, FACTORY DEFAULTS) are driven by
+>  * the signal() API — the map is ready the day those systems raise a hand:
+>  *   GuiModeMap.signal('panelEditing', true)      — hold a mode
+>  *   GuiModeMap.flash('RESET', 1500)              — transient mode, self-clears
+>  *
+>  * INFORMATION MODE (the ℹ️ helper). AIMS never runs on HTML GUI elements and
+>  * there is no hover on mobile — so descriptions get their own mode. This map
+>  * CREATES an ℹ️ button (no HTML edit) under the right column. Toggled on:
+>  * anything you tap is explained in a panel in the middle of the screen —
+>  * tap anywhere else to close it, tap another control and the panel changes,
+>  * a real-time helper that follows you. While it is on, described controls
+>  * are INTERCEPTED (explained, not activated) so reading about 🔴 CLEAR never
+>  * clears anything. Tapping ℹ️ again disables it — one tap, no ceremony,
+>  * quieter company than an animated pen that talks too much.
+>  *
+>  * WIRING. GuiModeMap.init() once after the buttons are wired;
+>  * GuiModeMap.markReady() at the end of init (leaves STARTUP);
+>  * GuiModeMap.tick() each frame — a handful of flag reads, applies only on a
+>  * mode CHANGE, zero per-frame DOM work otherwise.
+>  */
+@(top)+2 L49-54
+> // Every HTML GUI element this map may dress. The RIGHT COLUMN is the set
+> // that physically overlaps the console/statistics surfaces behind it.
+> // info-btn is column-resident ON PURPOSE: it physically occupies the same
+> // flank, so it hides wherever the column hides (console, statistics, bench,
+> // startup…) — same interference, same cure. The button itself now lives in
+> // index.html + styles.css like its siblings; this map only owns its behavior.
+@(top)+3 L59
+> // ── DESCRIPTIONS — the ℹ️ helper's knowledge. Modes may override per id. ──
+@(top)+4 L79-82
+> // ── THE MODES — each one self-contained: unique texts, sizes, colors,
+> //    animations, attributes. hide: ids to remove from the page's moment.
+> //    el: per-id dress { text, size(px font), color, scale, anim, attrs, title }.
+> //    info: per-mode description overrides (the helper speaks the mode's language).

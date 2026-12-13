@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @drawPage+1  (3 blocks)
+#file de_panel-info.js js/debug/de_panel-info.js d3b30b987d7e1e1a3a42d78d7e8e253b76d8dcd8
+@(top)+1 L1-2
+> // → de_panel-info.md#file
+> // @role: the ℹ second page — the panel flips to its own description. THE LAZY LAW: the loader strips descriptions at boot and this re-fetches the panel's json only when a finger asks
+@_ensureCanvas+1 L71
+>     // → de_panel-info.md#ensurecanvas
+@drawPage+1 L111
+>     // → de_panel-info.md#drawpage

@@ -1,0 +1,71 @@
+#part 1/2  @(top)+1 … @(top)+5  (5 blocks)
+#file ma_panel-port.js js/ui/maps/ma_panel-port.js f5da97ba8e639200d00263fe1d1d3ab40fde331f
+@(top)+1 L1-60
+> /**
+>  * ma_panel-port.js — THE PANEL PORT
+>  *
+>  *   A viewport that carries CANVAS panels inside an HTML grid cell.
+>  *
+>  *   ── THE CROSSING, RESOLVED (Noon 2026-07-28) ──────────────────────────
+>  *
+>  *   The open question since GG432 was that panels appeared to be moving
+>  *   canvas→HTML while buttons moved HTML→canvas, and that those two
+>  *   directions crossed. They do not cross. They were never the same axis.
+>  *
+>  *   A BUTTON is a hit-target with a label. Its natural home is wherever the
+>  *   layout lives, and the layout lives in the grid — so buttons go to the
+>  *   grid and the grid may render them however it likes.
+>  *
+>  *   A PANEL is a live drawing. It is already fast, already baked, already
+>  *   measured, and it is drawn with 2D canvas calls that no DOM node can
+>  *   reproduce for less. Moving a panel to the DOM would mean rewriting
+>  *   ~1,300 lines of de_panel.js as elements and paying reflow for a thing
+>  *   that currently costs one blit.
+>  *
+>  *   So the panel does not move. THE SURFACE MOVES UNDER IT. The port is a
+>  *   <canvas> that lives in an HTML cell, and the panels are rendered into
+>  *   that canvas by the same renderPanel() call that draws them on the sky.
+>  *
+>  *   HTML owns WHERE. Canvas owns WHAT. Neither crosses.
+>  *
+>  *   ── THE PRECEDENT ────────────────────────────────────────────────────
+>  *
+>  *   This is not a new pattern. `de_work-wheel.js` already does exactly this:
+>  *   a grid cell hands the wheel a <canvas> through claim(), and from that
+>  *   moment the wheel paints THERE, at THAT size, and falls back to its old
+>  *   anchor when no cell holds it. The port is the second citizen of that
+>  *   law, not the first.
+>  *
+>  *   ── WHAT IS REUSED, NOT WRITTEN ──────────────────────────────────────
+>  *
+>  *   `in_ui.js::_panelViewFit()` already computes the bounding box of every
+>  *   visible panel and derives a zoom that fits it on screen. The port is
+>  *   that same arithmetic aimed at a CELL RECT instead of at the window.
+>  *   The fit law was already correct; only its target was hard-coded.
+>  *
+>  *   ── THE TWO OPTIONS, BOTH KEPT ───────────────────────────────────────
+>  *
+>  *   PORTED   — the panel is drawn in the cell. `p._ported` is true, and the
+>  *              main draw loop skips it, so it is never in two places.
+>  *   FREE     — no port holds it. `p._ported` is false and the sky draws it
+>  *              exactly as it always did. Tuning mode is unchanged.
+>  *
+>  *   Release the port and every member returns to the sky. Nothing is lost
+>  *   and nothing is duplicated. THE ONE HOME LAW survives the move (O.4).
+>  *
+>  *   ── WHAT IS NOT MEASURED ─────────────────────────────────────────────
+>  *
+>  *   Nothing here has run on the POCO. The port is bracketed as
+>  *   `render.panelPort` so its cost is readable the moment it does, but the
+>  *   claim that hosting is cheaper than the sky path is UNVOTED. It is
+>  *   plausible — the port clips to a small rect and skips the pan/zoom
+>  *   transform — and plausible is not measured.
+>  */
+@(top)+2 L79
+>   /** Panel ids this port carries. Empty array = every visible panel. */
+@(top)+3 L81
+>   /** 'fit' re-derives scale every frame · 'manual' holds what the user set. */
+@(top)+4 L86
+>   /** 'keep' leaves panel x/y alone · 'grid' re-arranges them into rows. */
+@(top)+5 L92
+>   // ───────────────────────────────────────────────────────────── claim

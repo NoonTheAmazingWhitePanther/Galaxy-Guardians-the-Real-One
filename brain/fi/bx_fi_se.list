@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard se
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_se.list
+se_draw.js|js/debug/selection-extras/|170|ad48|DRAW
+se_layout.js|js/debug/selection-extras/|61|1bc2|LAYOUT
+se_metrics.js|js/debug/selection-extras/|23|3551|-
+se_state.js|js/debug/selection-extras/|51|b855|STATE
+se_update.js|js/debug/selection-extras/|43|fb52|UPDATE

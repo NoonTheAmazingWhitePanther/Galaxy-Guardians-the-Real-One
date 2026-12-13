@@ -1,0 +1,294 @@
+{
+ "id": "paster",
+ "title": "PASTER",
+ "position": {
+  "x": 16,
+  "y": 620
+ },
+ "refreshRate": 250,
+ "minimized": true,
+ "summaryVariable": "Paster.pct",
+ "summaryLabel": "% pasted",
+ "minimizedKnob": {
+  "variable": "Paster.stepMs",
+  "min": 0,
+  "max": 2000,
+  "step": 50,
+  "label": "",
+  "integer": true
+ },
+ "lines": [
+  {
+   "type": "header",
+   "text": "PASTER",
+   "value": "Paster.pct",
+   "valueSuffix": "%",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "— the paste of existence —"
+  },
+  {
+   "type": "display",
+   "text": "mode",
+   "value": "Paster.modeName"
+  },
+  {
+   "type": "display",
+   "text": "phase",
+   "value": "Paster.phase"
+  },
+  {
+   "type": "display",
+   "text": "pasted",
+   "value": "Paster.live"
+  },
+  {
+   "type": "display",
+   "text": "of",
+   "value": "Paster.total"
+  },
+  {
+   "type": "display",
+   "text": "next",
+   "value": "Paster.nextName"
+  },
+  {
+   "type": "divider",
+   "text": "— the load path —"
+  },
+  {
+   "type": "buttons",
+   "text": "reveal mode",
+   "variable": "Paster.mode",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 3,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "boot mode",
+   "variable": "Paster.bootMode",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 2,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "step ms",
+   "variable": "Paster.stepMs",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 2000,
+    "step": 50
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "settle ms",
+   "variable": "Paster.settleMs",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 100,
+    "max": 3000,
+    "step": 100
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "measure",
+   "variable": "Paster.measure",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— the cost ledger —"
+  },
+  {
+   "type": "display",
+   "text": "frame ms",
+   "value": "Paster.frameMs",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "fps",
+   "value": "Paster.fps"
+  },
+  {
+   "type": "display",
+   "text": "last",
+   "value": "Paster.lastName"
+  },
+  {
+   "type": "display",
+   "text": "last cost",
+   "value": "Paster.lastCost",
+   "suffix": "ms"
+  },
+  {
+   "type": "display",
+   "text": "WORST",
+   "value": "Paster.worstName",
+   "color": "warn"
+  },
+  {
+   "type": "display",
+   "text": "worst cost",
+   "value": "Paster.worstCost",
+   "suffix": "ms",
+   "color": "warn"
+  },
+  {
+   "type": "display",
+   "text": "sum of prices",
+   "value": "Paster.sumCost",
+   "suffix": "ms"
+  },
+  {
+   "type": "divider",
+   "text": "— the verbs —"
+  },
+  {
+   "type": "buttons",
+   "text": "step one",
+   "variable": "Paster.doStep",
+   "buttons": [
+    "▶",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "rush all",
+   "variable": "Paster.doRush",
+   "buttons": [
+    "⏩",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "print ledger",
+   "variable": "Paster.doLedger",
+   "buttons": [
+    "🧾",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "REPASTE",
+   "variable": "Paster.doRepaste",
+   "buttons": [
+    "↺",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— reserved renters —"
+  },
+  {
+   "type": "buttons",
+   "text": "wasm",
+   "variable": "Paster.wasm",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "workers",
+   "variable": "Paster.workers",
+   "buttons": [
+    "+",
+    "=",
+    "−"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  }
+ ],
+ "description": "PASTER — the Paste of Existence. Nothing comes into being all at once. BOOT MODE spreads panel CONSTRUCTION (two canvases and a parsed control tree each) across frames instead of one blocking lump, so the canvas keeps painting through startup: 0 INSTANT (the old way, kept for A/B), 1 STAGED (one per step ms), 2 FRAMED (one per rAF, default). REVEAL MODE governs how panels are ADMITTED to the draw set once debug enters Panel Mode: 0 INSTANT, 1 STAGED, 2 FRAMED, 3 MANUAL (nothing moves until you press ▶). THE COST LEDGER is why this exists. Staged loading does not make 22 drawn panels cheaper than 22 drawn panels — the steady state is the steady state. What it does is admit them one at a time, hold still for settle ms, and average the TRUE rAF frame period before and after each one. Every panel therefore leaves a price: frame ms before it existed, frame ms after, and the delta. WORST names the heaviest. 🧾 prints the whole list to the console sorted by cost. That is a per-panel price list, measured on the real device, produced for free by the act of loading — and it is the only honest way to find which two or three panels are actually eating the frame that drops Panel Mode to 5fps. REPASTE tears every non-pinned panel back out of existence and runs the experiment again from cold. Pinned panels and the selection panel are never staged: pinned is the user's restored tuning surface (must exist with debug off) and selection is owned by SelectionTool. WASM and WORKERS are reserved slots — they join the tail of the same conveyor, admitted last on purpose, so their cost lands in the same ledger as everything else. Time authority: excluded from benchmark rotation and the live AutoTuner (these knobs are bound straight to the Paster, not through ManualOverrides, exactly so nothing can rotate a boot-time loading knob mid-run).",
+ "page": "updates"
+}

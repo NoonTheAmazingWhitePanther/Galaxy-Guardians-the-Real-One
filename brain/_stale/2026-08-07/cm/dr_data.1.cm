@@ -1,0 +1,66 @@
+#part 1/2  @(top)+1 … @syncGraphPanels+1  (10 blocks)
+#file dr_data.js js/debug/router/dr_data.js 6086cd74a67af03abde41bc0ac5b18f9da4de328
+@(top)+1 L1-7
+> /**
+>  * dr_data — feeding panels their numbers each frame
+>  *
+>  * Part of DebugRouter. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@_getDataForPanel+1 L36-38
+>       // THE SECOND LIST (GG441). Flattened here rather than in AnimOps so the
+>       // queue itself stays free of panel-shaped fields — it advances indices
+>       // and nothing else, and that includes not knowing what a panel is.
+@updateData L53
+>   // Called every rAF unconditionally — but only does work when needed
+@updateData+1 L61
+>     // Nothing active — skip entirely, zero overhead
+@updateData+2 L66-74
+>     // ── THE PASTER ────────────────────────────────────────────────────────
+>     // PANEL MODE ONLY — "Always check for now" (Noon). Console mode draws a
+>     // DOM overlay and no panels at all, so admitting them there would paste
+>     // existence nobody can see and poison every ledger row with a cost that
+>     // was never paid.
+>     //
+>     // tick() is ALSO the frame-period sampler (true rAF deltas, no smoothing),
+>     // so it must run on EVERY frame the panels are live — never behind an
+>     // isDue() gate. It is a subtraction and a compare; it costs nothing.
+@updateData+3 L81-83
+>       // Un-admitted (not yet pasted) or closed → not drawn, so not computed.
+>       // This is the other half of the win: a panel that isn't on screen was
+>       // still paying full _getDataForPanel() every refresh tick before.
+@updateData+4 L86-87
+>       // Debug on → update all panels
+>       // Tuning on (debug off) → update only pinned panels
+@updateData+5 L97-102
+>       // PRIME D + THE IDEMPOTENT WRITE LAW. A baked graph cannot ride the
+>       // refreshRate gate (its loop advances between ticks), but it must not
+>       // repaint every frame either: the atlas advances at graphBakeFps, so on
+>       // a 60Hz screen at 30fps playback every second repaint would redraw a
+>       // pixel-identical image. Dirty ONLY when the frame index moves. While
+>       // baking, the progress arc genuinely animates, so that state repaints.
+@syncGraphPanels L115-135
+>   /**
+>    * Auto show/hide the "selection" panel to match SelectionTool having a
+>    * live capture — makes the real Panel (drag/pin/minimize/etc., see
+>    * panels/selection.json) pop up the same way the old standalone
+>    * overlay used to, in or out of debug mode, without the user having to
+>    * find and manually toggle it on first.
+>    *
+>    * MUST be called unconditionally every rAF, NOT from updateData() —
+>    * updateData() early-returns whenever debug is off AND nothing is
+>    * pinned yet (`!debugOn && !tuningOn`), which is exactly the state this
+>    * needs to escape FROM on the very first capture (nothing pinned yet,
+>    * debug possibly off). Called from main.js right after
+>    * SelectionTool.update(), same spot SelectionTool's own render() call
+>    * lives relative to it.
+>    *
+>    * Only acts ON THE TRANSITION (0→N pins+shows, N→0 unpins+hides) — it
+>    * never fights the user's own manual pin/minimize/drag on a frame where
+>    * the count doesn't change, which is what makes "close it, stays closed
+>    * until a new selection" and "drag it wherever, it remembers" both true
+>    * for free, just from the normal Panel machinery.
+>    */
+@syncGraphPanels+1 L143
+>     // spawn missing

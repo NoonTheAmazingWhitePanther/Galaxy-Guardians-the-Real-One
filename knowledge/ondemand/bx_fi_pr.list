@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard pr
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pr.list
+pr_prefs.js|js/debug/profile/|120|590f|PREF_REGISTRY,scanKeys,auditKeys,exportBundle,importBundle,keyReport,default
+pr_store.js|js/debug/profile/|78|8c7c|Profile,default

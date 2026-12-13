@@ -1,0 +1,16 @@
+#part 11/11  @Governor+3 … @resetToZero  (5 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@Governor+3 L1138-1140
+>     // When true, .max always tracks a governor's BASE live — so the skip
+>     // slider/buttons can never exceed the currently selected base (60/120/...)
+>     // dynamicMaxSource picks which one: 'render' (default), 'physics', or 'input'.
+@max L1147-1148
+>   // Live max — tracks the configured governor's BASE when dynamicMaxFromBase
+>   // is set, otherwise uses the static config value.
+@multiply+1 L1163-1164
+>     // Clamp current value to new max immediately — e.g. switching base
+>     // from 960 to 60 while skip=500 should clamp to 60, not stay at 500
+@idle+1 L1182
+>     // For ManualOverrides paths, reset() sets isManual=false → engine returns to AUTO
+@resetToZero L1190
+>   // Reset to zero — used by the red "Reset Frame Skip" button

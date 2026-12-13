@@ -1,0 +1,9 @@
+#part 2/2  @dispatch … @dispatch  (1 blocks)
+#file in_hotkey-map.js js/input/in_hotkey-map.js 7839fcdc1cbc4d196cb102a453f9db701a6f06fb
+@dispatch L123-128
+>   /**
+>    * Run the action bound to `key`. Called from InKeyboard._onDown BEFORE the
+>    * key reaches the held-set, same position ButtonRegistry.dispatchHotkey
+>    * held — so a bound key is consumed and never also pans.
+>    * @returns true if consumed.
+>    */

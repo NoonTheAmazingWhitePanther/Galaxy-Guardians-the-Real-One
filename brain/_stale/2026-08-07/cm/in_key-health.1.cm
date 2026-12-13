@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file in_key-health.js js/input/in_key-health.js d7b743efc66358ab1b33f8abec7bad2fc0673752
+@(top)+1 L1-66
+> /**
+>  * in_key-health.js — WHAT COLOUR IS THIS KEY?
+>  * ═══════════════════════════════════════════════════════════════════════════
+>  *
+>  * Noon's spec, 2026-07-26:
+>  *
+>  *   BLUE    bound
+>  *   GREY    not bound
+>  *   RED     badly bound
+>  *   YELLOW  bound, and the function IS called — but there is a bug in it
+>  *
+>  * ── EVERY COLOUR NEEDS EVIDENCE ────────────────────────────────────────────
+>  *
+>  *   The point of a four-colour keyboard is that you can trust it at a glance,
+>  *   so a colour nobody can justify is worse than no colour at all. Each state
+>  *   here is derived from something checkable, never from a hand-kept list:
+>  *
+>  *   GREY   — the key appears in neither `InKeyboard`'s bindings nor any
+>  *            `ButtonRegistry` hotkey. Nothing claims it.
+>  *
+>  *   RED    — the key is claimed TWICE, and one claim is unreachable. This is
+>  *            the concrete failure that killed pan-left and pan-right for
+>  *            months: `_onDown()` asks ButtonRegistry FIRST and returns the
+>  *            moment a hotkey is consumed, before the key ever enters `held`.
+>  *            So the InKeyboard side is not out-voted, it is never reached.
+>  *            RED is therefore not "two bindings" — it is "one of these two
+>  *            bindings can never run", which is a bug, not a preference.
+>  *
+>  *   YELLOW — one of two things, both real:
+>  *              (a) the binding DECLARED a probe and the probe says its target
+>  *                  is missing. It will still be called — the handler exists —
+>  *                  and it will still do nothing, because the thing it reaches
+>  *                  for isn't there. That is exactly Noon's "called although
+>  *                  it is called". Same law as §32 THE CONNECTION MARK, which
+>  *                  the droplist already uses for the same reason.
+>  *              (b) it has THROWN at least once at runtime. Observed, not
+>  *                  guessed. Recorded with the message and the count, and it
+>  *                  stays yellow until cleared, because a handler that failed
+>  *                  once is a handler you need to look at.
+>  *
+>  *   BLUE   — bound, reachable, no probe failure, never thrown.
+>  *
+>  *   Note the honest gap: an UNPROBED binding reads BLUE. Absence of a probe is
+>  *   absence of evidence, not evidence of health — several button handlers
+>  *   reach for `window._Thing?.method?.()` and would no-op in silence forever
+>  *   without ever throwing. Driving probe coverage up is what turns blue from
+>  *   "nothing known against it" into "known good", and it is the reason the
+>  *   footer reports how many bindings are actually probed.
+>  *
+>  * ── THE WRAP IS ALSO A FIX ─────────────────────────────────────────────────
+>  *
+>  *   YELLOW-on-throw needs the handler calls wrapped, and they were NOT: all
+>  *   four call sites (three in in_keyboard's _tick/_onUp, one in
+>  *   dispatchHotkey) invoked handlers bare. A single throwing binding took the
+>  *   whole key event down with it — in `_onDown` that meant the key never
+>  *   entered `held` and preventDefault never ran, so one bad handler could
+>  *   break panning for every other key. The wrap that makes keys turn yellow
+>  *   is the same wrap that stops one bad binding from breaking the keyboard.
+>  *
+>  * ── GREY DOES NOT MEAN DEAD ────────────────────────────────────────────────
+>  *
+>  *   A grey key on the VIRTUAL keyboard still sends its character, and still
+>  *   appends to the string buffer. Grey means "no engine binding claims this
+>  *   key", not "this button does nothing". Worth saying out loud because it is
+>  *   the one colour that could be misread as broken.
+>  */

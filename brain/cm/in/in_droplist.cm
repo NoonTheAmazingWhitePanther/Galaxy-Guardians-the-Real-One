@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file in_droplist.js js/input/in_droplist.js 14867ff4c487976fdde7667d3dc293e102358435
+@(top)+1 L1-2
+> // → in_droplist.md#file
+> // @role: THE BARREL for js/input/droplist/ — the registry of every function a grid cell can hold. Adding a widget is adding an entry here, never editor code

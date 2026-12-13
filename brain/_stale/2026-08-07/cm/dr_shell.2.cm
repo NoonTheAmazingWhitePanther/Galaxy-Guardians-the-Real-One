@@ -1,0 +1,46 @@
+#part 2/2  @init+6 … @init+11  (6 blocks)
+#file dr_shell.js js/debug/router/dr_shell.js 1f507f1f83c14310be894e1ae81d21b44c02c207
+@init+6 L182-189
+>     // ── BOOT PHASE (THE PASTER) ───────────────────────────────────────────
+>     // `new Panel()` is not free: it allocates TWO canvases and parses the
+>     // whole control tree. ×22 in one synchronous loop is a long block on the
+>     // main thread with nothing painted behind it — the browser's punishment
+>     // for building all of existence in a single frame. Paster.build() spreads
+>     // the exact same construction one-per-frame (bootMode FRAMED) and YIELDS
+>     // in between, so the canvas keeps painting through boot. Still awaited:
+>     // PrefsStore.init() downstream needs every panel to exist by id.
+@init+7 L196-201
+>     // Un-admitted until the Paster reveals them. Panel's constructor defaults
+>     // visible=true (there's no JSON field for it) — that default is what made
+>     // "turn debug on" a 22-panels-in-one-frame cliff. Existence is pasted now:
+>     // panel mode admits them ONE AT A TIME, measuring the frame cost of each.
+>     // visible=false already excludes a panel from drawAll, updateData, the
+>     // AIMS hit-map and the pointer path — no other call site needs changing.
+@init+8 L204-211
+>     // EXCEPTIONS — two kinds of panel are never part of the experiment:
+>     //   selection — owned entirely by syncSelectionPanel(), appears only when
+>     //     SelectionTool has a live capture.
+>     //   pinned    — the user's restored tuning surface, which must exist with
+>     //     debug OFF. Pasted immediately, not queued.
+>     //   paster    — the control surface of the experiment itself. If it were
+>     //     staged, MANUAL mode would deadlock: nothing is admitted until you
+>     //     press ▶, and ▶ lives on the panel that hasn't been admitted.
+@init+9 L217-221
+>     // Admitted ≠ visible: PAGES decides what's actually on the surface.
+>     // The paster panel lives on the UPDATES page, so it is on-screen exactly
+>     // when you're looking at the page that measures things — which is where
+>     // you want it. (It is never STAGED, though: MANUAL mode would deadlock,
+>     // since ▶ lives on the panel that hasn't been admitted.)
+@init+10 L229-233
+>     // PRIME B — spawn a GraphPanel for every StatsLab row, into the SAME
+>     // this.panels array, so the marquee, selection band, group sizing, drag,
+>     // zoom, pin/min/max all see them as ordinary panels. They live on the
+>     // USER page; the fixed stat surface is untouched. Kept in sync afterward
+>     // by syncGraphPanels() whenever rows are added/removed.
+@init+11 L240-245
+>   /**
+>    * Reconcile this.panels' GraphPanels against StatsLab's rows (PRIME B).
+>    * Spawn one per new row, despawn ones whose row is gone. Idempotent — safe
+>    * to call after any addRow/removeRow. Geometry persists through the normal
+>    * panel-trail path; row defs through StatsLab's own key.
+>    */

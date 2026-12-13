@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @mkTab+5  (10 blocks)
+#file cv_shell.js js/debug/console-view/cv_shell.js f10cf92c05a5416e1b989322217b623c7ea4f2d0
+@(top)+1 L1-7
+> /**
+>  * cv_shell — the view itself: state, init, layout, scale
+>  *
+>  * Part of ConsoleView. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@_consoleMode L18-26
+>   // ═══ THE TWO THRONES, ABOLISHED (2026-07-21) — §17 one home per concern.
+>   // These three used to be PRIVATE data flags, and the console's DOM
+>   // visibility obeyed only them — while the gesture-law path (droplist /
+>   // materializer / §20.2's pending-dial fix) drove only the ROUTER's flags.
+>   // Under the One Way law the base debug-btn (this file's only driver) is
+>   // faded from boot, so every living road to CONSOLE set the router's flag
+>   // and the console never showed: panels hidden, canvas draw skipped, DOM
+>   // dark. Now the router owns the state; these are read-only windows onto
+>   // it, and the router's setters call our sync() (window._ConsoleView).
+@_guiEditMode+1 L36-38
+>   // Master: global ratio over every row. Range 0..2, unity 1.0 (matches
+>   // MasterGovernor). Baseline captured from live values, scaled base×factor —
+>   // same intent as Panel.applyRatioScale. Flares at 0.75 (warm) / 1.75 (over).
+@init+1 L50
+>     // glass slab
+@init+2 L66-69
+>     // ── SECTION TOOLBAR ── the console divides into sections (the same page
+>     // categories), plus a final 'ALL' tab that shows everything at once (the
+>     // old view). Tabs to pick a section; a swipe on the overlay (below) still
+>     // steps between sections too.
+@mkTab+1 L90-92
+>     // SWIPE on the overlay: a clear horizontal flick steps between sections
+>     // (left = next). Threshold keeps taps, buttons, text input, and vertical
+>     // list-scrolling untouched.
+@mkTab+2 L108-118
+>     // Stop taps inside the glass from reaching the canvas (pan/zoom/spawn)
+>     // — but only while AIMS is off. FIX ("InAims does not work inside ...
+>     // Console"): this used to stop propagation unconditionally, which also
+>     // silently killed the window-level input router for EVERY tap in this
+>     // box, including ones meant to become an AIMS charge gesture — nothing
+>     // downstream (canvas satellites, AIMS itself) could ever see them.
+>     // While AIMS is on, let the tap bubble to the window listener like
+>     // everywhere else does; masterEnabled already being true while console
+>     // shows means InPlanet/world-spawn stay excluded regardless (see
+>     // input.module.js), so this doesn't reopen the original leak-to-canvas
+>     // concern for the one thing that mattered (planet spawning).
+@mkTab+3 L123
+>     // Re-fit whenever the viewport changes (rotation, keyboard, resize).
+@mkTab+4 L129
+>     // Build rows once the router has fetched + parsed the config.
+@mkTab+5 L134-135
+>       // Which face shows on debug-on is the ROUTER's state now (§17); the
+>       // sync() below dresses the DOM to whatever the router already says.

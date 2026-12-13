@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard pm
+# module | role
+pm_hit.js|hitTest and getBounds — the other readers of the same geometry. If these stop agreeing with render, the slider drags where it is not drawn
+pm_layout.js|MIX_COLS, the mixer layout, and the fluid sizing — where things go, before anything is drawn
+pm_metrics.js|the slider and knob geometry, and the three drawing helpers. ONE copy of the numbers render, hitTest and getBounds must all agree on
+pm_render.js|render — 309 lines, the only member that draws

@@ -1,0 +1,77 @@
+#part 2/5  @call … @stats+4  (10 blocks)
+#file co_ms-probe.js js/core/co_ms-probe.js eca1d78dd4c48d915f8ac0d335524e9583463a55
+@call L122-125
+>   /**
+>    * call(label, fn, ...args)
+>    * Run fn(...args) synchronously, record its duration, return its result.
+>    */
+@callAsync L135-138
+>   /**
+>    * callAsync(label, fn, ...args)
+>    * Await fn(...args), record its duration, return its result.
+>    */
+@wrap L148-152
+>   /**
+>    * wrap(label, fn)
+>    * Returns a new function that measures fn every time it is called.
+>    * The wrapper passes all arguments through and returns the result.
+>    */
+@wrapAsync L157-160
+>   /**
+>    * wrapAsync(label, fn)
+>    * Same as wrap() but for async functions.
+>    */
+@record L165-170
+>   /**
+>    * record(label, ms)
+>    * Record an externally measured duration. For hot loops that accumulate
+>    * phase time with raw performance.now() and commit ONE sample per call —
+>    * zero closure allocation inside the loop.
+>    */
+@stats L176-180
+>   /**
+>    * stats(label)
+>    * Returns a plain object with timing stats for one label.
+>    * avg is the rolling average of the last 60 samples.
+>    */
+@stats+1 L184-186
+>     // The view: the last committed window — or, before the first commit,
+>     // whatever individuals are available, calculated on demand ("unless is
+>     // available"). Reads are panel-rate; this walk never taxes the loop.
+@stats+2 L190-191
+>     // total: lifetime commits + the partial still gathering (exactness for
+>     // dotAtlasMetrics' totalMs) — the partial sum is only paid on read.
+@stats+3 L209-231
+>   /**
+>    * ═══ THE NAMESPACE TREE (Noon 2026-07-26) ════════════════════════════════
+>    *
+>    * coverage() first inferred parents from dot prefixes, and its first run
+>    * exposed why that is not enough: root total 11.402ms against a callback
+>    * that VsyncProbe measured at 5.87ms. Twice the truth.
+>    *
+>    * The cause is that the 53 labels are TEN PARALLEL NAMESPACES, not one
+>    * tree. `frame.js` IS the whole rAF callback, but `render.drawAll`,
+>    * `physics.tick`, `queops.tick`, `debug.stats` and the rest are its
+>    * SIBLINGS by label while being its CHILDREN in fact. Nothing could nest,
+>    * so every phase was counted as a root and the roots were summed on top of
+>    * the parent that already contained them.
+>    *
+>    * Renaming 53 labels across the codebase would break every panel JSON that
+>    * references one. So the tree is DECLARED instead of inferred — one table,
+>    * and the fact that it is a declaration is the honest part: this is
+>    * knowledge about the engine's shape, not something a string can imply.
+>    *
+>    * A namespace's labels attach to the named parent when no registered dot
+>    * prefix already claims them, so `render.drawAll.sun` still nests under
+>    * `render.drawAll`, and `render.drawAll` now nests under `frame.js`.
+>    */
+@stats+4 L232-240
+>   // EXACT-LABEL overrides, checked BEFORE the namespace fallback.
+>   //
+>   // Needed because a namespace is not always a location. `render.accumulate`
+>   // is recorded at re_renderer.js:80, INSIDE DrawAll, while every other
+>   // render.* probe lives in main.js as a true sibling of it. Nesting the whole
+>   // `render` namespace under frame.js therefore put accumulate one level too
+>   // high and inflated render.drawAll's unaccounted by its full 0.177ms —
+>   // 11.9% reported where 3.8% was real. Verified per label by call site, not
+>   // guessed from the name.

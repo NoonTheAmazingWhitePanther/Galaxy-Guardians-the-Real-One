@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file mr_plane-fields.js js/core/maps/map-rule/mr_plane-fields.js cab60d8250300bb38e1d13485c0b1e39b88a1e45
+@(top)+1 L1-2
+> // → mr_plane-fields.md#file
+> // @role: PlaneFields — plane occupancy as a bitmask. NEVER smoothed, NEVER absorbed bilinearly
+@(top)+2 L5
+> // → mr_plane-fields.md#planefields

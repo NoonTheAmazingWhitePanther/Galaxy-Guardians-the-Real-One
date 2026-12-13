@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_push+1  (6 blocks)
+#file ui_update-feed.js js/ui/ui_update-feed.js 90fdbb9d500afb80a73aa8e923beea5adc1b90d8
+@(top)+1 L1-2
+> // → ui_update-feed.md#file
+> // @role: THE UPDATE STACK on the left edge — a new line slides in at the top, every standing line drops one and dims as it descends. Not one message at a time
+@(top)+2 L6
+> // → ui_update-feed.md#levels
+@(top)+3 L14
+> // → ui_update-feed.md#d-stack-max
+@_place+1 L94
+>     // → ui_update-feed.md#place
+@_retire+1 L108
+>     // → ui_update-feed.md#retire
+@_push+1 L138
+>       // → ui_update-feed.md#push

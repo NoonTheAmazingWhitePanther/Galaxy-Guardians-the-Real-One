@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @spawnRing+1  (4 blocks)
+#file ph_creation.js js/physics/ph_creation.js 96d636db3eea96a194d52839ad2a6d39e1f81a2c
+@(top)+1 L1-2
+> // → ph_creation.md#file
+> // @role: entity creation — particles, springs, ring spawning, and the debris split when a particle dies
+@addFlash L8
+> // → ph_creation.md#addflash
+@estimateParticleCount L48
+> // → ph_creation.md#estimateparticlecount
+@spawnRing+1 L127
+>     // → ph_creation.md#spawnring

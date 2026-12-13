@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard ef
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ef.list
+ef_ash-overlay.js|js/rendering/effects/|126|14e9|AshOverlay
+ef_body-glow-bake.js|js/rendering/effects/|178|1e80|BodyGlowBake,default
+ef_burning-particles.js|js/rendering/effects/|93|ff71|BurningParticles
+ef_heat-sparkles.js|js/rendering/effects/|88|627f|HeatSparkles
+ef_nova.js|js/rendering/effects/|256|41d5|Nova

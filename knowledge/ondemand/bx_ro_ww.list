@@ -1,0 +1,10 @@
+#date 2026-09-15  #version 1.013  #shard ww
+# module | role
+ww_card.js|the card — building it, syncing it, drawing it. A part of WorkWheel, assembled by the barrel
+ww_input.js|taps on the wheel and on its host. A part of WorkWheel, assembled by the barrel
+ww_knobs.js|the wheel's declared knobs and its read-only readouts. A part of WorkWheel, assembled by the barrel
+ww_life.js|claiming a host, preparing, releasing. A part of WorkWheel, assembled by the barrel
+ww_measure.js|baking a frame and measuring the drift — the split between the rendered-frame wheel and the wall-clock wheel IS the dropped frame
+ww_render.js|painting the wheel, hosted or anchored. Two wheels drawn the same size in the same place: see one and the pipeline is clean, see two and it is not
+ww_state.js|internal state — the ring, the atlas, the host. A part of WorkWheel, assembled by the barrel
+ww_util.js|the wheel's shared constants and helpers, lifted verbatim. A part of WorkWheel, assembled by the barrel

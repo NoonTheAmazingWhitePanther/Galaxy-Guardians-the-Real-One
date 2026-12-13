@@ -1,0 +1,7 @@
+#date 2026-09-15  #shard ck
+# anchor | file:line | kind
+ck_clip-probe.js@makePayload|js/debug/checks/ck_clip-probe.js:29|f
+ck_clip-probe.js@readPayload|js/debug/checks/ck_clip-probe.js:52|f
+ck_clip-probe.js@clipCaps|js/debug/checks/ck_clip-probe.js:80|f
+ck_clip-probe.js@runLadder|js/debug/checks/ck_clip-probe.js:120|f
+ck_clip-probe.js@debugInfo|js/debug/checks/ck_clip-probe.js:182|m

@@ -1,0 +1,387 @@
+{
+  "source": "js/input/maps/static/ma_aims.js",
+  "sourceSha": "14c385b71e7d",
+  "outDir": "js/input/maps/static/aims",
+  "barrelHeader": [
+    1,
+    75
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// THE REBINDING PROBLEM decided this grouping, not the section comments.\n// An ES module binding is LIVE FOR READS and READ-ONLY FOR WRITES across\n// files, so a module-scope `let` cannot be written from two parts. Every\n// `let` here was mapped to its writers before a single line moved:\n//\n//     _map _mapW _mapH _screenW _screenH   written only by rebuild()\n//     _idCounter                           written only by _getOrCreateNumericId()\n//     _dirty                               written by updateBounds, unregister,\n//                                          rebuild AND setActiveLayers\n//\n// So am_map.js holds `_dirty` and ALL FOUR of its writers, even though\n// setActiveLayers reads as a layer concern and updateBounds as a registry\n// one. That is S.65: where a binding must be rebound, it lives with its\n// writers. Reads cross freely and are live.\n//\n// If you add a fifth writer of _dirty in another part, it will not throw —\n// it will fail to compile as an assignment to a constant. Put the writer\n// here, or hand it a function that sets the flag.\n//\n// Assembled by descriptor, not Object.assign: debugInfo is a getter.\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and this export are unchanged, so every import site was untouched.",
+  "dropLines": [
+    84,
+    209,
+    562,
+    208
+  ],
+  "dropNotes": {
+    "84": "re-declared in am_state.js, its only reader",
+    "209": "the object opener — each part declares its own literal",
+    "562": "the object closer",
+    "208": "the \"Public API\" divider — the barrel is the public API now"
+  },
+  "parts": [
+    {
+      "file": "am_state.js",
+      "role": "the constants, the item registry, the numeric-id index, the live aim, and the two paint helpers. Everything module-scope that rebuild() does not write",
+      "lines": [
+        [
+          77,
+          83
+        ],
+        {
+          "text": ""
+        },
+        [
+          85,
+          94
+        ],
+        {
+          "text": ""
+        },
+        [
+          100,
+          102
+        ],
+        {
+          "text": ""
+        },
+        [
+          106,
+          206
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// _idCounter is rebound by _getOrCreateNumericId, which is why it lives here\n// and not in am_map.js with the other `let`s.\nexport {\n  MAX_DEPTH, MAP_SCALE, AIM_RADIUS, AIM_OFFSET_X, AIM_OFFSET_Y, TAP_MS, HOLD_MS,\n  _items, _layers, _idCounter, _idIndex, _idLookup, _aim,\n  _getOrCreateNumericId, _ensureLayer, _paintItem,\n};"
+        }
+      ],
+      "exports": [
+        "MAX_DEPTH",
+        "MAP_SCALE",
+        "AIM_RADIUS",
+        "AIM_OFFSET_X",
+        "AIM_OFFSET_Y",
+        "TAP_MS",
+        "HOLD_MS",
+        "_items",
+        "_layers",
+        "_idCounter",
+        "_idIndex",
+        "_idLookup",
+        "_aim",
+        "_getOrCreateNumericId",
+        "_ensureLayer",
+        "_paintItem"
+      ],
+      "imports": [
+        {
+          "from": "../../../../buttons/bu_button-registry.js",
+          "names": [
+            "LONG_PRESS_MS"
+          ]
+        },
+        {
+          "from": "./am_map.js",
+          "names": [
+            "_map",
+            "_mapW",
+            "_mapH"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "am_map.js",
+      "role": "the collision map and THE DIRTY FLAG — rebuild plus every member that marks the map stale. Grouped by who WRITES, not by what it reads like",
+      "lines": [
+        {
+          "text": "// These six `let`s are rebound, so they and their writers cannot be parted.\n// See the barrel."
+        },
+        [
+          95,
+          98
+        ],
+        {
+          "text": ""
+        },
+        [
+          104,
+          105
+        ],
+        {
+          "text": "\nexport const MAP = {"
+        },
+        [
+          286,
+          301
+        ],
+        {
+          "text": ""
+        },
+        [
+          309,
+          337
+        ],
+        {
+          "text": ""
+        },
+        [
+          435,
+          438
+        ],
+        {
+          "text": "};"
+        },
+        {
+          "text": "\nexport { _map, _mapW, _mapH, _dirty, _screenW, _screenH };"
+        }
+      ],
+      "exports": [
+        "MAP",
+        "_map",
+        "_mapW",
+        "_mapH",
+        "_dirty",
+        "_screenW",
+        "_screenH"
+      ],
+      "imports": [
+        {
+          "from": "./am_state.js",
+          "names": [
+            "MAP_SCALE",
+            "_items",
+            "_layers",
+            "_paintItem"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "am_register.js",
+      "role": "register, registerElement and setEnabled — putting a target on the map and turning it on or off",
+      "lines": [
+        {
+          "text": "export const REGISTER = {"
+        },
+        [
+          211,
+          284
+        ],
+        {
+          "text": ""
+        },
+        [
+          303,
+          307
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "REGISTER"
+      ],
+      "imports": [
+        {
+          "from": "./am_state.js",
+          "names": [
+            "MAP_SCALE",
+            "_aim",
+            "_items",
+            "_ensureLayer",
+            "_paintItem"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "am_resolve.js",
+      "role": "_resolve — 83 lines turning a screen point into the target under the finger. The hot one",
+      "lines": [
+        {
+          "text": "export const RESOLVE = {"
+        },
+        [
+          339,
+          423
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "RESOLVE"
+      ],
+      "imports": [
+        {
+          "from": "./am_state.js",
+          "names": [
+            "MAP_SCALE",
+            "_items",
+            "_idLookup",
+            "_aim"
+          ]
+        },
+        {
+          "from": "./am_map.js",
+          "names": [
+            "_map",
+            "_mapW",
+            "_mapH",
+            "_dirty"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "am_layers.js",
+      "role": "which depths are live and how they blend. setActiveLayers is NOT here — it writes _dirty, so it lives in am_map.js",
+      "lines": [
+        {
+          "text": "export const LAYERS = {"
+        },
+        [
+          425,
+          433
+        ],
+        {
+          "text": ""
+        },
+        [
+          440,
+          447
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "LAYERS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "am_pointer.js",
+      "role": "bindPointer — the one door the real pointer events come through",
+      "lines": [
+        {
+          "text": "export const POINTER = {"
+        },
+        [
+          449,
+          473
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "POINTER"
+      ],
+      "imports": [
+        {
+          "from": "./am_state.js",
+          "names": [
+            "_aim"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "am_debug.js",
+      "role": "debugDraw, test and debugInfo — the read-only window on all of it",
+      "lines": [
+        {
+          "text": "export const DEBUG = {"
+        },
+        [
+          475,
+          561
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "DEBUG"
+      ],
+      "imports": [
+        {
+          "from": "./am_state.js",
+          "names": [
+            "_items",
+            "_layers",
+            "_aim"
+          ]
+        },
+        {
+          "from": "./am_map.js",
+          "names": [
+            "_map",
+            "_mapW",
+            "_mapH",
+            "_dirty"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./aims/am_register.js",
+        "names": [
+          "REGISTER"
+        ]
+      },
+      {
+        "from": "./aims/am_map.js",
+        "names": [
+          "MAP"
+        ]
+      },
+      {
+        "from": "./aims/am_resolve.js",
+        "names": [
+          "RESOLVE"
+        ]
+      },
+      {
+        "from": "./aims/am_layers.js",
+        "names": [
+          "LAYERS"
+        ]
+      },
+      {
+        "from": "./aims/am_pointer.js",
+        "names": [
+          "POINTER"
+        ]
+      },
+      {
+        "from": "./aims/am_debug.js",
+        "names": [
+          "DEBUG"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [",
+      "  ['REGISTER', REGISTER], ['MAP', MAP], ['RESOLVE', RESOLVE],",
+      "  ['LAYERS', LAYERS], ['POINTER', POINTER], ['DEBUG', DEBUG],",
+      "];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[Aims] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const Aims = _asm;"
+    ],
+    "default": null
+  }
+}

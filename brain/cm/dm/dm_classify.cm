@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @classify+1  (2 blocks)
+#file dm_classify.js js/core/dormancy/dm_classify.js 66aec25f9a6cc6968aeaf1abeb928b6523788152
+@(top)+1 L1-2
+> // → dm_classify.md#file
+> // @role: classify — 166 lines, THE PREDICTION. Walks a body's cached future and decides whether the next ticks can be skipped
+@classify+1 L15
+>     // → dm_classify.md#classify

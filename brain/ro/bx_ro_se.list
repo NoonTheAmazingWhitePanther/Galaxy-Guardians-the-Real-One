@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard se
+# module | role
+se_draw.js|draw and its two helpers — 113 lines, the only members that paint, plus the ticker text and the zoom range they read
+se_layout.js|layout and hitTest — where every piece goes, and what a finger landing there hits. The two must agree
+se_metrics.js|the eight sizes and the two hold rates, plus HELD_KEY. ONE copy of the numbers layout, hitTest and draw must all agree on
+se_state.js|what the eye is showing and where it is looking — the view state, fit, reset, and the held-direction bookkeeping
+se_update.js|update — the per-frame consequence of a held button. Pan is a fraction of the selection rect per second, zoom a fraction of the 0..1 range

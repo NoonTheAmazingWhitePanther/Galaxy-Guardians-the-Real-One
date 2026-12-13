@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @init+1  (3 blocks)
+#file id_state.js js/input/debug/id_state.js a517766bd1f3f4f46575e242f18cf657d1c146b4
+@(top)+1 L1-2
+> // → id_state.md#file
+> // @role: every pointer, drag and resize field the gesture machine holds. A part of InDebug, assembled by the barrel
+@_toPanel L10
+>   // → id_state.md#state
+@init+1 L83
+>     // → id_state.md#init

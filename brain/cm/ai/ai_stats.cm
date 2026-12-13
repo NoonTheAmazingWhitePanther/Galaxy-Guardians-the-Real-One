@@ -1,0 +1,21 @@
+#part 1/1  @(top)+1 … @leg+1  (9 blocks)
+#file ai_stats.js js/debug/ai/ai_stats.js ccce91750416a719e3d84f5d8eca7afa73cc4bb7
+@(top)+1 L1-2
+> // → ai_stats.md#file
+> // @role: sampling, the statistics face, probe and A/B. A part of AiConsole, assembled by the barrel
+@(top)+2 L7
+> // → ai_stats.md#stats
+@_sample+1 L12
+>     // → ai_stats.md#sample
+@done+1 L25
+>         // → ai_stats.md#done
+@_measure+1 L54
+>     // → ai_stats.md#measure
+@cmd_probe+1 L85
+>       // → ai_stats.md#cmd-probe
+@cmd_probe+2 L108
+>         // → ai_stats.md#body
+@cmd_ab+1 L134
+>     // → ai_stats.md#cmd-ab
+@leg+1 L142
+>       // → ai_stats.md#leg

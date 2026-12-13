@@ -1,0 +1,21 @@
+#part 2/2  @(top)+2 … @(top)+8  (7 blocks)
+#file rc_check.js js/debug/maps/ai-recipes/rc_check.js 7af37e6dce180f87087e4392e43147623b3b18ad
+@(top)+2 L94
+>       // ── PART 0 · DECLARE THE INSTRUMENT BEFORE MEASURING WITH IT ──────
+@(top)+3 L104
+>       // ── PART 1 · IS THIS DEVICE FIT TO MEASURE RIGHT NOW ──────────────
+@(top)+4 L110
+>       // ── PART 2 · THE THREE LOADS · the base battery, unchanged ────────
+@(top)+5 L118
+>       // ── PART 3 · THE POST LANE · switchable since 1.020, never yet run ─
+@(top)+6 L135
+>       // ── PART 4 · THE ANIMATION TIMEBASE · TICK is panel-rate dependent ─
+@(top)+7 L144-149
+>       // ── PART 5 · THE RESKIP · four arms, one load, rests between ──────
+>       //
+>       // THE QUESTION: does RED settle where M1 never does? M1 removes a
+>       // random key; RED removes the key that FAILED. If they land in
+>       // different places the workload has a PHASE, and that is a physics
+>       // finding, not a rendering one.
+@(top)+8 L174
+>       // ── PART 6 · THE CLOSE · drift, drain, and the carry ──────────────

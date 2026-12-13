@@ -1,0 +1,66 @@
+#part 3/4  @_keyOf … @ensureFromKnobs  (4 blocks)
+#file re_sun-atlas.js js/rendering/re_sun-atlas.js 9f845605b6d901c8cb8c9663944b0938dd32505b
+@_keyOf L181-190
+>   /**
+>    * The key carries EVERYTHING baked into the pixels. A knob applied after the
+>    * fact is a knob that does nothing, because a baked alpha cannot be un-baked
+>    * — the same bargain `re_sun-bake.js` names.
+>    *
+>    * COUNT IS IN THE KEY AND THAT IS THE ONE COST OF THIS DESIGN: changing
+>    * `sunRays` rebakes. It is a once-per-change cost against a per-frame saving,
+>    * which is the right side of the trade, but a sweep across the knob will pay
+>    * it on every rung and any curve run against these knobs must expect that.
+>    */
+@_keyOf+1 L192-216
+>     // ══ THE COLOUR IS NOT IN THE KEY. MEASURED: 7.24ms. ══════════════════
+>     //
+>     // It was, quantized to 8. `getSolarColors` cycles the palette on a 1.67s
+>     // loop and blue traverses 110 -> 65 -> 235 at roughly 1.4 units PER FRAME,
+>     // so an 8-wide bucket is crossed every ~6 frames. **The atlas rebaked
+>     // about ten times a second, and each rebake redraws ~50 frames of
+>     // gradients and paths across four sheets.**
+>     //
+>     // That is the whole 7.24ms, and Noon proved it from the other end: turn
+>     // the atlas off and the frame rate returns to 50.
+>     //
+>     // THE SAME TRAP IS DOCUMENTED SIXTY LINES AWAY, in `_getSunCache`, where
+>     // it cost 2ms and was fixed by quantizing to 32 in July. I read that
+>     // comment while writing the blit and still keyed on colour. **A cache
+>     // keyed on an animated value is not a cache.**
+>     //
+>     // Quantizing harder is not enough here: the sun cache rebuilds ONE canvas
+>     // and this rebuilds FOUR SHEETS of fifty frames, so even 7 rebakes/sec is
+>     // ruinous. The colour comes out entirely and the sheets bake at the
+>     // palette midpoint.
+>     //
+>     // THE COST, STATED: the flares, rays, god rays and tentacles no longer
+>     // follow the sun's colour cycle. The disc and the halos still do — they
+>     // are `_getSunCache` and `SunBake`, with their own keys. The excursion is
+>     // a soft yellow shift on a body already under four coloured halos.
+@_bakeColour L221-224
+>   /**
+>    * The palette midpoint every sheet is baked at. `getSolarColors` runs
+>    * 255,245,110 -> 255,220,65 -> 255,255,235; this is the middle of that.
+>    */
+@ensureFromKnobs L227-247
+>   /**
+>    * THE ONLY DOOR. Callers do not state the counts — they cannot, because
+>    * this reads them itself.
+>    *
+>    * ═══ WHY THIS SIGNATURE EXISTS (GG441c) ════════════════════════════════
+>    *
+>    * The previous signature took a counts object, and THREE call sites built
+>    * that object by hand. Two of them omitted `tentacles`. The key therefore
+>    * read "undefined" from two sites and "6" from the third, so the atlas
+>    * REBAKED TWO OR THREE TIMES EVERY FRAME — 81 frames of gradients and paths
+>    * per rebake. Measured on the POCO: 50fps -> 7fps.
+>    *
+>    * This is §43 THE SAME LEVER TWICE, and it is the SECOND time in one
+>    * session: the identical fault was found in `re_sun-bake.js` (drawSun
+>    * omitting `amb`) and written up, and then reproduced three call sites
+>    * later by the same hand that wrote it up.
+>    *
+>    * THE LESSON IS NOT "BE CAREFUL". A key assembled by callers will
+>    * eventually be assembled differently by one of them. The fix is that
+>    * there is nothing left to assemble.
+>    */

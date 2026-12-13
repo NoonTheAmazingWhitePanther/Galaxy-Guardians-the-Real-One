@@ -1,0 +1,11 @@
+#part 2/2  @drawOverlay … @debugDraw  (2 blocks)
+#file ma_burn-map.js js/heat/maps/dynamic/ma_burn-map.js 20a4125a5042846555ab54584ff40ed06873bf1e
+@drawOverlay L144-149
+>   /**
+>    * World-space overlay pass. Same contract as GravityField.drawOverlay: it
+>    * SELF-GATES, so the caller never has to know whether it's on. Drawn inside
+>    * the DrawAll world-space callback, before the bodies, so heat reads as
+>    * something the bodies are sitting IN rather than a film laid over them.
+>    */
+@debugDraw L155
+>   /** Debug: heat intensity as red overlay — geometry from the lattice now. */

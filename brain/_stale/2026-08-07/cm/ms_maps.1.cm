@@ -1,0 +1,62 @@
+#part 1/2  @(top)+1 … @(top)+6  (6 blocks)
+#file ms_maps.js js/core/ms-probe/ms_maps.js f35651bf73003beaabe65f6a725256c18f5d9a82
+@(top)+1 L1-5
+> /**
+>  * js/core/ms-probe/ms_maps.js
+>  * the three declarative tables — NEST_EXACT, NEST, and §46 THE ANCHOR. Data, no behaviour. scripts/check-anchors.mjs reads THE ANCHOR block out of this file as text
+>  * Split from js/core/co_ms-probe.js (209-357) by scripts/split-file.mjs.
+>  */
+@(top)+2 L8-30
+>   /**
+>    * ═══ THE NAMESPACE TREE (Noon 2026-07-26) ════════════════════════════════
+>    *
+>    * coverage() first inferred parents from dot prefixes, and its first run
+>    * exposed why that is not enough: root total 11.402ms against a callback
+>    * that VsyncProbe measured at 5.87ms. Twice the truth.
+>    *
+>    * The cause is that the 53 labels are TEN PARALLEL NAMESPACES, not one
+>    * tree. `frame.js` IS the whole rAF callback, but `render.drawAll`,
+>    * `physics.tick`, `queops.tick`, `debug.stats` and the rest are its
+>    * SIBLINGS by label while being its CHILDREN in fact. Nothing could nest,
+>    * so every phase was counted as a root and the roots were summed on top of
+>    * the parent that already contained them.
+>    *
+>    * Renaming 53 labels across the codebase would break every panel JSON that
+>    * references one. So the tree is DECLARED instead of inferred — one table,
+>    * and the fact that it is a declaration is the honest part: this is
+>    * knowledge about the engine's shape, not something a string can imply.
+>    *
+>    * A namespace's labels attach to the named parent when no registered dot
+>    * prefix already claims them, so `render.drawAll.sun` still nests under
+>    * `render.drawAll`, and `render.drawAll` now nests under `frame.js`.
+>    */
+@(top)+3 L31-39
+>   // EXACT-LABEL overrides, checked BEFORE the namespace fallback.
+>   //
+>   // Needed because a namespace is not always a location. `render.accumulate`
+>   // is recorded at re_renderer.js:80, INSIDE DrawAll, while every other
+>   // render.* probe lives in main.js as a true sibling of it. Nesting the whole
+>   // `render` namespace under frame.js therefore put accumulate one level too
+>   // high and inflated render.drawAll's unaccounted by its full 0.177ms —
+>   // 11.9% reported where 3.8% was real. Verified per label by call site, not
+>   // guessed from the name.
+@(top)+4 L42-50
+>     // The dot atlas IS how bodies are drawn — captureSprite bakes a body's
+>     // billboard and draw blits it, both inside render.drawAll.bodies. Their
+>     // `dotatlas` namespace made them siblings of it instead, so bodies' 60ms
+>     // showed no children at all while 16368 draw calls sat one level up
+>     // pretending to be unrelated. Verified by call site.
+>     // draw is the per-body billboard blit, called from re_bodies.js:162 inside
+>     // drawBodies. captureSprite (DotAtlas.refresh) and initBody are both
+>     // called from INSIDE that draw, so they are its children, not its
+>     // siblings — flattening them alongside it would count their time twice.
+@(top)+5 L57-60
+>     // main.js:1080 already declared the law in a comment — "frame.js is the
+>     // ROOT of the probe tree: children must sum to it" — and every frame.*
+>     // probe is recorded inside the frame.js wrapper. The labels simply never
+>     // expressed it, so all ten frame.* siblings scored as roots.
+@(top)+6 L65-68
+>     // THE SECOND LIST (GG441). A sibling of queops under frame.js, not a child
+>     // of it — the whole point of O.6d is that they are two queues, and nesting
+>     // one inside the other in the tree would hide exactly the split the ledger
+>     // exists to show.

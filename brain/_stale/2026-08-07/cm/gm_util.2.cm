@@ -1,0 +1,30 @@
+#part 2/2  @(top)+3 … @(top)+3  (1 blocks)
+#file gm_util.js js/ui/maps/gui-materializer/gm_util.js e292a2e31d91519cb243251ec7b2190ef876b2bd
+@(top)+3 L52-78
+> // ── THE TWIN LAW (Noon 2026-07-26) ────────────────────────────────────────
+> // A base HTML control hides exactly when a GRID TWIN covering its function is
+> // present ON THE CURRENT PAGE — derived, never a hardcoded list.
+> //
+> // This was a flat array of six ids hidden whenever LIVE was on, with no
+> // reference to any layout, and it had the failure backwards:
+> //
+> //   Remove the 'pan' twin from a page and #pan-pad STAYED HIDDEN, because
+> //   the array did not care whether a twin existed. The page then had no pan
+> //   control at all — not the grid's, not the base one. Deleting a widget
+> //   deleted the FUNCTION, on every page that had shed its twin. Same for
+> //   selection, aims, painting and info.
+> //
+> //   And in a STAND_DOWN mode (STARTUP, LOADING, BENCHMARK, RESET,
+> //   FACTORY_DEFAULTS, GUI_EDIT) _resolvePage() returns null, so the grid
+> //   clears — but the bases stayed hidden too, because LIVE was still true.
+> //   Neither layer was present. BENCHMARK and RESET ran with no GUI at all.
+> //
+> // Derived visibility fixes both directions at once: a base is hidden ONLY
+> // while something else is genuinely doing its job, and it comes straight
+> // back the moment that stops being true. The function is never homeless.
+> //
+> // zoom-bar joins the map to close a stated-but-unenforced law: _defaultLayout
+> // says "no 'zoom' twin — a grid duplicate would be two hands on one camera",
+> // yet 'zoom' is a placeable droplist entry and zoom-bar was never hidden. The
+> // duplicate the comment forbids was one tap away. Now placing a zoom twin
+> // stands the bar down, and removing it brings the bar back.

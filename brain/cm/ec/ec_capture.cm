@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @avgPh+1  (4 blocks)
+#file ec_capture.js js/debug/export-config/ec_capture.js 45a637d65232fe8a7a8fac24bbcf2e09b8b4481d
+@(top)+1 L1-2
+> // → ec_capture.md#file
+> // @role: the timed sampler — TARGET_SAMPLES, the capture state, and everything that runs while a capture is live
+@(top)+2 L8
+>   // → ec_capture.md#capture
+@sample+1 L53
+>     // → ec_capture.md#sample
+@avgPh+1 L94
+>       // → ec_capture.md#capturestats

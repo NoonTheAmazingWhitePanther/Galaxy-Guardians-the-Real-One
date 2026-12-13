@@ -1,0 +1,49 @@
+#part 1/2  @(top)+1 … @font+6  (9 blocks)
+#file de_fps-piano.js js/debug/de_fps-piano.js 56e0035b17790f7102e811a5d2272bfddb0ae00d
+@(top)+1 L1-17
+> /**
+>  * js/debug/de_fps-piano.js
+>  * THE FPS PIANO — 60 keys, one per beat in a second. (Noon 2026-07-17)
+>  *
+>  * Tap a key to decide whether THAT beat reaches the screen. A key OFF does not
+>  * skip the frame — the beat still happens and the system still does all its
+>  * work (physics, QueOps, cache, input); only the blit is withheld. This is the
+>  * explicit replacement for RenderGov's fractional render-skip, which said "drop
+>  * 1 in 60" without ever letting you say WHICH.
+>  *
+>  * The mask itself lives in RenderPulse (core owns the law); this is only its
+>  * face. Drawn in raw screen space beside the satellites, same as the rebind
+>  * popup — canvas surfaces, not DOM (rules.md §8).
+>  *
+>  * A playhead highlights the key the pulse is currently on, so you watch the
+>  * pattern sweep 0→59 every second and see your own choices land.
+>  */
+@render+1 L41-45
+>     // RESOLUTION COMPLIANCE (2026-07-19, Noon): scale by the MAIN CANVAS's
+>     // real density (DEBUG_STATE.dpr = base × GUI SCALE), not raw
+>     // devicePixelRatio. Raw dpr desynced from the buffer the moment the GUI
+>     // rung moved (or the dpr cap bit) — the board drew oversized and its hit
+>     // rects landed elsewhere. This is the "out of the screen" bug.
+@render+2 L47-49
+>     // FIT CLAMP: measure the board at natural size, then shrink the WHOLE
+>     // panel uniformly until it fits the buffer with a margin. Centered
+>     // always, on-screen always — no matter the GUI rung, dpr, or screen.
+@font+1 L65
+>     // chrome
+@font+2 L73
+>     // header
+@font+3 L86-89
+>     // ── Δ — beats eaten by the last painted frame ────────────────────────
+>     // The single most useful number on this panel. 1 = every beat reaches the
+>     // screen. 4 = three beats died for each one you saw; that IS the 15fps
+>     // floor, stated as a number instead of a feeling.
+@font+4 L98
+>     // keys
+@font+5 L106-108
+>       // TRAIL: how recently this key actually reached the screen. One
+>       // instantaneous highlight cannot show a gap — a fading tail can, because
+>       // the skipped keys stay dark and read as holes in the sweep.
+@font+6 L111-113
+>       // STARVED: this key was ON and its beat passed with no blit. Not a
+>       // choice — a miss. Held on screen for a full board sweep so a fault that
+>       // happens once a second is still visible when your eye gets there.

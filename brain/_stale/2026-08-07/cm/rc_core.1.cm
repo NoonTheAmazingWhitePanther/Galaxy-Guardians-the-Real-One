@@ -1,0 +1,52 @@
+#part 1/2  @(top)+1 … @(top)+14  (14 blocks)
+#file rc_core.js js/debug/maps/ai-recipes/rc_core.js 7aadb2b586922f4926b1e09d2d288415c59cfff1
+@(top)+1 L1-5
+> /**
+>  * js/debug/maps/ai-recipes/rc_core.js
+>  * the recipes that answer a question about the engine as it stands — baseline, the two walls, the field audit, the quality presets, the knob checkups
+>  * Split from js/debug/maps/ma_ai-recipes.js (40-228) by scripts/split-file.mjs.
+>  */
+@(top)+2 L9
+>   // ── THE ONE TO RUN FIRST ────────────────────────────────────────────────
+@(top)+3 L20
+>   // ── §18 — THE TWO WALLS, in one command ────────────────────────────────
+@(top)+4 L34
+>   // ── PRIME 2 — the field audit, as one tap ──────────────────────────────
+@(top)+5 L48
+>   // ── HIS #1 — the panel parade ──────────────────────────────────────────
+@(top)+6 L52-56
+>     // NOTE: a panel's w/h are DERIVED from its content each layout (see
+>     // de_panel.js computeLayout), so they cannot be assigned — an assignment
+>     // would be overwritten on the next frame and the recipe would look
+>     // broken for reasons nobody could see. contentScale is the honest lever:
+>     // it sets the size the content is drawn at, and the rectangle follows.
+@(top)+7 L64
+>   // ── QUALITY PRESETS ────────────────────────────────────────────────────
+@(top)+8 L131
+>   // ── EYE AID ────────────────────────────────────────────────────────────
+@(top)+9 L135-137
+>     // guiScale 1 is the readability knob: the world/UI split means the HUD
+>     // stays native even when the world rides the ladder down. Twinkle and
+>     // pulse go to zero because the complaint is usually flicker, not size.
+@(top)+10 L151
+>   // ── FORCE 60 ───────────────────────────────────────────────────────────
+@(top)+11 L155-157
+>     // The point is the gap between the ask and the result. pulseHz is the
+>     // fixed-heartbeat law's dial; the probe afterwards is the honest answer,
+>     // and the vsync split says WHERE the missing time went (lag / js / gap).
+@(top)+12 L165
+>   // ── THE WIRING TEST — his "turn all knobs up and down" ─────────────────
+@(top)+13 L169-171
+>     // This is the best diagnostic in the book. A knob is a promise that
+>     // something downstream is listening. `sweep` measures each one instead
+>     // of trusting the panel that draws it.
+@(top)+14 L187-195
+>   // ── EVERY SUITE ENDS BY ARMING THE SHARE (GG441c) ──────────────────────
+>   // `share brief` is the last line of every measurement recipe. It does NOT
+>   // send — navigator.share() needs transient user activation and a recipe
+>   // finishing on a timer has none. It stages the payload and lights the
+>   // → CLAUDE button, so the run ends with one thing left to tap.
+>   //
+>   // `brief` rather than `all` because a long run's transcript is mostly
+>   // progress lines and separators; the brief keeps the lines carrying a
+>   // verdict, a number, or the command that produced one.

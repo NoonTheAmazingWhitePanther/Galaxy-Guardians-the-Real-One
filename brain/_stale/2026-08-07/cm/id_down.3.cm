@@ -1,0 +1,50 @@
+#part 3/3  @handleDown+32 … @sync+1  (3 blocks)
+#file id_down.js js/input/debug/id_down.js a6cddb9c97259db3f86faeb67fa3490de5d601e7
+@handleDown+32 L446-478
+>     // ── 5. Empty space (debug + panel mode): arm the marquee ──────────
+>     // Nothing was hit. Claim primary-button presses for the hold-to-select
+>     // rectangle. Sticky pan lock keeps its meaning — never steal from it.
+>     //
+>     // FIX: this used to claim EVERY empty-canvas tap unconditionally
+>     // whenever debug was on, with no check for SelectionTool.enabled at
+>     // all — meaning Selection Tool silently never worked whenever debug
+>     // mode happened to be on too, even though SelectionTool.enabled was
+>     // true and the button showed active. "Selection tool always work
+>     // when it is on Only, no matter where inside the App" means exactly
+>     // this: SelectionTool.enabled must win the tap, not lose to whatever
+>     // else happens to also be on. This is a genuinely different selection
+>     // gesture (debug PANEL marquee vs. SelectionTool's PLANET capture) —
+>     // only one can own a given tap, and the one the user explicitly
+>     // turned on is the one that should.
+>     //
+>     // SECOND FIX ("InAims does not work inside Debug ... or Panels"): this
+>     // block ALSO used to claim every real empty-canvas touch regardless of
+>     // AIMS, with no check at all — since InDebug sits in the REAL, first-
+>     // try chain (input.module.js, before AIMS is ever consulted), a real
+>     // touch that would otherwise "miss everything" and hand off to AIMS
+>     // was instead always swallowed here first, so AIMS could never engage
+>     // at all while debug was on. `e._isAimShim` (input.module.js's
+>     // _aimShim) tells the two calls apart: on the REAL first pass, only
+>     // arm the marquee if AIMS is off (so a touch that misses can still
+>     // fall through to AIMS); once AIMS captures and routes its own
+>     // synthesized event back through here (`_isAimShim: true`), the
+>     // marquee is still fully armable — debug panels are AIMS-eligible per
+>     // rules.md §8, so the marquee should be reachable via a placed aim too.
+>     // SELECTION LAWS UPDATE (2026-07-19): .active, not .enabled — laws
+>     // 1+2 mean Selection owns the tap only when it is ON and the mode is
+>     // not Individual. In Individual mode the tool is inert, so the marquee
+>     // keeps its claim.
+@_openResizeBlobs L512-517
+>   // The 3 post-resize blobs (via the reusable SatBlobs fan):
+>   //   ⤢  Equal Scale — size the CONTENT to the new rectangle, not just the
+>   //      box. Works identically for minimized panels (mixer knobs follow).
+>   //   ∝  Keep Other Tuning Ratio (starts ON) — Equal Scale stays uniform
+>   //      (geometric mean of the w/h change); OFF follows the width change.
+>   //   ↺  Reset — content scale to 1 and the user size cleared.
+@sync+1 L553-558
+>   /**
+>    * handleMove(e)
+>    * Handle pointer move.
+>    *
+>    * Returns: true if consumed, false otherwise
+>    */

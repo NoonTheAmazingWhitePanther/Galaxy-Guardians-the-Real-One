@@ -1,0 +1,11 @@
+#part 2/2  @_drawControls … @_drawControls  (1 blocks)
+#file se_draw.js js/debug/selection-extras/se_draw.js bd9d1406109c9b651d678301ec59ac851384e450
+@_drawControls L173-180
+>   /** The 4 transparent pan strips + 3 zoom-corner buttons (zoom out, zoom
+>    *  in, fit — the eye is drawn separately in draw(), but shares this
+>    *  same corner grid as the 4th). Bigger and filled (see _drawButton) —
+>    *  was a bare faint triangle before, easy to miss and inconsistent
+>    *  with the eye/zoom buttons' own solid look; whichever one is
+>    *  currently RUNNING (tap-toggled on, not held) stays lit until it's
+>    *  tapped again or reaches its extreme (fit is a one-shot tap, never
+>    *  shows a running state). */

@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @dispatch+1  (5 blocks)
+#file dl_core.js js/input/droplist/dl_core.js a226b01facd6011ab52a6afb53514ef3fb4bfeef
+@(top)+1 L1-2
+> // → dl_core.md#file
+> // @role: the InDroplist object itself — register, the entry store, and the pan/zoom step constants. Declares, registers nothing
+@register+1 L12
+>     // → dl_core.md#register
+@connected L28
+>   // → dl_core.md#indroplist
+@cycleMode+1 L47
+>     // → dl_core.md#cyclemode
+@dispatch+1 L82
+>     // → dl_core.md#dispatch

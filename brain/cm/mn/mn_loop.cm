@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @mainLoop+1  (2 blocks)
+#file mn_loop.js js/main/mn_loop.js a23421ad26e9281e73add712a05c696f8b26f99b
+@(top)+1 L1-2
+> // → mn_loop.md#file
+> // @role: mainLoop — ONE function, 417 lines. The floor a move can reach; decomposing it is a rewrite, not a split
+@mainLoop+1 L30
+>   // → mn_loop.md#mainloop

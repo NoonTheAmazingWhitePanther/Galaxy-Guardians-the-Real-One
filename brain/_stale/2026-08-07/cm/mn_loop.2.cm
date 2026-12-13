@@ -1,0 +1,50 @@
+#part 2/6  @mainLoop+13 … @mainLoop+18  (6 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@mainLoop+13 L126-136
+>       // Fixed-timestep drain. Each tick advances the sim by exactly
+>       // currentPhysicsStep (a constant), so how far the sim moves this frame is
+>       // decided ONLY by how much real time the accumulator banked above — the
+>       // frame rate is irrelevant. 30fps runs more catch-up ticks per frame,
+>       // 144fps runs fewer, but ticks-per-real-second (and therefore speed) is
+>       // identical, and physics frame-skip just banks time for a bigger batch
+>       // here. The remainder (< one step) is ALWAYS carried to the next frame.
+>       //
+>       // The cap below is a pure spiral-of-death guard — NOT a speed knob. It's
+>       // large enough that any sane fps/speed drains fully beneath it; only a
+>       // genuine overload or multi-second stall can ever reach it.
+@mainLoop+14 L139-141
+>       // Gravity grid: deposit the weight map + advance the sliced far-field
+>       // build ONCE per rAF, before the substeps. Bodies move sub-cell within
+>       // one frame, so every substep this frame gathers from coherent geometry.
+@mainLoop+15 L155-158
+>           // Cache hit — this tick's state was pre-computed ahead of time and
+>           // is byte-for-byte identical to a live tick. Snapshot BEFORE the
+>           // swap, same convention physicsTick() uses (pre-tick state, so
+>           // StateCache's interpolation buffer stays consistent either way).
+@mainLoop+16 L160-169
+>           // THE PHANTOM HIT (2026-07-18): hasNext only proves the ENTRY exists.
+>           // playNext() can still refuse it — _materialize() bails when the
+>           // packed generation no longer matches the live graph (split, death,
+>           // spawn since it was packed), invalidates, and leaves the playhead
+>           // put. Before this, the refusal was ignored: the accumulator was
+>           // still drained and stepsThisFrame still counted, so the logical
+>           // tick was SILENTLY DROPPED — one frozen frame, one lost step of sim
+>           // time, then a normal tick. That is the jitter. Now the refusal
+>           // falls through to live physics: the tick always happens exactly
+>           // once, from cache or from the CPU.
+@mainLoop+17 L186-194
+>       // Normal exit leaves the accumulator below one step — that remainder is
+>       // KEPT for next frame, which is exactly what makes speed frame-rate
+>       // independent. The ONLY time we drop banked time is a true overload: if
+>       // we actually slammed the safety cap and are still a full step behind,
+>       // shed the unrecoverable backlog (cap at one step) so playback resumes
+>       // cleanly instead of erupting into a catch-up burst. No modulo, no silent
+>       // per-frame time loss — which is what previously made higher fps run the
+>       // sim faster and lower fps / frame-skip run it slower.
+>       // Price this frame's steps before anything reads the ceiling again.
+@mainLoop+18 L204-208
+>       // Capture the un-integrated remainder BEFORE the shed destroys it. This
+>       // is the whole banked-but-not-simulated time in step units: below 1 on a
+>       // healthy frame (ordinary interpolation) and above 1 whenever the
+>       // ceiling bit (the coast). One expression covers both — there is no
+>       // separate "extrapolation mode", just a tween fraction allowed past 1.

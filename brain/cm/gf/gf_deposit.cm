@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_buildSlice+1  (4 blocks)
+#file gf_deposit.js js/physics/maps/dynamic/gravity-field/gf_deposit.js eb516175df30e05b100c941c99217b6b597be86b
+@(top)+1 L1-2
+> // → gf_deposit.md#file
+> // @role: the DEPOSIT side — _deposit and _buildSlice. What writes into the field
+@_deposit L7
+>   // → gf_deposit.md#deposit
+@_deposit+1 L11
+>     // → gf_deposit.md#deposit
+@_buildSlice+1 L45
+>       // → gf_deposit.md#buildslice

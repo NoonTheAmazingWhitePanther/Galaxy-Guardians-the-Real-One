@@ -1,0 +1,41 @@
+#part 2/2  @_bakeHorizontal+4 … @ensure  (14 blocks)
+#file de_slider-atlas.js js/debug/de_slider-atlas.js 002f34c66d1a2d5404b7f9fea85e0729a8c255d7
+@_bakeHorizontal+4 L119
+>     // the pill
+@_bakeHorizontal+5 L132
+>     // CSS-px offset (not device-px) — DOM background-position is in CSS px.
+@_bakeVertical L139-143
+> // ── VERTICAL bake (panels) ──────────────────────────────────────────────
+> // Layout, left→right:
+> //   col 0: the vertical line strip (LINE_W wide, TRACK tall)
+> //   then FRAMES columns, each KNOB_W wide, TRACK tall, with the knob pill
+> //   composited at its baked Y. drawImage picks column i for value f.
+@_bakeVertical+1 L153
+>   // Col 0: the vertical line — glass groove, cyan core.
+@_bakeVertical+2 L160-161
+>   // Knob frames: pill at each baked Y (top = high value, per the panel's
+>   // existing convention where value 2.0 is at the top).
+@_bakeVertical+3 L169
+>     // fill from the knob down to the bottom — the "amount" trail
+@_bakeVertical+4 L172
+>     // the pill
+@lineSrc L184
+>     // device-px source rects for drawImage (canvas consumer works in device px)
+@_bakeRotary L191-195
+> // ── ROTARY bake (rounded knobs) ─────────────────────────────────────────
+> // A horizontal strip: FRAMES square cells side by side, each a full knob
+> // (dial face + indicator) rotated to angle = START + (i/(FRAMES-1))·SWEEP.
+> // A live knob draws frame i = frameIndex(frac) — one drawImage, no arcs.
+> // The sweep matches de_controls' KNOB exactly so nothing shifts visually.
+@_bakeRotary+1 L211
+>     // dial face
+@_bakeRotary+2 L217
+>     // indicator — the one bold line, the whole instrument
+@_bakeRotary+3 L225
+>     // hub
+@frameSrc L233
+>     // device-px source rect for drawImage
+@ensure L247-249
+>   // Bake (or re-bake) each family when ITS own density moved (base dpr × its
+>   // scale knob). Sliders and the rotary knob track separately, so turning
+>   // one dial never re-bakes the other. Cheap; only real work on a change.

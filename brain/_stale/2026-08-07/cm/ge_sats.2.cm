@@ -1,0 +1,13 @@
+#part 2/2  @_closeSats+1 … @_closeSatManual+1  (3 blocks)
+#file ge_sats.js js/ui/maps/gui-editor/ge_sats.js ff81cf0fa7390a5a28abceecaa487ef158a1afe6
+@_closeSats+1 L214-216
+>   // ── THE SAT MANUALS' bubble — one at a time, centered low so it never
+>   // covers the ring, dismissed by the next touch anywhere or its own 6s
+>   // hold. Glyph + the same TITLE text the (phone-dead) hover carries.
+@dismiss L232-233
+>     // The NEXT touch anywhere dismisses it — capture phase, once, so the
+>     // touch still does whatever it was going to do.
+@_closeSatManual+1 L247-249
+>   // ── SPLIT — explode a grown mode group into its separable children ─────
+>   // The pack leaves; one 1\u00d71 child per mode lands on the first free cells,
+>   // scanning row-major from the pack's own row so they stay near home.

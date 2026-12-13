@@ -1,0 +1,11 @@
+#date 2026-09-15  #version 1.013  #shard mn
+# module | role
+mn_aims-draw.js|the aiming overlay — cursor, bulb and status text. The FIRST cut out of main.js and not an arbitrary one: the only block touching no module-level frame state at all
+mn_boot.js|one-shot startup and the reset path. Bodies unchanged from main.js; the frame state they touch now lives in mn_state.js as F
+mn_dom.js|the page handles and the render-scale ladder, lifted verbatim. Plain consts four sections read — the second thing blocking main.js from being split
+mn_frame-steps.js|the twenty-seven frame steps, one line each — the ordered list of everything a single frame does
+mn_loop.js|mainLoop — ONE function, 417 lines. The floor a move can reach; decomposing it is a rewrite, not a split
+mn_state.js|the engine's mutable frame state in one named place. Nineteen module-level lets, thirteen shared across sections — shared module scope does not survive being moved, which is why F had to exist first
+mn_step.js|physics stepping — the step-cost EMA, the tick, the pre-calc. Bodies unchanged; frame state reached through F
+mn_veil.js|THE ARRIVAL CORNER — the one writer of the loading veil's percentage, and the ledger of what each boot step actually cost
+mn_viewport.js|the viewport — render scale, gui scale, resize, settle. Bodies unchanged; frame state reached through F

@@ -1,0 +1,63 @@
+#part 1/8  @(top)+1 … @solveSprings+8  (14 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@(top)+1 L1-9
+> /**
+>  * js/physics/ph_tick.js
+>  * Prime Module: Main physics tick orchestrator, integration, and gravity.
+>  *
+>  * FIX (2026-06-14):
+>  * - Added NaN/Infinity guards in updateCOM to prevent corrupt body state
+>  * - Added defensive check in splitDeadParticles for out-of-bounds spring indices
+>  * - Added null-check before accessing particle properties in collision resolution
+>  */
+@(top)+2 L26-27
+> // Cycle note: future-cache.js imports tick.js — safe, both sides touch each
+> // other only inside functions (bufferedAhead read at tick time, never at eval).
+@updateCOM+1 L44
+>     // FIX: Guard against NaN/Infinity
+@updateCOM+2 L51
+>   // If sm === 0, keep previous cx/cy (body will be marked dead in splitDeadParticles)
+@integrateParticle+1 L64-75
+> // ── SPRING SOLVER VIEWS (SoA — 2026-07-12) ────────────────────────────────
+> // The static per-spring numbers in flat typed arrays, keyed by body.id.
+> // KEYED BY ID ON PURPOSE: FutureCache clones bodies EVERY ghost tick (fresh
+> // springs arrays each time) — an array-keyed cache would rebuild per ghost
+> // tick and drown in allocation. Clones share .id and spread-copy the same
+> // numeric spring values, so one view serves the body's whole lifetime,
+> // live and ghost. `broken` is deliberately NOT in the view — it evolves,
+> // and every other consumer (splitDeadParticles, renderers) reads it off the
+> // object, so the object stays the single truth and the view stays static.
+> // Index-aligned with body.springs → semantics byte-identical to the object
+> // loop. Splits/merges create NEW bodies with new ids; the length checks are
+> // the belt. Views sweep by touch stamp so dead bodies don't accumulate.
+@_springView+1 L87-89
+>     // values in Float64 ON PURPOSE — byte-identical math to the object path
+>     // (Float32 rounding of stiff/weights diverges chaotic runs); indices
+>     // stay Int32. ~6KB per 120-spring body — nothing.
+@solveSprings+1 L119-122
+>   // THE FAST-LENGTH LAW (knob springFastLen, default OFF — the POCO votes):
+>   // springs live near rest, so  s = stiff·dt·(d²−rest²)/(d²+rest²)  — exact
+>   // value AND first derivative at rest, sqrt-free, one division. Degrades
+>   // under big strain (where force matters) — a quality dial, not a free win.
+@solveSprings+2 L126
+>     // ── SoA path: numbers stream from typed arrays, cache-linear ──
+@solveSprings+3 L153-155
+>     // THE DENOMINATOR. `n` is every spring the solver was handed this
+>     // substep; `solved` is the ones it integrated. Counted here, beside its
+>     // numerator, so the two can never be gathered from different places.
+@solveSprings+4 L161
+>   // ── legacy object path (springSoA 0 — the A/B control) ──
+@solveSprings+5 L166
+>     // FIX: Guard against out-of-bounds indices
+@solveSprings+6 L173-176
+>     // Lazy-baked per-spring constants — particle masses are set once at
+>     // creation and never change, so the mass split and breakAt² are
+>     // constants that were being recomputed (2 divisions!) every substep.
+>     // Lazy (not at creation) so clones and legacy springs self-heal.
+@solveSprings+7 L192-194
+>       // Math.sqrt, NOT Math.hypot — hypot pays overflow-safe scaling for
+>       // magnitudes this sim can never reach; in the hottest loop in the
+>       // engine that tax was per spring per substep.
+@solveSprings+8 L196-197
+>       // force·dt with the normalization folded in — ONE division per spring
+>       // (was four: dx/len, dy/len, pb.mass/tm, pa.mass/tm)

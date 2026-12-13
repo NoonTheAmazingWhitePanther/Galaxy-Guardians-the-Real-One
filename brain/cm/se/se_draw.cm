@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @draw+1  (4 blocks)
+#file se_draw.js js/debug/selection-extras/se_draw.js 42dd8765bf8fcf13ff61080c364ca41011e3c831
+@(top)+1 L1-2
+> // → se_draw.md#file
+> // @role: draw and its two helpers — 113 lines, the only members that paint, plus the ticker text and the zoom range they read
+@_zoomRange L17
+>   // → se_draw.md#draw
+@_zoomRange+1 L23
+>     // → se_draw.md#zoomrange
+@draw+1 L60
+>         // → se_draw.md#draw

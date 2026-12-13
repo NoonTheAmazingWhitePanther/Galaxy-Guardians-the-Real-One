@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_whereIsIt  (2 blocks)
+#file sh_where.js js/debug/ai/share/sh_where.js 1d858572f5a172f11d96219210dcb4e61c57b3c7
+@(top)+1 L1-2
+> // → sh_where.md#file
+> // @role: where-the-file-went and the capability probe for the share channel
+@_whereIsIt L5
+>   // → sh_where.md#where

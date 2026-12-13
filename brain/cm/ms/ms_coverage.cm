@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @coverage+1  (3 blocks)
+#file ms_coverage.js js/core/ms-probe/ms_coverage.js f5f72f46d959d88b7c43ebe79e39e115b5e731d8
+@(top)+1 L1-2
+> // → ms_coverage.md#file
+> // @role: coverage — the auditor. One member, 99 lines, and the only thing in this file that judges rather than reports
+@coverage L6
+>   // → ms_coverage.md#coverage
+@coverage+1 L14
+>         // → ms_coverage.md#coverage

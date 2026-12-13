@@ -1,0 +1,8 @@
+#date 2026-09-15  #shard ca
+# anchor | file:line | kind
+ca_camera.js@init|js/camera/ca_camera.js:12|m
+ca_camera.js@tick|js/camera/ca_camera.js:20|m
+ca_camera.js@apply|js/camera/ca_camera.js:24|m
+ca_camera.js@screenToWorld|js/camera/ca_camera.js:30|m
+ca_camera.js@worldToScreen|js/camera/ca_camera.js:38|m
+ca_camera.js@frameBodies|js/camera/ca_camera.js:45|m

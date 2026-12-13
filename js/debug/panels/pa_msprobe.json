@@ -1,0 +1,38 @@
+{
+ "id": "msProbe",
+ "title": "MS PROBE",
+ "position": {
+  "x": 159,
+  "y": 140
+ },
+ "refreshRate": 250,
+ "summaryVariable": "MsProbe.topAvg",
+ "summaryLabel": "Slowest avg ms",
+ "lines": [
+  {
+   "type": "header",
+   "text": "MS PROBE",
+   "value": "MsProbe.topAvg",
+   "suffix": "MsProbe.topLabel",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 tap \u25b6 to open \u00b7 toggle the reading \u2014"
+  },
+  {
+   "type": "toggle",
+   "text": "Distribution view",
+   "variable": "ManualOverrides.msProbeView.value"
+  },
+  {
+   "type": "msProbeTree"
+  }
+ ],
+ "minimized": true,
+ "maxHeight": 420,
+ "background": null,
+ "description": "MS PROBE \u2014 the hierarchical millisecond profiler. Every probed code path reports wall-clock ms into a dot-path tree (physics.grav, physics.spring, render.trails\u2026), collapsible by prefix. This is the deciding witness for all optimization votes: the grav/spring/coll/cache split on the POCO is the standing gate before further optimization. Gates key on these dot-labels. If a number here didn't move, the optimization didn't happen.",
+ "page": "updates"
+}

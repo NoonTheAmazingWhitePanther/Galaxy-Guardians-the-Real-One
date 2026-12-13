@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @dispatchHotkey+1  (3 blocks)
+#file bu_button-registry.js js/buttons/bu_button-registry.js 91d98572854fa446c2c4d050fe67e093846dc948
+@(top)+1 L1-2
+> // → bu_button-registry.md#file
+> // @role: BUTTON REGISTRY — pure data plus gesture recognition, no input binding; that lives in in_buttons.js. Exports LONG_PRESS_MS, THE one engine-wide threshold, so no surface can invent its own
+@endHold+1 L48
+>     // → bu_button-registry.md#endhold
+@dispatchHotkey+1 L67
+>         // → bu_button-registry.md#dispatchhotkey

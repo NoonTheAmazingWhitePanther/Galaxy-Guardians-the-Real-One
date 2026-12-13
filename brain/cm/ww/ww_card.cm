@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_drawCard  (3 blocks)
+#file ww_card.js js/debug/work-wheel/ww_card.js 241e36a148f63f2788954556c396ad5ec11fd3c3
+@(top)+1 L1-2
+> // → ww_card.md#file
+> // @role: the card — building it, syncing it, drawing it. A part of WorkWheel, assembled by the barrel
+@_buildCard+1 L39
+>     // → ww_card.md#buildcard
+@_drawCard L66
+>   // → ww_card.md#card

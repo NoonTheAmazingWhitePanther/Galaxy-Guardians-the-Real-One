@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @declare  (2 blocks)
+#file co_gate.js js/core/co_gate.js 429fc759717f8ca5f0cc2615045bf083bce38258
+@(top)+1 L1-2
+> // → co_gate.md#file
+> // @role: GATES — pass/skip on the SYNCHRONOUS path, one Map lookup per label. Keyed on MsProbe's dot-labels, so the measurement namespace IS the control namespace
+@declare L7
+>   // → co_gate.md#gate

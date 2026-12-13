@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard bu
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_bu.list
+bu_button-registry.js|js/buttons/|88|91d9|LONG_PRESS_MS,ButtonRegistry,default

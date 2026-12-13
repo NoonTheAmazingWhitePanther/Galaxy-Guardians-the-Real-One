@@ -1,0 +1,36 @@
+#part 2/2  @ensure+3 … @secondsFor  (10 blocks)
+#file de_graph-bake.js js/debug/de_graph-bake.js affbf478dab5e370dd6db8430e6704b2d8ea9bf6
+@ensure+3 L117
+>     // strip atlas: frames across, one row. Reused if the size matches.
+@_queue L128
+>   /** QueOps chain — graphBakePerOp frames per slice, metered by the frame ledger. */
+@frameIndex L161-168
+>   /**
+>    * Which atlas frame playback is currently on, or -1 when not playing.
+>    * Exposed so callers can repaint ONLY when this changes: the loop advances
+>    * at graphBakeFps, not at display rate, so on a 60Hz screen with 30fps
+>    * playback every second repaint would otherwise redraw a pixel-identical
+>    * image. The whole point of baking is to stop paying fill for a picture
+>    * that already exists — paying it twice per frame defeats it.
+>    */
+@play L175-178
+>   /**
+>    * Draw the current playback frame into (x,y,w,h) on ctx. Returns true if it
+>    * drew a baked frame, false if still filling (caller shows the veil).
+>    */
+@play+1 L186-187
+>     // atlasScale is the renderer's own factor: it scales the DESTINATION, so
+>     // <1 downscales (saves fill), >1 upscales the baked frame into the panel.
+@drawVeil L194
+>   /** The loading veil: a progress arc + "Loading…" while the atlas fills. */
+@on L219
+>   /** Master switch — are graphs baked or live-drawn? */
+@ensure L222-225
+>   /**
+>    * Ensure a panel's bake is current and hand it back. drawFrame is the
+>    * panel's per-frame animator (ctx, w, h, t). Null when the switch is off.
+>    */
+@cycleFrames L233
+>   /** Cycle the harvest length 30→60→120→30 — the little button. */
+@secondsFor L242
+>   /** The seconds a given frame count runs at the current fps — for the label. */

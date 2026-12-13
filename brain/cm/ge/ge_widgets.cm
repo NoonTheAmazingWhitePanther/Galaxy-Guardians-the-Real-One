@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_wireWidget+1  (5 blocks)
+#file ge_widgets.js js/ui/maps/gui-editor/ge_widgets.js 7bafc09ca496444ccba363efc8cfa0dc5a4c634c
+@(top)+1 L1-2
+> // → ge_widgets.md#file
+> // @role: building and wiring every widget kind. A part of GuiEditor, assembled by the barrel
+@(top)+2 L8
+> // → ge_widgets.md#widgets
+@_makeWidget+1 L57
+>     // → ge_widgets.md#makewidget
+@esc L145
+>     // → ge_widgets.md#fillview
+@_wireWidget+1 L195
+>       // → ge_widgets.md#wirewidget

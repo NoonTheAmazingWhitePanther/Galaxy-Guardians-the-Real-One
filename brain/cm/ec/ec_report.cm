@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @snapshot+1  (4 blocks)
+#file ec_report.js js/debug/export-config/ec_report.js 6de6632720768ef4caf05abcae8d654252bf9911
+@(top)+1 L1-2
+> // → ec_report.md#file
+> // @role: what the numbers mean — changed knobs, manual keys, the runtime vitals, the device, the snapshot, and the two report bodies
+@changed L12
+>   // → ec_report.md#report
+@runtime+1 L47
+>       // → ec_report.md#runtime
+@snapshot+1 L85
+>       // → ec_report.md#snapshot

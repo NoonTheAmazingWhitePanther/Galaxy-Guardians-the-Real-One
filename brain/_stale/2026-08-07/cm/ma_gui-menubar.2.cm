@@ -1,0 +1,18 @@
+#part 2/2  @(top)+2 … @(top)+2  (1 blocks)
+#file ma_gui-menubar.js js/ui/maps/ma_gui-menubar.js 0eb33d82aee660cc7d578e4583bd6b86d1d5fe67
+@(top)+2 L83-97
+> // THE BARREL (nr_03 S.64), OBJECT shape (S.66).
+> //
+> // The parts are plain object literals, so the members keep the commas they
+> // already had and every moved body is byte-identical.
+> //
+> // ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. `isOpen` is a getter, and
+> // Object.assign INVOKES a getter and copies the RESULT — the accessor would
+> // become a frozen data property that stops tracking _openTab, silently. That
+> // exact mistake left de_work-wheel.js throwing at boot from 2026-07-31 to
+> // 2026-08-02. Descriptors are copied here and nothing is read.
+> //
+> // The barrel THROWS AT BOOT if two parts claim the same key.
+> //
+> // This path and both exports are unchanged, so every import site was
+> // untouched.

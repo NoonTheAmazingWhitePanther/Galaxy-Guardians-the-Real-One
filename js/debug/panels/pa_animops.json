@@ -1,0 +1,115 @@
+{
+ "id": "animops",
+ "title": "ANIM OPS",
+ "page": "cycles",
+ "position": {
+  "x": 159,
+  "y": 300
+ },
+ "refreshRate": 250,
+ "summaryVariable": "AnimOps.warmPct",
+ "summaryLabel": "Warm %",
+ "lines": [
+  {
+   "type": "header",
+   "text": "ANIM OPS",
+   "value": "AnimOps.total",
+   "suffix": "AnimOps.state",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "display",
+   "text": "entries",
+   "value": "AnimOps.total"
+  },
+  {
+   "type": "display",
+   "text": "WARM (playing)",
+   "value": "AnimOps.warm"
+  },
+  {
+   "type": "display",
+   "text": "COLD (computing)",
+   "value": "AnimOps.cold"
+  },
+  {
+   "type": "display",
+   "text": "warm %",
+   "value": "AnimOps.warmPct"
+  },
+  {
+   "type": "divider",
+   "text": "— the +1 —"
+  },
+  {
+   "type": "display",
+   "text": "advances / frame",
+   "value": "AnimOps.lastN"
+  },
+  {
+   "type": "display",
+   "text": "advances total",
+   "value": "AnimOps.advances"
+  },
+  {
+   "type": "display",
+   "text": "ticks",
+   "value": "AnimOps.ticks"
+  },
+  {
+   "type": "divider",
+   "text": "— sun atlas —"
+  },
+  {
+   "type": "display",
+   "text": "state",
+   "value": "AnimOps.atlasState"
+  },
+  {
+   "type": "display",
+   "text": "sheets KB",
+   "value": "AnimOps.atlasKB"
+  },
+  {
+   "type": "display",
+   "text": "budget KB",
+   "value": "AnimOps.atlasBudgetKB"
+  },
+  {
+   "type": "display",
+   "text": "rebakes",
+   "value": "AnimOps.atlasRebakes"
+  },
+  {
+   "type": "divider",
+   "text": "— per element —"
+  },
+  {
+   "type": "map",
+   "source": "AnimOps.rows",
+   "labels": "AnimOps.rows"
+  },
+  {
+   "type": "divider",
+   "text": "— timebase (GG442) —"
+  },
+  {
+   "type": "toggle",
+   "text": "CLOCK (wall time)",
+   "variable": "ManualOverrides.animTimebase.value",
+   "onValue": 1,
+   "offValue": 0
+  },
+  {
+   "type": "display",
+   "text": "timebase",
+   "value": "AnimOps.census.timebase"
+  },
+  {
+   "type": "display",
+   "text": "DONE (ended)",
+   "value": "AnimOps.census.done"
+  }
+ ]
+}

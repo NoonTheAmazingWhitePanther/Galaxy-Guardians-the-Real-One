@@ -1,0 +1,7 @@
+#root js/physics/maps/dynamic/gravity-field/
+gf_consts.js 9:_mkFrame
+gf_deposit.js 8:_deposit 41:_buildSlice
+gf_gather.js 9:sampleInto 31:near 33:splitR2 38:frontR2 40:gatherNear 100:_subShare 116:scanRing
+gf_overlay.js 7:drawOverlay
+gf_state.js 13:_r 24:_cr 36:grid 64:enabled 66:active 70:_sleep
+gf_update.js 12:update 67:_collUpkeep 82:noteCollision

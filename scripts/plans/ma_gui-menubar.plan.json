@@ -1,0 +1,244 @@
+{
+  "source": "js/ui/maps/ma_gui-menubar.js",
+  "sourceSha": "b6d7f8e9bbf2",
+  "outDir": "js/ui/maps/menubar",
+  "barrelHeader": [
+    1,
+    81
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// The parts are plain object literals, so the members keep the commas they\n// already had and every moved body is byte-identical.\n//\n// ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. `isOpen` is a getter, and\n// Object.assign INVOKES a getter and copies the RESULT — the accessor would\n// become a frozen data property that stops tracking _openTab, silently. That\n// exact mistake left de_work-wheel.js throwing at boot from 2026-07-31 to\n// 2026-08-02. Descriptors are copied here and nothing is read.\n//\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    99,
+    726,
+    728,
+    730,
+    96,
+    97
+  ],
+  "dropNotes": {
+    "99": "the object opener — each part declares its own literal",
+    "726": "the object closer",
+    "728": "the window hook, restated in the barrel body",
+    "730": "becomes the barrel's default clause",
+    "96": "restated in mb_metrics.js with `export` added",
+    "97": "restated in mb_metrics.js with `export` added"
+  },
+  "parts": [
+    {
+      "file": "mb_metrics.js",
+      "role": "BAND and TAB_H — RESERVE BAND FOR HIT-TARGETS, NOT FOR INK, and the story of why it is 48",
+      "lines": [
+        [
+          83,
+          95
+        ],
+        {
+          "text": "export const BAND = 48;\nexport const TAB_H = 30;"
+        }
+      ],
+      "exports": [
+        "BAND",
+        "TAB_H"
+      ],
+      "imports": []
+    },
+    {
+      "file": "mb_state.js",
+      "role": "the three pieces of live state — root element, open tab, night flag — and the band height derived from them",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          100,
+          105
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "./mb_metrics.js",
+          "names": [
+            "BAND"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mb_model.js",
+      "role": "_model — the menu tree itself. What the menubar offers, with no opinion about how it is drawn",
+      "lines": [
+        {
+          "text": "export const MODEL = {"
+        },
+        [
+          107,
+          251
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MODEL"
+      ],
+      "imports": []
+    },
+    {
+      "file": "mb_mount.js",
+      "role": "mount, the injected CSS, open/close/toggle, and the tab strip repaint",
+      "lines": [
+        {
+          "text": "export const MOUNT = {"
+        },
+        [
+          253,
+          354
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "MOUNT"
+      ],
+      "imports": [
+        {
+          "from": "./mb_metrics.js",
+          "names": [
+            "TAB_H"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "mb_fill.js",
+      "role": "_fill — the page body for an ordinary tab",
+      "lines": [
+        {
+          "text": "export const FILL = {"
+        },
+        [
+          356,
+          429
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "FILL"
+      ],
+      "imports": []
+    },
+    {
+      "file": "mb_hotkeys.js",
+      "role": "_fillHotkeys — the hotkeys page. The largest single member and the one most likely to grow",
+      "lines": [
+        {
+          "text": "export const HOTKEYS = {"
+        },
+        [
+          431,
+          595
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "HOTKEYS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "mb_bind.js",
+      "role": "_openBind — the rebinding dialog, plus _say, the one place this file talks back",
+      "lines": [
+        {
+          "text": "export const BIND = {"
+        },
+        [
+          597,
+          725
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "BIND"
+      ],
+      "imports": []
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./menubar/mb_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./menubar/mb_model.js",
+        "names": [
+          "MODEL"
+        ]
+      },
+      {
+        "from": "./menubar/mb_mount.js",
+        "names": [
+          "MOUNT"
+        ]
+      },
+      {
+        "from": "./menubar/mb_fill.js",
+        "names": [
+          "FILL"
+        ]
+      },
+      {
+        "from": "./menubar/mb_hotkeys.js",
+        "names": [
+          "HOTKEYS"
+        ]
+      },
+      {
+        "from": "./menubar/mb_bind.js",
+        "names": [
+          "BIND"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [",
+      "  ['STATE', STATE], ['MODEL', MODEL], ['MOUNT', MOUNT],",
+      "  ['FILL', FILL], ['HOTKEYS', HOTKEYS], ['BIND', BIND],",
+      "];",
+      "",
+      "const _seen = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seen.has(key)) throw new Error(`[GuiMenubar] duplicate member \"${key}\": ${_seen.get(key)} and ${name}`);",
+      "    _seen.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const GuiMenubar = _asm;",
+      "",
+      "if (typeof window !== 'undefined') window._GuiMenubar = GuiMenubar;"
+    ],
+    "default": {
+      "name": "GuiMenubar",
+      "from": null
+    }
+  }
+}

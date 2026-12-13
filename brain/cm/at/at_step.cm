@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_step+1  (3 blocks)
+#file at_step.js js/debug/auto-tuner/at_step.js c71ee36e64968acc57664f9946921bf0b4850c87
+@(top)+1 L1-2
+> // → at_step.md#file
+> // @role: _step — the state machine. Cooldown, settle, measure, then keep or revert; plus the rescue that fires when it has dug a hole
+@_rescue L17
+>   // → at_step.md#step
+@_step+1 L47
+>     // → at_step.md#step

@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @drawRay+1  (7 blocks)
+#file re_sun.js js/rendering/re_sun.js d20951ff800f29901cfc740ade8f7dd3725d832e
+@(top)+1 L1-2
+> // → re_sun.md#file
+> // @role: the sun, its tentacles and its rays. The live half of the sun — what re_sun-bake and re_sun-atlas exist to take work away from
+@(top)+2 L8
+> // → re_sun.md#suncache
+@_getSunCache L37
+>   // → re_sun.md#sunmodule
+@q L39
+>     // → re_sun.md#getsuncache
+@drawHalo L121
+>     // → re_sun.md#drawsun
+@drawSolarTentacles+1 L195
+>     // → re_sun.md#drawsolartentacles
+@drawRay+1 L277
+>     // → re_sun.md#drawsolarrays

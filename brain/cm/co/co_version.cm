@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @normalizeOrdinal+1  (6 blocks)
+#file co_version.js js/core/co_version.js 03fa204de8fd768b31d60608cc3cbf2e7083e936
+@(top)+1 L1-2
+> // → co_version.md#file
+> // @role: THE VERSION — a version counts, a session id does not. Bumped only by scripts/bump-version.mjs; a history entry without one cannot be compared to anything
+@(top)+2 L10
+> // → co_version.md#version-lineage
+@(top)+3 L16
+> // → co_version.md#version
+@(top)+4 L20
+> // → co_version.md#version-ordinal
+@normalizeOrdinal L24
+> // → co_version.md#normalizeordinal
+@normalizeOrdinal+1 L31
+> // → co_version.md#version-date

@@ -1,0 +1,41 @@
+#part 1/1  @_debugOn … @reset+1  (7 blocks)
+#file de_physics-counter.js js/debug/de_physics-counter.js 91c7bc4ce84a8a1df0f43356bf57945d540d798a
+@_debugOn L1-8
+> /**
+>  * js/debug/de_physics-counter.js
+>  *
+>  * Counts physics operations per frame.
+>  * All increments go through add() which is a no-op when debug is off.
+>  * Physics files (tick.js, collisions.js) call PhysicsCounter.add('key').
+>  * reset() is called once per rAF at the top of mainLoop via DebugRouter.resetAll().
+>  */
+@_debugOn+1 L13-16
+>   // THE DEMAND LAW (Noon 2026-07-21): a placed READING (GUI grid stat
+>   // widget) is a standing demand to measure — the materializer raises this
+>   // flag while any stat widget is on screen, so counters count in a normal
+>   // game too. Remove the widget and the overhead returns to zero.
+@_debugOn+2 L29-35
+>     // ── THE GRAVITY PATH MIX (Noon 2026-07-28) ──────────────────────────
+>     // applyGravity has FOUR exits and they differ by more than an order of
+>     // magnitude in cost. The phase timer says gravity took 6ms; it has never
+>     // said WHY. These say which road the particles took to get there.
+>     // Incremented as plain locals inside the tick and flushed ONCE per tick
+>     // — a per-particle function call would cost more than the paths it
+>     // measures (§42, measurement must not consume what it measures).
+@_debugOn+3 L57-63
+>   // BUG FIX: these two feed PhysicsGov.feedChaos() every frame (see
+>   // main.js — _phChaos reads them unconditionally, not just when debug is
+>   // open) to drive the AUTO substep count (4 → 16) that's supposed to
+>   // scale physics fidelity up during collision-heavy moments. Gating them
+>   // behind _debugOn() meant that adaptation silently never ran for any
+>   // real player — only while a developer happened to have the debug
+>   // console open. They must always count, in every game.
+@add L66-68
+>   // add() — single increment point. Load-bearing keys (see _LIVE_KEYS)
+>   // always count; the rest are debug-display-only and stay gated by
+>   // masterEnabled so they cost nothing in a normal game.
+@total L74
+>   // total — sum of all stat values, used by panel header
+@reset+1 L86-87
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

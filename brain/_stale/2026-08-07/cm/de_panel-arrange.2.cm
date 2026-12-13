@@ -1,0 +1,4 @@
+#part 2/2  @cancel … @cancel  (1 blocks)
+#file de_panel-arrange.js js/debug/de_panel-arrange.js b884445a7037cb3ffe6d015c61cd99158f794eb5
+@cancel L183
+>   // If the user re-grabs a panel mid-glide, drop its tween so the drag is direct.

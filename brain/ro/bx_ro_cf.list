@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard cf
+# module | role
+cf_config-audio.js|FACTORY DEFAULTS, audio — master/sfx/music volume and the two sfx switches. Data only, no behaviour
+cf_config-game.js|FACTORY DEFAULTS, the world — sun mass and radii, asteroid spawn, tentacle count, and the instructions text. Data only, no behaviour
+cf_config-index.js|CONFIGURATION LOADER AND FAILSAFE — one config source, Base, merged against a hard-coded SAFE_FALLBACK so a corrupt Base can never crash boot. NOT where user tuning lives; profiles are a separate system
+cf_config-overlay.js|FACTORY DEFAULTS, the glass — blur, colours, panel and slider metrics, type. Mirrors styles.css backdrop-filter and must not drift from it
+cf_config-physics.js|FACTORY DEFAULTS, physics — timestep, substeps, vault size, gravity constant, spring and damping, and the body caps. Data only, no behaviour
+cf_config-render.js|FACTORY DEFAULTS, rendering — target fps, pixel-ratio cap, trail steps and alphas, bloom and glow, the scene switches. Data only, no behaviour

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @cmd_floor  (2 blocks)
+#file cv_floor.js js/debug/ai/curve/cv_floor.js e5dfe14e0a59f1bfb2ad251629d10bf272627fb1
+@(top)+1 L1-2
+> // → cv_floor.md#file
+> // @role: cmd_floor and _floorCheck — is this device fit to measure? Ten seconds to find out
+@cmd_floor L7
+>   // → cv_floor.md#floor

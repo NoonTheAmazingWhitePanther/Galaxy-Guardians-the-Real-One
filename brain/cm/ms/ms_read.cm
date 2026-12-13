@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_probes  (2 blocks)
+#file ms_read.js js/core/ms-probe/ms_read.js db92b5e5735ae1721fa33136d323bd05f3f1548b
+@(top)+1 L1-2
+> // → ms_read.md#file
+> // @role: the read side — all, reset, resetAll, allAsMap, topAvg, topLabel, dotAtlasMetrics, log. Nothing here takes a sample
+@_probes L6
+>   // → ms_read.md#read

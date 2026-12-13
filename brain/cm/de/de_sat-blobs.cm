@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @place+1  (5 blocks)
+#file de_sat-blobs.js js/debug/de_sat-blobs.js 96b748a95ddcf7b96e99a1e8fd129df05d160ebe
+@(top)+1 L1-2
+> // → de_sat-blobs.md#file
+> // @role: the reusable satellite fan for any panel corner. Prefers bottom-right because that is where the gesture just ended, then walks clockwise until a fan fits on screen
+@(top)+2 L5
+> // → de_sat-blobs.md#blob
+@open L37
+>   // → de_sat-blobs.md#satblobs
+@open+1 L43
+>     // → de_sat-blobs.md#open
+@place+1 L63
+>       // → de_sat-blobs.md#place

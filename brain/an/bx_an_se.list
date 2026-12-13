@@ -1,0 +1,19 @@
+#date 2026-09-15  #shard se
+# anchor | file:line | kind
+se_draw.js@_tickerText|js/debug/selection-extras/se_draw.js:11|m
+se_draw.js@_zoomRange|js/debug/selection-extras/se_draw.js:19|m
+se_draw.js@draw|js/debug/selection-extras/se_draw.js:29|m
+se_draw.js@_drawButton|js/debug/selection-extras/se_draw.js:122|m
+se_draw.js@_drawControls|js/debug/selection-extras/se_draw.js:135|m
+se_draw.js@arrow|js/debug/selection-extras/se_draw.js:138|f
+se_draw.js@zoomBtn|js/debug/selection-extras/se_draw.js:157|f
+se_layout.js@layout|js/debug/selection-extras/se_layout.js:7|m
+se_layout.js@hitTest|js/debug/selection-extras/se_layout.js:42|m
+se_layout.js@inRect|js/debug/selection-extras/se_layout.js:44|f
+se_state.js@toggleEye|js/debug/selection-extras/se_state.js:12|m
+se_state.js@fit|js/debug/selection-extras/se_state.js:14|m
+se_state.js@resetView|js/debug/selection-extras/se_state.js:21|m
+se_state.js@_clearRunning|js/debug/selection-extras/se_state.js:26|m
+se_state.js@toggleDirection|js/debug/selection-extras/se_state.js:28|m
+se_state.js@_selectionWorldRect|js/debug/selection-extras/se_state.js:40|m
+se_update.js@update|js/debug/selection-extras/se_update.js:10|m

@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @setOpen+1  (3 blocks)
+#file ge_shell.js js/ui/maps/gui-editor/ge_shell.js 19b7668b885c02c757d677b40829db93d47f9a86
+@(top)+1 L1-2
+> // → ge_shell.md#file
+> // @role: the editor window — open/close, the page book, init. One page per mode the map dresses, swiped like the panel pages
+@(top)+2 L7
+> // → ge_shell.md#shell
+@setOpen+1 L143
+>       // → ge_shell.md#setopen

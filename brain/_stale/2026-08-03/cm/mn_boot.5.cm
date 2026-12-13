@@ -1,0 +1,35 @@
+#part 5/5  @selResetOthers+12 … @resetGame+2  (4 blocks)
+#file mn_boot.js js/main/mn_boot.js 458f2c12cd163b0a1268371ca0b135776f53377c
+@selResetOthers+12 L550-556
+>   // 📏 paint-sat-size (canvas-satellites.js) — reset brush size/spacing/
+>   // density overrides to Auto defaults. HOLD (density/spacing alternation
+>   // + computed "safe spacing") was described in an earlier session
+>   // summary but was never actually implemented anywhere in the codebase
+>   // — no function exists to wire it to. Left as a plain reset-only tap
+>   // rather than inventing that logic here; flagging it instead of
+>   // silently faking it.
+@selResetOthers+13 L564-565
+>   // STARTUP mode ends HERE — the last line of init before the loop takes
+>   // over. Everything above staged in; the page may now dress for real life.
+@resetGame+1 L602-604
+> // Expose the metaverse-refresh so the red button (long-press, outside debug)
+> // can trigger it — the original Sim.reset() call was optional-chained into
+> // nothing because this was never on window. (2026-07-17, Noon)
+@resetGame+2 L607-623
+> // skipSnapshot — the caller has ALREADY pushed the pre-tick snapshot and is
+> // falling through to live physics (the phantom-hit path below). StateCache's
+> // interpolation buffer must receive exactly one snapshot per logical tick:
+> // pushing twice puts two identical frames in the buffer, which reads on screen
+> // as a freeze. Default false — every ordinary caller is unaffected.
+> // ── THE STEP COST METER (2026-07-18, Noon) ────────────────────────────────
+> // A frame's physics cost is steps × cost-per-step, and until now only the
+> // first half was known. MAX_STEPS_PER_FRAME = 300 was not a ceiling, it was a
+> // number large enough to never engage — so when a step got expensive the loop
+> // simply ran more of them, and the frame paid whatever that came to.
+> //
+> // Measured, not assumed, and measured on the REAL mix: a drained step may be a
+> // cache hit (cheap — a memcpy) or a live tick (dear), and the ratio shifts
+> // every frame. Timing the drain loop and dividing by the steps it actually ran
+> // prices whatever the frame really did, which is the only number that can size
+> // a ceiling honestly. MsProbe's physics.tick average cannot do this — it never
+> // sees the cache hits, so it prices the expensive half and calls it the mean.

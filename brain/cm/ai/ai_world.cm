@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @cmd_js+1  (5 blocks)
+#file ai_world.js js/debug/ai/ai_world.js 955332f97061fd6bc62b8ba669e978a45651214d
+@(top)+1 L1-2
+> // → ai_world.md#file
+> // @role: the verbs that touch the simulation. A part of AiConsole, assembled by the barrel
+@(top)+2 L7
+> // → ai_world.md#world
+@cmd_spawn+1 L29
+>       // → ai_world.md#cmd-spawn
+@cmd_pixels+1 L118
+>       // → ai_world.md#cmd-pixels
+@cmd_js+1 L213
+>       // → ai_world.md#cmd-js

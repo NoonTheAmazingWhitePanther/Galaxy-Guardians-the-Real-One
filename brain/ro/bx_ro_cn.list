@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard cn
+# module | role
+cn_button.js|ButtonControl — the ordinary row of small buttons
+cn_checkbox.js|CheckboxControl — the only control that reads no DEBUG_STATE
+cn_color.js|ColorPickerControl — swatch plus palette grid
+cn_dropdown.js|DropdownControl — the largest of the eight, and the one that opens over its neighbours
+cn_knob.js|KnobControl — the only control that draws from the baked slider atlas
+cn_metrics.js|every size constant in one place, plus drawRoundedRect — the one shared drawing helper
+cn_renderer.js|ControlRenderer — the switch. The ONE place that knows which type maps to which control, so a new control is one line here
+cn_reset-button.js|ResetButtonControl — the single full-width red button
+cn_slider.js|SliderControl — the drag surface
+cn_type.js|ControlType — the enum every control and every panel row is keyed by
+cn_wide-button.js|WideButtonControl — full-width buttons, with their own height and gap

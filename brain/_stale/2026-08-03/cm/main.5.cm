@@ -1,0 +1,53 @@
+#part 5/6  @mainLoop+32 … @mainLoop+41  (10 blocks)
+#file main.js js/main.js ed55e94a1dcc29934af863db4817559551387d86
+@mainLoop+32 L490-491
+>     // Peak-hunting: per-frame cost of the systems that spike (choke) the frame.
+>     // .last (not .avg) so a single stall propagates into the trace and its max.
+@mainLoop+33 L495-497
+>     // The rest of the per-frame cost — so the whole 66ms is accountable. If
+>     // these all sum to far less than frameMs, the time is NOT in the code
+>     // (rAF throttle / GC), not a system we can cool.
+@mainLoop+34 L503-507
+>     // THE CLAMP TO 1 WAS THE SNAP. It pinned the tween at stateB the instant
+>     // the accumulator held more than one step — so on every ceiling-bound
+>     // frame the drawn scene sat still while real time ran on, then jumped when
+>     // the next integration landed. Bounded by _COAST_MAX, not by 1: past the
+>     // last computed state the same lerp becomes a constant-velocity coast.
+@mainLoop+35 L513
+>     // Ticks up to this draw are now represented on screen — start a fresh count.
+@mainLoop+36 L518-524
+>     // ── THE MAPS DRAWER (2026-07-18, Noon) ──────────────────────────────
+>     // Was: `InAims.debugDraw(ctx, true)` — a hard-coded `true`, which is not a
+>     // toggle but a decision taken once and never revisited, and which drew the
+>     // ONE map that happened to be wired while gravity, burn, impact and force
+>     // had no face at all. Now every 2D map answers to one switch list on the
+>     // MAPS console page. Still before the panels, so an overlay never paints
+>     // over the numbers you are reading off it.
+@mainLoop+37 L529-533
+>     // Zoom Enhancer magnifier box — was built and importable but never
+>     // actually init()'d or render()'d anywhere; aims-sat-zoom's toggle was
+>     // also unwired until this session. Only meaningful while AIMS is on
+>     // (matches its own doc comment); the ZoomEnhancer own `enabled` flag
+>     // additionally gates whether it actually draws anything.
+@mainLoop+38 L536-537
+>     // NOON — drawn as part of the world, before the focus mask, so a
+>     // selection dims him like everything else. Self-gates on `active`.
+@mainLoop+39 L540-544
+>     // SELECTION FOCUS — dim (and optionally blur) everything except the
+>     // captured bodies. Drawn HERE, at the end of the world and before the
+>     // panels / wheel / satellites / selection overlay below, so the mask
+>     // covers the world and map overlays but never a UI surface you are
+>     // trying to read. Self-gates on a live capture and on `selectionFocus`.
+@mainLoop+40 L551-556
+>     // THE WORK WHEEL — the pipeline truth meter, now ALWAYS ON. Drawn here once
+>     // per rendered frame (Wheel A steps per frame), in raw device space, on top
+>     // of everything and independent of debug state — so the frame-integrity
+>     // witness stays visible in all three views (Canvas / Debug / Console). It
+>     // was previously drawn inside DebugRouter.drawAll(), which only ran with
+>     // debug enabled; that call was removed to avoid double-stepping Wheel A.
+@mainLoop+41 L559-563
+>     // THE PANEL PORT — canvas panels hosted inside an HTML grid cell. Stepped
+>     // on the RENDERED frame for the same reason the wheel is: a surface fed by
+>     // a 100ms interval measures the interval, not the engine. It paints into
+>     // its OWN canvas, not `ctx`, so it takes no argument and costs nothing when
+>     // no cell holds it. Bracketed inside the module as `render.panelPort`.

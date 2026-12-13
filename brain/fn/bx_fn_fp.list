@@ -1,0 +1,17 @@
+#root js/debug/fps-piano/
+fp_actions.js 16:litOf 32:executeAction 71:setFillFromDrag 82:setAlphaFromDrag 88:alphaT 92:setCheckupFromTap
+fp_board.js 34:_swatchOf 37:drawBoard
+fp_const.js 54:subGrid 107:cleanDivisors 159:simGrid 167:simBlockH 172:fillRowY 176:boardHeadH 180:simCount 202:knobGrid 210:knobBlockH 228:titleH 238:chromeH
+fp_doc.js 31:drawItems 106:drawPanels 158:drawDocument
+fp_header.js 11:drawHeader
+fp_input.js 12:capture 16:sliderTo 23:handleDown 105:handleMove 142:handleUp
+fp_layout.js 27:boardCols 45:boardShape 59:sectionColumns 65:buttonGrid 81:docMetrics 110:metricsForWidth 117:layout 130:ty 132:section 135:button 138:controlLayout
+fp_paint.js 33:scaler 35:fonter 40:roundRect 45:easeIn 46:easeOut 48:fadeAlpha 55:chip
+fp_piano.js 25:prepare 35:signature 47:isOpen 57:tab 58:tabs 59:setTab 68:virtualFps 69:screenHz 70:checkupHz 72:open 81:close 93:toggle 98:render
+fp_port.js 44:sectionById 60:claim 76:release 82:hosted 93:render 118:_one 150:_tooSmall 162:_board 172:_header 186:_reader 198:debugInfo
+fp_rects.js 16:headerGeom 35:knobCells 59:simGeom 71:simCell 82:fillGeom 92:subCells 100:headerRects 113:simRects 125:fillRects 132:boardRects 153:makeRects 195:hitRect 204:hitButton 213:pointer
+fp_screen.js 15:panelHz 22:sliderTop 34:clampHz 41:realHz 45:screenRate 49:isAuto 59:isUncapped 64:setUncapped 68:isOverReal 85:setScreenHz 89:autoScreenHz 93:toggleAuto 103:hzToT 109:realT 113:tToHz
+fp_state.js 38:invalidate 45:viewportChanged 47:bottomLimit 56:viewport 85:freeSpan 89:fallback 106:resetWindow 124:ensureWindow
+fp_stats.js 13:slotState 20:stats 31:pct 42:regionGrid
+fp_tabs.js 35:tabIndex 44:tabGeom 53:drawTabs 91:rowsFor 131:drawReader
+fp_temporal.js 13:clampDiv 24:subDiv 28:defaultSim 32:clampSim 39:buildOffsets 47:recomputeAllOn 53:rebuildTemporal 73:applyPatternToPulse 88:syncFromPulse 104:applyPreset 143:setSubDiv 149:setSimFps 157:setTemporalCell 167:keyIsPainted

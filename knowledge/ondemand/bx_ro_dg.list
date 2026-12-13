@@ -1,0 +1,6 @@
+#date 2026-09-15  #version 1.013  #shard dg
+# module | role
+dg_data.js|_drawData — 227 lines, the only member that knows about controls, stat charts and baked graph atlases
+dg_master.js|renderMasterSlider — one member, one delegation
+dg_shell.js|the panel shell — renderPanel, the pinned title line, and the chrome. Everything that draws the box the data sits in
+dg_util.js|_fitStr and makeCanvas — the two module-level helpers. _fitStr is the twin of the per-line _fit nested inside _drawData, kept outside it because graph titles need it there

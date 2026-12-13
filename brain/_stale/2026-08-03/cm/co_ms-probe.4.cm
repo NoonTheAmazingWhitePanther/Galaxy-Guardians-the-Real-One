@@ -1,0 +1,51 @@
+#part 4/5  @exportAnchored+1 … @coverage+6  (8 blocks)
+#file co_ms-probe.js js/core/co_ms-probe.js eca1d78dd4c48d915f8ac0d335524e9583463a55
+@exportAnchored+1 L402-408
+>     // LOAD TRAVELS WITH THE READING, OR THE READING IS A RUMOUR.
+>     // 34.050ms for physics.tick.gravity is not a fact about the engine, it is
+>     // a fact about the engine AT 140 BODIES. Without the load beside it the
+>     // number cannot be compared to the next run, cannot be plotted against
+>     // body count, and cannot answer linear-or-quadratic. It also cannot be
+>     // filed: three battery legs writing load-less exports overwrite each
+>     // other and the survivor does not know which leg it is.
+@coverage L426-442
+>   /**
+>    * coverage()
+>    * ═══ THE COVERAGE LEDGER (Noon 2026-07-26) ═══════════════════════════════
+>    *
+>    * A profiler you cannot audit is a profiler you have to trust, and trusting
+>    * one is how a session gets spent optimising the 20% of a frame that was
+>    * already instrumented. This walks the tree — dot prefixes plus the NEST
+>    * declaration above — and for every parent reports what its children
+>    * account for and what they do not.
+>    *
+>    * UNACCOUNTED is the number that matters. A parent measuring 2.68ms whose
+>    * children sum to 2.27 is honestly instrumented; one measuring 8ms whose
+>    * children sum to 2ms has 6ms hiding inside it, and that 6ms is exactly
+>    * where the next wall lives. It is not an error — a parent legitimately
+>    * does work of its own — but it must be VISIBLE, because invisible time is
+>    * the only kind that cannot be optimised.
+>    */
+@coverage+1 L450-453
+>         // CALLS travels with the node. Two probes averaged over different
+>         // numbers of frames are not comparable, and subtracting them produces
+>         // nonsense that looks like a finding — a -672ms "unaccounted" once
+>         // did exactly that. Printing n makes the mismatch self-evident.
+@coverage+2 L455-459
+>         // TOTAL travels too, and it is the only currency the ledger may
+>         // subtract in. avg is a per-call mean over the last window; two
+>         // probes with different call counts have per-call means that are
+>         // not commensurable. total is lifetime milliseconds, and
+>         // milliseconds are the same size everywhere.
+@coverage+3 L461-463
+>         // mean: lifetime ms per call. Differs from avg (window mean) by
+>         // exactly the drift between "what it costs now" and "what it has
+>         // cost", which is worth seeing rather than hiding.
+@coverage+4 L473-474
+>       // 1. the longest REGISTERED dot prefix — so a missing middle level
+>       //    never orphans its subtree. Skipped when an exact override exists.
+@coverage+5 L481-482
+>       // 2. an EXACT-label override beats both, because a call site is truth
+>       //    and a namespace is only a convention.
+@coverage+6 L485
+>       // 3. otherwise the DECLARED namespace parent.

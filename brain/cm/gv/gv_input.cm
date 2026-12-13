@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gv_input.js js/core/governor/gv_input.js 141f97fbad50be706803928db110f34b7699730e
+@(top)+1 L1-2
+> // → gv_input.md#file
+> // @role: InputGov — pointermove throttle. Same Bresenham math counted per event, not per frame
+@(top)+2 L5
+> // → gv_input.md#inputgov

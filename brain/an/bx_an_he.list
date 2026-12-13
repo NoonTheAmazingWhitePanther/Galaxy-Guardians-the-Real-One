@@ -1,0 +1,25 @@
+#date 2026-09-15  #shard he
+# anchor | file:line | kind
+he_burning-system.js@getBodyHeat|js/heat/he_burning-system.js:10|m
+he_burning-system.js@updateBodyHeat|js/heat/he_burning-system.js:15|m
+he_burning-system.js@getBurnColor|js/heat/he_burning-system.js:26|m
+he_burning-system.js@shouldEmitMelt|js/heat/he_burning-system.js:41|m
+he_burning-system.js@getEmissionRate|js/heat/he_burning-system.js:45|m
+he_burning-system.js@getMeltTarget|js/heat/he_burning-system.js:50|m
+he_burning-system.js@isBurntDead|js/heat/he_burning-system.js:76|m
+he_burning-system.js@onBurnStart|js/heat/he_burning-system.js:80|m
+he_burning-system.js@wakeNearbyBodies|js/heat/he_burning-system.js:88|m
+he_burning-system.js@counts|js/heat/he_burning-system.js:114|m
+he_burning-system.js@burningBodies|js/heat/he_burning-system.js:124|m
+he_burning-system.js@hotBodies|js/heat/he_burning-system.js:125|m
+he_burning-system.js@criticalBodies|js/heat/he_burning-system.js:126|m
+he_raw.js@_rawApply|js/debug/ai/hello/he_raw.js:36|m
+he_raw.js@_rawVerify|js/debug/ai/hello/he_raw.js:53|m
+he_raw.js@_rawUnclassified|js/debug/ai/hello/he_raw.js:69|m
+he_raw.js@_rawReport|js/debug/ai/hello/he_raw.js:81|m
+he_sweep.js@_sweepAtLoad|js/debug/ai/hello/he_sweep.js:23|m
+he_sweep.js@leg|js/debug/ai/hello/he_sweep.js:34|f
+he_sweep.js@_sweepReport|js/debug/ai/hello/he_sweep.js:93|m
+he_thermal-system.js@ambientC|js/heat/he_thermal-system.js:42|m
+he_thermal-system.js@stepParticleHeat|js/heat/he_thermal-system.js:53|m
+he_thermal-system.js@meltFraction|js/heat/he_thermal-system.js:64|m

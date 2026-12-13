@@ -1,0 +1,37 @@
+#part 4/4  @(top)+25 … @(top)+28  (4 blocks)
+#file ma_ai-recipes.js js/debug/maps/ma_ai-recipes.js db116e02661d94717ffef915089c5d0e737024f7
+@(top)+25 L460-475
+>   // ── THE MS BATTERY — three loads, one cycle (Noon 2026-07-30) ───────────
+>   //
+>   // Three chips, three loads, deliberately NOT one recipe with a parameter.
+>   // Each has its own row in the calendar and its own age, because the whole
+>   // point is the DIFFERENCE between them: a cost that does not move from 0
+>   // to 140 is the compositor floor, one that scales is ours (§18). A single
+>   // combined run cannot go stale in three places, and staleness is the thing
+>   // the cycle exists to report.
+>   //
+>   // Every one is the same seven moves: delay, clean slate, warm the grid,
+>   // set the load, read it long, then the three ledgers and the calendar.
+>   //   gap    — the delay between commands, so nothing measures the previous
+>   //            command's tail
+>   //   warm   — a cold gravity grid measures the wrong engine
+>   //   sim    — the load ACTUALLY reached, in the same transcript as the ms
+>   //   stamp  — what gen-stamp.mjs will write, refuse, and cannot address
+@(top)+26 L540
+>   // ── THE STAMP READING — one tap, then gen-stamp.mjs ────────────────────
+@(top)+27 L561
+>   // ── THE THIN CHASE — provoke the probes that fire on events ────────────
+@(top)+28 L577-589
+>   // ── THE WHOLE BATTERY — all three, with a real gap between them ─────────
+>   //
+>   // WHY `rest` AND NOT `gap`. gap is the pause between two command lines;
+>   // it does nothing about a device that has just spent five seconds at 140
+>   // planets. rest FREEZES the engine (physicsTimeScale 0 — see cmd_rest on
+>   // why frameSkip does not idle) and then re-measures the floor, so the next
+>   // test starts from a device in a comparable state instead of from the
+>   // thermal tail of the previous one. Heat is the binding budget on this
+>   // hardware; three tests back to back measure the cooling curve, not the
+>   // loads.
+>   //
+>   // Order is ASCENDING on purpose: 0 -> 85 -> 140. The heaviest test last
+>   // means the two lighter readings are not taken in its shadow.

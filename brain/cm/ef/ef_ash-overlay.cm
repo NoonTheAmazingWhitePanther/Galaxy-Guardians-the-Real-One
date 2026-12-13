@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @draw+1  (5 blocks)
+#file ef_ash-overlay.js js/rendering/effects/ef_ash-overlay.js 14e9183c457b503951fb8b50cd5e8e966d034719
+@(top)+1 L1-2
+> // → ef_ash-overlay.md#file
+> // @role: the fire/ash decal for burning bodies — TEXTURE-BASED, not per-particle. A unique fillStyle per particle cannot batch, and it still read flat; a decal does neither
+@(top)+2 L10
+> // → ef_ash-overlay.md#ember-colors
+@(top)+3 L17
+> // → ef_ash-overlay.md#ash-colors
+@init L27
+>   // → ef_ash-overlay.md#ashoverlay
+@draw+1 L93
+>     // → ef_ash-overlay.md#draw

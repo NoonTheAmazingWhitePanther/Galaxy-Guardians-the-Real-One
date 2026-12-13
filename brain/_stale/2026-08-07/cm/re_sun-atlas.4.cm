@@ -1,0 +1,54 @@
+#part 4/4  @ensureFromKnobs+1 … @clear  (11 blocks)
+#file re_sun-atlas.js js/rendering/re_sun-atlas.js 9f845605b6d901c8cb8c9663944b0938dd32505b
+@ensureFromKnobs+1 L253-256
+>     // ── THE THRASH GUARD ──────────────────────────────────────────────────
+>     // A rebake is a once-per-change cost. Two in one frame is never correct
+>     // and always means two callers disagree about the key. Rather than pay it
+>     // silently forever, refuse — and say which keys collided.
+@ensureFromKnobs+2 L259-263
+>     // A FLOOR UNDER THE REBAKE RATE. Nothing left in the key animates, so this
+>     // should never fire — which is exactly why it is cheap to keep. This file
+>     // has now shipped a colour-keyed cache twice, and the second time cost
+>     // 7.24ms for three days. A bound that costs one comparison is worth having
+>     // even when the current key is correct.
+@_bake+1 L294-295
+>     // THE RECORDING (Noon, GG441b). Built once, here, and then never again:
+>     // every random draw the tentacle system will ever make is made now.
+@_bake+2 L303-315
+>       // THE CAP MOVED TO BLIT TIME (1.008). It used to live here and it was
+>       // WRONG IN ITS UNITS: it compared a WORLD-unit area against a
+>       // DEVICE-pixel budget. SUN.radius is 240, so the ray fan's box measured
+>       // 3360 x 3360 = 11.3 MILLION "pixels" against a 1.2M cap and the family
+>       // was never atlased at any zoom — while its true on-screen box, at
+>       // renderScale 0.25 on a 180x341 buffer, was a few hundred pixels across.
+>       //
+>       // MEASURED COST OF THAT MISTAKE: render.drawAll.sun.rays = 7.24ms, 56%
+>       // of ALL drawing and 10x the tentacle family that WAS atlased (0.72ms).
+>       //
+>       // Baking is a memory cost paid once; blitting is where pixels are paid,
+>       // and the destination area depends on ZOOM, which changes every frame.
+>       // So the decision belongs where the information is. Bake everything.
+@_bake+3 L317
+>       // Square-ish grid so the sheet stays inside texture limits on cheap GPUs.
+@_bake+4 L325
+>       // A loop family's reach is absolute, not a multiple of the sun.
+@_bake+5 L329-330
+>       // The angular arc this atlas covers. A symmetric family needs 2π/N; an
+>       // asymmetric one needs the whole turn.
+@_bake+6 L339-341
+>           // THE TICK, not a phase. Frame fi stands for engine tick
+>           // fi × loop/frames, so the recording plays back at the rate it was
+>           // recorded at — which is what makes `step` derived and not chosen.
+@_bake+7 L353-356
+>       // A shorter sweep must be played over the same wall time, or the family
+>       // would spin N times too fast. The step falls by the same factor the
+>       // sweep did — which is why `step` is derived here and not read from the
+>       // table for symmetric families.
+@debugInfo L365-369
+>   /**
+>    * Blit one family at its CURRENT ANIMATION INDEX. The index comes from
+>    * AnimOps — this function performs no time arithmetic of any kind, which is
+>    * the whole point of the split.
+>    */
+@clear L389
+>   /** Drop every sheet — used by the A/B so the live path is measured clean. */

@@ -1,0 +1,7 @@
+#part 1/1  @_fitStr … @makeCanvas+1  (2 blocks)
+#file dg_util.js js/rendering/debug-renderer/dg_util.js e46e9658d5c5cfc1df7fe921328ec63b44dda8ec
+@_fitStr L1-2
+> // → dg_util.md#file
+> // @role: _fitStr and makeCanvas — the two module-level helpers. _fitStr is the twin of the per-line _fit nested inside _drawData, kept outside it because graph titles need it there
+@makeCanvas+1 L15
+>   // → dg_util.md#makecanvas

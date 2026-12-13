@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @drawTentacleFrame  (7 blocks)
+#file su_tentacle-loop.js js/rendering/sun/su_tentacle-loop.js e355c6390d7e32958a20bfcdbe3948e5355c4d8f
+@(top)+1 L1-2
+> // → su_tentacle-loop.md#file
+> // @role: THE RECORDED TENTACLE LOOP — random tentacles baked as a repeating sequence, which is what makes them AnimOps work. The first attempt baked the shape but left the stochastic spawn running, which is the half that had to be fixed
+@(top)+2 L6
+> // → su_tentacle-loop.md#tent-loop-ticks
+@(top)+3 L9
+> // → su_tentacle-loop.md#life0
+@_rng L14
+> // → su_tentacle-loop.md#rng
+@buildTentaclePopulation L25
+> // → su_tentacle-loop.md#buildtentaclepopulation
+@tentacleSpan L50
+> // → su_tentacle-loop.md#tentaclespan
+@drawTentacleFrame L55
+> // → su_tentacle-loop.md#drawtentacleframe

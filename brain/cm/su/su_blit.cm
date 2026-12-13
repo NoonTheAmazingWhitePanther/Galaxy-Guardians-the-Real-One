@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @blit+1  (2 blocks)
+#file su_blit.js js/rendering/sun/su_blit.js c9031c8c44e82b131f9ec799f1618e6d050dfe09
+@(top)+1 L1-2
+> // → su_blit.md#file
+> // @role: the sun atlas blit and its device-pixel cap
+@blit+1 L13
+>     // → su_blit.md#blit

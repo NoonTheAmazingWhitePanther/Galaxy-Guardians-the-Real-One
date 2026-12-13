@@ -1,0 +1,28 @@
+#part 2/2  @render+2 … @isDragging+1  (9 blocks)
+#file de_master-slider-renderer.js js/debug/de_master-slider-renderer.js 3d795d25e8715e566072f185f292bed1516360bc
+@render+2 L133-137
+>     // ── BAKED SLIDER (Noon 2026-07-21): the track LINE and the knob are
+>     // pasted from the vertical atlas — two drawImages, no per-frame vector
+>     // geometry. The knob frame encodes its own Y, so value → frame index is
+>     // the whole computation. Track bg + border stay (cheap, and they frame
+>     // the glass); the fill/thumb/ticks vector storm is gone.
+@render+3 L141
+>     // Track background + border (unchanged framing)
+@render+4 L152-154
+>       // The atlas is baked at device density; the canvas transform already
+>       // maps CSS px → device px, so we draw in CSS-px dest rects and let
+>       // drawImage scale the device-px source down. Line first, then knob.
+@render+5 L156
+>       // line: a thin vertical strip centered in the track, full height
+@render+6 L160
+>       // knob frame i, centered on the value's Y within the track
+@render+7 L167
+>       // value label rides on the knob
+@render+8 L175
+>     // Tick marks — cheap, kept for the scale reference on the left edge.
+@render+9 L192
+>     // Title — rotated, inside the top of the track.
+@isDragging+1 L250-252
+> // Exposed so DebugRouter can null the hit-box the instant we leave a state
+> // where the slider is allowed (console-enter / debug-off), without importing
+> // this module (avoids any cycle). Belt-and-suspenders with isActive().

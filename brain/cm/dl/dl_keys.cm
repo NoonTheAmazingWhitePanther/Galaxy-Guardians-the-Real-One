@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @fn  (4 blocks)
+#file dl_keys.js js/input/droplist/dl_keys.js 6dc494e7e2f30dcefce9b501f919ad9a9dd05325
+@(top)+1 L1-2
+> // → dl_keys.md#file
+> // @role: THE VIRTUAL KEYBOARD — ~90 keys, each its own placeable button, registered from the one table in in_virtual-keys so a key can never exist in the picker without existing in the wiring
+@(top)+2 L6
+> // → dl_keys.md#kid
+@face L21
+>     // → dl_keys.md#face
+@fn L24
+>     // → dl_keys.md#fn

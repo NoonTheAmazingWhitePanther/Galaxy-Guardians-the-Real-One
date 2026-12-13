@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard bt
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_bt.list
+bt_buttons.js|js/main/boot/|247|95dd|bootButtons
+bt_finish.js|js/main/boot/|92|8998|bootFinish
+bt_reset.js|js/main/boot/|46|bf43|resetGame
+bt_world.js|js/main/boot/|106|93ea|bootWorld

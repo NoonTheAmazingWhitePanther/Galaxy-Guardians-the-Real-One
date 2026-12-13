@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file re_effects.js js/rendering/re_effects.js fca5755c8d9ba348069744f3c6bfa467ca1307b2
+@(top)+1 L1-2
+> // → re_effects.md#file
+> // @role: THE BARREL for js/rendering/effects-module/ — NOT effects/, which holds the ef_ modules and is a different thing. Members sit at column zero, and the barrel throws at boot if two parts claim one key

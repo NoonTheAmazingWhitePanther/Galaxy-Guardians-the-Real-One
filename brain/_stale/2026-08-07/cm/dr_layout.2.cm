@@ -1,0 +1,10 @@
+#part 2/2  @_rebuildAimsMap+1 … @_rebuildAimsMap+1  (1 blocks)
+#file dr_layout.js js/debug/router/dr_layout.js 8cf5d6b0516fe9d5e5b6e36b4e944b2bd94fd0a1
+@_rebuildAimsMap+1 L183-189
+>   // Shared packer: minimize every visible panel to its true minimum size and
+>   // lay them out with uniform spacing. Starts below the top-left toolbar/ray
+>   // cluster and keeps clear of the right-edge button column, so panels never
+>   // land under the controls.
+>   //   vertical  — minimized orientation (false = horizontal, true = vertical)
+>   //   rowMajor  — true: fill left→right then wrap down (rows)
+>   //               false: fill top→bottom then wrap right (columns / left-dock)

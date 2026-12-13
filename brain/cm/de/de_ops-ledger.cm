@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @sample+1  (3 blocks)
+#file de_ops-ledger.js js/debug/de_ops-ledger.js 65fdc12bcf7eda1e2aa16ed1af5722f05e82b319
+@(top)+1 L1-2
+> // → de_ops-ledger.md#file
+> // @role: QueOps outcomes bucketed by WORLD DIMENSIONS — the lifetime counters say WHAT happened, this says UNDER WHICH CONDITIONS. A separate renter because QueOps knows nothing about planets
+@registerDimension L28
+>   // → de_ops-ledger.md#opsledger
+@sample+1 L40
+>     // → de_ops-ledger.md#sample

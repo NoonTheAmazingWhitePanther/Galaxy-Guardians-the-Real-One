@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dn_claim.js js/input/debug/down/dn_claim.js a738a5398f0aa4480e0dee3015df96121311c43c
+@(top)+1 L1-2
+> // → dn_claim.md#file
+> // @role: THE FOUR WAYS TO CLAIM A PRESS — capture, preventDefault and stopImmediatePropagation in the exact combinations the original used, named so the choice is visible

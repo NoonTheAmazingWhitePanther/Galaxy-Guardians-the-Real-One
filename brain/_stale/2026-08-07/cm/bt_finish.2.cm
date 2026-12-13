@@ -1,0 +1,31 @@
+#part 2/2  @bootFinish+9 … @bootFinish+14  (6 blocks)
+#file bt_finish.js js/main/boot/bt_finish.js 64b5e5aaa4c2f38f7c34c1b5dad41310b304bd03
+@bootFinish+9 L105-109
+>   // window.Sim.F is a MIRROR of four frame values, read from the console.
+>   // Nothing ever created it — not here, not in the pre-split mn_boot.js,
+>   // which is byte-identical at this line. It was latent: boot died earlier,
+>   // so these four assignments were never reached. Found on the device
+>   // 2026-08-03, the moment the TetrisFan fix let init run this far.
+@bootFinish+10 L116
+>   // ✅ NEW SYSTEMS — export to window for debugging
+@bootFinish+11 L122-125
+>   // finalPointerX/Y (InputState) — the one canonical "where the effective
+>   // click/drag is right now" value: the aim while AIMS is on, the real
+>   // pointer while it's off. Exposed globally so nothing has to reach into
+>   // input.module.js's internals to read it. See rules.md §8.
+@bootFinish+12 L130-136
+>   // 📏 paint-sat-size (canvas-satellites.js) — reset brush size/spacing/
+>   // density overrides to Auto defaults. HOLD (density/spacing alternation
+>   // + computed "safe spacing") was described in an earlier session
+>   // summary but was never actually implemented anywhere in the codebase
+>   // — no function exists to wire it to. Left as a plain reset-only tap
+>   // rather than inventing that logic here; flagging it instead of
+>   // silently faking it.
+@bootFinish+13 L144-147
+>   // THE PROFILE CLOCK. Counts a session and starts accumulating VISIBLE time
+>   // — not wall time since first launch, which would count the three weeks the
+>   // phone sat in a drawer. The version is recorded here so the profile can say
+>   // which builds this user has actually run.
+@bootFinish+14 L150-151
+>   // STARTUP mode ends HERE — the last line of init before the loop takes
+>   // over. Everything above staged in; the page may now dress for real life.

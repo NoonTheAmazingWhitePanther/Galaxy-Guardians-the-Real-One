@@ -1,0 +1,54 @@
+#part 4/5  @(top)+35 … @(top)+45  (11 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 8fd9f42299141a6a7146a459acf7d215090950c2
+@(top)+35 L273-278
+>   // ── THE PHASE ATLASES (GG441) ────────────────────────────────────────────
+>   // Separate from sunBake: that knob owns the halo/ambient sprites, this one
+>   // owns the four families that were still building a gradient AND a path per
+>   // element per frame (flares, god rays, rays, tentacles). Default 1 because
+>   // the fallback is the original code path, untouched — worst case is the
+>   // engine we already had.
+@(top)+36 L285-288
+>   // Panel arrange grid — dot-grid pitch for snapping dragged debug panels.
+>   // 0 = FREE-FORM (no grid: drop where released, only pushed apart to keep a
+>   // 2px min gap along the drag trajectory). >0 = SNAP: released panels glide to
+>   // the nearest dot of a pitch-px dot grid. Default 48px. Tunable in PANEL GRID.
+@(top)+37 L291-296
+>   // PANEL SETTINGS — live restyle of every panel (all panels inherit these).
+>   // psOverall drives DEBUG_STATE.scale (the overall ratio — the ONLY sizing
+>   // surface; the zoom bar is a pure view transform via DEBUG_STATE.viewZoom
+>   // and never resizes panels). psLock is the "keep ratio" tick (1 = uniform scale, per-item knobs
+>   // ignored; 0 = distort each item freely). The rest are SCALE multipliers
+>   // (1.00 = 100% of the base pixel value), applied on top of the overall ratio.
+@(top)+38 L306-307
+>   // Minimized-panel attributes — SEPARATE from the opened panel's, so both
+>   // states can possess different looks (mixer channel/master knob size + font).
+@(top)+39 L311
+>   // ── PLANET BRUSH (the metaverse planting tool) ──
+@(top)+40 L320-324
+>   // ── SELECTION PANEL — master knob drives the zoom box's pan/zoom speed ──
+>   // Range 0.1..2.0, where 2.0 is the ORIGINAL fixed pan/zoom strength
+>   // (PAN_FRACTION_PER_SEC/ZOOM_UNITS_PER_SEC in selection-panel-extras.js
+>   // as originally shipped — "extra play" above the default). Ships at
+>   // 1.0, i.e. half of that — "make it into 1.0 (half of the current)".
+@(top)+41 L327-331
+>   // ── SELECTION FOCUS — the blur mask (ui_selection-focus.js) ──────────
+>   // Ships at 1 (VEIL) rather than 0, because the cost is CONDITIONAL: it
+>   // is paid only while something is captured, and there is no capture in
+>   // normal play. 2 (BLUR) adds a downscale read of the frame and a second
+>   // full-screen blit — affordable on a desktop, unmeasured on the POCO.
+@(top)+42 L335
+>   // ── GRAVITY GRID (the weight map — one for the Sun, many for the planets) ──
+@(top)+43 L343
+>   // ── CYCLE PANEL — the chosen law ──────────────────────────────────────────
+@(top)+44 L346-354
+>   // ── THE SECOND OPENING (qo_lane.js, GG442) ────────────────────────────────
+>   // DECLARED HERE OR NOT AT ALL. ManualOverrides.set() begins `if (this[key]
+>   // !== undefined) return;` — an undeclared knob reads its AUTO default from
+>   // get() forever and silently swallows every write. So `queOpsPostLane`
+>   // shipped in 1.016 with a panel toggle that could never move it, and the
+>   // post lane could not be switched on by anyone. Nothing failed; the toggle
+>   // simply did nothing, which is the worst possible way for a knob to be wrong.
+>   // Found in GG442 while wiring animTimebase, by a test that could not make
+>   // CLOCK mode engage.
+@(top)+45 L358
+>   // ── THE ANIMATION TIMEBASE (co_anim-ops.js, GG442) ────────────────────────

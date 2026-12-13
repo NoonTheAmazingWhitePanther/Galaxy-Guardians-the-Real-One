@@ -1,0 +1,59 @@
+#part 9/11  @shouldRender … @label+3  (11 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@shouldRender L919-938
+>   // ⚠️ DEPRECATED FOR RENDERING (2026-07-17, Noon) — SUPERSEDED BY THE FPS PIANO.
+>   // ─────────────────────────────────────────────────────────────────────────
+>   // This was already dead code before it was marked: main.js drew on
+>   // `(beatDue || govRender)`, and beatDue is true every beat, so the OR always
+>   // won and this decision was computed then discarded. Rendering cadence is now
+>   // declared explicitly per-beat on RenderPulse's 60-key piano — you say WHICH
+>   // frames draw, not a blind ratio.
+>   //
+>   // KEPT, NOT DELETED — the fallback path is live: set
+>   //     RenderPulse.USE_LEGACY_SKIP = true
+>   // and main.js reverts to `(beatDue || RenderGov.shouldRender())`. The method
+>   // and its accumulator are untouched and still correct, so the revert is exact.
+>   //
+>   // Still fully in use for PHYSICS via PhysicsGov.shouldTick() — that Bresenham
+>   // path is NOT deprecated. Only the render half is.
+>   //
+>   // Fractional, evenly-distributed skip — Bresenham-style accumulator.
+>   // skip=1, BASE=60  → exactly 1 frame dropped per 60, spread evenly.
+>   // skip=3, BASE=960 → very fine-grained, near-imperceptible skip rate,
+>   //                    still exactly correct even on displays under 960Hz.
+@fractionLabel L951
+>   // Label for panel display: "1/60", "0/60" (no skip), etc.
+@renderedLabel L957
+>   // Inverse — frames actually rendered out of base, e.g. skip=1 → "59/60"
+@label+1 L968-974
+> // ── Input Tick-Skip (pointermove throttle) ─────────────────────────────────
+> // Input isn't on the rAF clock like render/physics — it's raw browser
+> // events. pointerdown/up are discrete and must never be skipped (would drop
+> // taps/spawns/drag-releases). pointermove is the one continuous, high-
+> // frequency stream, so it's the input equivalent of a "frame" — this gates
+> // it with the exact same Bresenham math, just counted per move-event
+> // instead of per rAF frame ("skip N out of every BASE move events").
+@label+2 L976-979
+>   // AUTO always stays 0 — same conservative default as PhysicsGov. Skipping
+>   // move-processing mid-drag would make a dragged panel/camera visibly lag
+>   // behind the finger, so this is a manual-only profiling knob, never
+>   // auto-engaged.
+@BASE L983-984
+>   // Base cadence — skip count is "N out of BASE" pointermove events.
+>   // Independent from RenderGov.BASE / PhysicsGov.BASE.
+@frameSkip L989
+>   // Raw skip count — "skip N out of BASE pointermove events"
+@shouldProcess L994-995
+>   // Call once per pointermove event — identical math to RenderGov.shouldRender()
+>   // / PhysicsGov.shouldTick(), just driven by event count instead of rAF ticks.
+@fractionLabel L1008
+>   // Label for panel display: "1/60", "0/60" (no skip), etc.
+@processedLabel L1014
+>   // Inverse — move events actually processed out of base, e.g. skip=1 → "59/60"
+@label+3 L1025-1030
+> // ── Cache-Ahead Governor (FutureCache adaptive scheduler) ─────────────────
+> // Decides how much spare time to spend pre-computing future physics ticks.
+> // Not a Bresenham skip gate like the other three — this one is a straight
+> // time budget, because "sometimes 1 step, sometimes 100" isn't a fixed
+> // ratio, it's just whatever fits in the leftover frame time. FutureCache
+> // itself does the actual work; this just holds the tunable knobs.

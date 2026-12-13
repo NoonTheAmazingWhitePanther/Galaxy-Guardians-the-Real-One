@@ -1,0 +1,37 @@
+#date 2026-09-15  #shard bo
+# anchor | file:line | kind
+bo_paster.js@enqueue|js/boot/bo_paster.js:29|m
+bo_paster.js@clear|js/boot/bo_paster.js:34|m
+bo_paster.js@build|js/boot/bo_paster.js:40|m
+bo_paster.js@arm|js/boot/bo_paster.js:62|m
+bo_paster.js@step|js/boot/bo_paster.js:79|m
+bo_paster.js@rush|js/boot/bo_paster.js:90|m
+bo_paster.js@tick|js/boot/bo_paster.js:95|m
+bo_paster.js@_next|js/boot/bo_paster.js:126|m
+bo_paster.js@_birth|js/boot/bo_paster.js:130|m
+bo_paster.js@_score|js/boot/bo_paster.js:154|m
+bo_paster.js@_avgMs|js/boot/bo_paster.js:180|m
+bo_paster.js@_resetSampler|js/boot/bo_paster.js:181|m
+bo_paster.js@total|js/boot/bo_paster.js:183|m
+bo_paster.js@live|js/boot/bo_paster.js:184|m
+bo_paster.js@pct|js/boot/bo_paster.js:185|m
+bo_paster.js@phase|js/boot/bo_paster.js:186|m
+bo_paster.js@modeName|js/boot/bo_paster.js:187|m
+bo_paster.js@frameMs|js/boot/bo_paster.js:188|m
+bo_paster.js@fps|js/boot/bo_paster.js:189|m
+bo_paster.js@nextName|js/boot/bo_paster.js:190|m
+bo_paster.js@lastName|js/boot/bo_paster.js:191|m
+bo_paster.js@lastCost|js/boot/bo_paster.js:192|m
+bo_paster.js@worst|js/boot/bo_paster.js:194|m
+bo_paster.js@worstName|js/boot/bo_paster.js:199|m
+bo_paster.js@worstCost|js/boot/bo_paster.js:200|m
+bo_paster.js@sumCost|js/boot/bo_paster.js:201|m
+bo_paster.js@doStep|js/boot/bo_paster.js:203|m
+bo_paster.js@doStep|js/boot/bo_paster.js:204|m
+bo_paster.js@doRush|js/boot/bo_paster.js:206|m
+bo_paster.js@doRush|js/boot/bo_paster.js:207|m
+bo_paster.js@doLedger|js/boot/bo_paster.js:209|m
+bo_paster.js@doLedger|js/boot/bo_paster.js:210|m
+bo_paster.js@doRepaste|js/boot/bo_paster.js:212|m
+bo_paster.js@doRepaste|js/boot/bo_paster.js:213|m
+bo_paster.js@dump|js/boot/bo_paster.js:215|m

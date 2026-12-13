@@ -1,0 +1,53 @@
+#part 2/2  @bytesFor+6 … @drawSpike+10  (12 blocks)
+#file re_effects.js js/rendering/re_effects.js edcb630e9a7a0b4e26e548d495a8b87fda615987
+@bytesFor+6 L159-162
+>         // Bake this layer's phase frames into ONE grid-packed atlas — cols =
+>         // ceil(√frames), like the WorkWheel — so a 48-frame layer is one
+>         // texture (~7×7 grid) instead of 48 canvases, and never a linear
+>         // strip that would blow past the mobile ~16k texture-width cap.
+@bytesFor+7 L189
+>         // The layer holds ONE atlas plus the grid map to pick a frame's rect.
+@drawSpike+1 L268-275
+>     // Re-bake when any baking knob, the size, or the density changed. The
+>     // signature folds them all — one string compare, no per-frame cost.
+>     //
+>     // CRITICAL: the signature must describe what was ACTUALLY BAKED, not what
+>     // was requested. THE STAR ATLAS BUDGET can clamp frames and scale below
+>     // the knobs, so a signature built from raw knob values would never match
+>     // the produced atlas and would re-bake a 16MB texture EVERY FRAME — a far
+>     // worse bug than the one the budget fixes. Both sides ask the budget.
+@drawSpike+2 L289
+>     // Playback knobs (no re-bake): twinkle rate and parallax scroll speed.
+@drawSpike+3 L293-296
+>     // Draw back → front so nearer layers sit over farther ones. Each layer:
+>     // one grid-packed atlas; pick this frame's cell as the SOURCE rect and
+>     // paste it full-screen. The frames are transparent; over the black
+>     // screen they just composite — no blend mode.
+@drawSpike+4 L301
+>         // this frame's cell in the atlas (device px)
+@drawSpike+5 L316-320
+> // ═══ BAKED FLASH DOT (Noon 2026-07-21) — the fill/white flashes were a fresh
+> // createRadialGradient + arc PER FLASH PER FRAME. They're the same soft dot
+> // scaled and alpha-faded, so we bake ONE white master, then cache a tinted
+> // copy per flash color (gc). Playback = one drawImage with globalAlpha. The
+> // "ring" kind stays live (a stroked circle whose width tracks zoom).
+@drawSpike+6 L329-330
+>     // A soft dot whose profile matches the old "fill" gradient falloff, in
+>     // white so it can be tinted by multiply. Alpha carries the softness.
+@drawSpike+7 L341-342
+> // A version of the soft dot multiplied by the flash color. Cached — flash
+> // colors are few (sun / nova palette), so this Map stays tiny.
+@drawSpike+8 L381
+>             // stays live: a stroked circle whose width tracks camera zoom
+@drawSpike+9 L387-392
+>             // BAKED: white + fill are the same soft dot, scaled to r and
+>             // faded by life — one drawImage, no gradient rebuild. Peak alpha
+>             // matches the old gradients' brightest stop (0.30 white / 0.13
+>             // fill). "white" keeps its warm-white core; "fill" takes gc.
+>             // ("core" has no branch — it never rendered in the original and
+>             // still doesn't; a perf pass must not add a new visual.)
+@drawSpike+10 L403-406
+> // (drawNebula removed 2026-07-21 — it was defined but never called; two
+> // full-screen createRadialGradient + fillRect per invocation, pure dead
+> // weight. Deleted rather than baked. If a background nebula is ever wanted,
+> // bake each blob to a sprite and drawImage it at the drifted position.)

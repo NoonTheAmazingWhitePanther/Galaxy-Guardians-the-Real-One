@@ -1,0 +1,8 @@
+#root js/ui/maps/menubar/
+mb_bind.js 5:_openBind 12:head 18:back 21:pickKey 70:mk 90:ok 110:_say
+mb_fill.js 5:_fill
+mb_hotkeys.js 5:_fillHotkeys 25:wear 61:mk 76:line
+mb_metrics.js 
+mb_model.js 5:_model
+mb_mount.js 7:mount 43:_injectCss 218:_toggle 234:close 240:isOpen 242:_paintTabs
+mb_state.js 10:bandHeight

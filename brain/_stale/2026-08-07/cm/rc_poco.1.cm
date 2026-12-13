@@ -1,0 +1,57 @@
+#part 1/2  @(top)+1 … @(top)+6  (6 blocks)
+#file rc_poco.js js/debug/maps/ai-recipes/rc_poco.js a0d5b0f32ee314d522495d88cb3f1839741ff10e
+@(top)+1 L1-5
+> /**
+>  * js/debug/maps/ai-recipes/rc_poco.js
+>  * THE POCO SESSION — the queued device tests as taps, because a test that is hard to run is a test that gets reasoned about instead
+>  * Split from js/debug/maps/ma_ai-recipes.js (300-458) by scripts/split-file.mjs.
+>  */
+@(top)+2 L9-22
+>   // =====================================================================
+>   // THE POCO SESSION (2026-07-26) - the queued device tests, as taps.
+>   //
+>   // Everything below was already decided; none of it was RUN, because each
+>   // one meant typing a dozen commands into a phone-sized textarea while a
+>   // benchmark was live. That friction is why to_live-tests.md has a backlog
+>   // and why PRIME 2 was closed on evidence that turned out to be void. A
+>   // test that is hard to run is a test that gets reasoned about instead.
+>   //
+>   // ORDER MATTERS. Run 'honest-baseline' FIRST - every reading taken before
+>   // the residue purge was taken on a different engine than the one these
+>   // recipes measure, and comparing across that line is how the record got
+>   // contaminated the first time.
+>   // =====================================================================
+@(top)+3 L27-33
+>     // 55 knobs sat MANUAL, and two of them made whole subsystems report
+>     // zero: resGovFloor=1 turned the Resolution Governor's floor into its
+>     // own ceiling, and mapRuleOn=0 + gravGridOn=0 meant the map system was
+>     // OFF - so every `fieldMs 0` in the record measures a DISABLED engine.
+>     // `residue` prints the pinned list BEFORE the purge on purpose: that
+>     // list is the receipt explaining why older numbers disagree, and it
+>     // belongs with the reading rather than in the bin.
+@(top)+4 L55-67
+>     // Wall two is load-INDEPENDENT: it is there at zero planets, so it
+>     // cannot be the JS gravity cost. The trail/phosphor surface is a
+>     // full-screen composite that runs whether or not anything is on it -
+>     // first suspect, easiest to rule in or out. Deliberately at zero:
+>     // adding bodies lets wall one back in and muddies the answer.
+>     //
+>     // TWO legs on purpose, and the pair is the finding. trailEnabled is the
+>     // master gate: OFF skips the entire trail pass, so leg one prices the
+>     // WHOLE surface. trailGlowDepth only thins the phosphor ring inside a
+>     // pass that still runs, so leg two prices the DECORATION. Big move on
+>     // one and not the other tells you whether to optimise the pass or
+>     // delete the glow - and if leg one moves nothing at all, the trail is
+>     // exonerated and the next suspect is the sun composite.
+@(top)+5 L81-85
+>     // THE WARM IS NOT OPTIONAL. The gravity grid falls back to a legacy
+>     // path until populated, so a probe fired straight after spawn measures
+>     // an engine that will not exist a second later. And the question is NOT
+>     // "is the near ring expensive" - it is "what ACCURACY does the near
+>     // ring buy for that cost". Read both legs' coverage, not just the ms.
+@(top)+6 L101-105
+>     // 76 cols is a 152x152 grid, never swept while anything was in it. The
+>     // pitches are not arbitrary: 128 is the median already serving three
+>     // maps and the standing candidate for the single dynamic grid, so this
+>     // sweep is also the evidence deciding whether ONE GRID can adopt it
+>     // without a physics regression.

@@ -1,0 +1,17 @@
+#date 2026-09-15  #version 1.013  #shard in
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_in.list
+in_aims.js|js/input/|76|752b|InAims
+in_buttons.js|js/input/|54|3c82|InButtons,default
+in_camera.js|js/input/|77|2c9a|InCamera
+in_config-menu.js|js/input/|20|5bcc|InConfigMenu
+in_debug.js|js/input/|24|5f3c|InDebug
+in_droplist.js|js/input/|19|1486|InDroplist,syncDebugDial,default
+in_hotkey-map.js|js/input/|85|7fb0|HotkeyMap,default
+in_input.js|js/input/|8|2228|InputState,InputModule,InKeyboard,InAims
+in_key-health.js|js/input/|145|fd7e|KeyHealth,default
+in_keyboard.js|js/input/|244|1069|InKeyboard
+in_planet.js|js/input/|146|565f|InPlanet
+in_selection-tool.js|js/input/|252|f0b3|SelectionTool,default
+in_ui.js|js/input/|311|1e23|InUI
+in_virtual-keyboard.js|js/input/|251|1493|KEY_ROWS,KEY_ORDER,VirtualKeyboard,default

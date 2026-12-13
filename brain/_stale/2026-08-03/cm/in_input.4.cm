@@ -1,0 +1,52 @@
+#part 4/6  @_bindGlobalEvents+3 … @_bindGlobalEvents+10  (8 blocks)
+#file in_input.js js/input/in_input.js fa762c93aab8918ad0f85a37b947de4faef00c1b
+@_bindGlobalEvents+3 L265-280
+>         // Real touch, real coordinates — ALWAYS gets first try, on every
+>         // satellite/panel/button/UI/camera, regardless of AIMS state.
+>         // "Real Pointer should still be operational on satellite
+>         // buttons, panels, canvas... AIMS is a preference of choice of
+>         // what pointer the user wants to use" — AIMS never gets to
+>         // intercept a touch that would otherwise land correctly on a
+>         // real, fixed-position thing; it only ever engages for a touch
+>         // that misses all of them. See rules.md §8.
+>         //
+>         // CanvasSatellites checked BEFORE InDebug — this order used to
+>         // be reversed, and InDebug's own "empty space, arm the marquee"
+>         // catch-all has no knowledge of satellite positions at all, so
+>         // any tap landing exactly on a dbg-sat satellite was being
+>         // swallowed as "empty space" before CanvasSatellites ever got a
+>         // chance to see it. Satellites render on top of panels
+>         // (main.js's draw order) — hit-testing them first matches that.
+@_bindGlobalEvents+4 L288-296
+>         // Missed everything above — nothing but open canvas/world under
+>         // this touch. THIS is the one place AIMS actually changes
+>         // behavior: off, it's a normal world tap (SelectionTool/
+>         // InPlanet, exactly as before AIMS existed); on, it becomes an
+>         // AIMS-profile-driven gesture instead — charge, then the active
+>         // profile takes over from here. "AIMS is a preference of choice
+>         // of what pointer the user wants to use" for reaching the canvas
+>         // specifically — that's the one interaction genuinely ambiguous
+>         // enough to have two meanings; a satellite/panel/button never is.
+@_bindGlobalEvents+5 L306-310
+>             // Anchor from the LATEST tracked position, not the original
+>             // down position — pointermove tracking (below) runs
+>             // unconditionally even during the charge window, so a finger
+>             // that already moved before capture completes anchors from
+>             // where it actually is now, not a stale down point.
+@_bindGlobalEvents+6 L313-315
+>             // This callback runs asynchronously, after the pointerdown
+>             // handler's own try/finally has already completed — needs
+>             // its own sync, now that onDown has actually moved the aim.
+@_bindGlobalEvents+7 L323-324
+>         // Planet planting disabled when debug is on, or while selecting — one
+>         // gesture, one job — debug = tuning, selecting = capturing, else = playing
+@_bindGlobalEvents+8 L327-329
+>         // Runs no matter which branch/return above fired. Doesn't cover
+>         // the async charge-complete callback (setTimeout, above) — that
+>         // one syncs itself, since it runs after this has already finished.
+@_bindGlobalEvents+9 L334
+>     // POINTER MOVE
+@_bindGlobalEvents+10 L337-339
+>         // Position tracking always runs — never skipped, so the latest
+>         // coordinates are always accurate (same role as physicsAccumulator
+>         // always banking real dt regardless of tick-skip).

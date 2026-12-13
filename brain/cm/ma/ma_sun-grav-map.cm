@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @update+1  (2 blocks)
+#file ma_sun-grav-map.js js/physics/maps/static/ma_sun-grav-map.js 548c8d7b4652dca9ad6e1adfb5fb1a6eb6c304b7
+@(top)+1 L1-2
+> // → ma_sun-grav-map.md#file
+> // @role: the sun as a literal constant — a READ-ONLY renter holding the analytic near ring and the grow-outward build law. G, sun mass, gravMult and particle mass are ALL factored out to apply time, so a mass change costs no rebuild
+@update+1 L59
+>     // → ma_sun-grav-map.md#update

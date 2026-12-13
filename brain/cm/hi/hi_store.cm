@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @sorted+1  (6 blocks)
+#file hi_store.js js/debug/history/hi_store.js db5f635369f9d4fbb7bd79a2b48c30f2269f4f15
+@(top)+1 L1-2
+> // → hi_store.md#file
+> // @role: THE HISTORY BANK — every test writes itself down, sorted five ways. A VERSION NUMBER was the missing piece: date, hour, name and id cannot tell two runs of the same template apart
+@(top)+2 L10
+> // → hi_store.md#retention
+@add L24
+>   // → hi_store.md#history
+@add+1 L41
+>       // → hi_store.md#row
+@delta+1 L77
+>     // → hi_store.md#delta
+@sorted+1 L120
+>       // → hi_store.md#by

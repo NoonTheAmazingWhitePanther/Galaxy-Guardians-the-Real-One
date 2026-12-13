@@ -1,0 +1,16 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 601-613
+@gg-stamp */
+9. RESPONSIVE FALLBACKS (< 800px)
+======================================== */
+@media (max-width: 800px) {
+    :root { --safe: 10px; --ui-pad: 5px 8px; }
+    #speed-bar, #zoom-bar, #ui { font-size: 10px; gap: 5px; padding: 5px 8px; }
+    input[type="range"] { width: 45px; }
+    .divider { height: 14px; margin: 0 3px; }
+    :root { --pad-size: 38px; }
+    /* #pan-pad top override removed — pan-pad is a grid widget now; the grid places it */
+    .pan-cell { font-size: 7px; } #hint { font-size: 8px; }
+}
+
+/* ========================================

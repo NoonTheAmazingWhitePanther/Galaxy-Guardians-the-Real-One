@@ -1,0 +1,63 @@
+#part 1/4  @(top)+1 … @_mixChannels  (12 blocks)
+#file de_panel.js js/debug/de_panel.js c56a185e56dbb0459878a7ae19a0aca4b4526070
+@(top)+1 L1-4
+> /**
+>  * js/debug/de_panel.js
+>  * FIXED: Added _cachedData. Safe value resolution.
+>  */
+@(top)+2 L12-15
+> // One flip restores the old three-slot +/=/− widget inside panels, if the
+> // better manipulation surface ever wants to fall back to it. Off by Noon's
+> // call, 2026-07-18. Does not affect the console, which never came through
+> // this parser in the first place.
+@Panel+1 L57
+>     // ✅ FIX: Cache for stable rendering
+@_parseLines+1 L73-91
+>         // ── NO INLINE NUDGING IN PANELS (2026-07-18, Noon) ──────────────
+>         // Panels are for READING. The three-slot nudge widget is gone from
+>         // them — Noon: "I will find better ways to manipulate."
+>         //
+>         // The discriminator is the middle slot. Button rows dispatch purely
+>         // by POSITION (see _onTap: idx 0 → governor.multiply(), idx 1 →
+>         // governor.idle(), idx 2 → governor.divide()) — the labels are
+>         // decoration. So every row carrying '=' in slot 1 is the same nudge
+>         // widget regardless of what slot 0 is wearing: ('+','=','−') and
+>         // ('×','=','÷') obviously, but also ('▶','=','−'), ('⏩','=','−'),
+>         // ('🧾','=','−'), ('⚙','=','−'), ('↺','=','−'), ('▶','=','◀').
+>         // Those costumes fooled the eye; they all still multiply and divide.
+>         //
+>         // Rows WITHOUT '=' are genuine state/mode selectors — ('ON','OFF'),
+>         // the palette row — and those stay, exactly as asked.
+>         //
+>         // Untouched by this: profileButtons, resetButton, toggle, knob,
+>         // slider, dropdown, and the whole console surface (de_console-view.js
+>         // resolves variables itself and never comes through here).
+@_parseLines+2 L168-171
+>         // Bulb toggle (2026-07-17, Noon): ● on / ○ off, one tap. Reuses the
+>         // CHECKBOX control + bulb render, but NUMERIC-safe — writes onValue/
+>         // offValue (default 1/0), so it drives governor / ManualOverrides
+>         // knobs like novaShow without coercing them to booleans.
+@summaryValue+1 L198
+>     // Composed summary format — e.g. "12, -8, 36" for X offset, Y offset, radius
+@isManual L222
+>   // true if any governor control on this panel has been manually set
+@_profilesFor L239-240
+>   // Which profiles object a profileButtons row drives. profileTarget:"trails"
+>   // → the Dreamy Trails presets; default (unset) → the governor profiles.
+@scroll+1 L264
+>     // (data-layer cache keys on scrollOffset — scrolling redraws itself)
+@pin+1 L273
+>       // TuningLayer not loaded yet — queue for when it registers
+@_onManualChange L289-295
+>   // A manual value change (button, slider, knob, dropdown, checkbox, or
+>   // color pick) pins this panel and shrinks it to the compact form — the
+>   // tuning session narrows down to just what's actively being touched
+>   // instead of staying sprawled across the debug view. Reuses the real
+>   // pin() method so TuningLayer registration stays correct, not just the
+>   // flag. Deliberately NOT called for profile-switch buttons or the "="
+>   // reset-to-auto action — those are bigger, different-in-kind moves.
+@_mixChannels L302-305
+>   // ── Minimized mixer ─────────────────────────────────────────────────────
+>   // The adjustable controls that become mixer "channels" when the panel is
+>   // minimized: buttons (governor min/max), knobs and sliders. Each yields a
+>   // normalized {ref,min,max,step,label}. Display-only rows are skipped.

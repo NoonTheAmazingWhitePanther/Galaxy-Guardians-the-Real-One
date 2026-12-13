@@ -1,0 +1,8 @@
+#part 5/5  @debugInfo+1 … @debugInfo+1  (1 blocks)
+#file co_render-pulse.js js/core/co_render-pulse.js e3f7ee122053a8994bcf3c582592a591e0a593cb
+@debugInfo+1 L390-394
+>       // MATCHED = the grid is running at the screen's own rate. OVER ×N = the
+>       // grid is deliberately faster than the panel (diagnostic; extra beats
+>       // cannot paint, they only tighten the blame window). UNDER = the grid
+>       // is slower than the panel, which is throwing away paints the display
+>       // was willing to give — almost never what you want.

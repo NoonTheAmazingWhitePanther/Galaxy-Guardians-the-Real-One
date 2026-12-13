@@ -1,0 +1,52 @@
+#part 1/2  @(top)+1 … @init+5  (6 blocks)
+#file dr_shell.js js/debug/router/dr_shell.js 1f507f1f83c14310be894e1ae81d21b44c02c207
+@(top)+1 L1-7
+> /**
+>  * dr_shell — router state and one-shot init
+>  *
+>  * Part of DebugRouter. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@init+1 L119-125
+>     // THE PASTER — the Paste of Existence. Bound directly (not through
+>     // ManualOverrides) ON PURPOSE: loading knobs are boot-time authority and
+>     // must never be rotated by the benchmark or the live AutoTuner mid-run,
+>     // same exclusion pulseHz gets. See core/paster.js.
+>     // BURN MAP's three renters. burnmap.json was written against these long
+>     // ago and was never in the manifest, so they were never registered — the
+>     // panel would have resolved every line to undefined the moment it loaded.
+@init+2 L129-136
+>     // SUMMARY PILL renters. "Sim.bufferPx" / "Sim.uiPx" (RESOLUTIONS) named a
+>     // module that was never registered — window.Sim is a plain global that
+>     // main.js builds up piecemeal. The `||` keeps object identity no matter
+>     // whether main.js or this init runs first, so both write into the same
+>     // object and the resolver's getter always reads live. RenderPulse is
+>     // registered so the PULSE pill can bind RenderPulse.debugInfo.* — the
+>     // panel-only `data.*` namespace it used before lives in _resolveValue()
+>     // and has never existed inside resolveVariable().
+@init+3 L144-158
+>     // FIX: both were referenced by planetbrush.json ("PaintingState.enabled",
+>     // "ColorPalette.current") but never registered — every read/write against
+>     // either logged "[Governor] resolveVariable: unknown module". PaintingState
+>     // is real and live (the module this whole session's painting work runs on)
+>     // — this is a clean, complete fix for that half.
+>     // ColorPalette is a DIFFERENT situation: it's a fully-built module (6 named
+>     // HSL palettes, hex conversion) that nothing else in the entire codebase
+>     // reads from — actual brush color comes from ManualOverrides.brushColor
+>     // (the "Color" row directly below "Palette" in this same panel, indexing
+>     // into PALS/PAL_NAMES in core/state.js). Registering it here only silences
+>     // the console warning; the "Palette" buttons will read/write a real value
+>     // on a real object, but that object is disconnected from what planets
+>     // actually get painted. Left as-is rather than repointing the panel's
+>     // binding myself — whether these two color systems should be merged is a
+>     // real design question, not mine to decide silently.
+@init+4 L168-172
+>       // PRIME IDEAL: one JSON file per panel (js/modules/debug/panels/*.json),
+>       // assembled from panels/manifest.json in manifest order. Replaces the
+>       // old single debug-config.json monolith — adding, removing, or handing
+>       // a panel to someone else is now a one-file change, not a diff inside
+>       // a 1000-line array. See js/core/panel-loader.js.
+@init+5 L176-177
+>       // §24 RED: the whole manifest failed — every panel, every console
+>       // manual is gone. Say so on screen, not just in devtools.

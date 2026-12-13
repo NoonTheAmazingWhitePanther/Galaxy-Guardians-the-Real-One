@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @_row+3  (13 blocks)
+#file de_check-list.js js/debug/de_check-list.js 6a00d5101593aa4cb199b3231ae3f21d3853ee9c
+@(top)+1 L1-40
+> /**
+>  * de_check-list.js — THE CHECK LIST
+>  *
+>  *   A trigger button that opens a rectangle of framed rows: everything this
+>  *   session needs looked at WHILE THE GAME IS RUNNING. Tick a row and it
+>  *   strikes through.
+>  *
+>  *   ── WHY (Noon 2026-07-28) ────────────────────────────────────────────
+>  *
+>  *   The gap this closes is specific and it has cost this project real time.
+>  *   A session ends with a list of things that were built but never run. That
+>  *   list lives in a `.md` file, on a different screen, in a different app,
+>  *   on a phone where switching apps means losing the running simulation.
+>  *
+>  *   So the checking either does not happen, or it happens from memory, and
+>  *   memory is exactly the thing that reported a 12,200-token boot cost that
+>  *   was really 13,634.
+>  *
+>  *   The list belongs INSIDE the running app, next to the thing being checked,
+>  *   with a tick you press the moment you have seen it. That is the whole idea.
+>  *
+>  *   ── THE STANDING RULE ────────────────────────────────────────────────
+>  *
+>  *   `ck_run-checks.json` is REFILLED AT EVERY ZIP with whatever that session
+>  *   built and could not verify. It is never empty and never stale: an item
+>  *   that has been verified moves to `to_done.md` with its verdict, and an item
+>  *   that is still owed stays. The file's `version` string is the session id —
+>  *   change it and every tick resets, because ticks from a previous build are
+>  *   not evidence about this one.
+>  *
+>  *   ── SHAPE ────────────────────────────────────────────────────────────
+>  *
+>  *   HTML, not canvas, and deliberately: this is text plus hit targets, which
+>  *   is what the DOM is good at, and THE CROSSING settled that buttons live in
+>  *   the grid. The panels went the other way for the opposite reason. See
+>  *   `js/ui/maps/ma_panel-port.js`.
+>  *
+>  *   Ticks persist in localStorage under one key. Nothing here touches the
+>  *   simulation, allocates per frame, or runs when closed.
+>  */
+@_load L52
+>   // ── persistence ────────────────────────────────────────────────────────
+@_load+1 L59-60
+>       // A tick recorded against a different build is not evidence about this
+>       // one. Version mismatch wipes rather than misleads.
+@ensure L71
+>   // ── data ───────────────────────────────────────────────────────────────
+@isOpen L101
+>   // ── the trigger ────────────────────────────────────────────────────────
+@_mount L119
+>   // ── the rectangle ──────────────────────────────────────────────────────
+@_render+1 L154
+>     // ── header: the count is the point, so it leads
+@_render+2 L180
+>     // ── the frames: one rectangle per item, grouped
+@_render+3 L192
+>     // ── the reset, at the bottom where it cannot be hit by accident
+@_render+4 L195
+>     // THE SEND — first, because it is the reason to open this at all.
+@_row+1 L223
+>     // THE TICK — its own hit target, big enough for a thumb.
+@_row+2 L235
+>     // THE MIDDLE LINE — a ticked item stays readable but is visibly spent.
+@_row+3 L254-255
+>     // THE BADGE — an item a machine cannot decide says so, in the row, before
+>     // anyone wonders why it was not in the plan.

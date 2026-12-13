@@ -1,0 +1,27 @@
+#part 2/2  @runPreCalc+1 … @runPreCalc+1  (1 blocks)
+#file mn_step.js js/main/mn_step.js eea9faed7cbb2e1bae8e796697e7a3f21b35c8b8
+@runPreCalc+1 L75-98
+> // FIX: used to hide itself whenever the pointer wasn't currently down —
+> // the opposite of "always show the aim's last position so the user
+> // knows." The caller (below, in the render loop) already gates this
+> // entirely on InAims.enabled; this function just draws, unconditionally,
+> // every time it's called.
+> //
+> // Also simplified: used to draw a separate "effective position" (aim.ex/
+> // ey = aim.x/y + a fixed offset) with a bias line back to the raw touch
+> // point. That made sense when AIMS had exactly one behavior (apply a
+> // fixed offset to wherever you tapped). Now there are three profiles
+> // (aims-profiles.js) with three different relationships between a touch
+> // and the aim — Trackpad's delta, Joystick's hold-and-lean, Offset's
+> // fixed bias — and aim.x/y IS the final, authoritative position in every
+> // one of them. Drawing a second "effective" point off of it doesn't mean
+> // anything for Trackpad/Joystick, and would double-apply Offset's own
+> // bias. One reticle, at the one real position, is honest for all three.
+> //
+> // Color state, per direction: BLUE + sharp once a touch has cleared the
+> // charge delay and is actively driving the aim right now
+> // (InputModule.aimsCaptured); RED otherwise — idle (AIMS on, nothing
+> // touching), or mid-charge (touching, but hasn't cleared the delay yet).
+> // "Sharp" = full opacity / crisp, vs a dimmer, softer look while not
+> // captured — still fully visible either way ("always show the last
+> // position"), just visually distinct from "currently engaged."

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_materialize  (2 blocks)
+#file fc_pack.js js/core/future-cache/fc_pack.js e6aa22864f665bfb0b1eef21060593662103223d
+@(top)+1 L1-2
+> // → fc_pack.md#file
+> // @role: packing a tick into typed arrays and reading it back. A part of FutureCache, assembled by the barrel
+@_materialize L46
+>   // → fc_pack.md#pack

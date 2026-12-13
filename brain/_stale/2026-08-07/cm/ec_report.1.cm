@@ -1,0 +1,59 @@
+#part 1/2  @(top)+1 … @snapshot  (12 blocks)
+#file ec_report.js js/debug/export-config/ec_report.js b2c09a3897c733fc0ebb298b669c709dd1a46c41
+@(top)+1 L1-5
+> /**
+>  * js/debug/export-config/ec_report.js
+>  * what the numbers mean — changed knobs, manual keys, the runtime vitals, the device, the snapshot, and the two report bodies
+>  * Split from js/debug/de_export-config.js (212-349) by scripts/split-file.mjs.
+>  */
+@changed L16
+>   /** Knobs that differ from the frozen defaults: name -> {base, now, manual}. */
+@manualKeys L27
+>   /** Knobs flipped to MANUAL, whether or not the value moved. */
+@runtime L34
+>   /** Live vitals — the numbers that make the knobs mean something. */
+@runtime+1 L53-58
+>       // main.js:758 assigns window.Sim.bodyCount as a FUNCTION, and this line
+>       // read it without calling it — so the export carried a function
+>       // reference, JSON.stringify dropped it, and every runtime block in the
+>       // record reported no body count while the capture block beside it
+>       // reported the real one. `this.bodyCount` (the getter above) is the same
+>       // number lines 130 and 208 already use, and it counts loose debris too.
+@runtime+2 L60-61
+>       // Frame arithmetic: what one painted frame actually costs
+>       // (beatsMissed × interval) against the sum of every probe's average.
+@runtime+3 L64-79
+>       // ⚠ DEAD FIELD — DO NOT REASON FROM THIS NUMBER (2026-07-26).
+>       //
+>       // `unmeasuredMs` claims to name the un-probed time on the frame path. It
+>       // cannot. `probeSum` adds every probe average FLAT, so a parent and its
+>       // children are both counted and the nested time is double-charged: a
+>       // live engine returned **-138.74** here, with averages totalling 288.74
+>       // of which 142.06 was children counted twice. A negative quantity of
+>       // unmeasured time is not a small error, it is proof the subtraction is
+>       // meaningless.
+>       //
+>       // Kept only because it appears in older exports and a reader comparing
+>       // two records would wonder where it went. `VsyncProbe.verdict` (below)
+>       // is the live answer — it reconstructs the period from both ends of the
+>       // callback, so lag+js+gap ≈ period and the residual is real. For the
+>       // nesting-aware version of this same question use `MsProbe.coverage()`,
+>       // which reports unaccounted PER PARENT and is the number that matters.
+@runtime+4 L81-83
+>       // Per-phase rolling averages straight off the pulse's own brackets.
+>       // `other` is everything between the last mark and endFrame — if the
+>       // unmeasured time is inside the loop at all, it lands here.
+@runtime+5 L86-89
+>       // THE SPLIT. `unmeasuredMs` above is one subtraction and says nothing
+>       // about WHERE the time went; these four reconstruct the period from
+>       // both ends of the callback, so lag+js+gap ≈ period and the residual
+>       // is the only thing left unexplained. `verdict` names the owner.
+@runtime+6 L91-92
+>       // Last 40 frames raw, so shape survives the export — a steady 200ms gap
+>       // and a 200ms gap that is really four 50ms stalls are different bugs.
+@runtime+7 L94-96
+>       // THE FIT — how full the beat got and who filled it. `costTable` is the
+>       // deferrable work of the application ranked by MEASURED total ms, so two
+>       // exports can be diffed to see what a change actually moved.
+@snapshot L114
+>   /** The compact report — this is what the button copies. */

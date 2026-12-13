@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file mr_collision-fields.js js/core/maps/map-rule/mr_collision-fields.js e24615219b3ef9177e249c8d595b08be7a1d8d2b
+@(top)+1 L1-2
+> // → mr_collision-fields.md#file
+> // @role: CollisionFields — ongoing contact presence per pair, decaying. Awareness only
+@(top)+2 L6
+> // → mr_collision-fields.md#collisionfields

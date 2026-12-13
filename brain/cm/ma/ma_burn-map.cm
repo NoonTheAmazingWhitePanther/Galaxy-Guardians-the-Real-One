@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @cellSize  (2 blocks)
+#file ma_burn-map.js js/heat/maps/dynamic/ma_burn-map.js eaa5630303588402857fb5aac62a90e6397219c8
+@(top)+1 L1-2
+> // → ma_burn-map.md#file
+> // @role: burn heat as a spatial grid, and the FIRST outlaw brought under the Map Rule. Founder of THE PAINT LAW — clear and repaint every tick, MAX-blend. The shared sun anchor also fixed the old private grid's blind spot at negative coordinates
+@cellSize L21
+>   // → ma_burn-map.md#burnmap

@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard sp
+# module | role
+sp_feed.js|ONE FEED ROW, ONE PROGRESS LINE — pure formatting for the split panel's right side. No DOM, gated headlessly
+sp_view.js|THE SPLIT VIEW — wraps the existing transcript log in a row container so a second, live-feed pane can appear beside it. Starts as one full pane; nothing changes until toggled

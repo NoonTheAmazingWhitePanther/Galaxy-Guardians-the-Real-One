@@ -1,0 +1,301 @@
+{
+  "source": "js/core/co_dormancy.js",
+  "sourceSha": "cbe7adf1216a",
+  "outDir": "js/core/dormancy",
+  "barrelHeader": [
+    1,
+    27
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// classify is 166 lines and is the whole predictive idea — walk a body's\n// cached future and decide whether it can be skipped. It gets its own file so\n// the prediction can be read without the scaffolding around it.\n//\n// THE COAST is separate too. It answers a different question: not \"is this\n// body cold\" but \"how far ahead may we run\", and it is the part with a phase\n// that has to be reset.\n//\n// ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. Three getters here read\n// ManualOverrides live — stage2Enabled, coastK and debugInfo. Object.assign\n// would freeze them at whatever the knobs said at boot, and a dormancy system\n// answering with boot-time knobs would skip the wrong bodies silently.\n//\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    28,
+    29,
+    30,
+    31,
+    72,
+    434,
+    436
+  ],
+  "dropNotes": {
+    "28": "the import block — re-declared in the parts that use each name",
+    "72": "the object opener — each part declares its own literal",
+    "434": "the object closer",
+    "436": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "dm_geom.js",
+      "role": "the fixed tunables, plus centroid and declaredRadius — how a body's position and extent are read before anything is predicted",
+      "lines": [
+        [
+          33,
+          70
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// None of these is on the barrel.\nexport {\n  SCAN_INTERVAL_MS, MAX_SAMPLES, MIN_HORIZON, DEF_MARGIN, DEF_SUN_PAD, DEF_HORIZON,\n  centroid, declaredRadius,\n};"
+        }
+      ],
+      "exports": [
+        "SCAN_INTERVAL_MS",
+        "MAX_SAMPLES",
+        "MIN_HORIZON",
+        "DEF_MARGIN",
+        "DEF_SUN_PAD",
+        "DEF_HORIZON",
+        "centroid",
+        "declaredRadius"
+      ],
+      "imports": []
+    },
+    {
+      "file": "dm_state.js",
+      "role": "what the system knows — the per-body states, the id index, the coast phase, and the two cheap read-outs the tick asks first",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          73,
+          105
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": []
+    },
+    {
+      "file": "dm_tick.js",
+      "role": "tick and wake — the self-throttled scan, and the one door that puts a body back to work",
+      "lines": [
+        {
+          "text": "export const TICK = {"
+        },
+        [
+          106,
+          124
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "TICK"
+      ],
+      "imports": [
+        {
+          "from": "../co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./dm_geom.js",
+          "names": [
+            "SCAN_INTERVAL_MS",
+            "MIN_HORIZON",
+            "DEF_HORIZON"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dm_classify.js",
+      "role": "classify — 166 lines, THE PREDICTION. Walks a body's cached future and decides whether the next ticks can be skipped",
+      "lines": [
+        {
+          "text": "export const CLASSIFY = {"
+        },
+        [
+          126,
+          297
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "CLASSIFY"
+      ],
+      "imports": [
+        {
+          "from": "../co_state.js",
+          "names": [
+            "state",
+            "SUN"
+          ]
+        },
+        {
+          "from": "../co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../maps/ma_map-rule.js",
+          "names": [
+            "MapRule"
+          ]
+        },
+        {
+          "from": "./dm_geom.js",
+          "names": [
+            "MAX_SAMPLES",
+            "MIN_HORIZON",
+            "DEF_MARGIN",
+            "DEF_SUN_PAD",
+            "DEF_HORIZON",
+            "centroid",
+            "declaredRadius"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dm_coast.js",
+      "role": "THE COAST — a different question from classify: not whether a body is cold but how far ahead the engine may run before it must look again",
+      "lines": [
+        {
+          "text": "export const COAST = {"
+        },
+        [
+          299,
+          366
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "COAST"
+      ],
+      "imports": [
+        {
+          "from": "../co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dm_witness.js",
+      "role": "drawWitness and debugInfo — showing the work. Nothing in the tick path depends on either",
+      "lines": [
+        {
+          "text": "export const WITNESS = {"
+        },
+        [
+          368,
+          433
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "WITNESS"
+      ],
+      "imports": [
+        {
+          "from": "../co_state.js",
+          "names": [
+            "state"
+          ]
+        },
+        {
+          "from": "../co_future-cache.js",
+          "names": [
+            "FutureCache"
+          ]
+        },
+        {
+          "from": "../co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./dm_geom.js",
+          "names": [
+            "centroid"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./dormancy/dm_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./dormancy/dm_tick.js",
+        "names": [
+          "TICK"
+        ]
+      },
+      {
+        "from": "./dormancy/dm_classify.js",
+        "names": [
+          "CLASSIFY"
+        ]
+      },
+      {
+        "from": "./dormancy/dm_coast.js",
+        "names": [
+          "COAST"
+        ]
+      },
+      {
+        "from": "./dormancy/dm_witness.js",
+        "names": [
+          "WITNESS"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['STATE', STATE], ['TICK', TICK], ['CLASSIFY', CLASSIFY], ['COAST', COAST], ['WITNESS', WITNESS]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[Dormancy] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const Dormancy = _asm;"
+    ],
+    "default": {
+      "name": "Dormancy",
+      "from": null
+    }
+  }
+}

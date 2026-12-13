@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_maintainQueueSize+1  (3 blocks)
+#file qo_life.js js/core/que-ops/qo_life.js d06ab13accfdb42331c540f73667f596a0b56a3f
+@(top)+1 L1-2
+> // → qo_life.md#file
+> // @role: startup, stats, fps and the adaptive cooling state. Also ghost capture: adds made during a FutureCache pre-computed tick must not become real work
+@_resetStats+1 L15
+>     // → qo_life.md#resetstats
+@_maintainQueueSize+1 L51
+>   // → qo_life.md#maintainqueuesize

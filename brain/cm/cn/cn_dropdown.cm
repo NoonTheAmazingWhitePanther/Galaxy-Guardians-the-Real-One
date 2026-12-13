@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file cn_dropdown.js js/debug/controls/cn_dropdown.js 8dbfb2472dd2280d5834dd5227577d8cdcc44cc8
+@(top)+1 L1-2
+> // → cn_dropdown.md#file
+> // @role: DropdownControl — the largest of the eight, and the one that opens over its neighbours
+@(top)+2 L6
+> // → cn_dropdown.md#dropdowncontrol

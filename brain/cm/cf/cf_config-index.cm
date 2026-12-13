@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @applyConfigToCSS  (6 blocks)
+#file cf_config-index.js js/config/cf_config-index.js 2bad0c83d8cae7b67f983f725ecd97a33fb5fb80
+@(top)+1 L1-2
+> // → cf_config-index.md#file
+> // @role: CONFIGURATION LOADER AND FAILSAFE — one config source, Base, merged against a hard-coded SAFE_FALLBACK so a corrupt Base can never crash boot. NOT where user tuning lives; profiles are a separate system
+@showConfigErrorToast L36
+> // → cf_config-index.md#showconfigerrortoast
+@getSafeProfile L49
+> // → cf_config-index.md#getsafeprofile
+@getSafeProfile+1 L61
+> // → cf_config-index.md#base
+@loadBase L70
+> // → cf_config-index.md#loadbase
+@applyConfigToCSS L91
+> // → cf_config-index.md#applyconfigtocss

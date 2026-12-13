@@ -1,0 +1,20 @@
+#date 2026-09-15  #version 1.013  #shard re
+# module | role
+re_accumulator.js|THE RING — N offscreen canvases, oldest becomes the new stage under a power-curve fade. No clears anywhere, so pops are impossible and a stamp cannot outlive trailDepth. Memory fixed at init
+re_alpha-play.js|ALPHA PLAY — the final blit lands at partial alpha, so the SCREEN becomes the accumulator. 255 is one opaque blit and the path the engine has always taken; below that the picture builds across frames and the residue is the trail
+re_bodies.js|the soft bodies — hull, springs, particles, atmosphere. Every createRadialGradient sits behind a finite guard, because one NaN coordinate throws IndexSizeError and takes the frame with it
+re_cull.js|THE REGION CULL — a body's conservative screen box against the region being repainted. Skips the per-body WORK the clip was already discarding the pixels of; over-inclusion is free, under-inclusion is a scar
+re_debug-renderer.js|THE BARREL for js/rendering/debug-renderer/. Two offscreen canvases per panel, chrome and data, each with its own dirty flag — one drawImage per panel per rAF
+re_dot-atlas-renderer.js|the billboard call site — every body draws through DotAtlas.draw. There is NO bypass path: the old burn bypass skipped refresh-tracking too, which is how stale sprites came back
+re_dot-atlas.js|the imposter — BLIT every frame unconditionally, REFRESH on a cadence. Separating those two is the whole design; the old stability heuristic coupled them and kept growing holes of the same shape
+re_effects.js|THE BARREL for js/rendering/effects-module/ — NOT effects/, which holds the ef_ modules and is a different thing. Members sit at column zero, and the barrel throws at boot if two parts claim one key
+re_noise-mask.js|THE BAKED MASK — sixty screen-space frames of white-draws/black-rests, served through Partial's exact rects(w,h) contract so the four readers never learn which producer answered
+re_partial.js|PARTIAL REFRESH — the screen cut into N regions, one repainted per beat and the rest held. TWO CANVASES, N REGIONS: regions are sub-rects of the one stage, so raising N costs no memory at all
+re_particle-management.js|THE PARTICLE CONTRACT — loop once, decide fate, batch by style, never mutate. Physics owns state; render is read-only
+re_particles.js|loose particles, debris and burnt matter — classify once, batch through batchArcs, and gate burntWarm below camZoom 0.15 where nobody can see it anyway
+re_pixel-verse.js|THE PIXEL VERSE — a buffer this engine owns and uploads once per frame, PS1-style. THE ONE RULE: never getImageData, because a readback stalls the pipeline for tens of milliseconds on a phone
+re_renderer.js|THE STAGE — orders every pass. Scene drawing goes to the accumulator's offscreen, never straight to screen, and revertTween runs in a finally so a thrown DOMException cannot leave the transform dirty
+re_sun-atlas.js|the sun's four PHASE atlases — flares, god rays, rays, tentacles. A phase atlas and not one sprite because these change SHAPE, where the halo only breathed and survived as a scale on the blit
+re_sun-bake.js|THE BAKED SUN — the glow stack becomes one sprite. Its cost is load-independent, which is why an empty field never helped: four fresh radial gradients per frame is the frame on a WebView without GPU raster
+re_sun.js|the sun, its tentacles and its rays. The live half of the sun — what re_sun-bake and re_sun-atlas exist to take work away from
+re_tween-renderer.js|THE PROJECTOR — interpolates between cached physics states. Loose particles matched by ID, never by index, and any NaN input skips that object rather than poisoning live state

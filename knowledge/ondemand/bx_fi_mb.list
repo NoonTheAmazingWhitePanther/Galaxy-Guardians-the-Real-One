@@ -1,0 +1,10 @@
+#date 2026-09-15  #version 1.013  #shard mb
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_mb.list
+mb_bind.js|js/ui/maps/menubar/|115|48bd|BIND
+mb_fill.js|js/ui/maps/menubar/|67|c1ff|FILL
+mb_hotkeys.js|js/ui/maps/menubar/|157|4e9b|HOTKEYS
+mb_metrics.js|js/ui/maps/menubar/|5|79f3|BAND,TAB_H
+mb_model.js|js/ui/maps/menubar/|124|f727|MODEL
+mb_mount.js|js/ui/maps/menubar/|248|88ae|MOUNT
+mb_state.js|js/ui/maps/menubar/|12|91c4|STATE

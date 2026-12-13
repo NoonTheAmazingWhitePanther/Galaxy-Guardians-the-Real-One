@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @importBundle  (6 blocks)
+#file pr_prefs.js js/debug/profile/pr_prefs.js 590f00407f82214f3f7c159d509a82c2be981381
+@(top)+1 L1-2
+> // → pr_prefs.md#file
+> // @role: THE PREFERENCE BUNDLE — everything this app remembers, in one file. THE QUESTION MARK IS THE FEATURE: it scans every key the app owns, declared or not, because a hand-kept list is exactly what drifts
+@(top)+2 L6
+> // → pr_prefs.md#pref-registry
+@scanKeys L36
+> // → pr_prefs.md#scankeys
+@auditKeys L59
+> // → pr_prefs.md#auditkeys
+@exportBundle L79
+> // → pr_prefs.md#exportbundle
+@importBundle L95
+> // → pr_prefs.md#importbundle

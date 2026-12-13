@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard id
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_id.list
+id_down.js|js/input/debug/|63|30e7|down
+id_move.js|js/input/debug/|211|1e3f|move
+id_state.js|js/input/debug/|139|a517|state
+id_up.js|js/input/debug/|129|fe5a|up
+id_util.js|js/input/debug/|26|5ad3|MARQUEE_HOLD_MS,SWIPE_PX,MARQUEE_SLOP

@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard vs
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_vs.list
+vs_constants.js|js/ui/virtual/|49|c581|PRESETS,ASPECT_EPS,SEAM_PX_VISIBLE,VS_HZ,SECTIONS
+vs_dynamics.js|js/ui/virtual/|34|f873|dyn,default
+vs_model.js|js/ui/virtual/|200|34cf|PRESETS,ASPECT_EPS,SEAM_PX_VISIBLE,presetById,sameAspect,plan,stripePlan,sliceAxis,verify,VirtualScreen,default
+vs_port.js|js/ui/virtual/|160|fa78|VS_HZ,SECTIONS,sectionById,VirtualPort,default

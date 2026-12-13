@@ -1,0 +1,70 @@
+#part 1/2  @(top)+1 … @up+2  (9 blocks)
+#file ai_frame.js js/debug/ai/ai_frame.js e8715277ef6ebe9e7d9ff1789cb9c703b21a9add
+@(top)+1 L1-42
+> /**
+>  * js/debug/ai/ai_frame.js
+>  * ═══ THE FRAME — where the console sits, how big it is, and remembering ══
+>  *
+>  * Noon, 2026-08-04: *"sizing and dragging should be saved as user preferences
+>  * for the next time / refresh renew. Like all other changes GUI or manual. We
+>  * must remember that this is a user preferences solution. Everything needs to
+>  * be saved."*
+>  *
+>  * ═══ THE CENTRE IS THE CENTRE ════════════════════════════════════════════
+>  *
+>  * The console used to be `left:50%; transform:translateX(-50%); bottom:…` —
+>  * horizontally centred and vertically pinned near the bottom. Noon asked for
+>  * **the middle of the slab to be the middle of the screen exactly**, so the
+>  * default is now a true centre on both axes, computed once from the measured
+>  * size rather than expressed as a transform.
+>  *
+>  * WHY NOT KEEP THE TRANSFORM. A dragged element needs `left`/`top` in real
+>  * pixels: mixing a percentage origin with a translate means every drag has to
+>  * undo the transform first, and the two disagree the moment the viewport
+>  * changes. One coordinate system, in pixels, from the start.
+>  *
+>  * ═══ WHAT IS SAVED, AND WHY IT IS SAVED AS A FRACTION ════════════════════
+>  *
+>  * Position is stored as a FRACTION of the viewport, not as pixels. A phone
+>  * rotates; a saved `left: 480px` that was sensible in landscape puts the slab
+>  * off-screen in portrait, and the user's own preference becomes the thing that
+>  * loses their console. Fractions survive rotation, and a clamp on restore
+>  * catches the rest.
+>  *
+>  * Size is stored in pixels, because a resize is an absolute judgement about
+>  * how much text you want to see — but it is clamped to the viewport on every
+>  * restore for the same reason.
+>  *
+>  * ═══ THE RESIZE GRIP AND THE TEXT ════════════════════════════════════════
+>  *
+>  * Noon: *"so we see the actual test and the text wrap inside only as the test
+>  * goes on."* The log already wraps (`pre-wrap` + `break-word`); what it lacked
+>  * was room. Once the frame carries an explicit height, `max-height` must go —
+>  * a max-height silently wins over a height and the grip would appear to do
+>  * nothing above 62vh, which is the most confusing possible failure.
+>  */
+@_frameApply L68
+>   /** Push `_fr` onto the element, clamped so a saved value can never orphan it. */
+@_frameApply+1 L75-77
+>     // fx/fy describe the CENTRE, so a fraction of 0.5 is the middle of the
+>     // screen whatever the slab's size — which is exactly what Noon asked for
+>     // and is not the same as a left edge at 0.5.
+@_frameApply+2 L89-90
+>     // THE MAX-HEIGHT MUST GO once a height exists, or it silently wins and the
+>     // grip appears broken above 62vh.
+@_frameInit L94-97
+>   /**
+>    * Called once from _build(). Restores a saved frame, or centres a fresh one.
+>    * `dragEl` is the strip you may drag by; `grip` is the corner.
+>    */
+@_frameInit+1 L107
+>     // ── DRAG ──────────────────────────────────────────────────────────────
+@down+1 L110-111
+>       // Never start a drag from a control inside the strip. Everything else in
+>       // the bar — the title text most of all — is fair game.
+@up+1 L134
+>     // ── RESIZE ────────────────────────────────────────────────────────────
+@up+2 L145-147
+>       // Resize from the CENTRE-anchored frame means growing the box moves its
+>       // top-left; recompute the fraction so the slab does not appear to walk
+>       // across the screen while it grows.

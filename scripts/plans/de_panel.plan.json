@@ -1,0 +1,500 @@
+{
+  "source": "js/debug/de_panel.js",
+  "sourceSha": "3b2c3774a50b",
+  "outDir": "js/debug/panel",
+  "barrelHeader": [
+    1,
+    4
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), THE CLASS TECHNIQUE.\n//\n// de_panel.js is a CLASS, so the Object.assign barrel used for the nine object\n// files of GG437 does not apply. Two things would break silently:\n//\n//   1. Object.assign INVOKES a getter and copies the RESULT. Panel has five\n//      accessors (summaryValue, summaryLabel, isManual, manualLabel,\n//      summaryExtra); every one would freeze into a stale data property with\n//      nothing thrown.\n//   2. Class methods are NON-enumerable. Assigned members are enumerable, so\n//      any for..in over a panel instance would start walking its methods.\n//\n// So each part is a CLASS EXPRESSION and exports its .prototype. Class body\n// syntax means the moved bodies need no commas and are byte-identical to the\n// original; .prototype gives descriptors that are already correct in both\n// respects. The barrel copies descriptors — it never reads a value.\n//\n// The constructor stays here: in a part it would be an own \"constructor\"\n// property and would clobber Panel.prototype.constructor when defined.\n//\n// This path and this export are unchanged, so all 7 consumers were untouched.",
+  "dropLines": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    15,
+    16,
+    18,
+    1297,
+    1299
+  ],
+  "dropNotes": {
+    "5": "re-declared by the barrel and by each part that needs it",
+    "6": "moved to pn_hit.js",
+    "7": "moved to pn_layout.js and pn_hit.js",
+    "8": "moved to pn_layout.js",
+    "9": "re-declared per part; GovernorRegistry was imported and used NOWHERE — dropped, see the report",
+    "10": "re-declared per part",
+    "12": "moved verbatim to pn_flags.js",
+    "13": "moved verbatim to pn_flags.js",
+    "14": "moved verbatim to pn_flags.js",
+    "15": "moved verbatim to pn_flags.js",
+    "16": "moved verbatim to pn_flags.js as an export (S.65 — name the state before moving the code)",
+    "18": "the barrel declares its own class opener",
+    "1297": "the class close brace — the barrel declares its own class",
+    "1299": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "pn_parse.js",
+      "role": "_parseLines — the panel JSON row spec becomes live control objects",
+      "lines": [
+        {
+          "text": "export const PARSE = class {"
+        },
+        [
+          70,
+          195
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "PARSE"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable",
+            "Governor"
+          ]
+        },
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlType"
+          ]
+        },
+        {
+          "from": "./pn_flags.js",
+          "names": [
+            "ALLOW_INLINE_NUDGE"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_summary.js",
+      "role": "the five summary accessors, plus which profile set a row drives",
+      "lines": [
+        {
+          "text": "export const SUMMARY = class {"
+        },
+        [
+          197,
+          252
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "SUMMARY"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_state.js",
+      "role": "panel state — sections, scroll, pin, minimize, and the manual-change hook",
+      "lines": [
+        {
+          "text": "export const STATE = class {"
+        },
+        [
+          254,
+          300
+        ],
+        {
+          "text": ""
+        },
+        [
+          371,
+          382
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": []
+    },
+    {
+      "file": "pn_mixer.js",
+      "role": "the minimized mixer channels and the ratio knob that scales them together",
+      "lines": [
+        {
+          "text": "export const MIXER = class {"
+        },
+        [
+          302,
+          369
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "MIXER"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable"
+          ]
+        },
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlType"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_data.js",
+      "role": "getData and _resolveValue — reading a value out of a path or a literal",
+      "lines": [
+        {
+          "text": "export const DATA = class {"
+        },
+        [
+          384,
+          387
+        ],
+        {
+          "text": ""
+        },
+        [
+          797,
+          831
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "DATA"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_build.js",
+      "role": "buildLines — ONE method, 407 lines. The largest single body in the panel and the next thing to decompose",
+      "lines": [
+        {
+          "text": "export const BUILD = class {"
+        },
+        [
+          389,
+          795
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "BUILD"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "resolveVariable"
+          ]
+        },
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlType"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_layout.js",
+      "role": "computeLayout — geometry by arithmetic, one pass, no drawing",
+      "lines": [
+        {
+          "text": "export const LAYOUT = class {"
+        },
+        [
+          833,
+          972
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "LAYOUT"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../de_panel-info.js",
+          "names": [
+            "PanelInfo"
+          ]
+        },
+        {
+          "from": "../de_panel-style.js",
+          "names": [
+            "PanelStyle"
+          ]
+        },
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlRenderer"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_hit.js",
+      "role": "hitTest — the other consumer of the same geometry (S.33). Reads layout, never recomputes it",
+      "lines": [
+        {
+          "text": "export const HIT = class {"
+        },
+        [
+          974,
+          1069
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "HIT"
+      ],
+      "imports": [
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "../de_panel-style.js",
+          "names": [
+            "headerIcons"
+          ]
+        },
+        {
+          "from": "../de_panel-info.js",
+          "names": [
+            "PanelInfo"
+          ]
+        },
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlRenderer",
+            "ControlType"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_pointer.js",
+      "role": "pointer down/move/up and the slider write — the two-gesture surface",
+      "lines": [
+        {
+          "text": "export const POINTER = class {"
+        },
+        [
+          1071,
+          1274
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "POINTER"
+      ],
+      "imports": [
+        {
+          "from": "../de_controls.js",
+          "names": [
+            "ControlRenderer",
+            "ControlType"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "pn_refresh.js",
+      "role": "the per-widget refresh clock — isDue is a pure check, markRendered is the only thing that advances it",
+      "lines": [
+        {
+          "text": "export const REFRESH = class {"
+        },
+        [
+          1276,
+          1296
+        ],
+        {
+          "text": "}.prototype;"
+        }
+      ],
+      "exports": [
+        "REFRESH"
+      ],
+      "imports": []
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./de_state.js",
+        "names": [
+          "DEBUG_STATE"
+        ]
+      },
+      {
+        "from": "../core/co_governor.js",
+        "names": [
+          "resolveVariable"
+        ]
+      },
+      {
+        "from": "./panel/pn_parse.js",
+        "names": [
+          "PARSE"
+        ]
+      },
+      {
+        "from": "./panel/pn_summary.js",
+        "names": [
+          "SUMMARY"
+        ]
+      },
+      {
+        "from": "./panel/pn_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./panel/pn_mixer.js",
+        "names": [
+          "MIXER"
+        ]
+      },
+      {
+        "from": "./panel/pn_data.js",
+        "names": [
+          "DATA"
+        ]
+      },
+      {
+        "from": "./panel/pn_build.js",
+        "names": [
+          "BUILD"
+        ]
+      },
+      {
+        "from": "./panel/pn_layout.js",
+        "names": [
+          "LAYOUT"
+        ]
+      },
+      {
+        "from": "./panel/pn_hit.js",
+        "names": [
+          "HIT"
+        ]
+      },
+      {
+        "from": "./panel/pn_pointer.js",
+        "names": [
+          "POINTER"
+        ]
+      },
+      {
+        "from": "./panel/pn_refresh.js",
+        "names": [
+          "REFRESH"
+        ]
+      }
+    ],
+    "body": [
+      "export class Panel {",
+      "@@RANGE 19 68",
+      "}",
+      "",
+      "// THE ASSEMBLY. Descriptors are COPIED, never read: getOwnPropertyDescriptors",
+      "// does not invoke a getter, and the descriptors coming off a class prototype",
+      "// are already non-enumerable. Both properties of a real class method survive.",
+      "//",
+      "// The barrel THROWS AT BOOT if two parts claim the same key (S.64). A folder",
+      "// that can grow must not grow a collision.",
+      "const PARTS = [",
+      "  ['PARSE', PARSE], ['SUMMARY', SUMMARY], ['STATE', STATE], ['MIXER', MIXER],",
+      "  ['DATA', DATA], ['BUILD', BUILD], ['LAYOUT', LAYOUT], ['HIT', HIT],",
+      "  ['POINTER', POINTER], ['REFRESH', REFRESH],",
+      "];",
+      "",
+      "const _seen = new Map();",
+      "for (const [name, proto] of PARTS) {",
+      "  const d = Object.getOwnPropertyDescriptors(proto);",
+      "  delete d.constructor;   // each part's own ctor points at the part, not at Panel",
+      "  for (const key of Object.keys(d)) {",
+      "    if (_seen.has(key)) {",
+      "      throw new Error(`[Panel] duplicate member \"${key}\": ${_seen.get(key)} and ${name}`);",
+      "    }",
+      "    _seen.set(key, name);",
+      "  }",
+      "  Object.defineProperties(Panel.prototype, d);",
+      "}"
+    ],
+    "default": {
+      "name": "Panel",
+      "from": null
+    }
+  },
+  "_fix_2026-08-03": "Dropped imports restored after the device boot failure; see scripts/check-dropped-imports.mjs."
+}

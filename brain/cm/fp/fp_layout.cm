@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_layout.js js/debug/fps-piano/fp_layout.js 518adc885b5b271ef87736afd9414524963fb095
+@(top)+1 L1-2
+> // → fp_layout.md#file
+> // @role: THE PIANO REFLOW — turns the current window width into a board shape, button grids and section columns; the only file that decides where anything sits

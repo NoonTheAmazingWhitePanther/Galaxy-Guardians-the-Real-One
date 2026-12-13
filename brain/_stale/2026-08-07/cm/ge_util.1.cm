@@ -1,0 +1,6 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file ge_util.js js/ui/maps/gui-editor/ge_util.js b15926a2a54476f47e4e955ab21b29bd0f51a84f
+@(top)+1 L1-3
+> /**
+>  * ge_util — shared constants and helpers, lifted verbatim.
+>  */

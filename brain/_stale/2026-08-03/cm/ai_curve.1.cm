@@ -1,0 +1,59 @@
+#part 1/3  @(top)+1 … @cmd_report  (9 blocks)
+#file ai_curve.js js/debug/ai/ai_curve.js ae59b58bcbb5e82001768cc49b9732db9a4b7e3e
+@(top)+1 L1-7
+> /**
+>  * ai_curve — held averages, the noise floor, the smooth curve
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@sd+1 L87-89
+>     // POOLED WITHIN-VALUE SPREAD IS THE NULL CONTROL. Same knob value, different
+>     // moments: any delta it shows is the rig talking to itself. Free, and it
+>     // describes THIS run rather than a constant carried in from another one.
+@sd+2 L95-98
+>       // REPORT WHAT RAN, NOT WHAT WAS ASKED. A curve that stopped early after
+>       // two rounds printed "2x4x30f" in the same block as "decided after 2
+>       // rounds" — the header contradicting the body. In a measurement tool the
+>       // provenance line is the one thing that must never be aspirational.
+@sd+3 L104-106
+>     // SD of exactly zero from two rounds is not precision, it is vsync
+>     // quantisation: every frame in both bursts landed on the same refresh
+>     // multiple. It makes a value look certain when it is merely coarse.
+@sd+4 L113-118
+>     // A FIT THROUGH NOISE IS STILL A FIT. R2 on a flat line decorated with
+>     // noise is a number about the noise, and printing "NOT LINEAR" next to it
+>     // implies structure that is not there. GG434's renderMode curve spanned
+>     // 2.57ms against a 7.11ms floor and got an R2 of 0.9635 and a slope. If
+>     // the whole range fits inside the floor, there is nothing to fit — say so
+>     // and stop.
+@sd+5 L130-132
+>       // TWO POINTS DEFINE A LINE. R2 1.0000 and "max resid 0.00" from two
+>       // values is arithmetic, not agreement, and it reads like the strongest
+>       // fit in the session. Only report goodness when there is slack to fit.
+@sd+6 L137-143
+>       // DRIFT. Interleaving cancels drift that is independent of the knob —
+>       // but if the KNOB CAUSES the drift, interleaving cancels the effect too,
+>       // and short bursts under-report a cost that only accumulates when a
+>       // value is held. GG434 measured 5.15ms/substep interleaved against
+>       // 7.43ms/substep in sustained 19s legs; the sustained figure is the one
+>       // that matched the steady-state probe. Residuals trending with execution
+>       // order are how that shows up, so name it rather than averaging it away.
+@sd+7 L164-167
+>     // Rotation only balances fully when every value visits every position.
+>     // 5 values over 4 rounds leaves each covering 4 of 5 slots, so position
+>     // and time stay partly confounded — which is what the uneven per-value
+>     // spreads in GG434's first curve run looked like.
+@cmd_report L175-185
+>   /**
+>    * What can this device resolve RIGHT NOW? Repeat a burst at the live
+>    * settings, knob untouched — the spread between repeats is the floor, by
+>    * definition. Costs ~90 frames and can save a 480-frame run that was never
+>    * going to answer anything.
+>    *
+>    * GG434 spent four full curves at floors of ±6.09, ±3.58, ±5.05 and ±7.15ms
+>    * on a hot phone, chasing effects of 2-5ms. The same phone rested reaches
+>    * ±0.69ms. Nothing about the knobs was learned; the whole battery measured
+>    * the device's temperature.
+>    */

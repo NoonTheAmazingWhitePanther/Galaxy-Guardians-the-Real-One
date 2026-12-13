@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file de_controls.js js/debug/de_controls.js e3a2459ed46e512ebaf9c474ba486fc1cd5d97f4
+@(top)+1 L1-2
+> // → de_controls.md#file
+> // @role: THE BARREL for js/debug/controls/. Controls are STATELESS RENDERERS: they take a state object and draw. Panel owns the state; a control never keeps any

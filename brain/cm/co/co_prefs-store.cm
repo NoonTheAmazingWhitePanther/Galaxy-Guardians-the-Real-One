@@ -1,0 +1,19 @@
+#part 1/1  @(top)+1 … @init+1  (8 blocks)
+#file co_prefs-store.js js/core/co_prefs-store.js 5c542d934578a331e64af7a15efccf9b1b2c54cb
+@(top)+1 L1-2
+> // → co_prefs-store.md#file
+> // @role: USER PREFERENCES saved in real time — the knobs the person actually touched, panel geometry, the debug view. THE ORIGIN LAW: a machine write never persists
+@_rangeMap L17
+> // → co_prefs-store.md#rangemap
+@_canSet L36
+> // → co_prefs-store.md#canset
+@collect+1 L58
+>       // → co_prefs-store.md#collect
+@_integrityOk L91
+>   // → co_prefs-store.md#prefsstore
+@apply+1 L102
+>     // → co_prefs-store.md#apply
+@save+1 L161
+>       // → co_prefs-store.md#save
+@init+1 L287
+>       // → co_prefs-store.md#init

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @sum+1  (4 blocks)
+#file de_status-badges.js js/debug/de_status-badges.js 8ee2ba5e21ebc5ef4cd1b88979991e3835c1e1b5
+@(top)+1 L1-2
+> // → de_status-badges.md#file
+> // @role: LOADED and BATTERY, placeable like any button, both under the two-gesture law. LOADED reads the Paster, because the boot veil lifts on a 10s dead-man timer — that means time passed, not that everything arrived
+@(top)+2 L5
+> // → de_status-badges.md#card
+@esc+1 L32
+> // → de_status-badges.md#bootbadge
+@sum+1 L102
+> // → de_status-badges.md#batterybadge

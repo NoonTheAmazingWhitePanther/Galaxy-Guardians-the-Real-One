@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @render+1  (3 blocks)
+#file cn_slider.js js/debug/controls/cn_slider.js c690c6b381791a7a3ac872959f08461afc579c35
+@(top)+1 L1-2
+> // → cn_slider.md#file
+> // @role: SliderControl — the drag surface
+@(top)+2 L6
+> // → cn_slider.md#slidercontrol
+@render+1 L16
+>     // → cn_slider.md#render

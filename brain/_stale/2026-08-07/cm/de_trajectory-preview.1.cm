@@ -1,0 +1,63 @@
+#part 1/2  @(top)+1 … @update  (3 blocks)
+#file de_trajectory-preview.js js/debug/de_trajectory-preview.js 40f25fa0ee2d2f9955dd79029888613c193bc05d
+@(top)+1 L1-47
+> /**
+>  * js/debug/de_trajectory-preview.js
+>  * Prime Module: TrajectoryPreview — the orbit preview IS the Future Cache.
+>  *
+>  * THE OLD WAY (gone): a standalone toy integrator (predictOrbit) ran a
+>  * fictional 100-particle test body through a hand-rolled damped two-body
+>  * approximation, alone in an empty universe — no other planets, no burn
+>  * physics beyond a distance check, nothing to do with what would actually
+>  * happen. It was FAKE PHYSICS wearing a pretty line.
+>  *
+>  * THE NEW WAY: while the player holds to charge a planet, this module walks
+>  * the candidate forward through FutureCache's OWN already-cached future —
+>  * peekAt(tick) for every tick FutureCache has already computed for the REAL
+>  * world. Ghost-stepped ticks in this engine ALWAYS use the exact legacy
+>  * direct-sum gravity loop (GravityField.ghostMode forces it — see
+>  * gravity-field.js), never the grid approximation. So integrating the
+>  * candidate with that same direct-sum formula against those same cached
+>  * bodies isn't "inspired by" the real physics — it IS the real physics,
+>  * one tick early, missing only the new body's own pull on everyone else
+>  * (which doesn't exist yet to feel).
+>  *
+>  * "Enjoying more cache data, nothing is wasted": CacheGov's per-frame
+>  * topUp() extends FutureCache's frontier every frame regardless of whether
+>  * anyone is holding — this module spends nothing to make that happen, it
+>  * only ever consumes room that's already there. As the frontier grows, the
+>  * walk simply has further to go, automatically, for free.
+>  *
+>  * ON COMMIT (planet confirmed): spawnPlanet() no longer calls
+>  * FutureCache.invalidate(). Instead it hands the freshly-made body to
+>  * commit(), which splices the ALREADY-COMPUTED path directly into every
+>  * still-cached tick via FutureCache.spliceBodyIntoFuture() — the entire
+>  * pre-existing frontier for every other body survives untouched. The one
+>  * bounded approximation this buys: those already-cached ticks don't yet
+>  * feel the new body's pull on its neighbors. It self-heals the instant the
+>  * frontier advances past the splice point — the next _shadowTick() seeds
+>  * from a buffer entry that already contains the real body, so everything
+>  * computed from there on is the ordinary exact two-way simulation.
+>  *
+>  * ON FAILURE (nothing meaningful was ever walked — a brush stamp, or an
+>  * instant tap-release faster than one render frame): commit() falls back
+>  * to FutureCache.invalidate() itself, so correctness is NEVER sacrificed
+>  * for the optimization — the safe path is always available. cancel() is
+>  * the explicit rollback for a hold that turned into a brush stroke instead
+>  * of a classic spawn: nothing was ever committed, so it's normally a
+>  * cheap no-op, with FutureCache.unspliceBody() as the defensive net in
+>  * case a future code path ever spliced speculatively before confirming.
+>  */
+@beginIfChanged L73-78
+>   /**
+>    * Called every frame while holding, with the CURRENT candidate params.
+>    * Cheap dedupe (2px position, exact gravMult/particle-count match) — the
+>    * SAME rule the old getPreviewPath used, so charging in place keeps
+>    * building on the same path instead of restarting every frame.
+>    */
+@update L97-101
+>   /**
+>    * Walk forward through whatever of the future is ALREADY cached. Never
+>    * asks FutureCache to compute anything extra — only reads peekAt(), so
+>    * this is pure profit riding on work the game does anyway.
+>    */

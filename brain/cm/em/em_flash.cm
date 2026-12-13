@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @(top)+4  (4 blocks)
+#file em_flash.js js/rendering/effects-module/em_flash.js 2d4c008a693c7ff66aff8fb468555d897d80c6f4
+@(top)+1 L1-2
+> // → em_flash.md#file
+> // @role: the baked flash dot, novas, and drawFlashes — the other half of this file, and the only part with nothing to do with stars
+@(top)+2 L6
+> // → em_flash.md#flash
+@(top)+3 L17
+>     // → em_flash.md#ensureflashdot
+@(top)+4 L66
+>             // → em_flash.md#drawflashes

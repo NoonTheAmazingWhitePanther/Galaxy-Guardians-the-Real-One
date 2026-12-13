@@ -1,0 +1,65 @@
+#part 1/2  @(top)+1 … @cmd_carry+4  (6 blocks)
+#file ai_carry.js js/debug/ai/ai_carry.js 8e40bf76215890cf0851a6e5a15848718e8c21db
+@(top)+1 L1-49
+> /**
+>  * js/debug/ai/ai_carry.js
+>  * THE CARRY VERB — when the files cannot be reached, the clipboard is the port.
+>  *
+>  * ═══ THE SITUATION THIS ANSWERS (Noon 2026-08-06, GG443) ════════════════
+>  *
+>  * Noon's words: *"I have no access to the files at all even if I export it to
+>  * gg txt file. No access and no search result when I search for it. So I
+>  * literally do not know where the files are being downloaded."*
+>  *
+>  * The Spck WebView writes the export. The OS will not say where. A file search
+>  * returns nothing. `share` has no picker. So a twenty-minute CHECK produces a
+>  * transcript that is real, correct, and permanently stuck on the device.
+>  *
+>  * THE CLIPBOARD IS THE ONLY DOOR THAT OPENS. It has one constraint — the paste
+>  * target truncates, silently, keeping the head and dropping the tail — and one
+>  * fix: pages. `carry` cuts the payload into numbered parts that each fit under
+>  * a declared ceiling, and hands them out one tap at a time.
+>  *
+>  *     carry            the last report or run
+>  *     carry all        the whole transcript
+>  *     carry brief      the compact digest
+>  *     carry vault      EVERY key in localStorage — prefs, history, benchmarks,
+>  *                      layouts, bindings, fonts, columns. The migration.
+>  *     carry paste      the landing panel, for the browser being moved TO
+>  *     carry max [n]    read or set the ceiling (knob carryChunkChars)
+>  *
+>  * ═══ WHAT `vault` IS FOR ════════════════════════════════════════════════
+>  *
+>  * Moving to Chrome without losing the work. A WebView's storage cannot be
+>  * handed to another browser by any normal route — no file, no sync, no shared
+>  * profile. So the vault is copied out by hand, in parts, and landed by hand on
+>  * the other side. It is not elegant. It is the difference between carrying
+>  * months of benchmark history across and starting the tests again from zero.
+>  *
+>  * ═══ THE CEILING IS A DECLARED KNOB, NOT A CONSTANT ═════════════════════
+>  *
+>  * `carryChunkChars`, default 8000. Declared in gv_knobs.js because a number
+>  * that governs behaviour and cannot be set from the console is not a setting,
+>  * it is a guess someone made once — /CLAUDE.md 6.2, and the whole reason
+>  * queOpsPostLane shipped four times unusable.
+>  *
+>  * 8000 is deliberately conservative. The failure it guards against is INVISIBLE
+>  * — a paste that truncates looks exactly like a paste that worked — so the cost
+>  * of being too small (one extra tap) is nothing beside the cost of being too
+>  * large (a part silently missing its tail). Raise it once a target is known to
+>  * hold more; the part header states the size on every single part, so any
+>  * ceiling ever used is recoverable from the pasted text itself.
+>  */
+@carryShellIsTrapped L54
+> /** The shell has no file egress at all — the condition that makes `carry` load-bearing. */
+@cmd_carry+1 L68
+>     // ── THE CEILING ──────────────────────────────────────────────────────
+@cmd_carry+2 L85
+>     // ── THE LANDING ──────────────────────────────────────────────────────
+@cmd_carry+3 L92
+>     // ── THE VAULT ────────────────────────────────────────────────────────
+@cmd_carry+4 L101-104
+>           // gg-user-prefs.tmp is the fail-safe DUPLICATE of gg-user-prefs and
+>           // doubles the payload for nothing. It is the one key skipped, and
+>           // it is skipped by name so the exception is visible rather than
+>           // hidden inside a filter that quietly grows.

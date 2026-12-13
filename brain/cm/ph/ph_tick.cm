@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @tickBodies+1  (3 blocks)
+#file ph_tick.js js/physics/ph_tick.js 2ff3d6220568f78b94a28f04b9e611a7576cbf62
+@(top)+1 L1-2
+> // → ph_tick.md#file
+> // @role: THE PHYSICS TICK, as a conductor — substep order, the world constants each phase reads, and one named bracket per phase. The work itself lives in tick/
+@tickBodies L33
+> // → ph_tick.md#tickbodies
+@tickBodies+1 L88-90
+>       // The sun map builds eight rows a tick and is read by every particle.
+>       // It runs whenever there is at least one body to read it, in real ticks
+>       // only — never gated on the probe. → ph_tick.md#sungravmap

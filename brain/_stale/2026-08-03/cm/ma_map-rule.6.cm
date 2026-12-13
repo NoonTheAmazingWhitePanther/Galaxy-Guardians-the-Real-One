@@ -1,0 +1,24 @@
+#part 6/6  @ghostScale+1 … @otherPlanesAt+1  (7 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@ghostScale+1 L765-768
+> /** LOOSE DEBRIS — density census. THE PAINT LAW: tickLoose repaints it every
+>  *  live tick, one splat per live loose particle. No decay, no tracking —
+>  *  clear-and-repaint, an authority rewriting the whole truth each tick.
+>  *  Absorb the smoothed `density` for "how much junk is around here". */
+@mark+2 L787-792
+> /** PLANE OCCUPANCY — which planes live where. THE PAINT LAW with OR-BLEND
+>  *  (the third blend after sum and max): cleared and repainted per live tick
+>  *  by BodyFields; each body ORs 1<<plane over its radius footprint.
+>  *  Float32 holds integers exactly to 2^24 → 24 planes, index clamped.
+>  *  NEVER smoothed and NEVER absorbed bilinearly — an interpolated bitmask
+>  *  is garbage. Read RAW: maskAt / hasPlane / otherPlanesAt. */
+@mark L806
+>   /** OR the body's plane bit over its footprint cells (bbox of radius). */
+@maskAt L819
+>   /** The raw bitmask at world (x,y). 0 outside the span. */
+@hasPlane L826
+>   /** Is plane N present at (x,y)? */
+@otherPlanesAt L831
+>   /** Any plane OTHER than mine at (x,y)? (merge-clearance sense) */
+@otherPlanesAt+1 L837
+> // PRIME 2 eyes — the ledger must be one call away on the POCO.

@@ -1,0 +1,78 @@
+#part 3/3  @flushIfDirty … @test  (22 blocks)
+#file ma_aims.js js/input/maps/static/ma_aims.js 724b5cd785f85af41078cd10f4da9e5c7f86e356
+@flushIfDirty L334
+>   /** Rebuild only if dirty — call from main loop if needed */
+@flushIfDirty+1 L339
+>   // ── Hit Resolution ────────────────────────────────────────────────────
+@_resolve L341-346
+>   /**
+>    * _resolve(x, y, radius, eventType)
+>    * Sample the map within radius of (x,y).
+>    * Returns ordered list of hit item ids (by depth, highest priority first).
+>    * Fires listeners and dispatches synthetic events.
+>    */
+@_resolve+1 L348-353
+>     // Self-heal: if the map was invalidated (a panel moved / minimized / was
+>     // unregistered), repaint it NOW before sampling. unregister() only marks
+>     // _dirty and register() paints new pixels without clearing old ones, so
+>     // without this the map keeps stale stamps — old positions still "hit" and
+>     // moved buttons become untouchable. This is the tap path, so it's the one
+>     // place we must guarantee a fresh map.
+@_resolve+2 L357-358
+>     // Sample a grid within the aim radius
+>     // Use a step of MAP_SCALE to avoid redundant cells
+@_resolve+3 L378
+>         // Weight: closer to center = higher weight
+@_resolve+4 L388
+>     // Sort: depth ascending (1 first), then weight descending
+@_resolve+5 L397-398
+>     // Fire listeners in priority order
+>     // Stop at first non-passthrough item
+@_resolve+6 L401
+>       // Fire item listener
+@_resolve+7 L408
+>       // Forward synthetic event to DOM element
+@_resolve+8 L425
+>   // ── Layer Switching ────────────────────────────────────────────────────
+@_resolve+9 L427-432
+>   /**
+>    * activeLayers: which depths participate in resolution.
+>    * Default: all. Switch instantly to isolate layers.
+>    * e.g. setActiveLayers([1]) = only debug panels respond
+>    *      setActiveLayers([1,2,3]) = all layers
+>    */
+@blendLayers L440-444
+>   /**
+>    * Blend two layer sets — items from both participate,
+>    * but layer 1 items get a depth bonus (resolve first).
+>    * Useful for smooth transitions between UI states.
+>    */
+@blendLayers+1 L449
+>   // ── Pointer Binding ────────────────────────────────────────────────────
+@bindPointer L451-455
+>   /**
+>    * Bind AIMS to pointer events on a canvas or element.
+>    * AIMS resolves hits independently — does NOT stop propagation
+>    * so InputModule still works in parallel.
+>    */
+@bindPointer+1 L475
+>   // ── Debug ─────────────────────────────────────────────────────────────
+@debugDraw L477-480
+>   /**
+>    * Render the aim cursor and hit zones to a canvas (debug mode).
+>    * Call from renderer when debug is active.
+>    */
+@debugDraw+1 L485
+>     // Aim circle — already in CSS px logic, scale to device px to match canvas
+@debugDraw+2 L494
+>     // Offset line from raw touch to effective aim
+@debugDraw+3 L502
+>       // Raw touch dot
+@debugDraw+4 L509-510
+>     // Item bounds overlay — bounds are CSS px (getBoundingClientRect),
+>     // canvas backing store is device px. Must scale by dpr to align.
+@test L538-541
+>   /**
+>    * Test a point — returns what would be hit at x,y with current radius.
+>    * Call from console: Aims.test(150, 300)
+>    */

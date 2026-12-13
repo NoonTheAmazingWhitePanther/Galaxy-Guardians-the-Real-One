@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_render+1  (3 blocks)
+#file gm_tick.js js/ui/maps/gui-materializer/gm_tick.js c54edcd9d93ac0dc71d39977496b6c55b06e3630
+@(top)+1 L1-2
+> // → gm_tick.md#file
+> // @role: the beat — tick, render, frame, and the view sub-tick. A part of GuiMaterializer, assembled by the barrel
+@_tick+1 L12
+>       // → gm_tick.md#tick
+@_render+1 L43
+>     // → gm_tick.md#render

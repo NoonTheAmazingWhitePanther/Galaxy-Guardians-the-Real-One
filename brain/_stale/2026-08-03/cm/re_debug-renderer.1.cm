@@ -1,0 +1,58 @@
+#part 1/3  @(top)+1 … @renderPanel+6  (9 blocks)
+#file re_debug-renderer.js js/rendering/re_debug-renderer.js 6864df1ae951aacf73461f5ef50adf2137d2be46
+@(top)+1 L1-16
+> /**
+>  * js/rendering/re_debug-renderer.js
+>  *
+>  * Offscreen canvas caching — each panel renders to an OffscreenCanvas
+>  * (or regular canvas for compatibility) and blits with a single drawImage.
+>  *
+>  * Two canvases per panel:
+>  *   panel._chromeCanvas → minimized state composite
+>  *   panel._dataCanvas   → expanded state composite
+>  *
+>  * Dirty flags:
+>  *   panel._chromeDirty  → layout/chrome changed (minimize, pin, resize)
+>  *   panel._dataDirty    → data values changed
+>  * Either flag triggers a full redraw of the relevant offscreen.
+>  * Every rAF: one drawImage per panel onto the main canvas.
+>  */
+@_fitStr L27-28
+> // Clip a string to a pixel width with an ellipsis (module-level twin of the
+> // per-line _fit nested in _drawData; graph titles need it outside that scope).
+@makeCanvas+1 L41
+>   // Use OffscreenCanvas where available, fall back to regular canvas
+@renderPanel+1 L79
+>     // ── SHRUNK: one-line title bar (panel style) — drawn live, no cache ──
+@renderPanel+2 L89
+>       // Title + live value, one liner
+@renderPanel+3 L99
+>       // 📌 at the right end
+@renderPanel+4 L108-116
+>     // ── Chrome layer — cached offscreen (background, border, amber) ───────
+>     // FIX: this cache used to be built at pw×ph RAW panel-space pixels —
+>     // never multiplied by dpr (blurry on every phone with dpr>1, which is
+>     // nearly all of them) and never invalidated when the debug view's
+>     // zoom changed (progressively blurrier the more you zoom in, since
+>     // the same low-res bitmap just gets stretched larger). Cache key now
+>     // includes both; canvas is sized at the actual EFFECTIVE resolution
+>     // (dpr × current zoom) so it's crisp at whatever zoom you're looking
+>     // at right now, not just at the zoom level it happened to be built at.
+@renderPanel+5 L141-145
+>     // Blit chrome
+>     // Explicit destination size (pw,ph, panel-space units) — the source
+>     // canvas is now built at dpr×zoom resolution (see above), not pw×ph
+>     // raw pixels, so drawImage needs telling what size to map it to
+>     // rather than using its native pixel dimensions directly.
+@renderPanel+6 L148-158
+>     // Golden TITLE line — the manual-edit indicator, shown INSIDE debug
+>     // too. Distinct from the amber whole-panel border (cached, above —
+>     // deliberately an outside-debug-only "pinned to the live tuning
+>     // surface" cue). This is the "is this panel background/auto, or has
+>     // it been touched" signal the amber border can't give while debug is
+>     // on, present whenever ANY control on this panel is manually
+>     // overridden (panel.pinned already tracks exactly that — see
+>     // Panel._onManualChange, which pins on the first manual touch).
+>     // Drawn live every frame (not part of the cached chrome above) because
+>     // it animates. Applies to minimized panels too, same as the old cached
+>     // version did, so it's drawn before the minimized early-return below.

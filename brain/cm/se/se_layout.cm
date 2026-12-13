@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @layout+1  (3 blocks)
+#file se_layout.js js/debug/selection-extras/se_layout.js 1bc25fe690430834cd2c06dc66f0bf962637cef1
+@(top)+1 L1-2
+> // → se_layout.md#file
+> // @role: layout and hitTest — where every piece goes, and what a finger landing there hits. The two must agree
+@layout L6
+>   // → se_layout.md#layout
+@layout+1 L21
+>     // → se_layout.md#layout

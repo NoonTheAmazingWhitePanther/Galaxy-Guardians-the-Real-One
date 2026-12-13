@@ -1,0 +1,18 @@
+#part 2/2  @render+2 … @render+4  (3 blocks)
+#file ui_zoom-enhancer.js js/ui/ui_zoom-enhancer.js 9ae10fecddbf1b794fac4235a492c32be4fd5e8a
+@render+2 L107-111
+>     // Hard, unconditional guarantee — "the offset should never be drawn
+>     // outside of the screen," no mode check, matching AimsEdge.clamp()'s
+>     // own unconditional guarantee for the crosshair. Box-aware (accounts
+>     // for BOX_SIZE) since the WHOLE box has to stay on-screen, not just
+>     // its top-left corner — AimsEdge.clamp() itself is point-only.
+@render+3 L119-121
+>     // Crop content — centered on the aim position, converted to the
+>     // source canvas's device-px backing store (same dpr scaling used
+>     // throughout the render pipeline).
+@render+4 L135-139
+>     // Crosshair — ALWAYS at the box's exact geometric center
+>     // (BOX_SIZE/2, BOX_SIZE/2), because the crop above is ALWAYS cropped
+>     // centered on aim.x/y. That center point marks exactly where the aim
+>     // is, right now, no matter which profile is currently computing it —
+>     // this box has no profile-specific logic of its own at all.

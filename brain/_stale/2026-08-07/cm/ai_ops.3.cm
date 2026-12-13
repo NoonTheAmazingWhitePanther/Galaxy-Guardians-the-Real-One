@@ -1,0 +1,27 @@
+#part 3/3  @_regrid … @cmd_rest+2  (4 blocks)
+#file ai_ops.js js/debug/ai/ai_ops.js d1bfd69a03c09bb27d055d755ea142ef029016bb
+@_regrid L333-340
+>   /**
+>    * Wait for the grid to come BACK. Geometry knobs (gravGridCols, mapRuleRes)
+>    * bump the renter's version, which voids _front.ready and restarts the build
+>    * from scratch — ma_gravity-field.js:167. A knob that destroys its own
+>    * precondition cannot be measured against a fixed settle discard: leg A gets
+>    * a WARMUP engine, leg B a GRID one, and the knob is handed credit for an 8x
+>    * swing it did not cause. Bounded, and it reports rather than hangs.
+>    */
+@cmd_rest L355-360
+>   /**
+>    * A time box that does not scale with the frame is a truncation waiting to
+>    * happen. `probe 180` at 18fps needs 10s and got the flat 8s default, so it
+>    * quietly returned 145 frames and titled itself a 180-frame probe. Size the
+>    * box off the period we are actually running at, with slack.
+>    */
+@cmd_rest+1 L367-372
+>     // physicsFrameSkip DOES NOT IDLE — main.js:1215 banks real time into the
+>     // accumulator every frame and skipping only defers the DRAIN. A 120s rest
+>     // banked 120s of simulation and then catapulted it back in MAX_STEPS
+>     // batches: the floor went ±2.64 -> ±4.08ms and the "rest" made the device
+>     // worse. physicsTimeScale 0 multiplies the banked dt by zero, so nothing
+>     // accumulates and there is nothing to catch up on.
+@cmd_rest+2 L389
+>     // Verify. An unverified rest is a hope.

@@ -1,0 +1,36 @@
+#part 2/2  @all+1 … @backupDue  (8 blocks)
+#file hi_store.js js/debug/history/hi_store.js 5b07153dee99496bd2fe695ecdc13bc2a3c7a496
+@all+1 L115-120
+>   /**
+>    * REDUCE, don't delete. Past the window an entry keeps its identity — when,
+>    * which template, which version — and drops everything expensive. It still
+>    * appears in a listing, marked, so a gap in the record is visible rather
+>    * than silent.
+>    */
+@delta L131-134
+>   /**
+>    * THE VERDICT. Compare an entry against the most recent EARLIER run of the
+>    * same template, and refuse to call it either way inside the noise.
+>    */
+@delta+1 L145-148
+>     // ── REFUSE ACROSS SHELLS AND ACROSS RENDER SCALES ──────────────────
+>     // Same law as the noise floor, one level up: a ruler that changed is not
+>     // a ruler. Comparing a Chrome ms to a WebView ms, or world 0.25 to world
+>     // 0.5, produces a confident number about nothing.
+@delta+2 L173-174
+>     // Lower ms is better. Both directions are named, because a regression that
+>     // reads as "changed" is a regression nobody acts on.
+@sorted L182
+>   /** date | size | version | duration | better — Noon's five sorts. */
+@sorted+1 L194-196
+>       // BETTER: group same-template runs and rank by the compared metric, so
+>       // "better than others the same" means what it says — same test, not
+>       // different tests with similar numbers.
+@facets L203
+>   /** Distinct values, for the dropdowns. */
+@backupDue L213-217
+>   /**
+>    * THE BACKUP REMINDER. Fires at 30 days since the last acknowledgement,
+>    * because the bank is the only copy of every reading until someone exports
+>    * it and a cleared browser takes the lot.
+>    */

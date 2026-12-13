@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @tick+1  (4 blocks)
+#file go_resolution-governor.js js/core/governors/go_resolution-governor.js 0ada3ad3c5cb55ef04ec0bb38cb06e637b2d578a
+@(top)+1 L1-2
+> // → go_resolution-governor.md#file
+> // @role: dynamic resolution scaling — the largest single lever in the engine, quadratic in fill, with discrete rungs. Sustained over budget steps the WORLD's scale down one rung, never the UI's
+@(top)+2 L6
+> // → go_resolution-governor.md#ladder
+@_rungIndex+1 L27
+>   // → go_resolution-governor.md#resolutiongov
+@tick+1 L50
+>     // → go_resolution-governor.md#tick

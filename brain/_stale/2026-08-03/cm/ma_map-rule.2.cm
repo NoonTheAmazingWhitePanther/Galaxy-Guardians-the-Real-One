@@ -1,0 +1,63 @@
+#part 2/6  @Renter+3 … @_bbRect  (6 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js 5a2c89d3c793c1073292208aa5fdf4a23b095ef1
+@Renter+3 L70-83
+>     // ═══ PRIME 2 — THE FIELD LEDGER + THE IDLE LAW (Noon 2026-07-20h) ═══
+>     // ═══ PER-CELL SLEEP (Noon 2026-07-26) — the live bounding box ═══════
+>     // THE IDLE LAW below sleeps a renter only when it is ENTIRELY empty. One
+>     // planet woke the whole lattice: decay walked every cell of every channel
+>     // every tick, and _smooth() box-blurred cols×rows×channels — at res 0.25
+>     // that measured ~1,012,000 float ops per SECOND across the eleven renters
+>     // with a single body in the world, nearly all of it averaging zero with
+>     // zero to get zero.
+>     //
+>     // The fix is a conservative live box: the smallest rectangle known to
+>     // contain every non-zero cell. Writes expand it; decay and smoothing walk
+>     // only it. It may be too big (costs a little work) but never too small
+>     // (would strand un-decayed data), so every expansion is generous and the
+>     // box only ever shrinks on a full wipe or sleep.
+@_applyResolution L92-124
+>   /**
+>    * ══ THE UNIFORM LATTICE (Noon 2026-07-27) ══════════════════════════════
+>    *
+>    * n comes from ONE dial now, not from eleven private cellSize declarations.
+>    * Every renter is the same n×n over the same span, so cell (c,r) is the
+>    * identical patch of world in every map — one index computation instead of
+>    * eleven, and gravityCollision's "same lattice pitch → segment == weight-map
+>    * segment" stops being a comment someone has to keep true by hand.
+>    *
+>    * cellSize INVERTS: it was the declaration and n was derived; now n is the
+>    * declaration and cellSize is derived (span / n). Anything reading .cellSize
+>    * still gets the true pitch, it is simply no longer the thing anyone sets.
+>    *
+>    * The audit that drove it: sunGravMap ran 256² and bodyFields 125², together
+>    * 82% of every channel-cell in the system, and neither could be reached by
+>    * THE FIELD LADDER because neither declared a resKnob. Uniform n reaches all
+>    * eleven with one knob.
+>    *
+>    * WHAT THIS COSTS, stated plainly: at n=96 the big maps fall hard (sunGravMap
+>    * 65,536 → 9,216 cells) and the small ones RISE — burnMap 900 → 9,216, and
+>    * nova/loose/plane roughly double. Net is still down (~292k → ~194k
+>    * channel-cells, ~3.5 MB → ~2.3 MB), but it is a trade, not a free win, and
+>    * the POCO arbitrates. resBias remains the per-renter escape hatch for any
+>    * map that genuinely cannot live at the shared rung.
+>    *
+>    * Uniform geometry is also the PREREQUISITE for the tile pool: cold cells can
+>    * only be pooled and evicted across renters if every tile is the same shape.
+>    *
+>    * THE SPAN GUARD: the early-out used to test `m` alone, so a change to
+>    * sunMapSpan resized nothing — the lattice kept the old world rectangle
+>    * until some unrelated resolution change happened to knock it loose. n and
+>    * span are both in the test now.
+>    */
+@_bbEmpty L145
+>   /** Empty when inverted — nothing has been written since the last sleep. */
+@_bbReset L148
+>   /** Reset to inverted. Only ever called when the grid is genuinely zeroed. */
+@_bbTouch L151
+>   /** Grow the box to include a cell (or a cell range). Never shrinks. */
+@_bbRect L160-164
+>   /**
+>    * The box grown by `pad` cells and clamped to the grid. Smoothing needs a
+>    * halo: a box blur reads its neighbours, so energy migrates outward one
+>    * cell per pass and the pass after must cover where it landed.
+>    */

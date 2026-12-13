@@ -1,0 +1,64 @@
+#part 1/2  @(top)+1 … @coverage+8  (10 blocks)
+#file ms_coverage.js js/core/ms-probe/ms_coverage.js eb76ec1f41ebb8df2fe6a2d775d0e7eebce3fbc6
+@(top)+1 L1-5
+> /**
+>  * js/core/ms-probe/ms_coverage.js
+>  * coverage — the auditor. One member, 99 lines, and the only thing in this file that judges rather than reports
+>  * Split from js/core/co_ms-probe.js (426-524) by scripts/split-file.mjs.
+>  */
+@coverage L10-26
+>   /**
+>    * coverage()
+>    * ═══ THE COVERAGE LEDGER (Noon 2026-07-26) ═══════════════════════════════
+>    *
+>    * A profiler you cannot audit is a profiler you have to trust, and trusting
+>    * one is how a session gets spent optimising the 20% of a frame that was
+>    * already instrumented. This walks the tree — dot prefixes plus the NEST
+>    * declaration above — and for every parent reports what its children
+>    * account for and what they do not.
+>    *
+>    * UNACCOUNTED is the number that matters. A parent measuring 2.68ms whose
+>    * children sum to 2.27 is honestly instrumented; one measuring 8ms whose
+>    * children sum to 2ms has 6ms hiding inside it, and that 6ms is exactly
+>    * where the next wall lives. It is not an error — a parent legitimately
+>    * does work of its own — but it must be VISIBLE, because invisible time is
+>    * the only kind that cannot be optimised.
+>    */
+@coverage+1 L34-37
+>         // CALLS travels with the node. Two probes averaged over different
+>         // numbers of frames are not comparable, and subtracting them produces
+>         // nonsense that looks like a finding — a -672ms "unaccounted" once
+>         // did exactly that. Printing n makes the mismatch self-evident.
+@coverage+2 L39-43
+>         // TOTAL travels too, and it is the only currency the ledger may
+>         // subtract in. avg is a per-call mean over the last window; two
+>         // probes with different call counts have per-call means that are
+>         // not commensurable. total is lifetime milliseconds, and
+>         // milliseconds are the same size everywhere.
+@coverage+3 L45-47
+>         // mean: lifetime ms per call. Differs from avg (window mean) by
+>         // exactly the drift between "what it costs now" and "what it has
+>         // cost", which is worth seeing rather than hiding.
+@coverage+4 L57-58
+>       // 1. the longest REGISTERED dot prefix — so a missing middle level
+>       //    never orphans its subtree. Skipped when an exact override exists.
+@coverage+5 L65-66
+>       // 2. an EXACT-label override beats both, because a call site is truth
+>       //    and a namespace is only a convention.
+@coverage+6 L69
+>       // 3. otherwise the DECLARED namespace parent.
+@coverage+7 L78-88
+>       // THE SUBTRACTION HAPPENS IN MILLISECONDS.
+>       // The old line summed child AVERAGES against a parent AVERAGE. That is
+>       // only correct when parent and child fire the same number of times, and
+>       // the moment one does not, the answer is not merely imprecise, it is
+>       // meaningless. dotatlas.draw fires 125x per frame at 0.028ms per call;
+>       // its parent render.drawAll.bodies fires once at 4.080ms. The old
+>       // arithmetic read 4.080 - 0.028 and declared 99.3% of body drawing
+>       // unaccounted for. In totals it is 553ms of atlas inside 645ms of
+>       // bodies: the atlas IS 86% of body drawing, and there was never a
+>       // 4ms hole. One line of division turned the largest thing in the
+>       // render path into the smallest.
+@coverage+8 L93-94
+>       // Back into the ledger's reading unit: ms per PARENT call, so the
+>       // printed row subtracts by eye — mean = childSum + unaccounted.

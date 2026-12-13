@@ -1,0 +1,8 @@
+#part 2/2  @twinOn … @_resolvePage+1  (2 blocks)
+#file gm_shell.js js/ui/maps/gui-materializer/gm_shell.js 05eef91b3e96ac9922e8111fef134de7b91badae
+@twinOn L106-108
+>     // A separated child counts for its family: 'debug.console' is a debug
+>     // door, 'selection.polygon' is a selection door. Same rule the editor's
+>     // _familyCount uses, so the two never disagree about what a twin is.
+@_resolvePage+1 L127
+>     // NORMAL — AIMS claims the page only when nothing more specific owns it.

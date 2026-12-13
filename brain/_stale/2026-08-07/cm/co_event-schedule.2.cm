@@ -1,0 +1,59 @@
+#part 2/2  @(top)+2 … @report  (12 blocks)
+#file co_event-schedule.js js/core/co_event-schedule.js 5b7e4763bc60173d04b25a55d2e4c629184dbf72
+@(top)+2 L68
+>   /** tickDue-ordered. Small by construction: only committed predictions live here. */
+@(top)+3 L71
+>   /** Counters, so the console can show whether this is earning its place. */
+@schedule L74-87
+>   /**
+>    * Offer a prediction. Accepted ONLY at COMMIT grade (P ≥ 0.90) — below that
+>    * the honest answer is to keep checking, and the offer is refused rather than
+>    * downgraded. A refused prediction is not a failure; it is the ladder working.
+>    *
+>    * @param {object} o
+>    * @param {string} o.kind        'collision' | 'nova' | …
+>    * @param {number[]} o.pair      body ids involved
+>    * @param {number} o.tickDue     SIM TICK the event is predicted for (never ms)
+>    * @param {number} o.p           accuracy in [0,1], from QualityLadder.match()
+>    * @param {number[]} [o.corridor] cell indices the prediction depends on
+>    * @param {number} [o.lead]      ticks of warning; 1 = hot on the tick before
+>    * @returns {number|null} event id, or null if the prediction was not good enough
+>    */
+@schedule+1 L93-96
+>       // WAKE EARLY, ALWAYS. A body woken ON the event tick is woken too late:
+>       // it needs a tick of full-fidelity integration to arrive in the right
+>       // place with the right velocity. `lead` is that runway, and 0 is a bug
+>       // rather than an optimisation.
+@due L104-108
+>   /**
+>    * Events whose wake tick has arrived. The caller re-hots the pair; the event
+>    * stays in the schedule until it fires or is invalidated, so a wake is
+>    * idempotent and a dropped frame cannot lose it.
+>    */
+@firing L117
+>   /** Events predicted for exactly this tick — the moment the caller acts. */
+@fire L124
+>   /** The event happened (or was handled). Retire it. */
+@invalidate L131-136
+>   /**
+>    * The world changed under a prediction. Drop it and go back to checking.
+>    * Invalidation is always safe — the cost of a false invalidation is one pair
+>    * re-entering the normal loop, and the cost of a missed one is a wrong world.
+>    * When in doubt, invalidate.
+>    */
+@forBody L143
+>   /** Every scheduled event touching a body — for use when that body is disturbed. */
+@clear L150
+>   /** Drop everything. Body graph changes (merge, split, spawn) void predictions. */
+@describe L155-163
+>   /**
+>    * A scheduled event as the user would say it out loud. Ms is DERIVED here,
+>    * at the point of display, from the live tick rate — never stored.
+>    *
+>    * @param {object} e            an event record
+>    * @param {number} tick         current sim tick
+>    * @param {number} ticksPerFrame  the warp factor (physicsTimeScale)
+>    * @param {number} frameMs      measured ms per rendered frame
+>    */
+@report L175
+>   /** One block for the console. */

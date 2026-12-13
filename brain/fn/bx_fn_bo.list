@@ -1,0 +1,2 @@
+#root js/boot/
+bo_paster.js 29:enqueue 34:clear 40:build 62:arm 79:step 90:rush 95:tick 126:_next 130:_birth 154:_score 180:_avgMs 181:_resetSampler 183:total 184:live 185:pct 186:phase 187:modeName 188:frameMs 189:fps 190:nextName 191:lastName 192:lastCost 194:worst 199:worstName 200:worstCost 201:sumCost 203:doStep 204:doStep 206:doRush 207:doRush 209:doLedger 210:doLedger 212:doRepaste 213:doRepaste 215:dump

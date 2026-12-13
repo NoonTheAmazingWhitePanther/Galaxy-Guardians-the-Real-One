@@ -1,0 +1,6 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file ww_util.js js/debug/work-wheel/ww_util.js 0ff0841aa62d158486afd6e9e564f6c0112dbb09
+@(top)+1 L1-3
+> /**
+>  * ww_util — shared constants and helpers, lifted verbatim.
+>  */

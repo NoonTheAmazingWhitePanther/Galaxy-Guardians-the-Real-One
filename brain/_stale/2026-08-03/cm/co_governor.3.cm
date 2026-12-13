@@ -1,0 +1,47 @@
+#part 3/11  @renderPath+18 … @renderPath+30  (13 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@renderPath+18 L231-236
+>   // DAMPING IS PER TICK, NOT PER SUBSTEP. The integrator multiplied velocity
+>   // by DAMPING inside the substep loop, so real drag was DAMPING^SUBSTEPS —
+>   // invisible at the shipped default of exactly 1.0, eight times too strong at
+>   // 0.99 with 8 substeps, and it moved whenever the substep count moved.
+>   // 1 = nth root, so the declared value is what happens (default, and
+>   // bit-identical at DAMPING 1.0) · 0 = legacy compounding, for the A/B.
+@renderPath+19 L238-240
+>   // §27 THE PROBE LAW — the developer/lean switch, live. 1 = every boundary
+>   // measured (developer state); 0 = every MsProbe door short-circuits to a
+>   // direct call (lean state). The A/B for "loops run faster unprobed".
+@renderPath+20 L243-247
+>   // PRIME D THE BAKE — graph animation harvested to an atlas, then played
+>   // back as one drawImage/frame instead of a live chart redraw. Lazy: waits
+>   // frames÷fps seconds to fill, behind a loading veil, then loops. Two
+>   // resolution factors (the graph's own px, and the atlas renderer's scale),
+>   // per the per-surface knob family. graphBakeFrames cycles 30/60/120.
+@renderPath+21 L255
+>   // StateCache (old interpolation vault)
+@renderPath+22 L258
+>   // FutureCache (new ahead-of-time tick cache)
+@renderPath+23 L271
+>   // ═══ PRIME 2 — THE FIELD LADDER (per-renter resolution dials, × mapRuleRes). Turn from the FIELD LEDGER's sorted table (§22.2), never from suspicion. ═══
+@renderPath+24 L281-283
+>   // TrajectoryPreview — the orbit-preview line IS the Future Cache: it
+>   // walks FutureCache's already-computed future (peekAt) instead of a
+>   // separate toy integrator, then folds straight into the buffer on spawn.
+@renderPath+25 L287
+>   // Trails (position-history stamp trail + phosphor glow ring)
+@renderPath+26 L298
+>   // Dormancy classifier (Stage 1) — live tuning of "how hot"
+@renderPath+27 L311
+>   // ── NOVA EXPLOSIONS (2026-07-12, Noon's design) — physics always, visuals optional ──
+@renderPath+28 L328
+>   // ── SPRING SOLVER (2026-07-12) ──
+@renderPath+29 L333
+>   // GUI Governor — starve the sim to reserve the frame for the interface
+@renderPath+30 L335-341
+>   // ── EXPORT HISTORY (2026-07-18, Noon) ───────────────────────────────────
+>   // CAPTURE LENGTH in ms — how long RECORD-then-export watches the sim, armed
+>   // at the press and running forward from it. 0 falls back to the full 3000.
+>   // Sample resolution is derived (duration / 60), so a 500ms run and a 3000ms
+>   // run both return ~60 points and stay directly comparable. Capped at 3000:
+>   // long enough to survive a GC pause, short enough that you can hold a planet
+>   // count steady across the whole window by hand.

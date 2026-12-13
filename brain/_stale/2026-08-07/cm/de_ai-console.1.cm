@@ -1,0 +1,46 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file de_ai-console.js js/debug/de_ai-console.js 2680833ccd5622b4a5832d492d4d648a166c6436
+@(top)+1 L1-43
+> /**
+>  * js/debug/de_ai-console.js
+>  * ═══ THE AI CONSOLE (Noon 2026-07-26) ════════════════════════════════════
+>  *
+>  * A chat box you place in the GUI Editor like any other widget. It opens a
+>  * piano-key slab with a prompt line, answers inside itself, and hands you a
+>  * copyable block.
+>  *
+>  * WHY IT EXISTS — THE ROUND TRIP. The engine is built on a phone against a
+>  * POCO that is the only honest voter. When an AI collaborator works from a
+>  * zip it can only INFER, and inference has been wrong: the field-grid audit
+>  * was already closed by THE IDLE LAW, and the "bodies aren't stamped" claim
+>  * was counted from the wrong file while BodyGlowBake and DotAtlas had been
+>  * stamping all along. Both were confident, both were wrong, and both cost a
+>  * session. So this box is not a chat toy — it is the loop closing:
+>  *
+>  *     command in  →  the POCO runs it  →  ONE COPYABLE BLOCK out
+>  *
+>  * A collaborator hands Noon a line. Noon pastes it. The device answers. The
+>  * answer goes back as measurement, not inference. §18 in a text field.
+>  *
+>  * THE KEYS ARE THE VOCABULARY. The piano row is not decoration — every key
+>  * IS a verb, and tapping one types it. That satisfies "a list of everything
+>  * possible" physically: the whole command set is visible and reachable with
+>  * a thumb, no manual to memorise, nothing hidden behind a syntax you have to
+>  * already know. `help` prints the same list in words.
+>  *
+>  * THREE KEYBOARDS, FOR FREE. The prompt is a native <input>. Android's own
+>  * keyboard drives it because it is a real field; our VirtualKeyboard drives
+>  * it because in_virtual-keyboard.js `_field()` writes into whatever text
+>  * input holds focus; a desktop keyboard drives it because it is an input.
+>  * No key routing was written here and none should be.
+>  *
+>  * THE ORIGIN LAW HOLDS. Every knob this console writes during a measurement
+>  * goes through ManualOverrides.setMachine() and is restored afterwards. An
+>  * A/B trial value must NEVER become a persisted user preference — that
+>  * vault residue is the invisible lock co_governor.js warns about.
+>  *
+>  * DEVELOPER PROMPTS ONLY, for now. There is no model behind this box yet.
+>  * Everything below is local: it measures the running engine and prints. The
+>  * agent/MCP door, microphone, and image understanding are TODO — see the
+>  * TODO block at the foot of this file.
+>  */

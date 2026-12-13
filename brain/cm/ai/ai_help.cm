@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @cmd_help+1  (2 blocks)
+#file ai_help.js js/debug/ai/ai_help.js b4af3420c1fb4a4a5fa346d22cbae57213e0f473
+@(top)+1 L1-2
+> // → ai_help.md#file
+> // @role: the verb catalogue, printed. A part of AiConsole, assembled by the barrel
+@cmd_help+1 L18
+>   // → ai_help.md#help

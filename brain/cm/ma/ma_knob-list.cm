@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @load+1  (3 blocks)
+#file ma_knob-list.js js/ui/maps/ma_knob-list.js f5264951762a0036292be1a71a33a469e7901217
+@(top)+1 L1-2
+> // → ma_knob-list.md#file
+> // @role: THE KNOB LIST — kind 3 of the three kinds rule, a continuous manual and not an on/off. THE HARVEST LAW: knobs are NOT re-declared here, they are read from the same panel JSON manifest PanelLoader uses
+@stats L21
+>   // → ma_knob-list.md#knoblist
+@load+1 L54
+>           // → ma_knob-list.md#load

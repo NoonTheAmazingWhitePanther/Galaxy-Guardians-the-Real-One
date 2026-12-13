@@ -1,0 +1,5 @@
+#root js/debug/piano/
+pi_core.js 57:beatMs 58:beatsIn 60:beatFit 89:evenRates 101:bucket 114:topShares
+pi_input.js 61:delivered 80:used 86:down 93:rates 132:held 149:beat 160:reset
+pi_physics.js 57:frame 91:rates 126:held 135:reset
+pi_texture.js 56:drew 72:state 108:held 117:reset

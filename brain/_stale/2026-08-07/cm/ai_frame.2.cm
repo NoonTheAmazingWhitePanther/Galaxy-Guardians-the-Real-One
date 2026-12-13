@@ -1,0 +1,7 @@
+#part 2/2  @sizeUp+1 … @cmd_frame  (2 blocks)
+#file ai_frame.js js/debug/ai/ai_frame.js e8715277ef6ebe9e7d9ff1789cb9c703b21a9add
+@sizeUp+1 L160-161
+>     // A rotation changes both axes at once (§37 THE ORIENTATION LAW). The
+>     // fractions survive it; the clamp catches anything that would not.
+@cmd_frame L165
+>   /** `frame reset` — put it back in the middle at the default size. */

@@ -1,0 +1,8 @@
+#part 2/2  @coverage+9 … @coverage+10  (2 blocks)
+#file ms_coverage.js js/core/ms-probe/ms_coverage.js eb76ec1f41ebb8df2fe6a2d775d0e7eebce3fbc6
+@coverage+9 L97-98
+>       // Rank by TOTAL, not by mean. A cheap call made often outweighs an
+>       // expensive call made once, and sorting by mean buries it.
+@coverage+10 L104-105
+>       // Only TRUE roots are summed. The old rootTotal added nested phases to
+>       // the parent already containing them and reported double the frame.

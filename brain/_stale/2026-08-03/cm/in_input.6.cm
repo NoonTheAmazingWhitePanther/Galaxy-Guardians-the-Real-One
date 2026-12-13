@@ -1,0 +1,14 @@
+#part 6/6  @aimsTick+3 … @aimsTick+5  (3 blocks)
+#file in_input.js js/input/in_input.js fa762c93aab8918ad0f85a37b947de4faef00c1b
+@aimsTick+3 L487-491
+>     // Explicit _gestureMode check, not just isPointerDown — a profile's
+>     // own tick() already self-gates via its internal _held (Joystick) or
+>     // no-ops (Trackpad/Offset don't override tick at all), but checking
+>     // the gesture mode too matches the same explicit-tracking approach
+>     // pointerdown/move/up use, rather than leaning on self-gating alone.
+@aimsTick+4 L495-497
+>     // Covers Joystick's hold-and-lean: it moves the aim every frame while
+>     // held, between real pointer events, so finalPointer needs its own
+>     // per-frame sync here too, not just at pointer-event boundaries.
+@aimsTick+5 L502
+> // Export InKeyboard so other modules can query key state if needed

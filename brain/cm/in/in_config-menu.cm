@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @init+1  (2 blocks)
+#file in_config-menu.js js/input/in_config-menu.js 5bccc5e270e85bb4dae0d91c82d48797478309f9
+@(top)+1 L1-2
+> // → in_config-menu.md#file
+> // @role: input blocking for the config menu, pointer only. Escape lives in in_keyboard.js like every other key
+@init+1 L7
+>     // → in_config-menu.md#init

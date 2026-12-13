@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard gm
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_gm.list
+gm_descriptions.js|js/ui/maps/gui-mode/|23|c37f|DESCRIPTIONS
+gm_groups.js|js/ui/maps/gui-mode/|8|803b|RIGHT_COLUMN,BENCH_CLUSTER,CORE_KEEP
+gm_keyframes.js|js/ui/maps/gui-mode/|12|ce96|KEYFRAMES_CSS
+gm_map.js|js/ui/maps/gui-mode/|244|7ba5|MAP
+gm_modes.js|js/ui/maps/gui-mode/|131|7477|MODES
+gm_paint.js|js/ui/maps/gui-materializer/|64|1485|paint
+gm_shell.js|js/ui/maps/gui-materializer/|121|cfc5|shell
+gm_tick.js|js/ui/maps/gui-materializer/|213|d772|FADE_MS,REMOVE_MS,tick
+gm_util.js|js/ui/maps/gui-materializer/|35|ed91|LIVE_KEY,BASE_TWIN,STAND_DOWN
+gm_widgets.js|js/ui/maps/gui-materializer/|319|fd6e|widgets

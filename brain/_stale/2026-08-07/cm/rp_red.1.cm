@@ -1,0 +1,102 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file rp_red.js js/core/render-pulse/rp_red.js 82f9e6dd8a8a3956ef04f0618379c8955a3a8fdb
+@(top)+1 L1-99
+> /**
+>  * js/core/render-pulse/rp_red.js
+>  * RED — skip what went red, fill it back when it fits. (Noon, GG442)
+>  *
+>  * The third adaptive mode, and the only one that is not a controller in the
+>  * usual sense. ADAPT and M1 both MEASURE, then DECIDE, then ACT on a 3-second
+>  * clock. RED does not measure and does not average. It reads what the pulse
+>  * already painted red and acts on it the same frame.
+>  *
+>  *   ADAPT  whole pattern, from a rounded average. 8 reachable states.
+>  *   M1     one RANDOM key, from an averaged rate, with a deadband. Slow, calm.
+>  *   RED    the EXACT keys that starved, immediately. No average, no deadband.
+>  *
+>  * ── WHY THE TARGET MATTERS MORE THAN THE SPEED ───────────────────────────
+>  * M1 removes a random key. RED removes the key that actually failed.
+>  *
+>  * That sounds like a small difference and it is not. A mask is a PHASE
+>  * relationship with the workload — if a heavy job lands on beat 17 every
+>  * second, beat 17 is the beat that cannot paint, and turning off beat 43
+>  * instead does nothing about it. M1 gets there eventually by random walk,
+>  * because removing enough keys eventually removes the right one. RED goes
+>  * straight at it: the red key IS the diagnosis, already computed, sitting in
+>  * the pulse's starvation ledger every frame. Nothing needed averaging because
+>  * nothing was ever ambiguous.
+>  *
+>  * So RED converges on a phase-correct pattern rather than merely a sparse one.
+>  * That is its real argument, not that it is fast.
+>  *
+>  * ── "NO CHECKING" IS A CHOICE WITH A PRICE, AND THE PRICE IS SHIMMER ─────
+>  * Noon: *"it goes fast up and down no checking."*
+>  *
+>  * Taken literally, and it should be, because that is the experiment. There is
+>  * no deadband, no clean-run requirement, no minimum evidence — every one of
+>  * which exists in M1 and every one of which is deliberately absent here.
+>  *
+>  * The consequence, stated rather than designed away: **RED will oscillate.**
+>  * A key starves, RED cuts it, the frame gets cheaper, RED fills it back, it
+>  * starves again, RED cuts it again. That is a limit cycle running at frame
+>  * rate, and on the board it looks like the mask shimmering. M1 spends its
+>  * deadband and its 3-second clock buying stability; RED spends stability
+>  * buying reaction time.
+>  *
+>  * That trade is the whole point of having both, so the shimmer is not hidden —
+>  * it is COUNTED. `churn` is the smoothed number of key changes per painted
+>  * frame. Near 0 means RED has found a pattern and settled. Persistently above
+>  * ~1 means it is thrashing, and the honest reading of that is that this
+>  * workload wants M1 instead.
+>  *
+>  * ── FILL BACK OLDEST FIRST ───────────────────────────────────────────────
+>  * "filled back if it fits". Fit is defined by the only thing RED trusts: a
+>  * painted frame that was owed NOTHING. If no ON key went dark reaching this
+>  * paint, there is room to try one more, so one comes back.
+>  *
+>  * Which one is not arbitrary. Filling back the most recently cut key sends it
+>  * straight into the load that just cut it — thrash by construction. RED fills
+>  * the key that has been dark LONGEST, which both spreads the recovery and
+>  * gives the conditions that killed it the most time to have changed.
+>  *
+>  * ── WHAT RED OWNS, AND WHY IT GIVES IT BACK ──────────────────────────────
+>  * RED only ever SUBTRACTS from the mask it was handed, and it records exactly
+>  * which keys it took. That makes "what it borrowed" a well-defined set — so
+>  * switching RED off RESTORES them.
+>  *
+>  * ADAPT and M1 deliberately do not restore, and the difference is real rather
+>  * than an inconsistency: those two rewrite the whole board, so "what it
+>  * replaced" is not a thing that survives. RED's edit is a subtraction with a
+>  * receipt. Leaving keys dark after the user switched the controller off would
+>  * be a mask nobody chose and nobody could explain, and a key the USER turned
+>  * off is never in the set — RED cannot hand back what it did not take.
+>  *
+>  * ── RED IS A LAYER, NOT A RIVAL (Noon, GG442) ────────────────────────────
+>  *
+>  *   "Red is just for the red frames adjusting and the controls above are the
+>  *    method. So red becomes a knob of whatever is above it."
+>  *
+>  * RED no longer stands down for ADAPT or M1 and no longer takes the board from
+>  * them. ADAPT and M1 remain exclusive WITH EACH OTHER — they are both METHODS,
+>  * both write all 60 keys, and two of those cannot share a board. RED is not a
+>  * method. It SUBTRACTS from whatever mask it was handed, so it composes with
+>  * any of them, and with the hand.
+>  *
+>  * ADAPT picks the pattern. RED takes back the keys that pattern could not pay
+>  * for. That is a strictly better arrangement than either alone: ADAPT reaches
+>  * the right neighbourhood in one step and cannot express anything between its
+>  * eight strides; RED cannot find a neighbourhood at all but corrects a phase
+>  * collision the same frame it appears.
+>  *
+>  * ── WHAT MAKES LAYERING SAFE: THE RECEIPT IS RELATIVE ────────────────────
+>  * RED's receipt only means something against the base it was taken from. The
+>  * moment ADAPT rewrites all 60 keys, or M1 steps one, the board RED holds a
+>  * receipt for has ceased to exist — and restoring against the NEW base would
+>  * switch on keys the new method deliberately turned off. RED would be undoing
+>  * the method it is supposed to be assisting.
+>  *
+>  * So RED watches `RenderPulse.maskRev` and DROPS ITS RECEIPT whenever a write
+>  * it did not make lands. It does not argue, does not merge, and does not try
+>  * to reconcile two intentions. It starts again from whatever the method just
+>  * declared, which is the only board that is actually true.
+>  */

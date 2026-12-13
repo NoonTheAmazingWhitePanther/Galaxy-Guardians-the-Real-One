@@ -1,0 +1,47 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_gravity-field.js js/physics/maps/dynamic/ma_gravity-field.js 22dad0c775d790eb444ea7bd50c571cacf7bbfbc
+@(top)+1 L1-44
+> /**
+>  * js/physics/maps/dynamic/ma_gravity-field.js
+>  * Prime Module: GravityField — the planet gravity grid (weight map).
+>  *
+>  * MIGRATED UNDER THE MAP RULE (2026-07-12) — the biggest outlaw brought in.
+>  * Geometry and storage now come from the one lattice; the sliced far-field
+>  * build, the near/far Ewald split, gatherNear, and the double buffer survive
+>  * INTACT — only where the cells live changed.
+>  *
+>  * What the law changed:
+>  *   · Bounds hysteresis is DEAD. THE ALIGNMENT LAW anchors the weight map on
+>  *     the sun with the shared span (sunMapSpan) — the same X,Y is the same
+>  *     cell on every grid, forever. No re-anchoring, no wandering box.
+>  *   · Storage is two renters:
+>  *       'gravityField'     channels m · mx · my   (Σmass, Σm·x, Σm·y)
+>  *       'gravityCollision' channels hard · soft   (impulse heat per segment)
+>  *     Separate renters per THE SEPARATION RULE — never new channels on
+>  *     someone else's grid. Both rent at cellSize 250 so gravGridCols 48
+>  *     reproduces the classic 48×48 over the default 12000 span; the knob now
+>  *     drives the renter's resBias (cols/48) on top of the mapRuleRes dial.
+>  *   · Mass moved from PAINT to THE DEPOSIT LAW: per-body delta deposits
+>  *     (+1/−1) — same cell → value diffs only, moved → subtract old / add
+>  *     new, dead → retire. No more O(cells) clear every frame.
+>  *   · The far-field FRAME is now a WINDOW: frozen back-frame geometry covers
+>  *     only the occupied cell bbox + the classic pad (15% + 600px), snapped to
+>  *     the shared lattice — build cost stays proportional to the cluster, not
+>  *     the span. Outside the window, sampleInto falls back exactly as before.
+>  *
+>  * What did NOT change (the build logic, byte-honest):
+>  *   · ONE for the Sun (analytic / SunGravMap), MANY for the planets here.
+>  *   · Smooth force splitting: far share f·S(d) lives in the field, exact
+>  *     near share f·(1−S(d)) added per body at gather — the two always sum
+>  *     to the exact force, no exclusion-set mismatch at cell boundaries.
+>  *   · Double buffer: build into BACK in gravGridBudget-cell slices from a
+>  *     mass snapshot, swap when done; sampling always reads a coherent FRONT.
+>  *   · gatherNear subtracts the aggregate's blended split share (same 4
+>  *     corners, same weights, same S) and adds exact per-body forces.
+>  *   · GHOST MODE: while FutureCache body-swaps, applyGravity falls back to
+>  *     the exact legacy loop; ghost collisions never paint the live map.
+>  *   · Grid SLEEPS below gravGridMinBodies and wakes at scale.
+>  *   · Collision heat decay: 0.94 per rAF with the 0.05 floor — private
+>  *     upkeep over renter storage (contract decay {}), byte-identical to the
+>  *     old arrays. (The tick-indexed PULSE law can claim it later if wanted.)
+>  */

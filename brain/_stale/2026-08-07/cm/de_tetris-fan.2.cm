@@ -1,0 +1,42 @@
+#part 2/2  @step+1 … @_bakedLayout+1  (8 blocks)
+#file de_tetris-fan.js js/debug/de_tetris-fan.js 1f3c836b6d8769ce741414b5918e2740caadd009
+@step+1 L204-222
+>     // dismiss on any outside tap
+>     //
+>     // FIX: this used to compare e.target against `anchor`, a DOM element
+>     // (dbg-closeall) that hasn't existed since satellites moved to canvas
+>     // rendering (canvas-satellites.js, rules.md §8) — `anchor` was never
+>     // defined anywhere in this function anymore, so this listener threw
+>     // ReferenceError on EVERY pointerdown across the entire app, forever,
+>     // the instant this fan was opened once. It's a capture-phase listener
+>     // on `window` (fires before anything else, every tap) and the throw
+>     // happened before `this.close()` could ever run — which is also what
+>     // removes this listener — so it never even cleaned itself up. That's
+>     // "debug satellite buttons not responding": this was in the way of
+>     // literally every tap in the app, not just this fan's own.
+>     //
+>     // The original intent — don't immediately re-close if the tap that's
+>     // dismissing us was actually on the dbg-closeall trigger button
+>     // itself, since CanvasSatellites.handleDown already re-toggles it —
+>     // is preserved with a real coordinate check against that satellite's
+>     // live rect instead of a DOM element identity check.
+@_openSort L232
+>   // ── sort sub-fan (7.1 / 7.2 / 7.3) — sun-like text blobs beneath ⇅ ──
+@mk+1 L248-250
+>         // The deal: lawPct says how close the sim is; the sort answers WHO is
+>         // spending it — heaviest probe first when under the law, lightest
+>         // first when the law is met (celebrate the cheap ones).
+@_openSizing L256
+>   // ── sizing sub-fan (⊕ / ⊖) — radial sun-ray spread matching debug satellites ──
+@_openSizing+1 L258-262
+>     // Two buttons, spread radially at ±40° from vertical (matching debug button's ~24° steps).
+>     // Radius DERIVED so the pair sits exactly GAP apart, same law the sat-blob
+>     // fan now uses (de_sat-blobs.js): chord = 2r·sin(halfSpread) = BLOB + GAP.
+>     // Both fans therefore breathe identically when the ratio knob scales them,
+>     // instead of each drifting on its own multiplier. Noon 2026-07-18.
+@_visible L286
+>   // ── arrangers ──
+@_arrangeSequential+1 L306
+>     // vertical-major: columns top→bottom, wrap right
+@_bakedLayout+1 L321
+>     // back to the positions baked into debug-config.json

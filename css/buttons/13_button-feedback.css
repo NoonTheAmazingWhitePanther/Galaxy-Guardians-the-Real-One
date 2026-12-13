@@ -1,0 +1,157 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 670-773
+@gg-stamp */
+UNIFIED BUTTON SYSTEM FEEDBACK
+======================================== */
+[role="button"].btn-pressed,
+[id*="btn"].btn-pressed {
+  transition: transform 0.1s, opacity 0.1s, filter 0.1s;
+  transform: scale(0.95);
+  opacity: 0.75;
+  filter: brightness(0.9);
+}
+.about-footer { margin-top: auto; text-align: center; font-size: 9px; opacity: 0.4; padding-bottom: 10px; }
+/* ═══ THE FADE LAW (Noon 2026-07-19d) — one alpha tween for every GUI button ═══
+   Any HTML button leaving visibility+activity fades OUT and is off; brought
+   back, it fades IN. ONE law, CSS-owned, so every system lerps identically:
+   give an element .gg-tween once, then toggle .gg-hidden. The GUI Editor
+   uses it now (insert / remove / DEFAULT); materialized buttons and any
+   live-mode show/hide adopt the same two classes — never a second tween. */
+.gg-tween { transition: opacity 220ms ease; }
+.gg-tween.gg-hidden { opacity: 0 !important; pointer-events: none !important; }
+
+/* gg-pulse was referenced by the editor and the mode map costumes but never
+   defined anywhere — the animation silently no-opped. Its keyframes, finally. */
+@keyframes gg-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* THE EXIT GLOW (Noon 2026-07-20b) — the debug door pulses light in the GUI
+   editor so the way out is always visible. */
+@keyframes gg-glow {
+  0%, 100% { box-shadow: 0 0 4px rgba(127, 216, 255, 0.35); }
+  50%      { box-shadow: 0 0 16px rgba(127, 216, 255, 0.85); }
+}
+
+/* THE LOADING VEIL's soft blink — text breathing while modules stage in. */
+@keyframes gg-blink-soft {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
+
+/* ═══ THE LOADING VEIL + THE CLEAN BOOT (Noon 2026-07-20c) ═══════════════
+   The veil is static HTML — it covers the screen from the very first paint.
+   While body.gg-booting, EVERY GUI element is invisible and inert: the
+   screen is clean black until the veil alone says LOADING. When loading
+   truly ends the materializer removes the class and fades the veil in the
+   same breath — whatever is decided to be on screen fades in gently. */
+#gg-loading-veil {
+    position: fixed; inset: 0; z-index: 200; background: #04070c;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 10px;
+    transition: opacity 2000ms ease; pointer-events: auto;
+}
+/* THE BOOT FILM — a muted looping <video> behind the veil's text, decoded by
+   the media pipeline and NOT by the main thread, which is the whole reason it
+   is a video and not a sprite strip: the veil exists precisely while the
+   Paster owns the thread, so the cover must not compete for it. It carries no
+   audio track at all. When the veil is removed the video goes with it as a
+   child, so there is no separate teardown and nothing keeps decoding. */
+#gg-veil-film {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    z-index: 0; pointer-events: none; border: 0; background: #04070c;
+    opacity: 0; transition: opacity 400ms ease;
+}
+/* THE ENTRANCE IS EARNED, NOT SCHEDULED. The film is invisible until the
+   element itself reports `playing` — a timer would be a guess about decode,
+   and a guess that runs short shows exactly what this hides. */
+#gg-veil-film.gg-live { opacity: 1; }
+
+/* THE START-PLAYBACK BUTTON — the black-and-white circle-triangle a WebView
+   paints over a video it has not started. It is a NATIVE control, so no
+   attribute removes it and no z-index sits above it; the shadow pseudo is the
+   only door. Listed three ways because the name differs across shells and a
+   pseudo nobody implements costs nothing. */
+#gg-veil-film::-webkit-media-controls,
+#gg-veil-film::-webkit-media-controls-enclosure,
+#gg-veil-film::-webkit-media-controls-panel,
+#gg-veil-film::-webkit-media-controls-overlay-play-button,
+#gg-veil-film::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    -webkit-appearance: none;
+    opacity: 0;
+}
+/* THE SCRIM — enough to read two words against, and no more. It was 0.30/0.80
+   and that buried the art: the first pass sized the scrim for legibility alone
+   and never asked what was left of the picture underneath. A vignette now, not
+   a curtain — clear in the middle where the film is, darkening only at the
+   edges where the corners and the title sit. */
+#gg-veil-scrim {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at center,
+                rgba(4, 7, 12, 0.00) 0%,
+                rgba(4, 7, 12, 0.10) 55%,
+                rgba(4, 7, 12, 0.55) 100%);
+}
+/* THE TEXT CARRIES ITS OWN CONTRAST. With the scrim thinned to a vignette the
+   words can no longer borrow legibility from it, so they bring a shadow. This
+   is the cheaper trade: darken four words, not the whole picture. */
+.gg-veil-title, .gg-veil-sub { position: relative; z-index: 2; }
+.gg-veil-sub { text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85); }
+
+.gg-veil-title {
+    font: 700 18px system-ui; letter-spacing: 3px; color: #7fd8ff;
+    text-shadow: 0 0 12px rgba(127, 216, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.gg-veil-sub {
+    font: 600 12px system-ui; letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.55);
+    animation: gg-blink-soft 1.1s ease-in-out infinite;
+}
+
+/* THE TWO CORNERS — the build on the left, the arrival on the right. Both
+   are static HTML like the veil itself, so they exist at the FIRST paint
+   and read as "—" and "0%" even if no JS ever runs to fill them. */
+.gg-veil-corner {
+    position: fixed; bottom: 14px;
+    font: 600 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+    letter-spacing: 1px; color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.9);
+    z-index: 201;
+}
+.gg-veil-left  { left: 16px; }
+.gg-veil-right { right: 16px; }
+
+/* ── THE STAGE CLASS (2026-07-26) ───────────────────────────────────────────
+   Everything the stage wears — one gentle alpha, timed to the veil's own
+   2000ms so the reveal is a SINGLE movement: the veil melts out as the
+   buttons rise in, over the same breath.
+
+   This used to be TWO hand-maintained lists of the same fifteen ids — one for
+   the transition, one for the suppression — which meant a new root-level GUI
+   element had to be added to BOTH or it would flash at boot, and nothing
+   anywhere would complain if you forgot. It is now ONE class, `.gg-stage`,
+   declared in index.html. Add the class to a new element and it joins the
+   reveal; leave it off and it does not. There is no second place to update
+   and no list to fall out of sync with.
+
+   `#gg-grid` JOINED the stage in this change — it was in neither old list, so
+   the grid container was the one root-level GUI element with no managed
+   reveal. Its five children (#pan-pad and the four mid buttons) were listed
+   individually while their parent was not; they keep the class too, which is
+   harmless (0 × 0 = 0) and means a child still behaves correctly if the
+   GuiModeMap ever reparents it.
+
+   NOT on the stage, on purpose: #gg-loading-veil (it IS the veil), #c (the
+   canvas — it must paint through boot, that is the whole point of Screen
+   Memory), #cursor and #config-menu (both already sit below the veil's
+   z-index or default to display:none). */
+.gg-stage {
+    transition: opacity 2000ms ease;
+}
+body.gg-booting .gg-stage {
+    opacity: 0 !important; pointer-events: none !important;
+}

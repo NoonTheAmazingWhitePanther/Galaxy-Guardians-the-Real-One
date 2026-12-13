@@ -1,0 +1,52 @@
+#part 2/2  @handleDown … @render+1  (10 blocks)
+#file in_selection-tool.js js/input/in_selection-tool.js adda69e986ad542931f5813f27e707339f0df150
+@handleDown L117
+>   // ── Input (mirrors InPlanet's handleDown/Move/Up shape) ──────────────
+@handleDown+1 L122
+>     // Sun tap — same rule in every mode, checked first.
+@handleDown+2 L138
+>     // box / polygon — start a fresh drag, clears any previous capture.
+@handleMove+1 L166-168
+>       // polygon — append a point only if we've moved far enough (avoids an
+>       // enormous path from every single pointermove, same spirit as the
+>       // brush's own spacing knob).
+@handleUp+1 L190-191
+>       // The traced path was only the hit-test instrument — from here on,
+>       // tracking follows the same bounding-box behaviour as box mode.
+@_pointerPick L198
+>   // Pointer mode — single tap toggles the nearest body under it.
+@update L234-238
+>   /**
+>    * Call once per rendered frame (before drawing). Drops dead/removed
+>    * bodies from the capture set and, for box/polygon, recomputes the
+>    * tracking rectangle live from the survivors.
+>    */
+@_resolveLive L251-271
+>   /**
+>    * Re-resolve captured bodies to their CURRENT live objects, matched by
+>    * `.id` rather than by object reference.
+>    *
+>    * FIX ("selection pops for one frame and is gone"): FutureCache's
+>    * ghost-simulation cache-ahead system (future-cache.js) periodically
+>    * swaps `state.bodies` to a batch of freshly-CLONED body objects
+>    * (`playNext()`) — same `.id`, different object identity — on every
+>    * cache-HIT tick, which is most ticks. A captured array holding onto
+>    * the OLD object references failed a reference check
+>    * (`state.bodies.includes(b)`) the moment the next cache hit landed —
+>    * near-certain within a frame or two — and silently emptied out.
+>    * Re-resolving by id every frame matters even when nothing would have
+>    * been dropped, too: without it, a captured body's `cx/cy/heat` would
+>    * freeze at the exact moment of the last swap forever, since nothing
+>    * ever mutates a discarded clone again — the live tracking rect AND
+>    * the Planet(s) Panel both need the CURRENT object, not just proof one
+>    * once existed. `.id` survives the clone (`future-cache.js`'s
+>    * `cloneBodies` spreads every field, including `id`); the object
+>    * identity doesn't.
+>    */
+@render L285-288
+>   /**
+>    * Draw in SCREEN space — dashed "marching ants" for box/polygon (same
+>    * visual language as the debug marquee), individual rings for pointer.
+>    */
+@render+1 L326
+>     // box / polygon-after-release — bounding rectangle.

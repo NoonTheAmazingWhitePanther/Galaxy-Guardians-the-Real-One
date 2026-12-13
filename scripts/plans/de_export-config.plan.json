@@ -1,0 +1,253 @@
+{
+  "source": "js/debug/de_export-config.js",
+  "sourceSha": "746f4d283e45",
+  "outDir": "js/debug/export-config",
+  "barrelHeader": [
+    1,
+    19
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// Four concerns were living in one file: CAPTURE (the timed sampler), the\n// REPORT (what the numbers mean), DELIVERY (clipboard, download, share sheet)\n// and the TRIGGERS (the knob-shaped doors panels press).\n//\n// ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. This object is mostly\n// accessors — thirteen of them, and six are SETTERS that fire an action when\n// a panel writes to them. Object.assign copies a getter's RESULT and DROPS a\n// setter entirely, so every trigger button would go dead with nothing thrown.\n// That is the failure that left de_work-wheel.js broken for two days.\n//\n// The barrel THROWS AT BOOT if two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    42,
+    567,
+    571
+  ],
+  "dropNotes": {
+    "20": "the import block — re-declared in the parts that use each name",
+    "42": "the object opener — each part declares its own literal",
+    "567": "the object closer",
+    "571": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "ec_num.js",
+      "role": "_num — round a number to four places, leave anything else alone. The one helper every report line goes through",
+      "lines": [
+        [
+          28,
+          40
+        ],
+        {
+          "text": "\nexport { _num };"
+        }
+      ],
+      "exports": [
+        "_num"
+      ],
+      "imports": []
+    },
+    {
+      "file": "ec_capture.js",
+      "role": "the timed sampler — TARGET_SAMPLES, the capture state, and everything that runs while a capture is live",
+      "lines": [
+        {
+          "text": "export const CAPTURE = {"
+        },
+        [
+          44,
+          210
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "CAPTURE"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides",
+            "ScreenGov"
+          ]
+        },
+        {
+          "from": "../../core/co_render-pulse.js",
+          "names": [
+            "RenderPulse"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ec_report.js",
+      "role": "what the numbers mean — changed knobs, manual keys, the runtime vitals, the device, the snapshot, and the two report bodies",
+      "lines": [
+        {
+          "text": "export const REPORT = {"
+        },
+        [
+          212,
+          349
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "REPORT"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_config.js",
+          "names": [
+            "config"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides",
+            "OVERRIDE_DEFAULTS"
+          ]
+        },
+        {
+          "from": "../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "../../core/co_que-ops.js",
+          "names": [
+            "QueOps"
+          ]
+        },
+        {
+          "from": "../../core/co_render-pulse.js",
+          "names": [
+            "RenderPulse"
+          ]
+        },
+        {
+          "from": "../de_vsync-probe.js",
+          "names": [
+            "VsyncProbe"
+          ]
+        },
+        {
+          "from": "./ec_num.js",
+          "names": [
+            "_num"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ec_deliver.js",
+      "role": "DELIVERY — clipboard with its fallback, the WebView test, download, and the share sheet. The only part that touches the DOM",
+      "lines": [
+        {
+          "text": "export const DELIVER = {"
+        },
+        [
+          351,
+          504
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "DELIVER"
+      ],
+      "imports": []
+    },
+    {
+      "file": "ec_triggers.js",
+      "role": "the knob-shaped doors — six setter pairs a panel writes to in order to fire an action, plus debugInfo",
+      "lines": [
+        {
+          "text": "export const TRIGGERS = {"
+        },
+        [
+          506,
+          566
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "TRIGGERS"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "OVERRIDE_DEFAULTS"
+          ]
+        },
+        {
+          "from": "../../core/co_state.js",
+          "names": [
+            "state"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./export-config/ec_capture.js",
+        "names": [
+          "CAPTURE"
+        ]
+      },
+      {
+        "from": "./export-config/ec_report.js",
+        "names": [
+          "REPORT"
+        ]
+      },
+      {
+        "from": "./export-config/ec_deliver.js",
+        "names": [
+          "DELIVER"
+        ]
+      },
+      {
+        "from": "./export-config/ec_triggers.js",
+        "names": [
+          "TRIGGERS"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['CAPTURE', CAPTURE], ['REPORT', REPORT], ['DELIVER', DELIVER], ['TRIGGERS', TRIGGERS]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[ExportConfig] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const ExportConfig = _asm;",
+      "",
+      "@@RANGE 569 569"
+    ],
+    "default": {
+      "name": "ExportConfig",
+      "from": null
+    }
+  }
+}

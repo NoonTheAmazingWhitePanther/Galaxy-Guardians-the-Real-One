@@ -1,0 +1,65 @@
+#part 1/3  @(top)+1 … @handleDown+13  (14 blocks)
+#file id_down.js js/input/debug/id_down.js a6cddb9c97259db3f86faeb67fa3490de5d601e7
+@(top)+1 L1-7
+> /**
+>  * id_down — the press: what was hit, and what gesture that starts
+>  *
+>  * Part of InDebug. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@handleDown+1 L26
+>     // When debug is off, only process input if tuning panels exist
+@handleDown+2 L31-40
+>     // ── 0. THE WORK WHEEL ─────────────────────────────────────────────
+>     // Drawn in RAW DEVICE space under the debug button (never inside the
+>     // panel view transform), so it is hit-tested in device px — and FIRST,
+>     // before panels and before the master slider. It sits over the canvas,
+>     // and a thing that is visible but not touchable breaks the one rule this
+>     // codebase keeps everywhere: visible ⟺ touchable.
+>     //
+>     // The wheel answers a tap; the ⚙️ on the Captain's card answers only a
+>     // HOLD. Rewriting the law the whole engine is judged against is not
+>     // something a stray finger gets to do.
+@handleDown+3 L52-56
+>     // ── 1. Check global master slider first ───────────────────────────
+>     // Touch is gated on the SAME predicate the renderer draws from
+>     // (MasterSliderRenderer.isActive): debug ON + panel mode + >=2 pinned.
+>     // Visible ⟺ touchable, always — no ghost, no dead pixel.
+>     // The global master is drawn OUTSIDE the view-zoom transform → RAW coords.
+@handleDown+4 L69-70
+>     // ── 2-4. Check panels ─────────────────────────────────────────────
+>     // Panels are drawn under the view transform → map pointer to panel-space.
+@handleDown+5 L75
+>     // ── SELECTION BOX — a real panel: icons, band drag, BR scale grip ──
+@handleDown+6 L86-87
+>         // BR grip → group SCALE: every member keeps its proportions, positions
+>         // stay relative to the box origin — the whole selection grows as one.
+@handleDown+7 L100
+>         // Band → group DRAG, exactly like dragging a panel by its title bar.
+@handleDown+8 L118
+>       // Get layout for this panel (needed for hit-testing)
+@handleDown+9 L124-129
+>       // ── Selection panel's own zoom-box/ticker/eye extras — checked
+>       // before anything else on THIS panel so they get first say on
+>       // their own turf (they sit ABOVE/BELOW the panel's normal bounds,
+>       // outside where the generic hit-test below even looks). No-op for
+>       // every other panel (hitTest only ever returns non-null for the
+>       // "selection" panel's own attached box/ticker/eye rects).
+@handleDown+10 L145-151
+>           // pan-up/down/left/right, zoom-in/zoom-out — TAP-TOGGLE, not a
+>           // hold: this fires once, immediately, same as eye/fit just
+>           // above. SelectionPanelExtras.toggleDirection() starts (or
+>           // stops) continuous movement that then runs on its own every
+>           // frame via update(dt) in main.js, independent of whether any
+>           // pointer is still touching the screen — no drag/hold state to
+>           // track here at all.
+@handleDown+11 L158-161
+>           // Grabbing the box or the ticker moves the WHOLE assembly —
+>           // "grouped for dragging" — exactly the same drag-start as
+>           // grabbing the panel's own title bar below, just reached from
+>           // a different rect.
+@handleDown+12 L185
+>       // ── Resize grip — bottom-right, checked FIRST before knob/master
+@handleDown+13 L204
+>       // ── 2. Check per-panel master slider ────────────────────────────

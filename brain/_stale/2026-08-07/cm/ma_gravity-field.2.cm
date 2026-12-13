@@ -1,0 +1,21 @@
+#part 2/2  @(top)+2 … @(top)+2  (1 blocks)
+#file ma_gravity-field.js js/physics/maps/dynamic/ma_gravity-field.js 22dad0c775d790eb444ea7bd50c571cacf7bbfbc
+@(top)+2 L46-63
+> // THE BARREL (nr_03 S.64), OBJECT shape (S.66).
+> //
+> // The seam this file already had is DEPOSIT vs GATHER — line 385 says so in
+> // its own words: "Gather-side API (hot path)". The split just makes the two
+> // sides separate files, so the hot path is a file you can open on its own
+> // instead of a region inside 627 lines.
+> //
+> // ASSEMBLED BY DESCRIPTOR, NOT BY Object.assign. This object has six getters
+> // — grid, near, splitR2, frontR2, scanRing and _cellBodiesLen — and several
+> // read ManualOverrides live. Object.assign INVOKES a getter and copies the
+> // RESULT, which would freeze `near` at whatever the knob said at boot and
+> // keep answering with it. That is the failure that left de_work-wheel.js
+> // throwing from 2026-07-31 to 2026-08-02.
+> //
+> // The barrel THROWS AT BOOT if two parts claim the same key.
+> //
+> // This path and this export are unchanged, so every import site was
+> // untouched.

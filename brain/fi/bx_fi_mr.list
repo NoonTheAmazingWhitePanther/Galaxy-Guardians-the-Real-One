@@ -1,0 +1,12 @@
+#date 2026-09-15  #version 1.013  #shard mr
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_mr.list
+mr_body-fields.js|js/core/maps/map-rule/|70|6c88|BodyFields
+mr_collision-fields.js|js/core/maps/map-rule/|19|e246|CollisionFields
+mr_force-field.js|js/core/maps/map-rule/|35|4596|ForceField
+mr_impact-field.js|js/core/maps/map-rule/|19|26f5|ImpactField
+mr_loose-fields.js|js/core/maps/map-rule/|24|8140|LooseFields
+mr_maprule.js|js/core/maps/map-rule/|147|6c14|MapRule
+mr_nova-fields.js|js/core/maps/map-rule/|34|a2fd|NovaFields
+mr_plane-fields.js|js/core/maps/map-rule/|45|cab6|PlaneFields
+mr_renter.js|js/core/maps/map-rule/|258|4248|Renter

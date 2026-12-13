@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file bt_world.js js/main/boot/bt_world.js 0e9c946fb3667937edc08fe0b1ead6664ddfc7ba
+@(top)+1 L1-2
+> // → bt_world.md#file
+> // @role: PHASE ONE — config into state, the module wake-ups, OpsLedger dimensions and the StatsLab engine sources. Nothing here touches the DOM

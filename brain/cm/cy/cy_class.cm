@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @classifyStore  (5 blocks)
+#file cy_class.js js/debug/ai/carry/cy_class.js 2d6989ca866f93a847617d06e458aaa17b64a653
+@(top)+1 L1-2
+> // → cy_class.md#file
+> // @role: PORTABILITY — what may cross to another machine and what must never. Produced by an audit asking whether anything in this engine is actually resolution-dependent
+@(top)+2 L5
+>   // → cy_class.md#rules
+@classifyKey L25
+> // → cy_class.md#classifykey
+@classifyKey+1 L34
+> // → cy_class.md#device-knobs
+@classifyStore L54
+> // → cy_class.md#classifystore

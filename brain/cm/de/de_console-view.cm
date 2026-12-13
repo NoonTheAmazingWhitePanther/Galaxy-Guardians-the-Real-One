@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @(top)+3  (3 blocks)
+#file de_console-view.js js/debug/de_console-view.js 2ab5efc94939f31396f805eb9fed569f8a6437b6
+@(top)+1 L1-2
+> // → de_console-view.md#file
+> // @role: THE BARREL for js/debug/console-view/. A DOM overlay on purpose — real backdrop-filter glass, a native input, native scroll — but every row wraps the SAME Governor the canvas panels build from
+@(top)+2 L10
+> // → de_console-view.md#parts
+@(top)+3 L21
+> // → de_console-view.md#asm

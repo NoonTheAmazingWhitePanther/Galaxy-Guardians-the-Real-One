@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @cmd_curve+1  (3 blocks)
+#file cv_curve.js js/debug/ai/curve/cv_curve.js 0b4e72b3e713f66a4301795d0382bdef7c66cbc3
+@(top)+1 L1-2
+> // → cv_curve.md#file
+> // @role: cmd_curve — sweep a knob across its range and read the shape of the cost
+@(top)+2 L7
+> // → cv_curve.md#curve
+@cmd_curve+1 L26
+>     // → cv_curve.md#cmd-curve

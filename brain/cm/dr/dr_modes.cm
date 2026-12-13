@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @onPageChange+1  (6 blocks)
+#file dr_modes.js js/debug/router/dr_modes.js d0c1d341578de7ce0b455ff2130e491d3bf404d8
+@(top)+1 L1-2
+> // → dr_modes.md#file
+> // @role: the master switch and the console/stats/edit modes, plus page changes. A part of DebugRouter, assembled by the barrel
+@toggleAll+1 L17
+>     // → dr_modes.md#toggleall
+@setConsoleMode L29
+>   // → dr_modes.md#modes
+@setConsoleMode+1 L35
+>     // → dr_modes.md#setconsolemode
+@setStatsMode+1 L61
+>       // → dr_modes.md#setstatsmode
+@onPageChange+1 L134
+>     // → dr_modes.md#onpagechange

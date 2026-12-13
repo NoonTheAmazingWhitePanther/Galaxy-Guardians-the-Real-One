@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @on  (5 blocks)
+#file de_graph-bake.js js/debug/de_graph-bake.js 7df561f386d07eb16071c64202f17b6d52d4f0d5
+@(top)+1 L1-2
+> // → de_graph-bake.md#file
+> // @role: GRAPHBAKE — a graph's animation harvested once into a strip atlas, playback one drawImage per frame. Lazy on purpose: the atlas fills in QueOps ms-slices rather than stalling for four seconds of animation
+@Bake L15
+> // → de_graph-bake.md#bake
+@ensure+1 L40
+>     // → de_graph-bake.md#ensure
+@play+1 L118
+>     // → de_graph-bake.md#play
+@on L149
+>   // → de_graph-bake.md#graphbake

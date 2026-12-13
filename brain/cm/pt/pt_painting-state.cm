@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file pt_painting-state.js js/paint/pt_painting-state.js 10b0fb0586445a2780458f3f3187aa2166fe1914
+@(top)+1 L1-2
+> // → pt_painting-state.md#file
+> // @role: the global painting toggle and the spray brush — three spread levels cycled by long press, radii in CSS px, the same space as BRUSH_SPACING

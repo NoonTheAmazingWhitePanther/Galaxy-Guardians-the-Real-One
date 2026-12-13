@@ -1,0 +1,35 @@
+#part 2/2  @setGuiEditMode … @repaste  (7 blocks)
+#file dr_modes.js js/debug/router/dr_modes.js 1e7063b2ea704b9a60a0965b169a0fb0eff0f46c
+@setGuiEditMode L117-122
+>   // Enter/exit THE GUI EDITOR — the 4th debug face (ma_html-gui-editor.js).
+>   // A DOM overlay like the console; panels hide the same snapshotted way so
+>   // the exact mix returns when the cycle comes back around. The editor
+>   // module is reached through window (set at its import) rather than a
+>   // direct import here — debug/* importing ui/maps would invert the layer
+>   // order this project keeps.
+@_armReveal L148-150
+>   // Per-page graph definitions — which metrics graph on which GraphPages page.
+>   // A page with no entry shows an empty state; metrics get real data as we point
+>   // the Stats engine at that subsystem (rendering + physics are wired today).
+@_armReveal+1 L166-170
+>     // THE WORK WHEEL's atlas rides the tail of the same conveyor — admitted
+>     // LAST, on purpose, exactly like the reserved WASM/Workers slots. Its
+>     // bake cost therefore lands in the same ledger as every panel. (Loading
+>     // it from the localStorage cache instead of baking scores ~0ms, which is
+>     // not the ledger lying — that IS what a cached atlas costs.)
+@_applyPage L176-182
+>   /**
+>    * Visibility is a product of TWO gates, never one:
+>    *   admitted (the Paster has pasted it into existence) AND
+>    *   on-page  (PanelPages says this category is what you're looking at)
+>    *
+>    * The selection panel is exempt from both — SelectionTool owns it.
+>    */
+@onPageChange L192
+>   /** PanelPages calls this on every turn. */
+@onPageChange+1 L197-199
+>     // A page that has never been opened has never been pasted — arm its own
+>     // ladder now. A page already fully admitted arms to an empty queue and
+>     // completes instantly, which costs nothing.
+@repaste L206
+>   /** Re-run the whole experiment from cold — the PASTER panel's REPASTE button. */

@@ -1,0 +1,32 @@
+#date 2026-09-15  #shard qo
+# anchor | file:line | kind
+qo_config.js@priority|js/core/que-ops/qo_config.js:17|m
+qo_config.js@fifo|js/core/que-ops/qo_config.js:18|m
+qo_config.js@lifo|js/core/que-ops/qo_config.js:19|m
+qo_config.js@deadline|js/core/que-ops/qo_config.js:20|m
+qo_cost.js@_costKey|js/core/que-ops/qo_cost.js:12|f
+qo_cost.js@_predictMs|js/core/que-ops/qo_cost.js:20|f
+qo_cost.js@_recordMs|js/core/que-ops/qo_cost.js:26|f
+qo_cost.js@_fitBudgetMs|js/core/que-ops/qo_cost.js:37|f
+qo_cost.js@_fitOn|js/core/que-ops/qo_cost.js:42|f
+qo_cost.js@_msOnly|js/core/que-ops/qo_cost.js:45|f
+qo_cost.js@_queueCap|js/core/que-ops/qo_cost.js:48|f
+qo_cost.js@_ageBoost|js/core/que-ops/qo_cost.js:51|f
+qo_cost.js@_maxDefers|js/core/que-ops/qo_cost.js:52|f
+qo_lane.js@_postLaneOn|js/core/que-ops/qo_lane.js:7|f
+qo_lane.js@_postPad|js/core/que-ops/qo_lane.js:10|f
+qo_lane.js@_postBudgetMs|js/core/que-ops/qo_lane.js:15|f
+qo_lane.js@_laneAdmits|js/core/que-ops/qo_lane.js:26|f
+qo_lane.js@_laneInfo|js/core/que-ops/qo_lane.js:37|f
+qo_lane.js@_laneReset|js/core/que-ops/qo_lane.js:50|f
+qo_life.js@_resetStats|js/core/que-ops/qo_life.js:8|f
+qo_life.js@_updateFPS|js/core/que-ops/qo_life.js:25|f
+qo_life.js@_adaptCoolingState|js/core/que-ops/qo_life.js:35|f
+qo_life.js@_maintainQueueSize|js/core/que-ops/qo_life.js:50|f
+qo_life.js@_init|js/core/que-ops/qo_life.js:65|f
+qo_queue.js@_settle|js/core/que-ops/qo_queue.js:14|f
+qo_queue.js@_discard|js/core/que-ops/qo_queue.js:20|f
+qo_queue.js@_add|js/core/que-ops/qo_queue.js:25|f
+qo_queue.js@_beginGhostCapture|js/core/que-ops/qo_queue.js:60|f
+qo_queue.js@_endGhostCapture|js/core/que-ops/qo_queue.js:61|f
+qo_tick.js@_tick|js/core/que-ops/qo_tick.js:13|f

@@ -1,0 +1,28 @@
+#part 2/2  @load … @isManual  (5 blocks)
+#file ma_knob-list.js js/ui/maps/ma_knob-list.js eaa7ac1b9b4d7ff42be9ab29f6242f2e124cc6a7
+@load L90-91
+>   // Lazy harvest — same manifest, same files, same failure mode as the
+>   // PanelLoader (one bad file is skipped, never fatal).
+@load+1 L106
+>           // THE READINGS — same pass, second crop. Dotted, non-data paths only.
+@load+2 L114-126
+>             // ── THE LADDER ROWS (2026-07-26) ────────────────────────────────
+>             // A profileButtons row is two different things wearing one type.
+>             // With a `profileTarget` (or button entries carrying `profile`)
+>             // it is a PROFILE switch — MAX/BALANCE/MIN, LONG/NORMAL/SHORT —
+>             // which sets many values at once and is not a knob at all. With a
+>             // `variable` and plain numeric labels it is a discrete LADDER on
+>             // one ManualOverrides key: 30/60/120, 60/120/240/480/960. That
+>             // second shape is a knob by every definition this module uses, it
+>             // just steps along named rungs instead of by an increment, and
+>             // Governor already speaks that language via `spec.steps`.
+>             //
+>             // Three knobs were invisible to the catalog because of this:
+>             // inputSkipBase, physicsSkipBase, renderSkipBase.
+@governor L165-167
+>   // The one hand. resolveVariable's ManualOverrides special-case gives the
+>   // Governor a reset() door, so idle() truly returns the knob to AUTO in
+>   // the store — not just in this instance's flag.
+@isManual L179-180
+>   // Truth for display comes from the STORE, not a Governor instance's
+>   // local flag — the store's isManual is what the engine actually obeys.

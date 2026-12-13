@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard id
+# module | role
+id_down.js|THE PRESS — one ordered chain of stages, first hit wins; this file decides the order and nothing else
+id_move.js|the drag itself. A part of InDebug, assembled by the barrel
+id_state.js|every pointer, drag and resize field the gesture machine holds. A part of InDebug, assembled by the barrel
+id_up.js|the release, and what it commits. A part of InDebug, assembled by the barrel
+id_util.js|the input surface's shared constants and helpers, lifted verbatim

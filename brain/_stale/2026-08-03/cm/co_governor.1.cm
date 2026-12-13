@@ -1,0 +1,66 @@
+#part 1/11  @(top)+1 … @renderPath+3  (8 blocks)
+#file co_governor.js js/core/co_governor.js c4d1bb491169294450707737d65279f669604a8b
+@(top)+1 L1-6
+> /**
+>  * js/core/co_governor.js
+>  * UNIFIED GOVERNOR — Single source of truth for ALL auto/manual control.
+>  * Replaces PhysicsGovernor, RenderGovernor, and QueOps governor methods.
+>  * Fully restored — no logic removed.
+>  */
+@(top)+2 L8
+> // ── Variable Registry ─────────────────────────────────────────────────────
+@resolveVariable+1 L48-51
+>   // Special case: ManualOverrides.<key>.value
+>   // Writing must go through ManualOverrides.set() so isManual is updated.
+>   // The Governor '=' button calls variable.set(autoValue) but we want reset —
+>   // Governor.idle() handles that separately via the 'manualKey' hint below.
+@set+1 L87-113
+> /**
+>  * ══ THE RENDER PATH NAMES (Noon 2026-07-27) ═══════════════════════════════
+>  *
+>  * `renderMode` used to be a 0/1 flag with its meaning written three times —
+>  * once in the registry comment, once in the droplist button, once in the AI
+>  * console's closing line — and the three had already begun to disagree. It is
+>  * now a THREE-state selector with ONE table, declared beside the knob it
+>  * describes, because a value's name belongs to the value and not to whichever
+>  * surface happens to be printing it today.
+>  *
+>  * The three are not invented: they are exactly the three legs the `pixels`
+>  * shootout has always raced (de_ai-console.js), so the benchmark and the
+>  * button now speak the same words.
+>  *
+>  *   0 HARDWARE FULL     leg A — drawImage. The GPU blits.
+>  *   1 SOFTWARE FULL     leg B — the pixel verse, ONE union upload.
+>  *   2 SOFTWARE DIVIDED  leg C — the pixel verse, N disjoint uploads.
+>  *
+>  * Which one wins is a MEASUREMENT (§18) and a property of the DEVICE, not of
+>  * this code. Run `pixels` on the POCO and read the verdict before believing
+>  * any of them.
+>  *
+>  * NOT YET CONSUMED — stated plainly so nobody has to discover it twice: no
+>  * module in js/rendering/ reads `renderMode`. The knob, the button and the
+>  * panel are all honest about each other; the renderer has not been taught to
+>  * obey them yet. This table is the vocabulary that wiring will use.
+>  */
+@renderPath L123
+> /** The live path record, always a real entry \u2014 an out-of-range knob reads as 0. */
+@renderPath+1 L129
+> // ── Unified Manual Override State ─────────────────────────────────────────
+@renderPath+2 L131
+>   // Physics
+@renderPath+3 L136-150
+>   // Render
+>   // ── RENDER SCALE (2026-07-18, Noon) ────────────────────────────────────
+>   // THE RESOLUTION KNOB, revived. RESOLUTION_MULT sat in co_config.js and was
+>   // referenced by nothing in 130 files — a dial wired to no shaft; it was
+>   // finally DELETED 2026-07-26, so this paragraph is history, not a map. resize()
+>   // used PIXEL_RATIO_CAP instead, which is a CEILING, not a control: it can
+>   // only ever clip a high-dpr device down to 2 and does nothing at all on a
+>   // device already at or below the cap.
+>   //
+>   // This is the control. Effective dpr = min(devicePixelRatio, cap) × scale,
+>   // so 1.0 always means "exactly what the system picked for this screen" and
+>   // the ladder moves either way from there. Down is the cheap direction and
+>   // it is quadratic: 0.5 draws a QUARTER of the pixels, which on a fill-bound
+>   // frame is the largest single lever in the engine. Up is for taking a clean
+>   // screenshot or for hardware that can afford supersampling.

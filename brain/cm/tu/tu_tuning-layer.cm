@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @count+1  (3 blocks)
+#file tu_tuning-layer.js js/tuning/tu_tuning-layer.js eb4abd610e8ef63da3ab0b404665e806cb7c6dd9
+@(top)+1 L1-2
+> // → tu_tuning-layer.md#file
+> // @role: draws pinned panels every rAF whether or not the debug overlay is on. Panels are never duplicated — the SAME Panel instance is reused, this only keeps the list
+@drawAll+1 L38
+>     // → tu_tuning-layer.md#drawall
+@count+1 L62
+> // → tu_tuning-layer.md#panel

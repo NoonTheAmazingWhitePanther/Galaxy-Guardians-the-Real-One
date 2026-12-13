@@ -1,0 +1,31 @@
+#part 2/2  @setMachine … @renderPathName  (7 blocks)
+#file gv_overrides.js js/core/governor/gv_overrides.js 0d27a63139a3f18d7e089af2926b22776290bc0f
+@setMachine L126-133
+>   /**
+>    * THE MACHINE DOOR (Origin Law). Identical write + undo + manual
+>    * precedence, but origin 'machine': PrefsStore.collect() refuses to
+>    * persist it, so an experiment's knob state dies with the run (or with
+>    * the app — a mid-run kill leaves nothing behind). Silent on the update
+>    * stack on purpose: a benchmark ladder marching five knobs through five
+>    * rungs is not fifteen green announcements.
+>    */
+@reset L143
+>   // reset() — back to AUTO. Called when user presses '=' button.
+@resetAllVariables L156-158
+>   // resetAllVariables() — flip EVERY data entry back to AUTO in one shot.
+>   // Skips methods and accessor/proxy keys (e.g. renderFrameSkipProxy) so it
+>   // only ever touches the real { isManual, value } records and can't throw.
+@resetAllVariables+1 L169
+>     // §24 GREEN — one line for the whole sweep, never one per knob.
+@_proxy L181-183
+>   // resolveVariable-compatible accessors keyed by override name.
+>   // Path "ManualOverrides.renderFrameSkip.value" calls set() on write,
+>   // ensuring isManual is flipped automatically.
+@renderFrameSkipProxy L193
+>   // Expose named proxies so resolveVariable('ManualOverrides.renderFrameSkip.value') works
+@renderPathName L196-200
+>   // THE RENDER PATH, in words. A panel row showing "1" says nothing; a row
+>   // saying SOFTWARE FULL says the whole thing. resolveVariable dot-walks any
+>   // Module.prop, so a getter here is directly bindable from a panel JSON —
+>   // and collect()/residue()/resetAllVariables() all skip it (it is a string,
+>   // not a { isManual, value } record).

@@ -1,0 +1,4 @@
+#date 2026-09-15  #version 1.013  #shard tu
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_tu.list
+tu_tuning-layer.js|js/tuning/|71|eb4a|TuningLayer,default

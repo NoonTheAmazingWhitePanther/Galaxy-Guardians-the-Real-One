@@ -1,0 +1,13 @@
+#date 2026-09-15  #version 1.013  #shard dr
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_dr.list
+dr_arrange.js|js/debug/router/|76|a7cb|arrange
+dr_data.js|js/debug/router/|133|74b1|data
+dr_dock.js|js/debug/router/|140|83aa|dock
+dr_draw.js|js/debug/router/|304|a3f2|draw
+dr_faces.js|js/debug/router/|91|3e94|FACE_PANELS,FACE_CONSOLE,FACE_KNOBS,FACE_GUIEDIT,FACE_STATS,PAGES,FACES,pageNumber,faceOfPage,pageOf,isFace,faceFromFlags,faces,default
+dr_layout.js|js/debug/router/|142|b7a2|layout
+dr_modes.js|js/debug/router/|199|a1c3|modes
+dr_selection.js|js/debug/router/|112|c589|selection
+dr_shell.js|js/debug/router/|217|f7f0|shell
+dr_util.js|js/debug/router/|58|de5f|-

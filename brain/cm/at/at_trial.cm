@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_pickKey  (2 blocks)
+#file at_trial.js js/debug/auto-tuner/at_trial.js b511f76a6ac544b99b764e650aa2957953338329
+@(top)+1 L1-2
+> // → at_trial.md#file
+> // @role: picking a knob, proposing a candidate from its ladder, and putting it back if the trial failed
+@_pickKey L7
+>   // → at_trial.md#trial

@@ -1,0 +1,68 @@
+#part 2/3  @(top)+4 … @representable+2  (12 blocks)
+#file co_scale.js js/core/co_scale.js ba68876ec1fc0be543e945ccba5e13373602e44b
+@(top)+4 L95-104
+> /**
+>  * THE SOURCE STAMP — the engine constants this file was last reasoned against.
+>  * `constants()` derives live and cannot go stale, but the WORKED NUMBERS in the
+>  * header comment can, and a reader trusts those. scripts/audit.mjs (audit 8)
+>  * compares these to the live values and fails if they have moved, which is the
+>  * signal to re-run the derivation and update the prose.
+>  *
+>  * SUN.radius is deliberately NOT stamped: it is the design dial (see
+>  * `representable()`), and changing it is expected rather than alarming.
+>  */
+@sources L113
+>   /** The engine constants this scale is derived FROM. Audit 8 watches these. */
+@constants L123-127
+>   /**
+>    * THE THREE CONSTANTS, derived live.
+>    * @returns {{L:number, K:number, T:number, tickSeconds:number}}
+>    *   L metres/px · K kg per mass unit · T real seconds per engine second
+>    */
+@metres L136
+>   // ── Unit conversions. The whole point of the file. ──────────────────────
+@subPixelMetres L146
+>   /** Metres per SUB-pixel, at the 0.01 px sub-division. */
+@gravityAt L149-152
+>   /**
+>    * Real gravitational acceleration at a world distance, in m/s².
+>    * The conversion factor is L/T² — px per engine-s² into m per real-s².
+>    */
+@orbitalSpeedAt L160
+>   /** Real circular-orbit speed at a world distance, in m/s. */
+@orbitalPeriodAt L168
+>   /** Real orbital period at a world distance, in real seconds. */
+@star L174
+>   /** What the sun's mass and radius come to in SI, plus its density class. */
+@representable L193-215
+>   /**
+>    * ═══ WHAT SUN.radius ACTUALLY CONTROLS ═══════════════════════════════
+>    *
+>    * Not the star. Because `constants()` pins the radius through the ruler
+>    * (L = R_sun/Re) AND solves T so the mass comes out exactly M_sun, the
+>    * density is M_sun/((4/3)πR_sun³) — a constant — at EVERY value of
+>    * SUN.radius. The star is always our Sun. There is no target to hit.
+>    *
+>    * (An earlier draft of this file had a `solarTarget()` that computed the
+>    * radius needed to "become" sun-like. It was incoherent: it inverted a
+>    * formula whose answer is always 1. Recorded because the mistake is
+>    * instructive — the density conclusion from the T=1 draft, that this
+>    * engine is a white dwarf, was an artifact of the undeclared time scale
+>    * and does NOT survive the correction. Do not quote it.)
+>    *
+>    * What SUN.radius genuinely sets is METRES PER PIXEL, and therefore what
+>    * can be REPRESENTED. A soft body needs roughly 3 particles across to have
+>    * a mesh at all (PARTICLE_R = 9 px), so ~27 px is the smallest honest body.
+>    * Anything whose true radius falls below that cannot be simulated here —
+>    * only drawn as a dot, which would be a lie under §13.
+>    *
+>    * This is the real design dial, so this is what the method reports.
+>    */
+@representable+1 L227-228
+>       // 1e-9 epsilon: a body sized exactly at the floor is meshable. Without
+>       // it, Earth at the derived radius reports 27.00 px and STILL fails.
+@representable+2 L237-240
+>       // What SUN.radius would make Earth meshable, if that is the goal.
+>       // CEILING, not the raw value: the exact figure is 2948.35, and 2948 px
+>       // leaves Earth at 26.997 px — marginally under the floor and reported as
+>       // unsimulatable. A target you can type must already be on the safe side.

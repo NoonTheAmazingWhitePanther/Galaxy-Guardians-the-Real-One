@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @down+1  (4 blocks)
+#file ai_frame.js js/debug/ai/ai_frame.js 761db998ea5750ee3481993fe7b8ccdccadf2b0a
+@(top)+1 L1-2
+> // → ai_frame.md#file
+> // @role: where the console sits, how big it is, and remembering — position and size are user preferences like every other change. THE CENTRE IS THE CENTRE: the middle of the slab is the middle of the screen, not a bottom pin
+@_frameApply+1 L34
+>     // → ai_frame.md#frameapply
+@_frameInit+1 L58
+>     // → ai_frame.md#frameinit
+@down+1 L61
+>       // → ai_frame.md#down

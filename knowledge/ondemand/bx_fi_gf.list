@@ -1,0 +1,9 @@
+#date 2026-09-15  #version 1.013  #shard gf
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_gf.list
+gf_consts.js|js/physics/maps/dynamic/gravity-field/|18|d7ec|SOFT,BASE_COLS,CELL_PX,_v3,_seen,_mkFrame
+gf_deposit.js|js/physics/maps/dynamic/gravity-field/|131|eb51|DEPOSIT
+gf_gather.js|js/physics/maps/dynamic/gravity-field/|122|1387|GATHER
+gf_overlay.js|js/physics/maps/dynamic/gravity-field/|96|909f|OVERLAY
+gf_state.js|js/physics/maps/dynamic/gravity-field/|77|e71e|STATE
+gf_update.js|js/physics/maps/dynamic/gravity-field/|90|62a6|UPDATE

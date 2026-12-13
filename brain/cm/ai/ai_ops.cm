@@ -1,0 +1,19 @@
+#part 1/1  @(top)+1 … @cmd_rest+1  (8 blocks)
+#file ai_ops.js js/debug/ai/ai_ops.js f7fbbded839658177b4bdf49babbb8fb80a0b82f
+@(top)+1 L1-2
+> // → ai_ops.md#file
+> // @role: run control, recipes, warming and settling. A part of AiConsole, assembled by the barrel
+@(top)+2 L8
+> // → ai_ops.md#ops
+@cmd_run+1 L42
+>     // → ai_ops.md#cmd-run
+@cmd_sweep+1 L78
+>           // → ai_ops.md#cmd-sweep
+@_iterate+1 L116
+>     // → ai_ops.md#iterate
+@cmd_warm+1 L169
+>     // → ai_ops.md#cmd-warm
+@_stabilize+1 L226
+>       // → ai_ops.md#stabilize
+@cmd_rest+1 L254
+>     // → ai_ops.md#cmd-rest

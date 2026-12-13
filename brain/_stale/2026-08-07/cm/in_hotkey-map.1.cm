@@ -1,0 +1,69 @@
+#part 1/2  @(top)+1 … @bind+1  (5 blocks)
+#file in_hotkey-map.js js/input/in_hotkey-map.js 7839fcdc1cbc4d196cb102a453f9db701a6f06fb
+@(top)+1 L1-52
+> /**
+>  * in_hotkey-map.js — KEYS BIND TO ACTIONS
+>  * ═══════════════════════════════════════════════════════════════════════════
+>  *
+>  * Replaces `bu_button-definitions.js`, deleted 2026-07-26.
+>  *
+>  * ── WHY THE OLD FILE HAD TO GO ─────────────────────────────────────────────
+>  *
+>  *   It declared 12 buttons with their own onTap/onLongPress AND a hotkey. It
+>  *   was never imported, so `ButtonRegistry` was empty and none of it ran —
+>  *   but the deeper problem was that every one of those 12 buttons ALREADY had
+>  *   a live owner elsewhere (main.js for five, in_ui.js for two,
+>  *   ui_canvas-satellites.js for five). The file was a second implementation
+>  *   of behaviour that existed, and being unrun, it drifted from the original
+>  *   with nobody to notice:
+>  *
+>  *     dbg-closeall  live: TetrisFan.toggle(router)   old: TetrisFan.open()
+>  *     dbg-reset     live: DebugRouter.undo()         old: DebugRouter.undoLayout()
+>  *
+>  *   `open()` reads `this._router`, which only `toggle(router)` ever sets —
+>  *   so the hotkey would have opened the fan with no router and never closed
+>  *   it. And `undo()` reverts a KNOB while `undoLayout()` reverts a PANEL
+>  *   LAYOUT: the same ↶ button would have meant two different things
+>  *   depending on whether you tapped it or pressed its key. Switching the file
+>  *   on would have shipped both bugs at once.
+>  *
+>  * ── THE REPLACEMENT: BIND KEYS TO ACTIONS, NOT TO BUTTONS ──────────────────
+>  *
+>  *   The mistake was binding a key to a BUTTON, because a button is a place
+>  *   and a place needs its own copy of the act. `InDroplist` is already the
+>  *   engine's one registry of ACTS — every entry carries `fn`, `probe`,
+>  *   `state`, `desc`, and the GUI grid already places them as buttons. So a
+>  *   hotkey becomes one more way to reach the same single implementation:
+>  *
+>  *       grid button ─┐
+>  *                    ├─→ InDroplist entry ─→ the act
+>  *       hotkey ──────┘
+>  *
+>  *   There is now nothing to drift, because there is nothing to duplicate. It
+>  *   also means every action Noon can ADD as a button, he can BIND as a key,
+>  *   from the same picker — which is exactly the ask.
+>  *
+>  * ── PERSISTED AND USER-OWNED ───────────────────────────────────────────────
+>  *
+>  *   The map is `key -> droplist action id`, saved to localStorage. Defaults
+>  *   are seeded once and are then the user's to change: rebinding is a first
+>  *   class act, not a config-file edit. `reset()` restores the seed.
+>  *
+>  *   ONE KEY, ONE ACTION. Binding a key that is already taken REPLACES the old
+>  *   binding and says so, rather than silently stacking two acts on one key —
+>  *   which is the failure this whole file exists to end.
+>  */
+@(top)+2 L57-58
+> // Seeded once. Chosen to avoid every key InKeyboard already owns
+> // (w a s d W A S D z = + - 0 f escape tab) — see in_keyboard.js.
+@list L89
+>   /** Every binding, newest concept first: [{ key, id, entry }] */
+@bind L99-103
+>   /**
+>    * Bind a key to an action. ONE KEY, ONE ACTION — an existing binding on
+>    * that key is replaced and reported, never stacked.
+>    * @returns {{ok:boolean, replaced:?string, movedFrom:?string}}
+>    */
+@bind+1 L107-108
+>     // An action holds at most ONE key too, so binding it again MOVES it
+>     // rather than leaving a stale second key that also fires.

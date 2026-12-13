@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @headerIcons  (4 blocks)
+#file de_panel-style.js js/debug/de_panel-style.js 2ab0142ff9f637ca5501b44e9b5466496f64298d
+@(top)+1 L1-2
+> // → de_panel-style.md#file
+> // @role: PANEL SETTINGS — the single writer of DEBUG_STATE.style and .scale, so every panel inherits a change at once. Values are SCALES not pixels, and sizing is separate from the pure view zoom
+@(top)+2 L6
+> // → de_panel-style.md#base
+@im L35
+>     // → de_panel-style.md#apply
+@headerIcons L63
+> // → de_panel-style.md#headericons

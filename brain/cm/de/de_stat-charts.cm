@@ -1,0 +1,19 @@
+#part 1/1  @(top)+1 … @draw  (8 blocks)
+#file de_stat-charts.js js/debug/de_stat-charts.js ebeadc821e13bca8c71d5851104a09f0a1c1ef44
+@(top)+1 L1-2
+> // → de_stat-charts.md#file
+> // @role: the four ways a reading draws itself — pure renderers, no state and no panel knowledge. How a reading LOOKS, divorced from where it lives (GraphPanel) and what the number is (StatsLab)
+@_palette L18
+> // → de_stat-charts.md#palette
+@drawLine L28
+> // → de_stat-charts.md#drawline
+@drawColumns L46
+> // → de_stat-charts.md#drawcolumns
+@drawRows L65
+> // → de_stat-charts.md#drawrows
+@drawPie L84
+> // → de_stat-charts.md#drawpie
+@_barData L117
+> // → de_stat-charts.md#bardata
+@draw L140
+>   // → de_stat-charts.md#statcharts

@@ -1,0 +1,54 @@
+#part 2/4  @wakeTick+1 … @markHot+5  (12 blocks)
+#file co_dormancy.js js/core/co_dormancy.js 715eb4603a69c02b28b350458cccf63090a97b47
+@wakeTick+1 L97-104
+>   // Called once per frame from main.js; self-throttles.
+>   // TICK-BASED CADENCE (×12 tunneling fix, 2026-07-12): the old wall-clock
+>   // throttle alone breaks at speed multipliers — at ×12, 180ms of wall time
+>   // is ~130+ sim ticks, LONGER than the whole classified horizon, so bodies
+>   // ran off the end of expired classifications and coasted blind through
+>   // collision points. Now the scan also fires whenever the sim has advanced
+>   // a third of the horizon since the last scan, whichever comes first —
+>   // classifications can never expire faster than they refresh, at any speed.
+@wake L118-119
+>   /** Force-wake a body NOW (e.g. a swept coast step detected a crossing):
+>    *  exact stepping resumes immediately; the next classify() re-evaluates. */
+@classify+1 L131
+>     // Live knobs — dial these at runtime to trade "too hot" vs "too cold".
+@classify+2 L139-141
+>     // Cap how far ahead we classify, INDEPENDENT of how deep the cache runs.
+>     // Scanning the full 1000-deep buffer flags almost everything hot, because
+>     // over a long enough horizon every body eventually drifts near another.
+@classify+3 L146
+>     // Collect the sampled window ticks that actually exist in the buffer.
+@classify+4 L155-156
+>     // Per-body: bounding radius (from first snap) + trajectory of centroids
+>     // + an inflated window-AABB for broad-phase.
+@classify+5 L177
+>     // Fresh state — everyone cold until a predicted event proves otherwise.
+@markHot+1 L186
+>     // ── Sun proximity (per body) ──
+@markHot+2 L195-198
+>     // ── Body-body close approach (broad-phase AABB → narrow min-distance) ──
+>     // Same law as the live collision pass: radius/proximity checking is
+>     // SELF-PLANE ONLY — cross-plane bodies can't collide, so they must never
+>     // wake each other. Plane is stable across the window (spawn invalidates).
+@markHot+3 L222-234
+>     // ── FIELD SENSES (THE ABSORPTION LAW — the fields join the oracle) ──
+>     // The oracle PREDICTS from the cached future; the fields REMEMBER the
+>     // present. Senses only ever VETO cold — they mark hot, never colder,
+>     // so they can only make Stage 2 safer.
+>     //   · contact — smoothed collision presence at the body's current and
+>     //     mid-window position. A coasting body isn't colliding, so contact
+>     //     nearby means SOMEONE ELSE is — busy neighborhood, stay awake.
+>     //   · threat — smoothed "someone was recently here", absorbed at the
+>     //     body's FUTURE path samples (mid + end). "Am I heading into
+>     //     recently-busy space?" Reading ahead also dodges the self-trail:
+>     //     my own threat is behind me, my path is ahead. Bodies that barely
+>     //     move are skipped (they'd read their own cell — and their own
+>     //     threat decays away anyway, but the guard keeps it honest).
+@markHot+4 L279-280
+>     // Rebuild the id-keyed view — Stage 2's only safe read (see comment on
+>     // _byId above). Cheap: one pass, N entries, already have everything.
+@markHot+5 L286-287
+>     // Hygiene: drop coast-phase counters for ids no longer tracked (body
+>     // died, or aged out) — keeps the map from growing over a long session.

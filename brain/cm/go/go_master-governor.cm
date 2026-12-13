@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file go_master-governor.js js/core/governors/go_master-governor.js d67fa3e1ff37bd77d7de0e20335df3348b5199f2
+@(top)+1 L1-2
+> // → go_master-governor.md#file
+> // @role: THE GLOBAL MASTER — the master channel in the DJ metaphor. Scales every per-panel master together while maintaining their ratios

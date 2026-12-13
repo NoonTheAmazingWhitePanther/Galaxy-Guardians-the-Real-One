@@ -1,0 +1,204 @@
+/* @gg-stamp
+   SYANIN 1.008 · authored 2026-08-23 · the Legend page overlay
+@gg-stamp */
+/* → 01c_legend.md#file
+ * @role: THE LEGEND PAGE — full-screen wiki overlay. Every colour is a --win-*
+ * token 01b_window.css already declares (ru_08 — one producer of the window's
+ * palette, not a second one for this page). Nothing here invents a colour.
+ */
+
+.gg-legend {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    flex-direction: column;
+    background: var(--win-tools-bg);
+    color: var(--win-text);
+}
+
+.gg-legend__head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--win-edge-faint);
+    background: var(--win-chips-bg);
+}
+
+.gg-legend__title {
+    font: 700 13px var(--win-chrome-font);
+    color: var(--win-text-bright);
+}
+
+.gg-legend__close {
+    cursor: pointer;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--win-control-bg);
+    color: var(--win-text-bright);
+}
+
+.gg-legend__levels {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 6px 12px;
+    border-bottom: 1px solid var(--win-edge-faint);
+}
+
+.gg-legend__lvl {
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font: 600 10px var(--win-chrome-font);
+    color: var(--win-text);
+    background: var(--win-control-bg);
+    opacity: 0.55;
+}
+
+/* → 01c_legend.md#lvl-on
+ * --win-accent-ink IS THE REAL TOKEN. A first draft referenced
+ * --win-accent-strong, which 01b_window.css does not declare — the CSS
+ * fallback (`var(x, y)`) would have silently degraded the "on" state to look
+ * IDENTICAL to "off," so the toggle would have rendered with no visible
+ * selection at all and nothing would have thrown to say so. Caught by reading
+ * 01b_window.css's real declarations rather than trusting the fallback to
+ * cover the gap. */
+.gg-legend__lvl--on {
+    opacity: 1;
+    background: var(--win-accent-ink);
+    color: var(--win-tools-bg);
+}
+
+/* → 01c_legend.md#sticky
+ * THE CURRENT-CONTEXT HEADING. Sits between the level toggle and the
+ * scrolling body, always visible, updated by IntersectionObserver
+ * (lg_view.md#sticky) rather than pinned with position:sticky inside the
+ * scroller — a fixed bar outside the scroll region can never visually jitter
+ * against the content it is describing. */
+.gg-legend__sticky {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    font: 700 10px var(--win-chrome-font);
+    letter-spacing: 0.04em;
+    color: var(--win-text-bright);
+    background: var(--win-control-bg);
+    border-bottom: 1px solid var(--win-edge-faint);
+}
+
+.gg-legend__body {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 10px 12px 24px;
+    -webkit-overflow-scrolling: touch;
+    /* Real, selectable, copyable text — the browser default. Nothing in this
+     * file sets user-select, which is the whole point (lg_view.md#why). */
+}
+
+.gg-legend__toc {
+    margin-bottom: 14px;
+    padding: 8px 10px;
+    border: 1px solid var(--win-edge-faint);
+    border-radius: 8px;
+    background: var(--win-chips-bg);
+}
+
+.gg-legend__toclabel {
+    font: 700 10px var(--win-chrome-font);
+    letter-spacing: 0.05em;
+    color: var(--win-text-bright);
+    margin-bottom: 6px;
+}
+
+.gg-legend__toclist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.gg-legend__tocitem {
+    cursor: pointer;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font: 600 10px var(--win-chrome-font);
+    color: var(--win-text);
+    background: var(--win-control-bg);
+}
+
+.gg-legend__sec {
+    margin-bottom: 14px;
+    scroll-margin-top: 4px;
+}
+
+.gg-legend__h {
+    font: 700 12px var(--win-chrome-font);
+    color: var(--win-text-bright);
+    margin-bottom: 3px;
+}
+
+.gg-legend__p {
+    font: 400 12px/1.5 var(--win-chrome-font);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--win-text);
+}
+
+/* → 01c_legend.md#split
+ * THE SPLIT PANES. .gg-win__log KEEPS ITS OWN CLASS AND EVERY RULE
+ * 01b_window.css ALREADY GIVES IT — this only adds a row wrapper and a
+ * sibling pane, it does not restyle the transcript itself (ru_08, one
+ * producer of what the log looks like).
+ */
+
+.gg-win__logs {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: row;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.gg-win__logs .gg-win__log {
+    flex: 1 1 100%;
+    min-width: 0;
+}
+
+.gg-win__logs--split .gg-win__log {
+    flex: 1 1 50%;
+    border-right: 1px solid var(--win-edge-faint);
+}
+
+.gg-win__logside {
+    flex: 1 1 50%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--win-chips-bg);
+}
+
+.gg-win__logside-head {
+    flex: 0 0 auto;
+    padding: 6px 8px;
+    font: 700 10px var(--win-chrome-font);
+    letter-spacing: 0.03em;
+    color: var(--win-text-bright);
+    border-bottom: 1px solid var(--win-edge-faint);
+}
+
+.gg-win__logside-body {
+    flex: 1 1 auto;
+    overflow: auto;
+    padding: 6px 8px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.gg-win__logside-row {
+    padding: 4px 0;
+    font: 400 11px/1.4 var(--win-chrome-font);
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--win-text);
+    border-bottom: 1px solid var(--win-edge-faint);
+}

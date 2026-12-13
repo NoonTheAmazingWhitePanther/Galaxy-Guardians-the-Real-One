@@ -1,0 +1,26 @@
+#part 2/2  @_debugOn+7 … @reset+1  (5 blocks)
+#file de_physics-counter.js js/debug/de_physics-counter.js 84dd17e911a1dec8d3032c4804cda810a6e55348
+@_debugOn+7 L98-104
+>   // BUG FIX: these two feed PhysicsGov.feedChaos() every frame (see
+>   // main.js — _phChaos reads them unconditionally, not just when debug is
+>   // open) to drive the AUTO substep count (4 → 16) that's supposed to
+>   // scale physics fidelity up during collision-heavy moments. Gating them
+>   // behind _debugOn() meant that adaptation silently never ran for any
+>   // real player — only while a developer happened to have the debug
+>   // console open. They must always count, in every game.
+@active L107-112
+>   // active() — THE GATE, READ ONCE. A hot loop that wants to count must not
+>   // call add() per item (§42, the instrument may not consume what it
+>   // measures). It samples this ONCE at the top of the pass, keeps plain
+>   // module locals, and flushes them with one add() at the bottom. Exposed
+>   // because _debugOn() is module-private and every caller was otherwise
+>   // going to invent its own copy of the test — which is R.0's lone wolf.
+@add L115-117
+>   // add() — single increment point. Load-bearing keys (see _LIVE_KEYS)
+>   // always count; the rest are debug-display-only and stay gated by
+>   // masterEnabled so they cost nothing in a normal game.
+@total L123
+>   // total — sum of all stat values, used by panel header
+@reset+1 L135-136
+> // THE READ DOOR — the AI console's `js <expr>` verb can only report what is
+> // reachable from window. A check that cannot be READ cannot be automated.

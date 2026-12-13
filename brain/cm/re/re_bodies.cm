@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @drawNormal+1  (3 blocks)
+#file re_bodies.js js/rendering/re_bodies.js 3eb56990c0366947bdd72a783579cf045a2c7f87
+@(top)+1 L1-2
+> // → re_bodies.md#file
+> // @role: the soft bodies — hull, springs, particles, atmosphere. Every createRadialGradient sits behind a finite guard, because one NaN coordinate throws IndexSizeError and takes the frame with it
+@drawBody+1 L24
+>     // → re_bodies.md#drawbody
+@drawNormal+1 L55
+>       // → re_bodies.md#drawnormal

@@ -1,0 +1,62 @@
+#part 1/2  @(top)+1 … @mkBtn+3  (10 blocks)
+#file ai_shell.js js/debug/ai/ai_shell.js 0039279c26563bc543520340843f714ea5593cd6
+@(top)+1 L1-7
+> /**
+>  * ai_shell — the window itself: state, build, submit, dispatch
+>  *
+>  * Part of AiConsole. Assembled by the barrel, which Object.assigns every part
+>  * onto one object, so `this` still reaches across the whole thing.
+>  * Bodies were MOVED, not rewritten.
+>  */
+@(top)+2 L20-22
+>   // THE TODO LIST's state. _busy guards a single measurement; _running
+>   // guards the whole queue, so STOP can end a plan without killing the
+>   // command already in flight midway through its sampling window.
+@toggle L30
+>   // ── Lifecycle ──────────────────────────────────────────────────────────
+@open+1 L39-50
+>     // ── THE KEYBOARD DOES NOT COME UP UNINVITED (Noon, 2026-08-04) ────────
+>     // This used to focus the prompt 60ms after opening, which raised
+>     // Android's keyboard every single time the console appeared — covering
+>     // half the screen before the user had decided they wanted to type.
+>     //
+>     // THE RULE, and it is general (nr_01 O.6f): OPENING A SURFACE IS NOT
+>     // ASKING TO TYPE. A field is focused when the user taps it, never
+>     // because a panel containing it became visible. On a phone the keyboard
+>     // is not a detail — it is most of the screen.
+>     //
+>     // The three keyboards still work; nothing about the <input> changed.
+>     // Only the uninvited focus is gone.
+@_build+1 L67-70
+>       // Geometry is owned by ai_frame.js from here: left/top/width/height in
+>       // real pixels, centred by default, dragged by the title strip, sized by
+>       // the corner grip, and remembered. The old percentage-plus-transform
+>       // origin is gone — a dragged element needs one coordinate system.
+@_build+2 L76
+>     // ── Title strip ──
+@_build+3 L83-91
+>     // ── THE TITLE IS THE HANDLE (Noon, 2026-08-04) ────────────────────────
+>     // "make sure if I hold the AI Bot title when it is open it can be dragged
+>     //  — the drag rectangle is too small. Make it the title text."
+>     //
+>     // It was already the whole bar, but the bar had filled with buttons, so the
+>     // grabbable part had shrunk to a sliver between the last button and the
+>     // edge. Giving the title generous vertical padding and letting it own all
+>     // the leftover width turns the biggest thing on the row into the handle,
+>     // which is what a title bar is supposed to be.
+@mkBtn+1 L102-107
+>         // white-space:nowrap and flex:0 0 auto are LOAD-BEARING, not polish.
+>         // Without them a flex row shrinks its children to fit, and a label
+>         // that cannot shrink further WRAPS: the 1.001 build on a 360px phone
+>         // rendered "AI CONSOLE" and "-> CLAUDE" as two lines each, doubling
+>         // the bar's height and pushing the last button off the edge.
+>         // A toolbar button must keep its width and let the ROW scroll.
+@mkBtn+2 L114-117
+>     // THE SHARE BUTTON GOES FIRST. It is the one that closes the loop —
+>     // everything else in this bar produces something a human then has to
+>     // carry somewhere. Kept as a field so _paintShare() can light it when a
+>     // recipe leaves a report waiting.
+@mkBtn+3 L121-123
+>     // MORE — the template picker. Second, because choosing what to measure
+>     // comes before sending what you measured, and those two buttons are the
+>     // whole loop this console exists to close.

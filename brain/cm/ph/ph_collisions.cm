@@ -1,0 +1,17 @@
+#part 1/1  @(top)+1 … @addParticle+1  (7 blocks)
+#file ph_collisions.js js/physics/ph_collisions.js ea078d6441259e0db05298872803f18103e57460
+@(top)+1 L1-2
+> // → ph_collisions.md#file
+> // @role: spatial hashing and collision resolution — inter-body and loose-vs-planet. Every particle read from a cell array is guarded, mass validated before division, impulse NaN-checked
+@_pairSoft L10
+> // → ph_collisions.md#pairsoft
+@_pairSoft+1 L20
+> // → ph_collisions.md#grid
+@_pairSoft+2 L25
+> // → ph_collisions.md#i
+@_pairSoft+3 L30
+> // → ph_collisions.md#cpairstested
+@interBodyCollisions+1 L43
+>   // → ph_collisions.md#interbodycollisions
+@addParticle+1 L70
+>         // → ph_collisions.md#addparticle

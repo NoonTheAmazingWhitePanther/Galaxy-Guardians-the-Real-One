@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @resolveCoastJumps  (2 blocks)
+#file pt_coast.js js/physics/tick/pt_coast.js 6864efbf99808b3033abae8c4f34ef5b12c6c2cc
+@(top)+1 L1-2
+> // → pt_coast.md#file
+> // @role: THE COAST CORRECTION — a dormant body advanced by more than one step may have tunnelled, so its jump is swept against every same-plane body and rewound to the first contact
+@resolveCoastJumps L8
+> // → pt_coast.md#resolvecoastjumps

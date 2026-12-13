@@ -1,0 +1,11 @@
+#part 1/1  @_debugOn … @reset+1  (4 blocks)
+#file de_draw-call-counter.js js/debug/de_draw-call-counter.js 9395c7593524be3be05f0a01c95855abcbbefda3
+@_debugOn L1-2
+> // → de_draw-call-counter.md#file
+> // @role: the draw-call and path-op counter — direct instrumentation, NO prototype patching, and zero overhead while masterEnabled is false
+@_debugOn+1 L7
+>   // → de_draw-call-counter.md#debugon
+@endFrame+1 L47
+>     // → de_draw-call-counter.md#endframe
+@reset+1 L79
+> // → de_draw-call-counter.md#draw-methods

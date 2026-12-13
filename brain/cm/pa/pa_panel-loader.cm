@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @loadPanelConfigs+2  (3 blocks)
+#file pa_panel-loader.js js/debug/panels/pa_panel-loader.js f55eb34aab7d0f1297a3462b9429f0546b8047b2
+@(top)+1 L1-2
+> // → pa_panel-loader.md#file
+> // @role: assembles the debug panel config from ONE JSON PER PANEL instead of a ~1000-line monolith, so adding, handing over or diffing a panel touches one file
+@loadPanelConfigs+1 L16
+>       // → pa_panel-loader.md#results
+@loadPanelConfigs+2 L28
+>   // → pa_panel-loader.md#loadpanelconfigs

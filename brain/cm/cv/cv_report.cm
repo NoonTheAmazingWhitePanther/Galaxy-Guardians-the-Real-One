@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @cmd_report  (4 blocks)
+#file cv_report.js js/debug/ai/curve/cv_report.js aa1e276d77c5116b2ffc3ae5516dacb309eb42d7
+@(top)+1 L1-2
+> // → cv_report.md#file
+> // @role: the aggregator and the report writer — how a set of rounds becomes a table, plus cmd_report
+@sd+1 L30
+>     // → cv_report.md#curvereport
+@sd+2 L36
+>       // → cv_report.md#out
+@cmd_report L90
+>   // → cv_report.md#report

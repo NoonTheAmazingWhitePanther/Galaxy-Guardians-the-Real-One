@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard cv
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_cv.list
+cv_avg.js|js/debug/ai/curve/|152|3cb3|AVG
+cv_curve.js|js/debug/ai/curve/|108|0d74|CURVE
+cv_floor.js|js/debug/ai/curve/|45|e5df|FLOOR
+cv_master.js|js/debug/console-view/|38|0e10|master
+cv_report.js|js/debug/ai/curve/|94|aa1e|REPORT
+cv_rows.js|js/debug/console-view/|195|7ce5|rows
+cv_shell.js|js/debug/console-view/|143|cfb6|shell
+cv_slider.js|js/debug/console-view/|152|1c65|slider
+cv_smooth.js|js/debug/ai/curve/|55|9512|SMOOTH
+cv_sync.js|js/debug/console-view/|73|deaa|sync
+cv_util.js|js/debug/console-view/|125|e82c|CSS

@@ -1,0 +1,44 @@
+#part 2/2  @place+1 … @tryPlace+8  (11 blocks)
+#file ui_sun-spread.js js/ui/ui_sun-spread.js 5e5238c519b9da563d4599dfbe8191ab0545716f
+@place+1 L84-88
+>     // deliberately smaller: adjacent 30° slots on one ring sit 2R·sin(15°)
+>     // apart (≈20.7px at pad=38, sats 12.7px) — genuinely clear, but an
+>     // obstacle-sized gap inflates their AABBs into false collisions and
+>     // starves the ring. 1px keeps "never touching" true without lying
+>     // about the grid's own guaranteed spacing.
+@place+2 L90-95
+>     // ROW SPACING — the visible gap is the law. The gap the user SEES
+>     // between the HTML button's closest edge and its first-ring
+>     // satellite is: edgeGap = R − anchorHalf − size/2. Every further row
+>     // repeats exactly that visible gap edge-to-edge, so center-to-center
+>     // the rows step by size + edgeGap. 6.1 sits past 6 the same way 6
+>     // sits past the button.
+@collides+1 L108
+>       // Automatic walk direction: toward the screen, away from the edge.
+@tryPlace+1 L124
+>           // Fully on-screen or it doesn't count as free space.
+@tryPlace+2 L126
+>           // Fixed UI obstacles.
+@tryPlace+3 L128-131
+>           // Every satellite already placed, any anchor, any lap — the
+>           // never-overlap guarantee is global. (Occupancy alone isn't
+>           // enough: rects on DIFFERENT laps of a family aren't
+>           // grid-separated from each other.)
+@tryPlace+4 L140
+>           // First ring: the whole clock, walk order, first free slot.
+@tryPlace+5 L143-149
+>           // RING GROWTH LAW: ring n holds (ring n−1's count) + 1.
+>           //   1. Stack on the rays the family already occupies one row
+>           //      in, in walk order — 6.1 over 6, 7.1 over 7, 8.1 over 8.
+>           //   2. Then exactly ONE new ray, opened at the END of the arc:
+>           //      the walk continues past the last inherited ray to the
+>           //      next free slot (the "9" with no prior button beneath
+>           //      it), sitting at this row's radius with the rest.
+@tryPlace+6 L153
+>           // Pass 1 — inherited rays.
+@tryPlace+7 L158
+>           // Pass 2 — the one new ray (only if this lap hasn't opened one).
+@tryPlace+8 L173-175
+>         // Walked every lap, nothing free — place at lap-0 slot 0 anyway so
+>         // the satellite EXISTS (visible ⟺ touchable still holds; it just
+>         // overlaps), and say so loudly instead of vanishing silently.

@@ -1,0 +1,18 @@
+#date 2026-09-15  #shard ii
+# anchor | file:line | kind
+ii_chain.js@_aimShim|js/input/input/ii_chain.js:13|f
+ii_chain.js@preventDefault|js/input/input/ii_chain.js:16|m
+ii_chain.js@_aimChainDown|js/input/input/ii_chain.js:22|f
+ii_chain.js@_aimChainMove|js/input/input/ii_chain.js:30|f
+ii_chain.js@_aimChainUp|js/input/input/ii_chain.js:38|f
+ii_chain.js@_syncFinalPointer|js/input/input/ii_chain.js:48|f
+ii_module.js@_bulbDist|js/input/input/ii_module.js:39|f
+ii_module.js@_showBulb|js/input/input/ii_module.js:43|f
+ii_module.js@_hideBulb|js/input/input/ii_module.js:48|f
+ii_module.js@init|js/input/input/ii_module.js:53|m
+ii_module.js@aimsCaptured|js/input/input/ii_module.js:65|m
+ii_module.js@aimsPhase|js/input/input/ii_module.js:67|m
+ii_module.js@bulbState|js/input/input/ii_module.js:73|m
+ii_module.js@_bindGlobalEvents|js/input/input/ii_module.js:80|m
+ii_module.js@handleGlobalUp|js/input/input/ii_module.js:173|f
+ii_module.js@aimsTick|js/input/input/ii_module.js:232|m

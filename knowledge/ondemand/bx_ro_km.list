@@ -1,0 +1,14 @@
+#date 2026-09-15  #version 1.013  #shard km
+# module | role
+km_catalog.js|THE MASTER CATALOG — every knob in the engine, once, joined to its documentation. NOTHING IS DECLARED HERE
+km_desc.js|THE TOOLTIP AND THE ELLIPSIS — the two pieces of km_page that draw TEXT about a knob rather than the knob. Split out under the 400-line law; the page's export surface is unchanged
+km_input.js|GESTURE RECOGNITION for the master page — tap, long press, drag. Decides WHICH gesture, never what it means
+km_master.js|THE GENERATED MASTERS — one master knob per section of TWO OR MORE manuals, none for a section of one, and one Master Volume over all of them. A master is a knob whose value IS the gain over its group
+km_page.js|THE KNOB MASTER PAGE — collapsible channel strips of baked rotaries, one strip per section. Owns layout and paint, owns no knob state
+km_pin.js|THE PIN REGISTRY — which knobs stay on screen after the master page closes. Owns order, not layout
+km_power.js|POWER LINES — the one-liner knobs. Each `power` string is the SHORT twin of that knob's generated comment in de_knob-info.js, and the two must not drift
+km_probe.js|PER-KNOB MS PROBE — the badge that stops saying ON and starts saying what it costs
+km_select.js|THE SELECTION MODEL — one list, four gestures, and a thumb guard. Owns no drawing and no hit testing
+km_strip.js|THE PAINTERS — one strip header, one knob cell, one rotary. Spread onto KnobPage; owns no geometry and no state
+km_surface.js|the long-form manuals for what you touch and see — AIMS, the overlays, and the Nova flagship bulbs
+km_systems.js|the long-form manuals for the engines — QueOps, physics pacing, FutureCache, the panel surface, the Paster and the Work Wheel

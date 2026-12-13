@@ -1,0 +1,19 @@
+#date 2026-09-15  #shard ph
+# anchor | file:line | kind
+ph_collisions.js@_pairSoft|js/physics/ph_collisions.js:14|f
+ph_collisions.js@interBodyCollisions|js/physics/ph_collisions.js:36|f
+ph_collisions.js@addParticle|js/physics/ph_collisions.js:70|f
+ph_collisions.js@looseVsPlanets|js/physics/ph_collisions.js:171|f
+ph_creation.js@addFlash|js/physics/ph_creation.js:12|f
+ph_creation.js@fn|js/physics/ph_creation.js:16|m
+ph_creation.js@addNova|js/physics/ph_creation.js:24|f
+ph_creation.js@fn|js/physics/ph_creation.js:28|m
+ph_creation.js@nextId|js/physics/ph_creation.js:39|f
+ph_creation.js@makeParticle|js/physics/ph_creation.js:41|f
+ph_creation.js@makeSpring|js/physics/ph_creation.js:46|f
+ph_creation.js@estimateParticleCount|js/physics/ph_creation.js:52|f
+ph_creation.js@spawnDeathBurst|js/physics/ph_creation.js:146|f
+ph_creation.js@splitDeadParticles|js/physics/ph_creation.js:159|f
+ph_creation.js@fn|js/physics/ph_creation.js:187|m
+ph_creation.js@fn|js/physics/ph_creation.js:221|m
+ph_tick.js@tickBodies|js/physics/ph_tick.js:34|f

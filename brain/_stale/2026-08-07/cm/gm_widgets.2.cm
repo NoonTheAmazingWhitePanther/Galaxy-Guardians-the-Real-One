@@ -1,0 +1,24 @@
+#part 2/2  @_viewWidget+1 … @_portWidget+1  (5 blocks)
+#file gm_widgets.js js/ui/maps/gui-materializer/gm_widgets.js 33f728485bc41b3027cc7e36883c558a123aeb53
+@_viewWidget+1 L251-252
+>     // The catalog may not be harvested yet outside the editor — a placed
+>     // reading is reason enough to load it (lazy, once).
+@_wheelWidget L257-261
+>   // ── THE WORK WHEEL — a hosted canvas (Noon 2026-07-24). The cell hands the
+>   // wheel a <canvas> via claim(); the wheel paints into it every rendered
+>   // frame from its own render() call in the main loop (WHEEL A must step on
+>   // the frame, never on a 25ms interval). A tap opens the offer card. The
+>   // canvas is pointer-events:none; the wrap owns the tap.
+@_wheelWidget+1 L275
+>     // Tap opens/closes the offer card (or resyncs when nothing pends).
+@_portWidget L285-291
+>   // ── THE PANEL PORT — canvas panels hosted in an HTML cell. Same shape as
+>   // _wheelWidget: the cell hands a <canvas> to claim() and the port paints
+>   // there, every rendered frame, from main.js. The wrap owns the pointer and
+>   // forwards it in panel space, so every slider and knob keeps working.
+>   //
+>   // Widget id carries the membership: 'port' = every visible panel;
+>   // 'port:sun,physics' = those two only. HTML owns WHERE, canvas owns WHAT.
+@_portWidget+1 L312-313
+>     // Forward the pointer. No act, no confirmation (P.4): a miss returns
+>     // false and the gesture stays available to whatever else wants it.

@@ -1,0 +1,71 @@
+#part 1/2  @(top)+1 … @clear+1  (9 blocks)
+#file bo_paster.js js/boot/bo_paster.js fed5e270fcfd14a07deee2bbd6d6c2c361badfa4
+@(top)+1 L1-49
+> /**
+>  * js/boot/bo_paster.js
+>  * PRIME MODULE: THE PASTER — the Paste of Existence.
+>  *
+>  * THE LAW (Noon, 2026-07-14):
+>  *   Nothing comes into existence all at once. Existence is PASTED — one
+>  *   thing at a time, on a path the engine chooses, never in one blocking
+>  *   lump that the browser is entitled to punish us for.
+>  *
+>  * WHY THIS EXISTS
+>  *   Load everything at boot and the browser stalls: 22 panels × (2 canvases
+>  *   + a parsed control tree) is one long synchronous block on the main
+>  *   thread, and the canvas can't paint a single frame until it clears. Turn
+>  *   debug on and all 22 panels appear in the same frame — the frame budget
+>  *   goes from ~16ms to ~200ms in one step, and we learn NOTHING about why.
+>  *
+>  * WHAT IT ACTUALLY IS
+>  *   A conveyor of BIRTHS. Each birth is a named fn that brings one thing
+>  *   into existence (build a panel, admit a panel to the draw set, later:
+>  *   compile a WASM module, spin a Worker). The Paster admits them ONE AT A
+>  *   TIME under a chosen mode, and — this is the point — measures the frame
+>  *   cost of each admission.
+>  *
+>  * THE COST LEDGER (the real prize)
+>  *   Between admissions the Paster holds still for settleMs and averages the
+>  *   true rAF frame period. Admit → settle → measure → admit. Every birth
+>  *   therefore leaves a row: what the frame cost BEFORE it existed, what it
+>  *   cost AFTER, and the delta in ms. That is a per-panel price list,
+>  *   measured on the real device, produced for free by the act of loading.
+>  *   Staging does not make the steady state faster. Knowing WHICH panel costs
+>  *   40ms is what makes the steady state faster.
+>  *
+>  * MODES
+>  *   INSTANT  — all at once (legacy behaviour, the thing we're escaping)
+>  *   STAGED   — one birth every stepMs, measured (default)
+>  *   FRAMED   — one birth per rendered frame, measured
+>  *   MANUAL   — nothing moves until step() is called (a button in the panel)
+>  *
+>  * DISCIPLINE
+>  *   - Zero imports. Core kernel, no cycles, safe for anything to depend on.
+>  *   - tick(now) is driven from the rAF path. It does not own a timer.
+>  *   - A birth that throws is logged, marked failed, and does NOT stop the
+>  *     conveyor (same failure law as PanelLoader).
+>  *   - Once pasted, always pasted. The Paster never un-creates anything —
+>  *     removal is somebody else's concern.
+>  *
+>  * FUTURE RENTERS (queued in the same conveyor, admitted last on purpose):
+>  *   WASM compile/instantiate, Worker spin-up, offscreen atlas bakes.
+>  */
+@(top)+2 L52
+>   // ── modes ───────────────────────────────────────────────────────────────
+@(top)+3 L55-57
+>   // ── live knobs (bound straight from paster.json — deliberately NOT in
+>   //    ManualOverrides, so the benchmark and the live AutoTuner can never
+>   //    rotate a boot-time loading knob mid-run) ──────────────────────────
+@(top)+4 L66
+>   // ── conveyor state ──────────────────────────────────────────────────────
+@(top)+5 L74-75
+>   // frame-period sampler (fed by tick(); this is the TRUE rAF period, not a
+>   // counter — one frame, one sample, no smoothing lies)
+@(top)+6 L82
+>   // ── enqueue ─────────────────────────────────────────────────────────────
+@enqueue L83
+>   /** Add one birth to the conveyor. fn() may be sync or async. */
+@clear L89
+>   /** Drop a whole group (and its ledger rows) — a re-arm starts clean. */
+@clear+1 L96
+>   // ── BOOT PHASE: staged CONSTRUCTION ─────────────────────────────────────

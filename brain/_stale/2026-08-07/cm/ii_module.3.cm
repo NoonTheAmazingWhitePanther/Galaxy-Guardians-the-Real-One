@@ -1,0 +1,49 @@
+#part 3/4  @_bindGlobalEvents+4 … @_bindGlobalEvents+13  (10 blocks)
+#file ii_module.js js/input/input/ii_module.js d734daf5b0564dfd9d3fac254d034091f3980eba
+@_bindGlobalEvents+4 L184-192
+>         // Missed everything above — nothing but open canvas/world under
+>         // this touch. THIS is the one place AIMS actually changes
+>         // behavior: off, it's a normal world tap (SelectionTool/
+>         // InPlanet, exactly as before AIMS existed); on, it becomes an
+>         // AIMS-profile-driven gesture instead — charge, then the active
+>         // profile takes over from here. "AIMS is a preference of choice
+>         // of what pointer the user wants to use" for reaching the canvas
+>         // specifically — that's the one interaction genuinely ambiguous
+>         // enough to have two meanings; a satellite/panel/button never is.
+@_bindGlobalEvents+5 L202-206
+>             // Anchor from the LATEST tracked position, not the original
+>             // down position — pointermove tracking (below) runs
+>             // unconditionally even during the charge window, so a finger
+>             // that already moved before capture completes anchors from
+>             // where it actually is now, not a stale down point.
+@_bindGlobalEvents+6 L209-211
+>             // This callback runs asynchronously, after the pointerdown
+>             // handler's own try/finally has already completed — needs
+>             // its own sync, now that onDown has actually moved the aim.
+@_bindGlobalEvents+7 L219-220
+>         // Planet planting disabled when debug is on, or while selecting — one
+>         // gesture, one job — debug = tuning, selecting = capturing, else = playing
+@_bindGlobalEvents+8 L223-225
+>         // Runs no matter which branch/return above fired. Doesn't cover
+>         // the async charge-complete callback (setTimeout, above) — that
+>         // one syncs itself, since it runs after this has already finished.
+@_bindGlobalEvents+9 L230
+>     // POINTER MOVE
+@_bindGlobalEvents+10 L233-235
+>         // Position tracking always runs — never skipped, so the latest
+>         // coordinates are always accurate (same role as physicsAccumulator
+>         // always banking real dt regardless of tick-skip).
+@_bindGlobalEvents+11 L239-242
+>         // Tick-skip governor — throttles the expensive handler chain only.
+>         // Bresenham-style, same math as RenderGov/PhysicsGov, counted per
+>         // pointermove event instead of per rAF frame. AUTO stays at 0 skip
+>         // (see InputGov) — this only engages when manually tuned.
+@_bindGlobalEvents+12 L246-250
+>           // Standard "slide off to cancel": stays armed (held) while inside
+>           // the radius, warns (cancelling) the moment it isn't — and can
+>           // slide back in and re-arm before release, same as it can slide
+>           // back out. Nothing else processes this event while a bulb
+>           // interaction is in progress.
+@_bindGlobalEvents+13 L255-256
+>         // Whichever chain claimed this gesture on the way down keeps it
+>         // for the rest of the gesture — no re-deciding per move event.

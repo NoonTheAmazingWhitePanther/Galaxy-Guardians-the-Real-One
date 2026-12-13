@@ -1,0 +1,12 @@
+#date 2026-09-15  #shard pm
+# anchor | file:line | kind
+pm_hit.js@hitTest|js/debug/panel-master/pm_hit.js:7|m
+pm_hit.js@getBounds|js/debug/panel-master/pm_hit.js:93|m
+pm_layout.js@_mixerLayout|js/debug/panel-master/pm_layout.js:8|m
+pm_layout.js@_fluid|js/debug/panel-master/pm_layout.js:38|m
+pm_metrics.js@_knobAngle|js/debug/panel-master/pm_metrics.js:15|f
+pm_metrics.js@_fillColor|js/debug/panel-master/pm_metrics.js:20|f
+pm_metrics.js@_drawMixKnob|js/debug/panel-master/pm_metrics.js:27|f
+pm_render.js@render|js/debug/panel-master/pm_render.js:10|m
+pm_render.js@_drawKnob|js/debug/panel-master/pm_render.js:98|f
+pm_render.js@_drawIcons|js/debug/panel-master/pm_render.js:118|f

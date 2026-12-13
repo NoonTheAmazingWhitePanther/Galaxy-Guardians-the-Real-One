@@ -1,0 +1,16 @@
+#part 2/2  @_ageBoost … @_ageBoost  (1 blocks)
+#file qo_cost.js js/core/que-ops/qo_cost.js a2772452a83ac4161206d583ab5e888ad9922d80
+@_ageBoost L93-105
+> // ── THE DEFERRAL POLICY (Noon 2026-07-28) ─────────────────────────────────
+> // `deferCount` was written twice and read never — the queue recorded its own
+> // starvation and then ignored it. It is now the input to two rules, and only
+> // PRESSURE deferrals count toward it. An op waiting on its own cycleEvery or
+> // its own dueAt is not starving, it is on schedule; counting that as pressure
+> // was the reason the field looked meaningless.
+> //
+> // PROMOTE: deferred under pressure this many times → priority improves by one.
+> //   Starvation cannot persist, because the thing being starved climbs.
+> // AGE OUT: deferred this many times → removed, if it is removable. Work that
+> //   has lost this many frames in a row is work whose moment has passed, and
+> //   carrying it forever is how a queue turns into a leak.
+> // Priority 0 is never promoted (it is already mandatory) and never aged out.

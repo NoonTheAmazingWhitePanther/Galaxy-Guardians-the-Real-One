@@ -1,0 +1,15 @@
+#date 2026-09-15  #shard gr
+# anchor | file:line | kind
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:51|m
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:59|m
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:67|m
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:77|m
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:88|m
+gr_plan.js@score|js/debug/ai/grow/gr_plan.js:97|m
+gr_plan.js@growParse|js/debug/ai/grow/gr_plan.js:122|f
+gr_plan.js@growVisualKnobs|js/debug/ai/grow/gr_plan.js:167|f
+gr_search.js@_growQuality|js/debug/ai/grow/gr_search.js:19|m
+gr_search.js@_growLeg|js/debug/ai/grow/gr_search.js:34|m
+gr_search.js@_growFloor|js/debug/ai/grow/gr_search.js:61|m
+gr_search.js@_growProbe|js/debug/ai/grow/gr_search.js:77|m
+gr_search.js@_growSearch|js/debug/ai/grow/gr_search.js:116|m

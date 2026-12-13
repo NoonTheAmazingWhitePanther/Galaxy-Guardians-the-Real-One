@@ -1,0 +1,11 @@
+#part 2/2  @choose … @settle+2  (3 blocks)
+#file ui_update-pop.js js/ui/ui_update-pop.js 559dfb42dda0d2f6557357d1546a764cd7194595
+@choose L265-267
+>   /** THE STACK — all choices together from the left, staggered build,
+>    *  countdown beside each, one tap resolves the index, everything else
+>    *  lets go in the same rhythm. Counter at 0.0 → resolves null. */
+@settle+1 L351
+>         // let go in the SAME staggered rhythm they arrived with
+@settle+2 L359-360
+>       // Countdown starts once the LAST card has had time to land, ticks
+>       // 5.0 → 0.0 beside every card, dies with the choice.

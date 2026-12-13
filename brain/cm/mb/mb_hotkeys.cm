@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_fillHotkeys+1  (3 blocks)
+#file mb_hotkeys.js js/ui/maps/menubar/mb_hotkeys.js 06d79da80a214d08cf794c79d393f88cf8696424
+@(top)+1 L1-2
+> // → mb_hotkeys.md#file
+> // @role: _fillHotkeys — the hotkeys page. The largest single member and the one most likely to grow
+@_fillHotkeys L4
+>   // → mb_hotkeys.md#hotkeys
+@_fillHotkeys+1 L24
+>     // → mb_hotkeys.md#fillhotkeys

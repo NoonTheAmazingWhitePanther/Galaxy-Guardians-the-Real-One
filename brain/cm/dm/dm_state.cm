@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file dm_state.js js/core/dormancy/dm_state.js 8b34ef82620c444994838eaffda3291ab3deb0bf
+@(top)+1 L1-2
+> // → dm_state.md#file
+> // @role: what the system knows — the per-body states, the id index, the coast phase, and the two cheap read-outs the tick asks first

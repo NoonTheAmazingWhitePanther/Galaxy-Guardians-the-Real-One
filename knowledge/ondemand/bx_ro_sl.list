@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard sl
+# module | role
+sl_migrate.js|migrateFixedStats — 73 lines that run ONCE, turning the inherited fixed Stats rings into authored rows. Delete this file, not a region, when it is done
+sl_read.js|reading a row live — one row, all rows, the sparkline series, the chart cycle, and the human description
+sl_rows.js|the user's authored equations AND their persistence — two exported objects from ONE file, because `_rows` is rebound by clearRows and by load and a rebound binding cannot be written from two files. Two objects rather than one so the barrel can assemble them in the original member order
+sl_sources.js|what the source dropdown offers — probe sources, engine sources, the grouped menu, and the door a module registers a source through
+sl_util.js|the vault key, the engine source registry, the sparkline ring buffers, and the three helpers that turn a source pick into one finished number

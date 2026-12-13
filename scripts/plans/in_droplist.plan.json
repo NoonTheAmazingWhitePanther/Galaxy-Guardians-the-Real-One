@@ -1,0 +1,310 @@
+{
+  "source": "js/input/in_droplist.js",
+  "sourceSha": "fbe7043a415c",
+  "outDir": "js/input/droplist",
+  "barrelHeader": [
+    1,
+    64
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), CALL shape (S.66).\n//\n// This file was 800 lines of which ~590 were `InDroplist.register({...})`\n// STATEMENTS, not declarations — the fourth shape, found by propose-plan.mjs\n// and not by anyone reading. A declaration scanner sees nothing here.\n//\n// THE ORDER IS LOAD-BEARING. Registration order is picker order, so the parts\n// are imported below in exactly the order the calls appeared. Reordering these\n// imports reorders the droplist on the device. It is not an import list you\n// may tidy alphabetically.\n//\n// Each part imports InDroplist from dl_core.js and calls register at module\n// evaluation, exactly as before. dl_core.js declares the object and nothing\n// else, so it can be imported by every pack without a cycle.\n//\n// This path and both exports are unchanged, so all 13 import sites were\n// untouched.",
+  "dropLines": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    799,
+    75,
+    76
+  ],
+  "dropNotes": {
+    "66": "re-declared only in the parts that use it",
+    "67": "re-declared only in the parts that use it",
+    "68": "re-declared only in the parts that use it",
+    "69": "re-declared only in the parts that use it",
+    "70": "re-declared only in the parts that use it",
+    "71": "re-declared only in the parts that use it",
+    "72": "re-declared only in the parts that use it",
+    "73": "re-declared only in the parts that use it",
+    "799": "becomes the barrel's default clause",
+    "75": "re-declared with `export` in dl_core.js — dl_camera.js reads both",
+    "76": "re-declared with `export` in dl_core.js — dl_camera.js reads both"
+  },
+  "parts": [
+    {
+      "file": "dl_core.js",
+      "role": "the InDroplist object itself — register, the entry store, and the pan/zoom step constants. Declares, registers nothing",
+      "lines": [
+        {
+          "text": "// PAN_STEP and ZOOM_STEP were module-scope constants. They are EXPORTED now\n// only because dl_camera.js reads them, and they are not on the barrel — no\n// consumer outside js/input/droplist/ may import them.\nexport const PAN_STEP  = 60;   // world px per prime pan iteration\nexport const ZOOM_STEP = 1.18;"
+        },
+        [
+          77,
+          204
+        ]
+      ],
+      "exports": [
+        "InDroplist",
+        "PAN_STEP",
+        "ZOOM_STEP"
+      ],
+      "privates": [
+        "_entries"
+      ],
+      "imports": []
+    },
+    {
+      "file": "dl_camera.js",
+      "role": "PAN PAD, ZOOM, SELECTION, and the IN AIMS profile pack — everything that moves or picks",
+      "lines": [
+        [
+          206,
+          301
+        ]
+      ],
+      "exports": [],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist",
+            "PAN_STEP",
+            "ZOOM_STEP"
+          ]
+        },
+        {
+          "from": "../../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "../in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../in_aims.js",
+          "names": [
+            "InAims"
+          ]
+        },
+        {
+          "from": "../maps/static/ma_aims-profiles.js",
+          "names": [
+            "AimsProfiles"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_render-path.js",
+      "role": "the three-state render path cell, plus the say-what-changed helper that names the path out loud",
+      "lines": [
+        [
+          303,
+          379
+        ]
+      ],
+      "exports": [],
+      "privates": [
+        "_rpNext",
+        "_rpSay"
+      ],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides",
+            "RENDER_PATHS",
+            "renderPath"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_painting.js",
+      "role": "the painting cell",
+      "lines": [
+        [
+          380,
+          386
+        ]
+      ],
+      "exports": [],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        },
+        {
+          "from": "../../paint/pt_painting-state.js",
+          "names": [
+            "PaintingState"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_debug.js",
+      "role": "the DEBUG face dial — the three-face pending state, syncDebugDial, and the cell that drives them",
+      "lines": [
+        [
+          388,
+          485
+        ]
+      ],
+      "exports": [
+        "syncDebugDial"
+      ],
+      "privates": [
+        "_dbgOn",
+        "_dbgPending",
+        "_dbgDial",
+        "_dbgPendingIs",
+        "_dbgFace"
+      ],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        },
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_system.js",
+      "role": "BENCHMARK, INFO, AI CONSOLE, FPS PIANO, WHEEL, PORT, CHECKLIST, LOADED, BATTERY — the system row",
+      "lines": [
+        [
+          487,
+          609
+        ]
+      ],
+      "exports": [],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_keys.js",
+      "role": "THE VIRTUAL KEYBOARD — ~90 keys, each its own placeable button, registered from the one table in in_virtual-keys so a key can never exist in the picker without existing in the wiring",
+      "lines": [
+        [
+          611,
+          644
+        ]
+      ],
+      "exports": [],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        },
+        {
+          "from": "../in_virtual-keyboard.js",
+          "names": [
+            "VirtualKeyboard"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "dl_stats.js",
+      "role": "USER STATS, GRAPH BAKE, and the stat-editor family — the door to the StatsLab surface",
+      "lines": [
+        [
+          646,
+          796
+        ]
+      ],
+      "exports": [],
+      "privates": [
+        "_lastRow",
+        "_allSources",
+        "_stepSource"
+      ],
+      "imports": [
+        {
+          "from": "./dl_core.js",
+          "names": [
+            "InDroplist"
+          ]
+        },
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./droplist/dl_core.js",
+        "names": [
+          "InDroplist"
+        ]
+      }
+    ],
+    "body": [
+      "// ORDER IS PICKER ORDER. Do not sort these.",
+      "import './droplist/dl_camera.js';",
+      "import './droplist/dl_render-path.js';",
+      "import './droplist/dl_painting.js';",
+      "import './droplist/dl_debug.js';",
+      "import './droplist/dl_system.js';",
+      "import './droplist/dl_keys.js';",
+      "import './droplist/dl_stats.js';",
+      "",
+      "@@RANGE 797 797"
+    ],
+    "reexport": [
+      {
+        "from": "./droplist/dl_core.js",
+        "names": [
+          "InDroplist"
+        ]
+      },
+      {
+        "from": "./droplist/dl_debug.js",
+        "names": [
+          "syncDebugDial"
+        ]
+      }
+    ],
+    "default": {
+      "name": "InDroplist",
+      "from": null
+    }
+  },
+  "_fix_2026-08-03": "Dropped imports restored after the device boot failure; see scripts/check-dropped-imports.mjs."
+}

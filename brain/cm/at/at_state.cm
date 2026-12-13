@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file at_state.js js/debug/auto-tuner/at_state.js f5a6bad09876137eb56113f5216b6d5c58c3aaff
+@(top)+1 L1-2
+> // → at_state.md#file
+> // @role: the live state, the ledger, load/save to its own vault, and start/stop/toggle
+@(top)+2 L9
+>   // → at_state.md#state

@@ -1,0 +1,14 @@
+#part 8/8  @tickBodies+38 … @tickBodies+40  (3 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@tickBodies+38 L952
+>   // Skip looseVsPlanets when there's almost nothing loose — saves a full O(n*m) loop
+@tickBodies+39 L964-967
+>   // THE PATH MIX, flushed ONCE. Five add() calls per tick instead of five per
+>   // particle. `physics.tick.gravity` says how long gravity took; these say
+>   // which of the four roads the particles took to spend it — the number the
+>   // phase timer has never been able to give.
+@tickBodies+40 L971-974
+>     // The four SAMPLED brackets were flushed here and are gone — they summed
+>     // to 227% of their parent on the only run they got. Reasoning and the
+>     // measurement that killed them are above applyGravity; the replacement
+>     // design is two whole-pass brackets, not a smaller sample.

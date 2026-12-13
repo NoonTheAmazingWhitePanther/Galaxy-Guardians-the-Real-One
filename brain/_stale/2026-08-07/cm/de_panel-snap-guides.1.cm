@@ -1,0 +1,52 @@
+#part 1/2  @(top)+1 … @_hitLines  (8 blocks)
+#file de_panel-snap-guides.js js/debug/de_panel-snap-guides.js b59181372b65c59fb635fbf059658248738b6b07
+@(top)+1 L1-23
+> /**
+>  * js/debug/de_panel-snap-guides.js
+>  *
+>  * SNAP GUIDES — Adobe/Canva-style alignment lines, visual only.
+>  *
+>  * This module does NOT move panels. PanelArrange already owns snapping,
+>  * grid size, spacing, and collision ejection (settle() on drag release).
+>  * This module only draws the white guide lines + gold intersection arcs
+>  * that help the user SEE alignment opportunities while a panel is being
+>  * dragged — same relationship the marquee has to selection.
+>  *
+>  * Reuses real engine values instead of inventing new constants:
+>  *   - PanelArrange.gridSize()      → grid line spacing (ManualOverrides.panelGridSize)
+>  *   - PanelArrange MIN_GAP (2px)   → default panel-to-panel spacing
+>  *   - panel-master.js SLIDER_PAD + SLIDER_W (6 + 20 = 26px) → the strip
+>  *     reserved for each panel's master slider, which sits just to the
+>  *     right of the panel. Right-edge guides account for this so a panel
+>  *     can't be snapped so close it overlaps its neighbour's slider.
+>  *
+>  * Caching: the guide set is only rebuilt when panel layout actually
+>  * changes (drag start, or any panel move/resize while a drag is live).
+>  * Rendered once per frame as a single OffscreenCanvas blit.
+>  */
+@(top)+2 L26-27
+> // Mirrors panel-master.js — kept in sync manually since importing the
+> // constants directly would require exporting them from panel-master.js.
+@rebuild L55-60
+>   /**
+>    * Rebuild the guide line list from every panel EXCEPT the one being
+>    * dragged. Call this on drag start and whenever another panel's layout
+>    * changes while a drag is live (rare, but PanelArrange glides can be
+>    * running on other panels simultaneously via multi-select).
+>    */
+@rebuild+1 L68
+>       // Left / right edges (right edge pushed out by the master-slider strip)
+@rebuild+2 L73
+>       // Top / bottom edges
+@rebuild+3 L77
+>       // Centers (both axes)
+@rebuild+4 L82-84
+>     // Background grid — capped to the region actually spanned by panels
+>     // plus a screen's worth of padding, so it never tries to fill an
+>     // arbitrarily large panel-space extent at extreme zoom-out.
+@_hitLines L106-110
+>   /**
+>    * Find the nearest guide to the dragged panel's current bounds, per axis.
+>    * Returns which lines are "hit" (within SNAP_THRESHOLD) for highlighting —
+>    * this is purely visual feedback; PanelArrange.settle() does the real snap.
+>    */

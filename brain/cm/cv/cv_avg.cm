@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @cmd_avg+1  (3 blocks)
+#file cv_avg.js js/debug/ai/curve/cv_avg.js 3cb3e0e08c786b653b0a1e4fc5658ce0c7fbab44
+@(top)+1 L1-2
+> // → cv_avg.md#file
+> // @role: cmd_avg — 153 lines. Repeated rounds pooled into one reading, the longest verb in the console
+@cmd_avg L7
+>   // → cv_avg.md#avg
+@cmd_avg+1 L16
+>     // → cv_avg.md#cmd-avg

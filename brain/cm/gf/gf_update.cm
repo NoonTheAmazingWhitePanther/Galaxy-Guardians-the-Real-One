@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @update  (2 blocks)
+#file gf_update.js js/physics/maps/dynamic/gravity-field/gf_update.js 62a616a83a31bbe438e09b983c30f370a5dc7081
+@(top)+1 L1-2
+> // → gf_update.md#file
+> // @role: update and the collision upkeep — the once-per-tick side that decides what the field is this frame
+@update L11
+>   // → gf_update.md#update

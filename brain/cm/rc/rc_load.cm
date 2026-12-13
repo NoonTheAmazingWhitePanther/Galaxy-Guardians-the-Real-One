@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file rc_load.js js/debug/maps/ai-recipes/rc_load.js b5c98b4ee48810b5a44c57366b8525568145a563
+@(top)+1 L1-2
+> // → rc_load.md#file
+> // @role: THE LOAD LADDER — everything measured before this was at ZERO BODIES. These put soft bodies in a soft-body engine
+@(top)+2 L4
+>   // → rc_load.md#load

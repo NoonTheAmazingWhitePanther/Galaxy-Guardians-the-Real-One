@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_show+1  (5 blocks)
+#file ui_session-clock.js js/ui/ui_session-clock.js 2e8644d78fca21fb6f00009be3d8851783ef4cba
+@(top)+1 L1-2
+> // → ui_session-clock.md#file
+> // @role: THE SESSION CLOCK — an hour is enough, stand up. It lives in the engine because the thing that knows you are still working is the thing you are still working in; a phone alarm gets dismissed by reflex
+@init+1 L24
+>     // → ui_session-clock.md#init
+@minutes L42
+>   // → ui_session-clock.md#sessionclock
+@_beat+1 L48
+>     // → ui_session-clock.md#beat
+@_show+1 L107
+>       // → ui_session-clock.md#show

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @spawnAsteroid+1  (2 blocks)
+#file en_asteroids.js js/entities/en_asteroids.js 669d1a0907f34a26c7335075b75c6282e869ab84
+@(top)+1 L1-2
+> // → en_asteroids.md#file
+> // @role: the asteroid spawner and its physics — they drift sunward and damage planets. Spawn limits come from CONFIG.game rather than from here
+@spawnAsteroid+1 L60
+>         // → en_asteroids.md#spawnasteroid

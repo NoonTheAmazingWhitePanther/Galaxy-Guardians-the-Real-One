@@ -1,0 +1,47 @@
+{
+ "id": "statsexport",
+ "title": "STATS EXPORT",
+ "page": "user",
+ "position": {
+  "x": 16,
+  "y": 560
+ },
+ "refreshRate": 500,
+ "minimized": true,
+ "lines": [
+  {
+   "type": "header",
+   "text": "STATS EXPORT",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 TSV \u00b7 pastes into a sheet \u2014"
+  },
+  {
+   "type": "toggle",
+   "text": "EDIT readings",
+   "variable": "StatsEditor.trigger"
+  },
+  {
+   "type": "toggle",
+   "text": "COPY tsv",
+   "variable": "StatsExport.trigger"
+  },
+  {
+   "type": "toggle",
+   "text": "DOWNLOAD .tsv",
+   "variable": "StatsExport.triggerDownload"
+  },
+  {
+   "type": "toggle",
+   "text": "OPEN sheet",
+   "variable": "StatsExport.triggerSheet"
+  },
+  {
+   "type": "divider",
+   "text": "\u2014 readings \u00b7 probes \u00b7 device stamp \u2014"
+  }
+ ]
+}

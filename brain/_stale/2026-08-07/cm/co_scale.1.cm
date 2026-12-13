@@ -1,0 +1,76 @@
+#part 1/3  @(top)+1 … @(top)+3  (3 blocks)
+#file co_scale.js js/core/co_scale.js ba68876ec1fc0be543e945ccba5e13373602e44b
+@(top)+1 L1-67
+> /**
+>  * js/core/co_scale.js
+>  * THE SCALE — what one pixel IS (Noon 2026-07-26).
+>  *
+>  * ═══ THE DECLARATION ══════════════════════════════════════════════════════
+>  *
+>  * The engine has always run real Newtonian mechanics: ph_creation.js seeds
+>  * orbits with v = sqrt(GM/r), and ph_tick.js applies a = GM/r². What it never
+>  * declared was what its numbers MEAN. A simulation that computes real physics
+>  * in undeclared units is not a simulation of anything — it is a machine that
+>  * happens to be self-consistent. This file is the missing sentence.
+>  *
+>  * Three constants map engine units onto SI:
+>  *
+>  *     L  metres per pixel
+>  *     K  kilograms per engine mass unit
+>  *     T  real seconds per engine second
+>  *
+>  * ═══ WHY THERE ARE THREE AND NOT TWO ══════════════════════════════════════
+>  *
+>  * The first attempt at this used only L and K, and it produced a wall:
+>  *
+>  *     engine:  a = Ge·Me / r_px²          [px per engine-second²]
+>  *     real:    a = G·M   / r_m²           [m/s²]
+>  *
+>  * Equating them with r_m = L·r_px and M = K·Me gives K = Ge·L³/G — ONE
+>  * equation, TWO unknowns. Pin either and the other follows. Fine so far.
+>  *
+>  * But then density:
+>  *
+>  *     ρ = K·Me / ((4/3)π·(L·Re)³) = Ge·Me / (G · (4/3)π · Re³)
+>  *
+>  * The L³ CANCELS. Density is scale-invariant — no choice of pixel size can
+>  * change it. With the engine's own numbers it lands at 5.675×10⁹ kg/m³, which
+>  * is white-dwarf territory (Sirius B is 2.4×10⁹) and four million times denser
+>  * than a main-sequence star. The conclusion looked inescapable: to have a real
+>  * Sun you must change a physics constant.
+>  *
+>  * That conclusion was WRONG, and the error is worth recording because it is a
+>  * pure §18 failure — a measurement taken with a variable held fixed that had
+>  * no business being fixed. Time was never declared, so it was silently assumed
+>  * to be 1:1. Restore it and the same equation reads:
+>  *
+>  *     ρ = Ge·Me / (G · T² · (4/3)π · Re³)
+>  *
+>  * L³ still cancels. **T² does not.** Time is the free dimension, and it is the
+>  * one that sets density. The engine was never wrong — it was UNDER-SPECIFIED.
+>  *
+>  * ═══ THE SOLUTION ═════════════════════════════════════════════════════════
+>  *
+>  * With the sun's radius pinned in pixels, both scales fall out in closed form:
+>  *
+>  *     L = R_sun_real / SUN.radius              (the sun IS the ruler)
+>  *     T = sqrt( Me·Ge·L³ / (G·M_sun_real) )
+>  *     K = Ge·L³ / (G·T²)
+>  *
+>  * Nothing here edits GRAV_CONST, SUN.mass, or TIMESTEP. Those are the engine's
+>  * behaviour and they stay exactly as tuned. This file only says what they mean.
+>  *
+>  * ═══ DERIVED, NEVER HARD-CODED ════════════════════════════════════════════
+>  *
+>  * Every value below is computed from the LIVE constants at call time. Change
+>  * SUN.radius and the scale follows honestly — it will simply describe a
+>  * different star. That is the point: this file can never disagree with the
+>  * engine, because it has no opinion of its own. `scripts/audit.mjs` (audit 8)
+>  * checks that the constants it was derived against have not moved.
+>  */
+@(top)+2 L72
+> // ── SI truth (CODATA 2018 / IAU nominal) ─────────────────────────────────
+@(top)+3 L82-84
+> // Density classes, for naming what the current configuration actually IS.
+> // A simulation that cannot say what kind of object it is orbiting is not
+> // educational, whatever else it is.

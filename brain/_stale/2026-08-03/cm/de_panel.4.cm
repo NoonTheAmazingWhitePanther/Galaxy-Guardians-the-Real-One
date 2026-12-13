@@ -1,0 +1,45 @@
+#part 4/4  @computeLayout+4 … @shouldRender  (15 blocks)
+#file de_panel.js js/debug/de_panel.js c56a185e56dbb0459878a7ae19a0aca4b4526070
+@computeLayout+4 L865-867
+>       // Mixer: size to fit the GRID — channels wrap 3 per line (3·3·3 = 9 knobs
+>       // in three lines) with the master at the end. Radii come from the
+>       // minimized attributes (PANEL SETTINGS → psMinKnob).
+@computeLayout+5 L878
+>           // Columns of 3 (vertical rows), wrapping right; master at the bottom.
+@computeLayout+6 L882
+>           // Rows of 3, wrapping down; master on the right.
+@computeLayout+7 L909-911
+>     // ── SECOND PAGE — the description owns the rectangle ──────────────
+>     // Same width rules as page one; lines and controls all leave; height
+>     // and scroll come from the pre-rendered description canvas.
+@computeLayout+8 L957
+>     // Clamp scroll so we never go past the bottom
+@hitTest+1 L986
+>         // 🖌 edit brush — bottom-left corner of the minimized panel (its own).
+@hitTest+2 L1000-1003
+>     // Hit test minimize and pin buttons (top-right of panel, in panel-local coords)
+>     // Header icons, left → right: 🖌 edit · ⤓ shrink · ▼ minimize · 📌 pin · ⛶ maximize.
+>     // Geometry from headerIcons() — the SAME source the renderer draws with:
+>     // visible ⟺ touchable by construction, at every scale.
+@hitTest+3 L1024-1025
+>     // SECOND PAGE — the info icon row eats its own taps; the body stays
+>     // 'panel' so the existing drag/scroll path moves the description.
+@hitTest+4 L1032
+>     // Hit test section headers
+@hitTest+5 L1049-1051
+>       // ctrl.bounds live in unscrolled content space, but the controls are DRAWN
+>       // shifted up by scrollY. Map the tap into content space (+scrollY) so a
+>       // scrolled panel hits the button that's actually under the finger.
+@handlePointerDown+1 L1097-1099
+>           // Clamp the matching frameSkip key to the new base so skip never
+>           // exceeds it. Which key depends on this control's config —
+>           // defaults to renderFrameSkip for backward compat.
+@handlePointerMove+1 L1193-1194
+>     // Match hitTest: map the tap into unscrolled content space so hover/drag
+>     // tracking stays aligned with the drawn controls when the panel is scrolled.
+@isDue L1282
+>   // Pure check — no side effect. Safe to call from multiple systems.
+@markRendered L1288
+>   // Explicitly advance the timer. Call after data has been fetched.
+@shouldRender L1293
+>   // Legacy — kept for any callers not yet updated. Pure check only, no side effect.

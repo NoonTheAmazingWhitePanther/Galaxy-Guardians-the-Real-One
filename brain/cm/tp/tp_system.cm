@@ -1,0 +1,14 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file tp_system.js js/debug/maps/ai-templates/tp_system.js c86ca65f1c99fbc49c76693d17d04d761af1273a
+@(top)+1 L2-12
+> /**
+>  * js/debug/maps/ai-templates/tp_system.js
+>  * ═══ TEST TEMPLATES — POWER, MEMORY AND THE FRAME ════════════════════════
+>  *
+>  * The system templates are the ones whose findings leave the repository.
+>  * `tp-power` is the measurement `docs/research/rs_01` SKIP 1.01 owes: the
+>  * skip ladder publishes a battery multiplier, and a 4x claim that measures
+>  * 1.4x would end the conversation. Two figures, never one — PRESENTER saving
+>  * from the engine, DEVICE saving from the battery.
+>  *
+>  */

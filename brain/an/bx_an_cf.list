@@ -1,0 +1,8 @@
+#date 2026-09-15  #shard cf
+# anchor | file:line | kind
+cf_config-index.js@showConfigErrorToast|js/config/cf_config-index.js:36|f
+cf_config-index.js@setTimeout|js/config/cf_config-index.js:42|m
+cf_config-index.js@setTimeout|js/config/cf_config-index.js:45|m
+cf_config-index.js@getSafeProfile|js/config/cf_config-index.js:49|f
+cf_config-index.js@loadBase|js/config/cf_config-index.js:70|f
+cf_config-index.js@applyConfigToCSS|js/config/cf_config-index.js:91|f

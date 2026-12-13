@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file pn_hit.js js/debug/panel/pn_hit.js 06033b9030978ae3ddffaac201663deeeb6ea8a8
+@(top)+1 L1-2
+> // → pn_hit.md#file
+> // @role: hitTest — the other consumer of the same geometry (S.33). Reads layout, never recomputes it

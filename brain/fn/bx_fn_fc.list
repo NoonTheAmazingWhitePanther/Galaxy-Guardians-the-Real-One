@@ -1,0 +1,8 @@
+#root js/core/future-cache/
+fc_pack.js 7:_packEntry 48:_materialize 84:peekAt
+fc_play.js 8:playNext 53:recordLiveTick 63:_wrapGuard 74:invalidate 81:reset
+fc_query.js 6:bufferedAhead 12:playheadTick 14:frontierTick 16:bufferedRange 20:active 24:hasNext 28:hitRateLabel 34:phantomLabel 40:hitsMissesLabel 44:debugInfo
+fc_shadow.js 15:_shadowTick 140:_timedShadowTick 146:pump 152:fits
+fc_splice.js 5:spliceBodyIntoFuture 31:unspliceBody
+fc_state.js 30:packed 32:_sig 41:_sigMatches 51:_entryBytes 62:_store
+fc_util.js 19:cloneBodies 31:cloneLoose 34:cloneAsteroids

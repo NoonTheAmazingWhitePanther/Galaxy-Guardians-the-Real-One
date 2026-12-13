@@ -1,0 +1,12 @@
+#date 2026-09-15  #shard tc
+# anchor | file:line | kind
+tc_probe.js@jitterMs|js/debug/ai/touch/tc_probe.js:40|f
+tc_probe.js@classify|js/debug/ai/touch/tc_probe.js:53|f
+tc_probe.js@summarize|js/debug/ai/touch/tc_probe.js:92|m
+tc_routes.js@capturing|js/debug/ai/touch/tc_routes.js:38|m
+tc_routes.js@count|js/debug/ai/touch/tc_routes.js:39|m
+tc_routes.js@start|js/debug/ai/touch/tc_routes.js:47|m
+tc_routes.js@onDown|js/debug/ai/touch/tc_routes.js:52|f
+tc_routes.js@stop|js/debug/ai/touch/tc_routes.js:58|m
+tc_routes.js@points|js/debug/ai/touch/tc_routes.js:65|m
+tc_routes.js@regions|js/debug/ai/touch/tc_routes.js:79|m

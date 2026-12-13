@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @handleMove+2  (3 blocks)
+#file id_move.js js/input/debug/id_move.js 2935a78c4b1fa5aae721cff52b6af370b6caeb76
+@(top)+1 L1-2
+> // → id_move.md#file
+> // @role: the drag itself. A part of InDebug, assembled by the barrel
+@handleMove+1 L15
+>     // → id_move.md#handlemove
+@handleMove+2 L203
+>   // → id_move.md#move

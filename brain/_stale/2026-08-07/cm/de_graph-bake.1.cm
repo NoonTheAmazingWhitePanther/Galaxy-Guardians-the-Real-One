@@ -1,0 +1,66 @@
+#part 1/2  @(top)+1 … @ensure+2  (6 blocks)
+#file de_graph-bake.js js/debug/de_graph-bake.js affbf478dab5e370dd6db8430e6704b2d8ea9bf6
+@(top)+1 L1-45
+> /**
+>  * js/debug/de_graph-bake.js
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * GRAPHBAKE — a graph's inner animation, harvested once and played from an
+>  * atlas. (PRIME D, Noon 2026-07-22)
+>  *
+>  * THE IDEA. A live chart redraws its whole body every frame — cheap for a
+>  * sparkline, not free for four pies animating at once on a POCO. The bake
+>  * harvests N frames of a graph's animation ONCE into a strip atlas, then
+>  * playback is ONE drawImage per frame. The animation is fixed-length and
+>  * loops: harvest 30/60/120 frames, play them back at a chosen fps, and the
+>  * loop length is exactly frames ÷ fps seconds (30fps × 120f = 4s).
+>  *
+>  * LAZY, ON PURPOSE (the low-end law). A 120-frame harvest at 30fps needs 4
+>  * seconds of animation to exist before the first loop can play. So the bake
+>  * WAITS — it fills the atlas in QueOps ms-slices behind a loading veil (the
+>  * loading-fps tweak, reworded to "Loading…"), and only flips to playback
+>  * once full. On a POCO this is the right trade: pay the wait once, then every
+>  * later frame is a blit. Rides the exact Nova/SunBake pattern — config
+>  * signature, incremental QueOps bake, play-what's-baked-so-far.
+>  *
+>  * TWO RESOLUTION FACTORS (the per-surface knob family):
+>  *   graphBakeResPx      — the graph's OWN render resolution: the px each
+>  *                         harvested frame is drawn at. 0 = AUTO (world dpr).
+>  *   graphBakeAtlasScale — the atlas RENDERER's own factor: how the baked
+>  *                         frame is scaled at playback (a second, independent
+>  *                         knob, so a low-res harvest can still be drawn
+>  *                         crisply into a big panel, or a high-res harvest
+>  *                         downscaled to save fill).
+>  *
+>  * THE HARVEST SOURCE. GraphBake does not know how to draw a chart — it asks
+>  * the panel for a per-frame draw via a supplied `drawFrame(ctx, w, h, t)`
+>  * callback (t in 0..1). For StatsLab graphs that callback animates the chart
+>  * across its own history window, so the loop shows the reading MOVING, not a
+>  * frozen picture. Keeps GraphBake blind to StatCharts (no import cycle).
+>  *
+>  * MEMORY LAW (from Nova): wanted frames clamped so the whole atlas fits
+>  * graphBakeCapMB. A 120-frame 256px atlas is 120·256·256·4 ≈ 30MB — over a
+>  * 16MB cap, so it caps the frame count and flags `capped`.
+>  *
+>  * PER-GRAPH STATE lives on the GraphPanel (panel._bake = a Bake instance),
+>  * so each graph harvests independently and a config change re-signs only
+>  * that graph's atlas.
+>  * ─────────────────────────────────────────────────────────────────────────
+>  */
+@Bake L58-61
+> /**
+>  * One graph's bake. Owns its atlas strip and its fill progress. Constructed
+>  * lazily by GraphBake.ensure(panel) and stashed on panel._bake.
+>  */
+@seconds L79
+>   /** Seconds the loop runs: frames ÷ fps. */
+@ensure L85-89
+>   /**
+>    * Reconcile the atlas with the current knobs + panel size. Cheap when the
+>    * signature is unchanged; re-signs and re-queues on a real change.
+>    * drawFrame(ctx, w, h, t) renders one animation frame at t in 0..1.
+>    */
+@ensure+1 L92
+>     // snap frames to the 30/60/120 cycle when it's one of them, else honour raw
+@ensure+2 L96-97
+>     // AUTO px = world dpr × the panel's short side, quantized so only a real
+>     // size change re-signs. Manual knob (graphBakeResPx > 0) wins.

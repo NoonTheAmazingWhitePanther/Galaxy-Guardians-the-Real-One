@@ -1,0 +1,294 @@
+{
+  "source": "js/input/in_input.js",
+  "sourceSha": "1f8094d02b34",
+  "outDir": "js/input/input",
+  "barrelHeader": [
+    1,
+    22
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), MODULE shape (S.66).\n//\n// A MODEST SPLIT, and worth saying so: 505 lines becomes 370 + 63 + 40, not\n// 505 becomes eight small files. THE REBINDING decided that (S.65).\n//\n// Six module-scope `let`s carry the gesture and bulb state, and they are\n// written from all over InputModule:\n//     _gestureMode      lines 253, 281-286, 298\n//     _bulbState        lines 186, 191, 261, 355, 405, 408  <- prologue AND module\n//     _aimsCaptured     lines 300, 305, 433\n//     _aimsChargeTimer  line 303\n//     _bulbFlashUntil   line 410\n// An ES module binding is read-only across files, so every one of those\n// writers has to sit in the same file as the declaration. _bulbState alone\n// spans 186 to 408, which is most of the object. So InputModule and its state\n// stay together in ii_module.js.\n//\n// What DID come out is the part with no state at all: the aim shim and the\n// three chains that decide who gets a pointer event first.\n//\n// Making this a real split means giving the gesture and bulb state a holder\n// object and rewriting every reference — a rewrite, not a move. Not done\n// here, and not pretended.\n//\n// This path and all four exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    502,
+    503,
+    504
+  ],
+  "dropNotes": {
+    "23": "the import block, 14 lines — re-declared in the parts that use each name",
+    "502": "InKeyboard / InAims re-exports — restated in the barrel as `export ... from`, since they are imported names rather than locals here"
+  },
+  "parts": [
+    {
+      "file": "ii_state.js",
+      "role": "InputState — THE ONE canonical pointer. finalPointer is computed the same way every time so nothing has to decide for itself which pointer is the real one",
+      "lines": [
+        [
+          38,
+          57
+        ]
+      ],
+      "exports": [
+        "InputState"
+      ],
+      "imports": []
+    },
+    {
+      "file": "ii_chain.js",
+      "role": "the aim shim and the three pointer chains — who gets a down, a move and an up, and in what order. No state of its own",
+      "lines": [
+        [
+          59,
+          109
+        ],
+        {
+          "text": ""
+        },
+        [
+          194,
+          208
+        ],
+        {
+          "text": "\nexport { _aimShim, _aimChainDown, _aimChainMove, _aimChainUp, _syncFinalPointer };"
+        }
+      ],
+      "exports": [
+        "_aimShim",
+        "_aimChainDown",
+        "_aimChainMove",
+        "_aimChainUp",
+        "_syncFinalPointer"
+      ],
+      "imports": [
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../../ui/ui_canvas-satellites.js",
+          "names": [
+            "CanvasSatellites"
+          ]
+        },
+        {
+          "from": "../in_aims.js",
+          "names": [
+            "InAims"
+          ]
+        },
+        {
+          "from": "../in_debug.js",
+          "names": [
+            "InDebug"
+          ]
+        },
+        {
+          "from": "../in_planet.js",
+          "names": [
+            "InPlanet"
+          ]
+        },
+        {
+          "from": "../in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../maps/static/ma_aims.js",
+          "names": [
+            "Aims"
+          ]
+        },
+        {
+          "from": "./ii_state.js",
+          "names": [
+            "InputState"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "ii_module.js",
+      "role": "InputModule and the six rebound `let`s it writes — gesture mode, the aims charge, and the bulb. Together because an ES module binding cannot be rebound from another file",
+      "lines": [
+        [
+          111,
+          192
+        ],
+        {
+          "text": ""
+        },
+        [
+          211,
+          500
+        ]
+      ],
+      "exports": [
+        "InputModule"
+      ],
+      "privates": [
+        "AIMS_CHARGE_MS",
+        "_aimsChargeTimer",
+        "_gestureMode",
+        "_aimsCaptured",
+        "BULB_RADIUS",
+        "BULB_FLASH_MS",
+        "_bulbState",
+        "_bulbX",
+        "_bulbFlashUntil",
+        "_bulbDist",
+        "_showBulb",
+        "_hideBulb"
+      ],
+      "imports": [
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "InputGov"
+          ]
+        },
+        {
+          "from": "../../debug/de_router.js",
+          "names": [
+            "DebugRouter"
+          ]
+        },
+        {
+          "from": "../../ui/ui_canvas-satellites.js",
+          "names": [
+            "CanvasSatellites"
+          ]
+        },
+        {
+          "from": "../in_aims.js",
+          "names": [
+            "InAims"
+          ]
+        },
+        {
+          "from": "../in_buttons.js",
+          "names": [
+            "InButtons"
+          ]
+        },
+        {
+          "from": "../in_camera.js",
+          "names": [
+            "InCamera"
+          ]
+        },
+        {
+          "from": "../in_config-menu.js",
+          "names": [
+            "InConfigMenu"
+          ]
+        },
+        {
+          "from": "../in_debug.js",
+          "names": [
+            "InDebug"
+          ]
+        },
+        {
+          "from": "../in_keyboard.js",
+          "names": [
+            "InKeyboard"
+          ]
+        },
+        {
+          "from": "../in_planet.js",
+          "names": [
+            "InPlanet"
+          ]
+        },
+        {
+          "from": "../in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../in_ui.js",
+          "names": [
+            "InUI"
+          ]
+        },
+        {
+          "from": "../maps/static/ma_aims-profiles.js",
+          "names": [
+            "AimsProfiles"
+          ]
+        },
+        {
+          "from": "../maps/static/ma_aims.js",
+          "names": [
+            "Aims"
+          ]
+        },
+        {
+          "from": "./ii_state.js",
+          "names": [
+            "InputState"
+          ]
+        },
+        {
+          "from": "./ii_chain.js",
+          "names": [
+            "_aimChainDown",
+            "_aimChainMove",
+            "_aimChainUp",
+            "_syncFinalPointer"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "reexport": [
+      {
+        "from": "./input/ii_state.js",
+        "names": [
+          "InputState"
+        ]
+      },
+      {
+        "from": "./input/ii_module.js",
+        "names": [
+          "InputModule"
+        ]
+      },
+      {
+        "from": "./in_keyboard.js",
+        "names": [
+          "InKeyboard"
+        ]
+      },
+      {
+        "from": "./in_aims.js",
+        "names": [
+          "InAims"
+        ]
+      }
+    ],
+    "body": [
+      "// InKeyboard and InAims are re-exported so other modules can query key and",
+      "// aim state without importing those files directly. Same two names as before."
+    ],
+    "default": null
+  }
+}

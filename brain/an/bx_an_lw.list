@@ -1,0 +1,4 @@
+#date 2026-09-15  #shard lw
+# anchor | file:line | kind
+lw_bench.js@ing|js/debug/ai/legend/wiki/lw_bench.js:21|f
+lw_bytes.js@from|js/debug/ai/legend/wiki/lw_bytes.js:47|f

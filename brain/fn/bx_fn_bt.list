@@ -1,0 +1,5 @@
+#root js/main/boot/
+bt_buttons.js 17:bootButtons 23:renderBenchInfo 34:syncBenchVisibility 61:dbgClearTimer 144:aimsClearTimer 145:aimsSyncTitle 193:selClearTimer 194:selSync 198:selResetOthers
+bt_finish.js 31:bootFinish
+bt_reset.js 12:resetGame
+bt_world.js 30:bootWorld 82:_planetBucket

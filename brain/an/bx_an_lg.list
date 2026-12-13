@@ -1,0 +1,12 @@
+#date 2026-09-15  #shard lg
+# anchor | file:line | kind
+lg_page.js@entryFor|js/debug/ai/legend/lg_page.js:84|f
+lg_page.js@buildLegend|js/debug/ai/legend/lg_page.js:114|f
+lg_view.js@isOpen|js/debug/ai/legend/lg_view.js:37|m
+lg_view.js@open|js/debug/ai/legend/lg_view.js:45|m
+lg_view.js@close|js/debug/ai/legend/lg_view.js:51|m
+lg_view.js@toggle|js/debug/ai/legend/lg_view.js:52|m
+lg_view.js@_build|js/debug/ai/legend/lg_view.js:54|m
+lg_view.js@_renderLevel|js/debug/ai/legend/lg_view.js:130|m
+lg_view.js@_toc|js/debug/ai/legend/lg_view.js:177|m
+lg_view.js@_wireScroll|js/debug/ai/legend/lg_view.js:208|m

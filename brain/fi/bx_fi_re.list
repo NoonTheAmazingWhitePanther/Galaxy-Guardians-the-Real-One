@@ -1,0 +1,21 @@
+#date 2026-09-15  #version 1.013  #shard re
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_re.list
+re_accumulator.js|js/rendering/|323|0a27|Accumulator
+re_alpha-play.js|js/rendering/|79|1183|AlphaPlay
+re_bodies.js|js/rendering/|181|83d6|BodiesModule
+re_cull.js|js/rendering/|99|921f|RADIUS_SPAN,SCREEN_MARGIN_PX,bodyScreenBox,boxHitsRect,BodyCull
+re_debug-renderer.js|js/rendering/|30|c8c6|DebugRenderer
+re_dot-atlas-renderer.js|js/rendering/|105|853f|DotAtlasRenderer
+re_dot-atlas.js|js/rendering/|163|1b53|DotAtlas
+re_effects.js|js/rendering/|23|fca5|EffectsModule
+re_noise-mask.js|js/rendering/|280|4351|NoiseMask,RegionSource,noiseMaskTick
+re_partial.js|js/rendering/|255|e60d|MAX_REGIONS,regionGrid,ORDERS,ORDER_NAMES,MAX_FILL,Partial
+re_particle-management.js|js/rendering/|76|2d8d|batchArcs,renderParticles
+re_particles.js|js/rendering/|107|4196|ParticlesModule
+re_pixel-verse.js|js/rendering/|153|138d|makeLut,PixelVerse,default
+re_renderer.js|js/rendering/|147|30ac|DrawAll
+re_sun-atlas.js|js/rendering/|208|5688|maxDestPx,SunAtlas,default
+re_sun-bake.js|js/rendering/|118|2dae|SunBake,default
+re_sun.js|js/rendering/|293|d209|SunKnobs,SunModule
+re_tween-renderer.js|js/rendering/|154|9820|TweenRenderer

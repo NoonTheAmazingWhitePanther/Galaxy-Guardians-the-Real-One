@@ -1,0 +1,72 @@
+#part 1/2  @(top)+1 … @ask  (17 blocks)
+#file ui_update-pop.js js/ui/ui_update-pop.js 559dfb42dda0d2f6557357d1546a764cd7194595
+@(top)+1 L1-35
+> /**
+>  * js/ui/ui_update-pop.js
+>  * UPDATE POP v2 — the jolly one, now grown by physics.
+>  *
+>  * Every card is a BLOB: its grey body is not a CSS rectangle but a closed
+>  * mesh of outline points, each one a spring particle chasing its target
+>  * position from a left-edge anchor. Left points inflate first, the mesh
+>  * stretches rightward, overshoots, and jelly-settles into the rounded
+>  * card shape — grown from the left, pixel by pixel, on the card's own
+>  * canvas. Collapse runs the same springs in reverse with the same delays,
+>  * so cards build and let go with one identical motion, mirrored.
+>  *
+>  * Same Gandalf grey as v1 (silver rim, soft glow, --ui-radius family) —
+>  * fill alpha is a touch higher since a canvas body can't backdrop-blur.
+>  *
+>  * THREE VOICES now:
+>  *
+>  *   UpdatePop.pop('Benchmark complete ✨')
+>  *     → announcement blob. Grows in, holds by length, lets go.
+>  *
+>  *   UpdatePop.ask('Warm up?', ['Yes','No'], {timeoutMs})
+>  *     → question blob with buttons. Optional self-dismissal (resolves null).
+>  *
+>  *   UpdatePop.choose(['Wakeup · 1 min','Moderation · 3 min','Full · 5 min'],
+>  *                    {countdownSec: 5})
+>  *     → THE STACK. All cards together from the left, entrance staggered
+>  *       (they build one after another), a live counter beside each ticking
+>  *       5.0 → 0.0. Tap one: it resolves that index and every card lets go
+>  *       in the same staggered rhythm it arrived with. Counter hits 0.0:
+>  *       resolves null, same collapse. One choice, three depths, moderated.
+>  *
+>  * The card canvases run on their own small rAF loop that exists only while
+>  * cards are alive — nothing added to the sim's render path, nothing drawn
+>  * on the main canvas.
+>  */
+@(top)+2 L49
+> // Spring constants — the jelly. Overshoots ~8%, settles in ~450ms.
+@BlobCard L53
+> // ── One blob card ─────────────────────────────────────────────────────────
+@BlobCard+1 L55
+>   /** kind: 'pop' | 'ask'; opts: { text, buttons?, counter?, onChoose? } */
+@BlobCard+2 L105-106
+>     // Tapping the card body itself also chooses, when a whole-card choose
+>     // handler is wired (the stacked cards are one big button each).
+@mount L117
+>   // Measure the DOM content, then seed the spring mesh around it.
+@mount+1 L119
+>     // Content must be in the document to measure — it's opacity:0 anyway.
+@mount+2 L128
+>     // Outline targets: rounded rect sampled at MESH_POINTS, radius from CSS.
+@mount+3 L133-134
+>     // Each particle: s = reach along (anchor → target), spring in s-space.
+>     // Anchor = left-edge centre: the blob grows out of the left.
+@mount+4 L138
+>       // per-point start delay: leftmost inflate first → rightward mesh growth
+@collapse+1 L153
+>       // mirrored rhythm: same left-first wave on the way out
+@step+1 L172
+>     // Content fades with growth; taps only once mostly grown.
+@_draw+1 L196
+>     // Smooth closed curve through midpoints — the mesh reads as one blob.
+@_roundedRectPoints+1 L217
+>   // Perimeter-uniform sampling of a rounded rect outline.
+@_roundedRectPoints+2 L224
+>     // walk: top edge → TR arc → right edge → BR arc → bottom → BL arc → left → TL arc
+@_roundedRectPoints+3 L243
+> // ── The conductor ─────────────────────────────────────────────────────────
+@ask L257
+>   /** Question blob. Resolves the tapped label; timeoutMs → resolves null. */

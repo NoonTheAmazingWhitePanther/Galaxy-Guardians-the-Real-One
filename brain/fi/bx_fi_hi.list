@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard hi
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_hi.list
+hi_store.js|js/debug/history/|166|db5f|RETENTION,History,default
+hi_todo.js|js/debug/history/|195|fc30|CATEGORIES,SETTLE,VERDICTS,TodoBank,default

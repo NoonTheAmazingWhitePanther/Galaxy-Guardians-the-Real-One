@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard rc
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_rc.list
+rc_battery.js|js/debug/maps/ai-recipes/|121|9cde|BATTERY
+rc_check.js|js/debug/maps/ai-recipes/|95|2d59|CHECK,default
+rc_core.js|js/debug/maps/ai-recipes/|233|52f9|CORE
+rc_load.js|js/debug/maps/ai-recipes/|66|b5c9|LOAD
+rc_poco.js|js/debug/maps/ai-recipes/|108|8671|POCO

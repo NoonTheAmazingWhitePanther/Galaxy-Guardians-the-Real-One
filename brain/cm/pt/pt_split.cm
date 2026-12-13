@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @compactDead  (3 blocks)
+#file pt_split.js js/physics/tick/pt_split.js dc14717b938b48aa8b94447ad35bdb3e1a0d2a45
+@(top)+1 L1-2
+> // → pt_split.md#file
+> // @role: THE AFTERMATH — bodies that lost a particle or broke a spring split now, the quiet ones split later through QueOps, and the dead are compacted out in place
+@splitChangedBodies L8
+> // → pt_split.md#splitchangedbodies
+@compactDead L44
+> // → pt_split.md#compactdead

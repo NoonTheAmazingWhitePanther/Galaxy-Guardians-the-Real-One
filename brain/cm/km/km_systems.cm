@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file km_systems.js js/debug/knob-manual/km_systems.js c41dbdba0b94c5f89672190dbea3bfa9953ed550
+@(top)+1 L1-2
+> // → km_systems.md#file
+> // @role: the long-form manuals for the engines — QueOps, physics pacing, FutureCache, the panel surface, the Paster and the Work Wheel
+@(top)+2 L5
+>   // → km_systems.md#systems

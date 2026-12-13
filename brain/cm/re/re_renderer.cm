@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @DrawAll  (2 blocks)
+#file re_renderer.js js/rendering/re_renderer.js ea34918b0effe94c8190df7dece2c1d107a22172
+@(top)+1 L1-2
+> // → re_renderer.md#file
+> // @role: THE STAGE — orders every pass. Scene drawing goes to the accumulator's offscreen, never straight to screen, and revertTween runs in a finally so a thrown DOMException cannot leave the transform dirty
+@DrawAll L17
+> // → re_renderer.md#drawall

@@ -1,0 +1,265 @@
+{
+  "source": "js/debug/de_selection-panel-extras.js",
+  "sourceSha": "ecf270c557ef",
+  "outDir": "js/debug/selection-extras",
+  "barrelHeader": [
+    1,
+    45
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// The seam is the one this file already had: STATE and the held-button pan/\n// zoom that drives it, then LAYOUT — where the pieces go and what a tap hits —\n// then DRAW. draw alone was 113 lines and is the only member that paints.\n//\n// se_metrics.js holds the eight sizes ONCE. layout, hitTest and draw all read\n// them, and if those three ever stop agreeing the eye button draws where it\n// cannot be pressed (S.33).\n//\n// Assembled by descriptor, not Object.assign. The barrel THROWS AT BOOT if\n// two parts claim the same key.\n//\n// This path and both exports are unchanged, so every import site was\n// untouched.",
+  "dropLines": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    69,
+    481,
+    483
+  ],
+  "dropNotes": {
+    "46": "the import block — re-declared in the parts that use each name",
+    "69": "the object opener — each part declares its own literal",
+    "481": "the object closer",
+    "483": "becomes the barrel's default clause"
+  },
+  "parts": [
+    {
+      "file": "se_metrics.js",
+      "role": "the eight sizes and the two hold rates, plus HELD_KEY. ONE copy of the numbers layout, hitTest and draw must all agree on",
+      "lines": [
+        [
+          53,
+          67
+        ],
+        {
+          "text": "\n// Exported as a block so every declaration above is byte-identical.\n// None of these is on the barrel.\nexport {\n  GAP, TICKER_H, EYE_SIZE, ZOOM_MIN, EDGE, INSET, CORNER_BTN,\n  PAN_FRACTION_PER_SEC, ZOOM_UNITS_PER_SEC, HELD_KEY,\n};"
+        }
+      ],
+      "exports": [
+        "GAP",
+        "TICKER_H",
+        "EYE_SIZE",
+        "ZOOM_MIN",
+        "EDGE",
+        "INSET",
+        "CORNER_BTN",
+        "PAN_FRACTION_PER_SEC",
+        "ZOOM_UNITS_PER_SEC",
+        "HELD_KEY"
+      ],
+      "imports": []
+    },
+    {
+      "file": "se_state.js",
+      "role": "what the eye is showing and where it is looking — the view state, fit, reset, and the held-direction bookkeeping",
+      "lines": [
+        {
+          "text": "export const STATE = {"
+        },
+        [
+          70,
+          147
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "STATE"
+      ],
+      "imports": [
+        {
+          "from": "../../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "./se_metrics.js",
+          "names": [
+            "HELD_KEY"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "se_update.js",
+      "role": "update — the per-frame consequence of a held button. Pan is a fraction of the selection rect per second, zoom a fraction of the 0..1 range",
+      "lines": [
+        {
+          "text": "export const UPDATE = {"
+        },
+        [
+          149,
+          198
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "UPDATE"
+      ],
+      "imports": [
+        {
+          "from": "../de_selection-vitals.js",
+          "names": [
+            "SelectionVitals"
+          ]
+        },
+        {
+          "from": "../../core/co_math.js",
+          "names": [
+            "clamp"
+          ]
+        },
+        {
+          "from": "../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./se_metrics.js",
+          "names": [
+            "PAN_FRACTION_PER_SEC",
+            "ZOOM_UNITS_PER_SEC"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "se_layout.js",
+      "role": "layout and hitTest — where every piece goes, and what a finger landing there hits. The two must agree",
+      "lines": [
+        {
+          "text": "export const LAYOUT = {"
+        },
+        [
+          200,
+          278
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "LAYOUT"
+      ],
+      "imports": [
+        {
+          "from": "./se_metrics.js",
+          "names": [
+            "GAP",
+            "TICKER_H",
+            "EYE_SIZE",
+            "EDGE",
+            "INSET",
+            "CORNER_BTN"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "se_draw.js",
+      "role": "draw and its two helpers — 113 lines, the only members that paint, plus the ticker text and the zoom range they read",
+      "lines": [
+        {
+          "text": "export const DRAW = {"
+        },
+        [
+          280,
+          480
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "DRAW"
+      ],
+      "imports": [
+        {
+          "from": "../de_selection-vitals.js",
+          "names": [
+            "SelectionVitals"
+          ]
+        },
+        {
+          "from": "../../input/in_selection-tool.js",
+          "names": [
+            "SelectionTool"
+          ]
+        },
+        {
+          "from": "../../camera/ca_camera.js",
+          "names": [
+            "CameraModule"
+          ]
+        },
+        {
+          "from": "../de_state.js",
+          "names": [
+            "DEBUG_STATE"
+          ]
+        },
+        {
+          "from": "./se_metrics.js",
+          "names": [
+            "ZOOM_MIN",
+            "EYE_SIZE"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./selection-extras/se_state.js",
+        "names": [
+          "STATE"
+        ]
+      },
+      {
+        "from": "./selection-extras/se_update.js",
+        "names": [
+          "UPDATE"
+        ]
+      },
+      {
+        "from": "./selection-extras/se_layout.js",
+        "names": [
+          "LAYOUT"
+        ]
+      },
+      {
+        "from": "./selection-extras/se_draw.js",
+        "names": [
+          "DRAW"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['STATE', STATE], ['UPDATE', UPDATE], ['LAYOUT', LAYOUT], ['DRAW', DRAW]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[SelectionPanelExtras] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const SelectionPanelExtras = _asm;"
+    ],
+    "default": {
+      "name": "SelectionPanelExtras",
+      "from": null
+    }
+  }
+}

@@ -1,0 +1,58 @@
+#part 1/2  @(top)+1 … @readStat  (3 blocks)
+#file ma_knob-list.js js/ui/maps/ma_knob-list.js eaa7ac1b9b4d7ff42be9ab29f6242f2e124cc6a7
+@(top)+1 L1-45
+> /**
+>  * js/ui/maps/ma_knob-list.js — THE KNOB LIST (Noon 2026-07-19c).
+>  *
+>  * Kind 3 of THE THREE KINDS RULE (in_droplist.js): a KNOB is a continuous
+>  * manual, not an on/off — different kind, different list. This module is
+>  * that list: the catalog InsertAButton's KNOBS tab reads, and the hand
+>  * that turns a placed knob.
+>  *
+>  * ONE SOURCE OF TRUTH — THE HARVEST LAW: knobs are NOT re-declared here.
+>  * The panel JSONs (js/debug/panels/*.json) already carry every manual as a
+>  * `type:"buttons"` row with its full governor spec (mode mult/add, min,
+>  * max, step, steps ladder, dynamicMaxFromBase). load() fetches the same
+>  * manifest the PanelLoader uses and harvests those rows — name, home
+>  * panel, spec — deduped by ManualOverrides key. Lazy, like the ℹ second
+>  * pages: nothing is fetched until the KNOBS tab is first opened.
+>  *
+>  * THE HAND: stepping goes through the SAME Governor class the panels use
+>  * (co_governor.js) — multiply()/divide() honor the spec's ladder and
+>  * clamps; idle() releases back to AUTO through ManualOverrides' reset so
+>  * isManual is updated in the one store. No second stepping law exists.
+>  *
+>  * HONESTY: `buttons` rows are the governor-spec'd manuals, and `profileButtons`
+>  * rows that carry a ManualOverrides variable with numeric rungs are discrete
+>  * LADDER knobs on the same key shape — both are harvested (2026-07-26).
+>  *
+>  * What is still NOT in the catalog, and why, since "slider-only rows" was the
+>  * old answer and it was wrong — there is no `slider` row type in any panel:
+>  *   · `toggle` rows (6: graphBakeOn, msProbeOn, msProbeView, novaOn, novaShow,
+>  *     queOpsFitMode) are 0/1. Under THE THREE KINDS RULE an on/off is a
+>  *     different KIND from a continuous manual — this file's own first
+>  *     paragraph says so — which means they belong in the TRIGGERS tab, not
+>  *     here. **That is Noon's call, not a harvest bug**, and it should be made
+>  *     once for all six rather than per knob.
+>  *   · the single `type:"knob"` row (SUN.burnRadius, pa_burnmap.json) is a
+>  *     genuine continuous knob, but on a NON-ManualOverrides path. The catalog
+>  *     keys on `ManualOverrides.<key>.value` for dedup and lookup, so admitting
+>  *     it means widening the key model. `resolveVariable` already resolves any
+>  *     registered module path, so the hand would work — only the key does not.
+>  *   · `profileButtons` rows WITHOUT a variable (profile switches: MAX/BALANCE/
+>  *     MIN, LONG/NORMAL/SHORT) set many values at once and are correctly out.
+>  *
+>  * A placed knob is a fixed HTML widget exactly where the Map says —
+>  * sharp cut (agreed 2026-07-19c): panels stay panels; the grid holds
+>  * buttons and knobs. No literal panel-pinning.
+>  */
+@stats L64-69
+>   // THE READINGS (Noon 2026-07-21) — the harvest's second crop. Every panel
+>   // `display` row with a dotted value path is a READING: name, home panel,
+>   // path. Read-only by nature — the catalog InsertAButton's READINGS tab
+>   // shows, and the truth a placed stat widget displays. `data.*` paths are
+>   // panel-private (the panel's own provider namespace) and cannot be read
+>   // from outside — they are honestly skipped, not faked.
+@readStat L73-74
+>   // One reading, through the ONE resolver the panels use (resolveVariable).
+>   // Unknown module / broken path → '—', never a throw.

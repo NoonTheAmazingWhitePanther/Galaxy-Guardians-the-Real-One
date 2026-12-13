@@ -1,0 +1,5 @@
+#date 2026-09-15  #version 1.013  #shard en
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_en.list
+en_asteroids.js|js/entities/|77|669d|AsteroidsModule
+en_noon-titan.js|js/entities/|26|e10b|NoonTitan,default

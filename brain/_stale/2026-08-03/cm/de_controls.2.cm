@@ -1,0 +1,11 @@
+#part 2/2  @render+7 … @_defaultPalette+1  (3 blocks)
+#file de_controls.js js/debug/de_controls.js 2432a06a00ff6afe82ae49b64403b99d00fd49da
+@render+7 L487-490
+>     // BULB toggle (2026-07-17, Noon): ● filled+glowing = on, ○ empty ring =
+>     // off. One-tap. Bounds unchanged (16²), so layout/hit-test are untouched;
+>     // only the primitives changed (circle, not box+tick). Accepts boolean OR
+>     // numeric ≥0.5 so the same bulb serves checkbox and numeric toggle knobs.
+@getBounds+6 L536
+> // ── Color Picker Control ──────────────────────────────────────────────────
+@_defaultPalette+1 L636
+> // ── Control Dispatcher ────────────────────────────────────────────────────

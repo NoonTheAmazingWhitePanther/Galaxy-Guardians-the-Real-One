@@ -1,0 +1,8 @@
+#part 1/1  @(top)+1 … @prepare+1  (2 blocks)
+#file fp_piano.js js/debug/fps-piano/fp_piano.js 32e72da39bdc084fdc2f35dba8f6d00f6df61b87
+@(top)+1 L1-2
+> // → fp_piano.md#file
+> // @role: THE PIANO OBJECT — the public surface and the one render pass that draws the window live, with no baked layer and no second canvas
+@prepare+1 L25-26
+>   // A virtual-refresh change is a reading change, not a pattern change. It must
+>   // never resync from the pulse, or moving the slider would erase the board.

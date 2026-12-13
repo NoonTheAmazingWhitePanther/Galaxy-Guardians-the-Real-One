@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file go_governor-profiles.js js/core/governors/go_governor-profiles.js 285abbafbf6492fd46f50544b2490784311f0709
+@(top)+1 L1-2
+> // → go_governor-profiles.md#file
+> // @role: MAX / BALANCE / MIN for ManualOverrides — each sets every known key through set(), marking them manual. activeProfile reads null the moment one key diverges

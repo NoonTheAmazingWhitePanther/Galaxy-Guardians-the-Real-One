@@ -1,0 +1,21 @@
+#part 2/2  @exportBundle … @importBundle  (2 blocks)
+#file pr_prefs.js js/debug/profile/pr_prefs.js e8c5f059f18f98651afc1c1a43b8b0f73dade904
+@exportBundle L139-146
+> /**
+>  * Bundle up. `kinds` narrows it — Noon's "individual settings and or all
+>  * settings, with or without history and benchmarks already known."
+>  *
+>  * UNDECLARED KEYS ARE INCLUDED when no filter is given. A setting lost because
+>  * a developer forgot to document it is a worse outcome than a slightly untidy
+>  * bundle, every time.
+>  */
+@importBundle L162-170
+> /**
+>  * Restore. `mode` is 'merge' (default — only write keys that are absent) or
+>  * 'replace' (overwrite everything in the bundle).
+>  *
+>  * MERGE IS THE DEFAULT ON PURPOSE. An import that silently replaces a layout
+>  * the user just spent twenty minutes arranging on a phone is not a restore, it
+>  * is a loss — and it is unrecoverable, because the thing it overwrote was the
+>  * only copy. `replace` exists and must be asked for by name.
+>  */

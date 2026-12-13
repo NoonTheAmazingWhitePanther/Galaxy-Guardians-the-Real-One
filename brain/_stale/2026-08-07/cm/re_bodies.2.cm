@@ -1,0 +1,29 @@
+#part 2/2  @drawNormal+3 … @drawNormal+11  (9 blocks)
+#file re_bodies.js js/rendering/re_bodies.js 3f3efb7c77b19ae68003bb13511237159489fc12
+@drawNormal+3 L113
+>         // Live fallback — the exact original, byte for byte.
+@drawNormal+4 L121-125
+>         // THE BURN BANK (ef_body-glow-bake.js): the ramp depends only on
+>         // burnFactor, so it's a baked sequence — quantized levels, clipped
+>         // to the hull path already sitting on the ctx, one blit. This path
+>         // fires EVERY FRAME on hot bodies (REFRESH_HOT_MS = 0), which made
+>         // it the last per-frame gradient construction in the body draw.
+@drawNormal+5 L127
+>           // Live fallback — the exact original, byte for byte.
+@drawNormal+6 L157
+>       // Stressed springs
+@drawNormal+7 L174-175
+>       // ─── ASH / EMBER OVERLAY (fire palette, texture-based) ───
+>       // Real body.heat drives this, not the per-particle p.heat used above.
+@drawNormal+8 L180-183
+>       // ─── PLANET AURA & GLOSS ───
+>       // THE AURA CACHE (ef_body-glow-bake.js): the gradient depends only on
+>       // the palette pair, and palettes are few — one baked sprite per pair,
+>       // blitted at aura size. Second per-frame gradient gone from this path.
+@drawNormal+9 L186
+>         // Live fallback — the exact original.
+@drawNormal+10 L202-203
+>       // ─── HEAT SPARKLES (sun-facing arc) ───
+>       // White noise shimmer on borders when burning
+@drawNormal+11 L209
+>     // Use caching layer with stability thresholds

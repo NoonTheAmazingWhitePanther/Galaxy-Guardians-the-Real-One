@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_hsRow+1  (5 blocks)
+#file hs_panel.js js/debug/ai/history/hs_panel.js 457fd5d8247004a6fed20e9bfb732783e8aac8aa
+@(top)+1 L1-2
+> // → hs_panel.md#file
+> // @role: THE HISTORY PANEL — segmented, collapsible, sortable. A wall of rows failed because a reader cannot see where one test ends and the next begins
+@_mins+1 L20
+> // → hs_panel.md#groupers
+@_hsSheet+1 L48
+>     // → hs_panel.md#hssheet
+@_hsFill+1 L153
+>       // → hs_panel.md#hsfill
+@_hsRow+1 L199
+>       // → hs_panel.md#hsrow

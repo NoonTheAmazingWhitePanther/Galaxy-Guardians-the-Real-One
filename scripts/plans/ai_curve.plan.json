@@ -1,0 +1,248 @@
+{
+  "source": "js/debug/ai/ai_curve.js",
+  "sourceSha": "0beac3fb59fd",
+  "outDir": "js/debug/ai/curve",
+  "barrelHeader": [
+    1,
+    7
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64), OBJECT shape (S.66).\n//\n// ai_curve.js was itself a PART of the GG437 console split, and it still came\n// to 526 lines because it holds five whole console verbs, three of them over\n// a hundred lines each. A part is allowed to be split again; it just gets its\n// own folder, the same as any other file.\n//\n// One verb per file. Adding a sixth means a new cv_ file and one entry below,\n// not finding the right hundred lines inside five hundred.\n//\n// Assembled by descriptor, not Object.assign. The barrel THROWS AT BOOT if\n// two parts claim the same key — five verb files can collide where one file\n// could not.\n//\n// This path and this export are unchanged, so every import site was untouched.",
+  "dropLines": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    15,
+    525
+  ],
+  "dropNotes": {
+    "8": "the import block — re-declared in the verb files that use each name",
+    "15": "the object opener — each part declares its own literal",
+    "525": "the object closer"
+  },
+  "parts": [
+    {
+      "file": "cv_smooth.js",
+      "role": "cmd_smooth — the smooth command, the one verb here that is not a measurement",
+      "lines": [
+        {
+          "text": "export const SMOOTH = {"
+        },
+        [
+          16,
+          63
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "SMOOTH"
+      ],
+      "imports": [
+        {
+          "from": "../../../core/maps/ma_map-rule.js",
+          "names": [
+            "MapRule"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cv_report.js",
+      "role": "the aggregator and the report writer — how a set of rounds becomes a table, plus cmd_report",
+      "lines": [
+        {
+          "text": "export const REPORT = {"
+        },
+        [
+          65,
+          187
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "REPORT"
+      ],
+      "imports": [
+        {
+          "from": "../../de_ai-plan.js",
+          "names": [
+            "Plan"
+          ]
+        },
+        {
+          "from": "../ai_util.js",
+          "names": [
+            "_bestNoise",
+            "_f",
+            "_pad"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cv_avg.js",
+      "role": "cmd_avg — 153 lines. Repeated rounds pooled into one reading, the longest verb in the console",
+      "lines": [
+        {
+          "text": "export const AVG = {"
+        },
+        [
+          189,
+          349
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "AVG"
+      ],
+      "imports": [
+        {
+          "from": "../../../core/co_ms-probe.js",
+          "names": [
+            "MsProbe"
+          ]
+        },
+        {
+          "from": "../ai_util.js",
+          "names": [
+            "_f",
+            "_n",
+            "_pad"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cv_curve.js",
+      "role": "cmd_curve — sweep a knob across its range and read the shape of the cost",
+      "lines": [
+        {
+          "text": "export const CURVE = {"
+        },
+        [
+          351,
+          485
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "CURVE"
+      ],
+      "imports": [
+        {
+          "from": "../../../core/co_governor.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "../../../ui/maps/ma_knob-list.js",
+          "names": [
+            "KnobList"
+          ]
+        },
+        {
+          "from": "../ai_util.js",
+          "names": [
+            "_n"
+          ]
+        },
+        {
+          "from": "../ai_util.js",
+          "names": [
+            "_f"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "cv_floor.js",
+      "role": "cmd_floor and _floorCheck — is this device fit to measure? Ten seconds to find out",
+      "lines": [
+        {
+          "text": "export const FLOOR = {"
+        },
+        [
+          487,
+          524
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "FLOOR"
+      ],
+      "imports": [
+        {
+          "from": "../ai_util.js",
+          "names": [
+            "_f",
+            "_n"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "imports": [
+      {
+        "from": "./curve/cv_smooth.js",
+        "names": [
+          "SMOOTH"
+        ]
+      },
+      {
+        "from": "./curve/cv_report.js",
+        "names": [
+          "REPORT"
+        ]
+      },
+      {
+        "from": "./curve/cv_avg.js",
+        "names": [
+          "AVG"
+        ]
+      },
+      {
+        "from": "./curve/cv_curve.js",
+        "names": [
+          "CURVE"
+        ]
+      },
+      {
+        "from": "./curve/cv_floor.js",
+        "names": [
+          "FLOOR"
+        ]
+      }
+    ],
+    "body": [
+      "const PARTS = [['SMOOTH', SMOOTH], ['REPORT', REPORT], ['AVG', AVG], ['CURVE', CURVE], ['FLOOR', FLOOR]];",
+      "",
+      "const _seenKeys = new Map();",
+      "const _asm = {};",
+      "for (const [name, part] of PARTS) {",
+      "  for (const key of Object.keys(part)) {",
+      "    if (_seenKeys.has(key)) throw new Error(`[curve] duplicate member \"${key}\": ${_seenKeys.get(key)} and ${name}`);",
+      "    _seenKeys.set(key, name);",
+      "  }",
+      "  Object.defineProperties(_asm, Object.getOwnPropertyDescriptors(part));",
+      "}",
+      "",
+      "export const curve = _asm;"
+    ],
+    "default": null
+  },
+  "_fix_2026-08-03": "Dropped imports restored after the device boot failure; see scripts/check-dropped-imports.mjs."
+}

@@ -1,0 +1,11 @@
+/* @gg-stamp
+   SuperHorsePirate · generated 2026-08-12 · styles.css lines 237-244
+@gg-stamp */
+/* Debug/AIMS/Painting satellites (.dbg-sat / .aims-sat / .paint-sat) used
+   to live here. Removed — they're canvas-drawn now (see
+   js/modules/ui/canvas-satellites.js) per rules.md §8: satellites are
+   "virtual space" like debug panels, not real DOM elements with an AIMS
+   exception bolted on. Console-mode visibility (body.dbg-console) is
+   handled by that module's own isActive() check now, same logic, just
+   not CSS-driven anymore. */
+

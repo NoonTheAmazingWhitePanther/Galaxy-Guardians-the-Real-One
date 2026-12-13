@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file fp_rects.js js/debug/fps-piano/fp_rects.js a4627d332739838a3d9463d78ea0fe325ca77962
+@(top)+1 L1-2
+> // → fp_rects.md#file
+> // @role: THE PIANO HITBOXES — the single geometry source shared by the painter and the pointer, so a control can never be drawn in one place and tapped in another

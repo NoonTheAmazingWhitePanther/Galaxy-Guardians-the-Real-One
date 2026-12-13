@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard pm
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_pm.list
+pm_hit.js|js/debug/panel-master/|106|5ebc|HIT
+pm_layout.js|js/debug/panel-master/|58|dc01|LAYOUT
+pm_metrics.js|js/debug/panel-master/|56|21b0|-
+pm_render.js|js/debug/panel-master/|280|4b49|RENDER

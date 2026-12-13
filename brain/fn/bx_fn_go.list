@@ -1,0 +1,6 @@
+#root js/core/governors/
+go_governor-profiles.js 44:applyProfile 60:resetAll 68:isDirty 77:activeProfile 81:label 91:keys 95:profiles 99:setBase
+go_gui-governor.js 11:mode 12:slowFactor 15:simRate 16:paused 18:shouldRenderCanvas 24:label 26:debugInfo
+go_master-governor.js 15:unregister 20:lockRatios 27:setValue 36:reset 41:value 45:label 49:pressure 53:debugInfo 69:clear
+go_resolution-governor.js 17:_rungIndex 38:enabled 39:floor 46:budgetMs 51:tick 83:_step 101:debugInfo
+go_tween-governor.js 7:registerTween 25:shouldPause 37:getPausedBodies 51:clearAll 56:pausedCount 59:paused

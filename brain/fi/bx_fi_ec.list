@@ -1,0 +1,8 @@
+#date 2026-09-15  #version 1.013  #shard ec
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_ec.list
+ec_capture.js|js/debug/export-config/|135|45a6|CAPTURE
+ec_deliver.js|js/debug/export-config/|123|78bc|DELIVER
+ec_num.js|js/debug/export-config/|9|babf|_num
+ec_report.js|js/debug/export-config/|109|0e2d|REPORT
+ec_triggers.js|js/debug/export-config/|55|df7a|TRIGGERS

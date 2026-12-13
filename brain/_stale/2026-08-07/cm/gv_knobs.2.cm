@@ -1,0 +1,57 @@
+#part 2/5  @(top)+14 … @(top)+27  (14 blocks)
+#file gv_knobs.js js/core/governor/gv_knobs.js 8fd9f42299141a6a7146a459acf7d215090950c2
+@(top)+14 L85-88
+>   // The queue's overflow cap. Above it the tail is DISCARDED — a real
+>   // deletion inside a scheduler that promises "delayed, never dropped", and
+>   // it used to happen at a hardcoded 3000/500 with no counter and no warning.
+>   // Priority 0 is never a candidate. Read totalOverflowDropped to see it.
+@(top)+15 L90-93
+>   // THE GHOST VIEW (Noon 2026-07-28) — draw the cached future over the live
+>   // world. bufferedAhead is a counter; this is the picture. It answers HOW FAR
+>   // the cache reaches in world distance, whether the future is smooth, and
+>   // whether the pump is being priced out — none of which a number shows.
+@(top)+16 L99-102
+>   // THE DEFERRAL POLICY (Noon 2026-07-28). deferCount was written and never
+>   // read — the queue recorded its own starvation and ignored it. Only PRESSURE
+>   // deferrals count: an op waiting on its own cycleEvery or dueAt is on
+>   // schedule, not starving. Priority 0 is never promoted and never aged out.
+@(top)+17 L105-107
+>   // THE SEPARATION. FutureCache is the cache and is standalone; QueOps only
+>   // arranges. 0 = the cache reaches as deep as its OWN ms budget allows.
+>   // 1 = legacy, the cache also honours QueOps.remaining() before each tick.
+@(top)+18 L109-112
+>   // THE SUBSTEP COUNT WAS DEAD (Noon 2026-07-28). physicsSubsteps, its three
+>   // profile presets and the chaos-fed AUTO climb all computed a number that
+>   // config.SUBSTEPS never read. 1 = the live tick honours PhysicsGov.substeps
+>   // (default) · 0 = legacy, config.SUBSTEPS keeps whatever the config says.
+@(top)+19 L114-119
+>   // DAMPING IS PER TICK, NOT PER SUBSTEP. The integrator multiplied velocity
+>   // by DAMPING inside the substep loop, so real drag was DAMPING^SUBSTEPS —
+>   // invisible at the shipped default of exactly 1.0, eight times too strong at
+>   // 0.99 with 8 substeps, and it moved whenever the substep count moved.
+>   // 1 = nth root, so the declared value is what happens (default, and
+>   // bit-identical at DAMPING 1.0) · 0 = legacy compounding, for the A/B.
+@(top)+20 L121-123
+>   // §27 THE PROBE LAW — the developer/lean switch, live. 1 = every boundary
+>   // measured (developer state); 0 = every MsProbe door short-circuits to a
+>   // direct call (lean state). The A/B for "loops run faster unprobed".
+@(top)+21 L126-130
+>   // PRIME D THE BAKE — graph animation harvested to an atlas, then played
+>   // back as one drawImage/frame instead of a live chart redraw. Lazy: waits
+>   // frames÷fps seconds to fill, behind a loading veil, then loops. Two
+>   // resolution factors (the graph's own px, and the atlas renderer's scale),
+>   // per the per-surface knob family. graphBakeFrames cycles 30/60/120.
+@(top)+22 L138
+>   // StateCache (old interpolation vault)
+@(top)+23 L141
+>   // FutureCache (new ahead-of-time tick cache)
+@(top)+24 L154
+>   // ═══ PRIME 2 — THE FIELD LADDER (per-renter resolution dials, × mapRuleRes). Turn from the FIELD LEDGER's sorted table (§22.2), never from suspicion. ═══
+@(top)+25 L164-166
+>   // TrajectoryPreview — the orbit-preview line IS the Future Cache: it
+>   // walks FutureCache's already-computed future (peekAt) instead of a
+>   // separate toy integrator, then folds straight into the buffer on spawn.
+@(top)+26 L170
+>   // Trails (position-history stamp trail + phosphor glow ring)
+@(top)+27 L181
+>   // Dormancy classifier (Stage 1) — live tuning of "how hot"

@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @dismiss  (4 blocks)
+#file ge_sats.js js/ui/maps/gui-editor/ge_sats.js 6503479c518be377d49a88cfec10d5e003954de8
+@(top)+1 L1-2
+> // → ge_sats.md#file
+> // @role: the satellite ring and its manual entry. A part of GuiEditor, assembled by the barrel
+@(top)+2 L6
+> // → ge_sats.md#sats
+@_openSats+1 L18
+>     // → ge_sats.md#opensats
+@dismiss L187
+>     // → ge_sats.md#showsatmanual

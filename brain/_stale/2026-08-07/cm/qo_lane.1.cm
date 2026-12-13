@@ -1,0 +1,68 @@
+#part 1/2  @(top)+1 … @_laneAdmits  (5 blocks)
+#file qo_lane.js js/core/que-ops/qo_lane.js 71b0293833ff31ca869171af13098104e6f8c67c
+@(top)+1 L1-45
+> /**
+>  * qo_lane — THE TWO LANES OF ONE FRAME (Noon, GG442)
+>  *
+>  * Part of QueOps. Holds the law for splitting the queue's drain across the
+>  * blit instead of running it all in front of the blit.
+>  *
+>  * THE DEFECT: QueOps.tick() ran ONCE per frame, at the top, and everything it
+>  * could not fit was pushed to the NEXT frame. But a frame does not end at the
+>  * blit — after the last draw call returns, the thread owns whatever is left of
+>  * the pulse window until the next vsync. On a beat that finished early that
+>  * remainder is real, measurable, idle time, and the queue was sitting on a
+>  * backlog while it went by. Deferring to the next frame while THIS frame still
+>  * had 4ms of window left is not scheduling; it is leaving the table.
+>  *
+>  * THE LAW: the queue drains twice.
+>  *
+>  *   PRE  — before the draw. Budget = beat − pad, exactly as before.
+>  *   POST — after the draw.  Budget = what the beat has genuinely NOT spent.
+>  *
+>  * Nothing about the PRE lane changes. The POST lane is additive: it drains the
+>  * ops the PRE lane deferred, in the same order, through the same gates, with
+>  * the same measured-cost admission. One scheduler, two openings.
+>  *
+>  * ── THE OVERRUN TRAP, AND WHY THIS FILE EXISTS ────────────────────────────
+>  * RenderPulse.budgetLeft() is `interval − ((now − t0) % interval)`. It is a
+>  * distance to the next GRID BOUNDARY, and it wraps. On a frame that already
+>  * blew its beat — 20ms of work inside a 16.67ms window — the modulo has
+>  * rolled and budgetLeft() cheerfully answers 13.3ms. Handing that to the post
+>  * lane would spend thirteen more milliseconds on a frame that is ALREADY LATE,
+>  * turning one dropped frame into two. The post budget therefore takes the
+>  * MINIMUM of the boundary distance and the beat's own unspent remainder, and
+>  * a frame that has overrun gets zero. A lane that only opens when the frame
+>  * is healthy cannot make an unhealthy frame worse.
+>  *
+>  * ── LANE DECLARATION IS OPT-IN ────────────────────────────────────────────
+>  * Ops carry no `lane` field today and none is added to the defaults, so every
+>  * existing call site reads as 'any' and is eligible in both openings. An op
+>  * may declare `lane: 'post'` to say "never in front of the draw" (bake work,
+>  * housekeeping, anything whose latency nobody can see) or `lane: 'pre'` to
+>  * say "before the paint or not at all" (anything the draw itself reads).
+>  *
+>  * DEFAULT OFF. `queOpsPostLane` ships at 0 so the first device run is a clean
+>  * A/B against today's numbers — nr_02, measure before you build. Turn it on,
+>  * read `QueOps.laneInfo`, and compare.
+>  */
+@_postLaneOn L49
+> /** Is the second opening enabled at all? */
+@_postPad L52
+> /** Margin left unspent at the end of the post lane, so vsync is never crowded. */
+@_postBudgetMs L57-66
+> /**
+>  * ms the POST lane may spend. Zero whenever the frame is already late, or
+>  * whenever what remains is too small to be worth the bookkeeping.
+>  *
+>  * Both terms are needed and they answer different questions:
+>  *   boundary — how long until the next beat is DUE
+>  *   unspent  — how much of THIS beat's window this frame has not used
+>  * They agree on a healthy frame and disagree exactly when the modulo has
+>  * wrapped, which is the case the minimum exists to catch.
+>  */
+@_laneAdmits L77-80
+> /**
+>  * May this op run in this opening? Undeclared ops run in either — that is what
+>  * keeps every existing call site behaving exactly as it does today.
+>  */

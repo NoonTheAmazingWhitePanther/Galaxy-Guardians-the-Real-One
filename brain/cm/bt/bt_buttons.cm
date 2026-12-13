@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @selResetOthers+1  (3 blocks)
+#file bt_buttons.js js/main/boot/bt_buttons.js adf87220ac42e3354093230191e44420f40bdfc8
+@(top)+1 L1-2
+> // → bt_buttons.md#file
+> // @role: PHASE TWO — every DOM button and its wiring. The debug, bench, auto, aims, painting and selection buttons and the closures that sync them
+@syncBenchVisibility+1 L41
+>   // → bt_buttons.md#bootbuttons
+@selResetOthers+1 L209
+>           // → bt_buttons.md#selresetothers

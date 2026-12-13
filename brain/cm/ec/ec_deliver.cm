@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @mk+1  (3 blocks)
+#file ec_deliver.js js/debug/export-config/ec_deliver.js 78bccaf9fd96d6e85441e84b237852a41985e229
+@(top)+1 L1-2
+> // → ec_deliver.md#file
+> // @role: DELIVERY — clipboard with its fallback, the WebView test, download, and the share sheet. The only part that touches the DOM
+@copy L4
+>   // → ec_deliver.md#deliver
+@mk+1 L110
+>         // → ec_deliver.md#sheet

@@ -1,0 +1,44 @@
+#part 3/3  @migrateFixedStats … @seedExamples  (7 blocks)
+#file de_stats-lab.js js/debug/de_stats-lab.js dda4631e370e4589251a51848334dc1d4f63f1c0
+@migrateFixedStats L326-345
+>   /**
+>    * THE MIGRATION (2026-07-22). The old STATISTICS face drew thirteen fixed
+>    * sparklines across four pages from a hard-coded table. Every one of them is
+>    * expressible as an ordinary reading, so they become ordinary readings — and
+>    * the face that existed only to draw them stops having a reason to exist.
+>    *
+>    * WHAT THIS BUYS. A migrated reading is no longer read-only: it can be
+>    * dragged, pinned, group-sized, chart-cycled by tap, baked, exported to the
+>    * sheet, and edited into something else entirely (FRAME MS becomes "frame ms
+>    * per 10 planets" with three dropdowns). None of that was possible while
+>    * they were table rows in a draw function.
+>    *
+>    * HISTORY IS INHERITED, NOT RESTARTED. Each source hands StatsLab the Stats
+>    * ring it already keeps, so a migrated graph is populated the moment it
+>    * appears rather than filling from empty — and nothing is sampled twice.
+>    *
+>    * ONCE, AND ONLY ONCE. Guarded by a flag, so a user who deletes FRAME MS
+>    * does not find it resurrected on next boot. Deleting is a decision; the
+>    * migration must not overrule it.
+>    */
+@migrateFixedStats+1 L365-368
+>     // SOURCES REGISTER ON EVERY BOOT. Only the SEEDING is once. A migrated
+>     // reading persists in localStorage, so on the second boot the row is
+>     // restored but the source it points at would not exist unless this ran
+>     // unconditionally — the graph would survive and read zero forever.
+@migrateFixedStats+2 L374-378
+>       // The source: reads live from Stats, and hands over Stats' own ring so
+>       // the graph is populated on arrival.
+>       // A key can appear on two pages (frameMs is on both rendering and
+>       // cycles). First registration wins so the source keeps its plainest
+>       // label; each ROW carries its own name regardless.
+@migrateFixedStats+3 L388-389
+>       // Stable ids: a migrated reading keeps its identity across boots, so its
+>       // panel geometry (graph_stat_frameMs) persists like every other panel.
+@_save L400
+>   // ── Persistence: definitions only ───────────────────────────────────────
+@load+1 L412-413
+>         // Normalize: rows saved before the page field existed default to
+>         // 'user', which is where an authored reading belongs anyway.
+@seedExamples L420
+>   /** Seed a couple of example rows the first time (Noon's own headlines). */

@@ -1,0 +1,54 @@
+#part 1/2  @(top)+1 … @_drawButton  (9 blocks)
+#file se_draw.js js/debug/selection-extras/se_draw.js bd9d1406109c9b651d678301ec59ac851384e450
+@(top)+1 L1-5
+> /**
+>  * js/debug/selection-extras/se_draw.js
+>  * draw and its two helpers — 113 lines, the only members that paint, plus the ticker text and the zoom range they read
+>  * Split from js/debug/de_selection-panel-extras.js (280-480) by scripts/split-file.mjs.
+>  */
+@_zoomRange L21-25
+>   /** Current zoom factor and its live max, given the box's current
+>    *  panel-space width. ZOOM_MAX is recomputed every call (not cached) —
+>    *  it depends on the selection's current world size AND the camera's
+>    *  current zoom, both of which can change independently frame to
+>    *  frame. Falls back to [ZOOM_MIN, ZOOM_MIN] with no selection. */
+@_zoomRange+1 L31-35
+>     // "*1.0 to the planet, meaning a planet will fill the zoom screen" —
+>     // the crop span (box.w / zoom) should equal the selection's own
+>     // screen diameter exactly at max zoom. Never allowed to end up BELOW
+>     // ZOOM_MIN (a very large cluster could otherwise compute a "max" that
+>     // zooms out further than the floor) — "current is good as minimum".
+@draw L40-46
+>   /** Draw everything - called from debug-renderer.js's renderPanel, live
+>    *  every frame (never cached in the chrome canvas - the crop and the
+>    *  ticker both animate). ctx is already under the ambient debug-view
+>    *  transform. sourceCanvas is ctx.canvas itself (the main game canvas,
+>    *  already painted with the world this frame) - a same-canvas
+>    *  drawImage is well-defined (the whole source rect is read before any
+>    *  pixel is written), so no separate offscreen canvas is needed here. */
+@draw+1 L79-85
+>         // Centroid ring drawn at the SELECTION's actual position, not the
+>         // (possibly offset) crop center — stays meaningful as a "this is
+>         // where the selection center really is" reference even while
+>         // panned away from it. The screen-space gap between the two has
+>         // to be scaled by zoomFactor (same scale the crop itself is
+>         // stretched by) to land at the right spot inside the box, not
+>         // just added raw.
+@draw+2 L101-103
+>       // Drawn while still clipped to the box's rounded shape, so a
+>       // corner button's sharp square corner can't poke past the box's
+>       // own rounded corner radius.
+@draw+3 L114-116
+>     // Ticker - clipped scrolling text, loops seamlessly (draws the text
+>     // twice back-to-back, offset by its own measured width, same trick
+>     // as any infinite marquee).
+@draw+4 L144-145
+>     // Eye icon — same shared button look as the pan/zoom controls (see
+>     // _drawButton) for full visual consistency across every control here.
+@_drawButton L154-159
+>   /** One shared button look used for EVERY control here (4 arrows, +/-,
+>    *  and the eye) — filled background + border + glyph, brightening when
+>    *  held/active. "Match all other buttons... bolder, hard to touch" —
+>    *  a bare glyph with no background reads as decoration, not a button;
+>    *  this makes all six read the same way at a glance and gives each one
+>    *  a real hit-target-sized backing shape, not just its visible glyph. */

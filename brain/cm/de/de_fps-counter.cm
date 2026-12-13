@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @debugInfo+1  (4 blocks)
+#file de_fps-counter.js js/debug/de_fps-counter.js c0e4de218437ab81b8c8e7cf3a2f4e0b173763df
+@(top)+1 L1-2
+> // → de_fps-counter.md#file
+> // @role: real fps, virtual fps and the rolling averages. Frame skip is N out of BASE, evenly distributed — finer than skip-N-consecutive and still smooth at bases beyond the display's real Hz
+@(top)+2 L5
+>                   // → de_fps-counter.md#fpscounter
+@tick+1 L39
+>     // → de_fps-counter.md#tick
+@debugInfo+1 L91
+>       // → de_fps-counter.md#debuginfo

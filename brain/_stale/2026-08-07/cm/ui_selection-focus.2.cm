@@ -1,0 +1,40 @@
+#part 2/2  @render+1 … @render+10  (10 blocks)
+#file ui_selection-focus.js js/ui/ui_selection-focus.js a5f9b663f83ac13569b4307ecd57a8ba1ef67f58
+@render+1 L97-104
+>     // THE RATIO IS DERIVED, NOT TRUSTED. `DEBUG_STATE.dpr` is the UI's
+>     // BASE density; the world canvas renders at `_worldDpr` = base ×
+>     // resolution-ladder rung (main.js resize()). Those are different
+>     // numbers the moment the ladder leaves 1.0 — and PlanetInspector read
+>     // DEBUG_STATE.dpr to crop the WORLD buffer, so its crop was sampled at
+>     // the wrong scale on every rung but one. Neither is read here: the
+>     // only ratio that can be correct by construction is the buffer's own
+>     // width over the CSS width worldToScreen already works in.
+@render+2 L110-113
+>     // ── Holes, in DEVICE px ────────────────────────────────────────────
+>     // worldToScreen returns CSS px (it adds CameraModule.width/2, and
+>     // CameraModule.width is window.innerWidth) — the same convention
+>     // SelectionTool.render draws in. dpr converts to the buffer.
+@render+3 L121-123
+>       // Fully offscreen bodies contribute no visible hole — skipping them
+>       // keeps a 200-body capture from paying 200 gradient fills for holes
+>       // nobody can see.
+@render+4 L127-129
+>     // A capture that is entirely off-screen gets no veil at all. Dimming
+>     // the whole world to focus on something you cannot see would be a
+>     // black screen with no explanation.
+@render+5 L133
+>     // ── Build the mask: solid veil colour, holes punched out ───────────
+@render+6 L146-147
+>     // Gold-leaning veil when the Sun is jointly captured — the same visual
+>     // language SelectionTool's overlay and the panel box already speak.
+@render+7 L170
+>     // ── Mode 2: the blurred copy, masked to the outside of the holes ───
+@render+8 L184-186
+>         // Reading the frame we are about to draw into — but into a
+>         // SEPARATE canvas, so the order is explicit and not left to the
+>         // rasterizer. Same reason the panel box keeps its own offscreen.
+@render+9 L188-189
+>         // Keep the blur only where the mask is opaque — i.e. everywhere
+>         // except the holes, which is where the sharp original shows.
+@render+10 L197
+>     // ── The veil ───────────────────────────────────────────────────────

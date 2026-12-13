@@ -1,0 +1,31 @@
+#part 2/2  @_atlasState … @_atlasState+1  (2 blocks)
+#file ai_gui.js js/debug/ai/ai_gui.js b102d3a6506e69f3c0f6f284cb4b67d09f0f1d62
+@_atlasState L212-232
+>   /**
+>    * THE ATLAS STATE (GG439). The second half of "warm".
+>    *
+>    * `_gridState` certifies the GRAVITY engine. Nothing certified the RENDER
+>    * one, and the sprite atlas is a warmup too: every body bakes its first
+>    * billboard on the frame it is first drawn, and until they all have one,
+>    * `render.drawAll.bodies` is measuring a bake rather than a draw.
+>    *
+>    * GG439's sweep is the evidence. Seven loads, `dotatlas.draw` per frame:
+>    * 6.03 · 9.22 · 9.57 · 4.94 · 2.77 · 17.20 · 8.19 — a SIX-FOLD swing with
+>    * no relation to body count, and the leg that happened to bake early (120
+>    * bodies) was the only one whose render numbers came back STEADY.
+>    *
+>    * QUIET WINDOW, NOT A TARGET COUNT. Nobody outside DotAtlas knows how many
+>    * first bakes are due — bodies die, spawn, get culled by heat, and a body
+>    * off-screen is not drawn and so not baked. But everyone can see how long
+>    * since the last one. Settled = no first-ever bake for `quietMs`.
+>    *
+>    * `ok` is deliberately true when the handle is missing: a reader without
+>    * the door should not be told the atlas is cold, only that it is unknown.
+>    */
+@_atlasState+1 L253-258
+>   /**
+>    * Block until the grid is live, or say — precisely — why that will never
+>    * happen. Load numbers taken on a cold grid describe the legacy all-pairs
+>    * fallback, not the engine: that mistake produced a 0.9fps reading for a
+>    * 4.4fps configuration.
+>    */

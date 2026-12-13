@@ -1,0 +1,204 @@
+{
+ "id": "memory",
+ "title": "MEMORY",
+ "position": {
+  "x": 159,
+  "y": 260
+ },
+ "refreshRate": 500,
+ "summaryVariable": "MemProbe.debugInfo.totalMB",
+ "summaryLabel": "Claimed MB",
+ "lines": [
+  {
+   "type": "header",
+   "text": "MEMORY",
+   "value": "MemProbe.debugInfo.totalMB",
+   "suffix": "MemProbe.debugInfo.state",
+   "color": "accent",
+   "bold": true
+  },
+  {
+   "type": "buttons",
+   "text": "Mem Probe",
+   "variable": "ManualOverrides.memProbeOn.value",
+   "buttons": [
+    "×",
+    "=",
+    "÷"
+   ],
+   "governor": {
+    "mode": "add",
+    "min": 0,
+    "max": 1,
+    "step": 1
+   }
+  },
+  {
+   "type": "buttons",
+   "text": "Interval ms",
+   "variable": "ManualOverrides.memProbeMs.value",
+   "buttons": [
+    "×",
+    "=",
+    "÷"
+   ],
+   "governor": {
+    "mode": "mult",
+    "steps": [
+     100,
+     250,
+     500,
+     1000,
+     2000,
+     5000
+    ]
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— exact —"
+  },
+  {
+   "type": "display",
+   "text": "graphics",
+   "value": "MemProbe.debugInfo.graphics"
+  },
+  {
+   "type": "display",
+   "text": "buffers",
+   "value": "MemProbe.debugInfo.buffers"
+  },
+  {
+   "type": "display",
+   "text": "vault",
+   "value": "MemProbe.debugInfo.vault"
+  },
+  {
+   "type": "divider",
+   "text": "— declared, not measured —"
+  },
+  {
+   "type": "display",
+   "text": "lists",
+   "value": "MemProbe.debugInfo.lists"
+  },
+  {
+   "type": "divider",
+   "text": "— the remainder —"
+  },
+  {
+   "type": "display",
+   "text": "js heap",
+   "value": "MemProbe.debugInfo.heap"
+  },
+  {
+   "type": "display",
+   "text": "unaccounted",
+   "value": "MemProbe.debugInfo.unexplained"
+  },
+  {
+   "type": "divider",
+   "text": "— who is heavy —"
+  },
+  {
+   "type": "display",
+   "text": "heaviest",
+   "value": "MemProbe.debugInfo.heaviest"
+  },
+  {
+   "type": "display",
+   "text": "top six",
+   "value": "MemProbe.debugInfo.top"
+  },
+  {
+   "type": "display",
+   "text": "vault keys",
+   "value": "MemProbe.debugInfo.vaultKeys"
+  },
+  {
+   "type": "display",
+   "text": "vault top",
+   "value": "MemProbe.debugInfo.vaultTop"
+  },
+  {
+   "type": "divider",
+   "text": "— the atlas ceiling —"
+  },
+  {
+   "type": "display",
+   "text": "atlas MB",
+   "value": "AtlasLedger.debugInfo.totalMB"
+  },
+  {
+   "type": "display",
+   "text": "ceiling MB",
+   "value": "AtlasLedger.debugInfo.ceilingMB"
+  },
+  {
+   "type": "display",
+   "text": "load %",
+   "value": "AtlasLedger.debugInfo.loadPct"
+  },
+  {
+   "type": "display",
+   "text": "ceiling is",
+   "value": "AtlasLedger.debugInfo.ceiling"
+  },
+  {
+   "type": "buttons",
+   "text": "Ceiling MB",
+   "variable": "ManualOverrides.atlasCeilingMB.value",
+   "buttons": [
+    "×",
+    "=",
+    "÷"
+   ],
+   "governor": {
+    "mode": "mult",
+    "steps": [
+     16,
+     32,
+     64,
+     96,
+     128,
+     192,
+     256
+    ]
+   }
+  },
+  {
+   "type": "divider",
+   "text": "— the instrument's own cost —"
+  },
+  {
+   "type": "display",
+   "text": "sample ms",
+   "value": "MemProbe.debugInfo.costMs"
+  },
+  {
+   "type": "display",
+   "text": "interval",
+   "value": "MemProbe.debugInfo.interval"
+  },
+  {
+   "type": "display",
+   "text": "samples",
+   "value": "MemProbe.debugInfo.samples"
+  },
+  {
+   "type": "display",
+   "text": "declared / sources",
+   "value": "MemProbe.debugInfo.declared"
+  },
+  {
+   "type": "display",
+   "text": "confidence",
+   "value": "MemProbe.debugInfo.confidence"
+  }
+ ],
+ "minimized": true,
+ "maxHeight": 320,
+ "background": null,
+ "description": "MEMORY — the byte census, split by HOW the number is obtained rather than by what the bytes are for. GRAPHICS reads AtlasLedger and inherits its floor (8 of 26 allocators report). BUFFERS is typed-array byteLength and VAULT is localStorage at UTF-16, both exact and neither previously counted. LISTS is per-item bytes times count, DECLARED and never measured. The remainder against performance.memory.usedJSHeapSize is printed as UNACCOUNTED rather than absorbed, because the size of what nobody has wired is the only figure that says how much of this panel to trust. Canvas backing store is not in the JS heap and is excluded from that subtraction on purpose. OFF by default and free while off.",
+ "page": "updates"
+}

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @mergePlanes  (2 blocks)
+#file pt_planes.js js/physics/tick/pt_planes.js 974d92d5fec06a8097d7a688b11473c9372af9b3
+@(top)+1 L1-2
+> // → pt_planes.md#file
+> // @role: THE PLANE MERGE — a body off the main plane rejoins it only when no on-plane body is within its radius plus margin, or when it has tried often enough to be forced
+@mergePlanes L6
+> // → pt_planes.md#mergeplanes

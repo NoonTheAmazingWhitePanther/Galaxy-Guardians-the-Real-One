@@ -1,0 +1,35 @@
+#part 2/2  @_bakeAura+1 … @drawFill+1  (7 blocks)
+#file ef_body-glow-bake.js js/rendering/effects/ef_body-glow-bake.js 12ec2cd851484a3888304706b9953a513dddaccf
+@_bakeAura+1 L127-130
+>     // Live version: gradient from radius*0.01 out to auraRadius*1.1, but the
+>     // FILLED disc is auraRadius — so the visible ramp stops at 1/1.1 of the
+>     // gradient span. Sprite space: half-edge c represents auraRadius; the
+>     // gradient runs to c*1.1 and the disc is c. Same pixels, same look.
+@drawAura L143-146
+>   /**
+>    * Blit the palette aura centered on (cx, cy) at auraRadius. Returns false
+>    * if baking is off or the sprite can't be made — caller draws live.
+>    */
+@drawAura+1 L154-155
+>       // Cap the cache: palettes are few, but paint mode can invent colours.
+>       // Map iteration order is insertion order — evict the oldest.
+@_bakeFill L166
+>   // ── THE FILL DOT ─────────────────────────────────────────────────────────
+@_bakeFill+1 L174-177
+>     // Live version: radial 0 → body.radius with four stops, filled over the
+>     // hull. Sprite space: the gradient radius is c/FILL_EXT; fillRect lets
+>     // the last stop (lo+'44') extend flat to the box edge — the same skin
+>     // the live gradient gives every hull pixel past the radius.
+@drawFill L189-198
+>   /**
+>    * Blit the body fill for a palette over the CURRENT PATH on ctx — the
+>    * caller has the hull path built (the fill is its first use). Returns
+>    * false if baking is off or unavailable; the caller draws the live
+>    * gradient, byte for byte.
+>    *
+>    * KNOB LESSON (§ the dormancyStage2 trap): ManualOverrides.get returns
+>    * the CALLER's fallback while isManual is false, so the fallbacks here
+>    * ARE the effective defaults — they must match the registry values.
+>    */
+@drawFill+1 L209
+>       // Cap the cache: palettes are few, but paint mode can invent colours.

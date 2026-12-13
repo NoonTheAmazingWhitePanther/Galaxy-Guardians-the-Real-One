@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @begin+1  (3 blocks)
+#file pr_store.js js/debug/profile/pr_store.js 8c7c9efe26f06485f9e7f034c65480ac613dd4b8
+@(top)+1 L1-2
+> // → pr_store.md#file
+> // @role: THE PROFILE — who is working and for how long. TIME WORKED IS COUNTED, NOT COMPUTED: active ticks while the page is visible, because now-minus-firstSeen counts the weeks the phone sat in a drawer
+@begin L33
+>   // → pr_store.md#profile
+@begin+1 L40
+>       // → pr_store.md#begin

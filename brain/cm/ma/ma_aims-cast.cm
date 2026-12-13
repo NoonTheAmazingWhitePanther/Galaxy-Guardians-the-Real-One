@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @cast+1  (6 blocks)
+#file ma_aims-cast.js js/input/maps/static/ma_aims-cast.js a229dede393e67317d259e6ebb51ac894bf6f7b2
+@(top)+1 L1-2
+> // → ma_aims-cast.md#file
+> // @role: AIMS CAST — the 2D equivalent of a 3D ray cast. ONE function, cast(x, y, radius), for EVERY AIMS resolution; only origin and radius change per use, never the mechanism
+@_satelliteCandidates+1 L8
+>   // → ma_aims-cast.md#satellitecandidates
+@_panelCandidates+1 L14
+>   // → ma_aims-cast.md#panelcandidates
+@_distToRect L32
+> // → ma_aims-cast.md#disttorect
+@cast L40
+>   // → ma_aims-cast.md#aimscast
+@cast+1 L47
+>       // → ma_aims-cast.md#cast

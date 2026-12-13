@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @_lastRow  (4 blocks)
+#file dl_stats.js js/input/droplist/dl_stats.js 441575ae1609c0cbed5eaec01dd8b304c2415255
+@(top)+1 L1-2
+> // → dl_stats.md#file
+> // @role: USER STATS, GRAPH BAKE, and the stat-editor family — the door to the StatsLab surface
+@(top)+2 L5
+> // → dl_stats.md#probe
+@fn+1 L15
+>       // → dl_stats.md#fn
+@_lastRow L38
+> // → dl_stats.md#lastrow

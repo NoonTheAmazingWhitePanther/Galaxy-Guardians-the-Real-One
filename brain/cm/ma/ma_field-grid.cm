@@ -1,0 +1,9 @@
+#part 1/1  @FieldGrid … @sample2+1  (3 blocks)
+#file ma_field-grid.js js/core/maps/ma_field-grid.js fb99579aaa2b1745086ff6d573b75b1ec656aec7
+@FieldGrid L1-2
+> // → ma_field-grid.md#file
+> // @role: a generic world-space lattice and NOT a gravity grid — N float channels, O(1) cell hashing, bilinear sampling, zero per-frame allocation. Gravity is merely the first tenant
+@FieldGrid+1 L5
+>   // → ma_field-grid.md#fieldgrid
+@sample2+1 L71
+>     // → ma_field-grid.md#sample2

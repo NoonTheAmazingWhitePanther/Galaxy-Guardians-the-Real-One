@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ii_state.js js/input/input/ii_state.js 78da14f1e01d0b2ab910ed1d0462cca45a5c89d2
+@(top)+1 L1-2
+> // → ii_state.md#file
+> // @role: InputState — THE ONE canonical pointer. finalPointer is computed the same way every time so nothing has to decide for itself which pointer is the real one

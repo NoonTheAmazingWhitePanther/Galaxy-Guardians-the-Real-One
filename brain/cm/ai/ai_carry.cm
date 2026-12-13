@@ -1,0 +1,11 @@
+#part 1/1  @(top)+1 … @cmd_carry+2  (4 blocks)
+#file ai_carry.js js/debug/ai/ai_carry.js c176587eba73fb8879ef75dc40e56f3e545cc16c
+@(top)+1 L1-2
+> // → ai_carry.md#file
+> // @role: THE CARRY VERB — when the files cannot be reached, the clipboard is the port. A twenty-minute CHECK produces a transcript that is real, correct, and permanently stuck on the device unless something carries it out
+@carryShellIsTrapped L8
+> // → ai_carry.md#carryshellistrapped
+@cmd_carry+1 L22
+>     // → ai_carry.md#cmd-carry
+@cmd_carry+2 L120
+> // → ai_carry.md#store

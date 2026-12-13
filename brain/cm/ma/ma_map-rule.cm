@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file ma_map-rule.js js/core/maps/ma_map-rule.js cd4e9487d3b1825c8ad6bbd667d8582d234112ab
+@(top)+1 L1-2
+> // → ma_map-rule.md#file
+> // @role: THE SINGULAR MAP RULE — one lattice law for every spatial map. A renter declares a contract and the engine provides grid, update law and read API. Delta-deposit: nothing ever rebuilds the world, it subtracts the old and adds the new

@@ -1,0 +1,5 @@
+#part 1/1  @(top)+1 … @(top)+1  (1 blocks)
+#file mb_state.js js/ui/maps/menubar/mb_state.js 91c4f0b65841ea9ba34d4c4381f2b83d78ca8c04
+@(top)+1 L1-2
+> // → mb_state.md#file
+> // @role: the three pieces of live state — root element, open tab, night flag — and the band height derived from them

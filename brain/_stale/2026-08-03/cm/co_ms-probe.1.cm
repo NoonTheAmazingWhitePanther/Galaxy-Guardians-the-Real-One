@@ -1,0 +1,71 @@
+#part 1/5  @(top)+1 … @_get+1  (5 blocks)
+#file co_ms-probe.js js/core/co_ms-probe.js eca1d78dd4c48d915f8ac0d335524e9583463a55
+@(top)+1 L1-33
+> /**
+>  * js/core/co_ms-probe.js
+>  * ─────────────────────────────────────────────────────────────────────────
+>  * Millisecond function profiler.
+>  *
+>  * Wraps any function — sync or async — and records how long it took.
+>  * Results accumulate in a ring buffer per probe label.
+>  * Read stats at any time. Zero dependencies. Drop into any project.
+>  *
+>  * USAGE:
+>  *   import { MsProbe } from '../core/co_ms-probe.js';   // adjust depth to taste
+>  *
+>  *   // Wrap once at call site:
+>  *   const result = MsProbe.call('physics.tick', () => tickBodies(dt));
+>  *
+>  *   // Async functions work identically:
+>  *   const data = await MsProbe.callAsync('fetch.config', () => fetch(url));
+>  *
+>  *   // Or wrap a function permanently (returns a new function):
+>  *   const timedTick = MsProbe.wrap('physics.tick', tickBodies);
+>  *   timedTick(dt); // measured every call
+>  *
+>  *   // Read results:
+>  *   MsProbe.stats('physics.tick');
+>  *   // → { label, calls, last, avg, min, max, total }
+>  *
+>  *   MsProbe.all();
+>  *   // → array of stats for every registered label
+>  *
+>  *   MsProbe.reset('physics.tick'); // clear one
+>  *   MsProbe.resetAll();            // clear all
+>  * ─────────────────────────────────────────────────────────────────────────
+>  */
+@(top)+2 L35-46
+> // ═══ §27.1 THE LIST (Noon 2026-07-22) — gather dumb, calculate once ═══════
+> // The old recorder did arithmetic on EVERY sample: total add, two min/max
+> // branches, a ring modulo. The new recorder is a LIST: the hot path stores
+> // the float and bumps an index — two ops and one compare, nothing else.
+> // When the list reaches N (the WINDOW), everything is calculated in ONE
+> // walk — sum, average, min, max, the PACKS (tens: sub-averages per 10) and
+> // the CROWD (the whole list, any group bigger than a pack) — published as a
+> // snapshot, and the list restarts. No long history is kept: this is a loop,
+> // the same information exists again five seconds from now. If a read lands
+> // before the first window fills, the stats are calculated over however many
+> // individuals ARE available — computed on demand, never on the hot path
+> // (reads happen at panel rate, samples at frame rate).
+@_record L60
+> // Hot path. This is the entire per-sample cost.
+@_calc L66
+> // The end of N: one walk calculates the entire list, publishes, restarts.
+@_get+1 L103-119
+>   // ═══ §27 THE PROBE LAW (Noon 2026-07-22) ═════════════════════════════════
+>   // Every system boundary in the frame carries a probe, in and out — the
+>   // probe tree must SUM to the frame, and any gap is unprobed territory.
+>   // Hot loops never timestamp per iteration (the probe would out-cost the
+>   // work and poison its own number — the observer effect); they accumulate
+>   // raw performance.now() deltas and commit ONE record() per label, the
+>   // ph_tick pattern. Iterations are COUNTED (PhysicsCounter/DrawCallCounter),
+>   // never individually timed.
+>   //
+>   // THE SWITCH — debug as a STATE, today, not a second codebase later:
+>   // enabled=false short-circuits every door to a direct call — no
+>   // timestamps, no ring writes, one boolean branch. The msProbeOn knob
+>   // drives it live (synced once per frame in main.js), so the hypothesis
+>   // "all loops run faster without the probe" is a knob-flip A/B the POCO
+>   // can vote on RIGHT NOW. If the vote ever demands true zero (not even
+>   // the branch), the recraft into a probe-free twin build starts from
+>   // this same boolean — the call sites don't change.

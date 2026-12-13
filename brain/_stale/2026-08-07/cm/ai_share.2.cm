@@ -1,0 +1,60 @@
+#part 2/3  @cmd_share … @_shareFire+2  (9 blocks)
+#file ai_share.js js/debug/ai/ai_share.js 23c47aa6ac1308159d5faff19051dc723161994b
+@cmd_share L106-111
+>   /**
+>    * share            the last report, plus the run's conditions
+>    * share all        the whole transcript
+>    * share brief      a compact machine-first digest \u2014 the default for a long run
+>    * share now        skip the confirm panel (still needs the tap that typed it)
+>    */
+@cmd_share+1 L122-124
+>     // ARMED, NOT SENT. A verb typed by hand still has activation, but a verb
+>     // run from a recipe does not, and the two must behave identically or the
+>     // recipe's transcript would lie about what happened.
+@_armAfterPlan L129-139
+>   /**
+>    * ARM THE SHARE FOR *EVERY* PLAN (1.009). Called from `_runList` on
+>    * completion.
+>    *
+>    * Four recipes ended with `share brief`; the other twenty-eight did not — so
+>    * after `run ms-85` the -> CLAUDE button was never lit, and tapping it
+>    * grabbed whatever happened to be sitting in the log. **Arming here covers
+>    * every plan that will ever exist without touching a single recipe**, and it
+>    * is the right place: "a plan finished" is exactly the moment there is
+>    * something worth sending.
+>    */
+@_sharePayload+1 L152-153
+>       // A plan that ran means the interesting artefact is the WHOLE run, not
+>       // its last block \u2014 same rule _copy() already uses.
+@_sharePayload+2 L160-167
+>     // ── REFUSE AN EMPTY RUN (1.009) ───────────────────────────────────────
+>     // Measured: -> CLAUDE was tapped at 16:02:01, `run ms-85` started at
+>     // 16:02:23, and the share truthfully sent a 574-BYTE FILE holding the boot
+>     // banner and nothing else. It LOOKED like a broken share. It was a share
+>     // that fired before there was anything to send.
+>     //
+>     // A transcript with no executed command in it is never what anyone meant
+>     // to send, so it is refused by name rather than delivered politely.
+@_shareBrief L180-188
+>   /**
+>    * THE BRIEF \u2014 what a model actually needs, with the decoration removed.
+>    *
+>    * A full transcript of a long run is mostly progress lines, echoed commands
+>    * and separators. None of it carries a number. This keeps the lines that do:
+>    * anything with a verdict word, a colon-value, or a digit in it, plus every
+>    * report title. On the runs measured so far that is roughly a third of the
+>    * bytes, which matters when the channel is a phone.
+>    */
+@_shareFire L210-214
+>   /**
+>    * FIRE. Must be reached from a real tap \u2014 see the header. The chain is
+>    * share \u2192 clipboard \u2192 download, and every rung is reported, because a
+>    * silent fallback is how a person ends up believing something was sent.
+>    */
+@_shareFire+1 L223-224
+>         // canShare({files}) is the only honest test: a browser can implement
+>         // share() and still refuse files.
+@_shareFire+2 L234-236
+>         // AbortError means the user backed out of the sheet. That is not a
+>         // failure and must not read as one, or the next fallback fires and
+>         // downloads a file they just declined to send.

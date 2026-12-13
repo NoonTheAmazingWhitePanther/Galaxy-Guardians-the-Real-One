@@ -1,0 +1,57 @@
+#part 3/4  @emit+2 … @computeLayout+3  (10 blocks)
+#file de_panel.js js/debug/de_panel.js c56a185e56dbb0459878a7ae19a0aca4b4526070
+@emit+2 L603-610
+>               // synthetic (self): parent's time not covered by any child probe.
+>               // TOTALS, NOT MEANS. Summing child AVERAGES against a parent
+>               // AVERAGE is only valid when both fire the same number of times.
+>               // A child firing 125x per parent call has a per-call mean that
+>               // says nothing about how much of the parent it fills, and the
+>               // old line reported the largest child in the render path as
+>               // 0.7% of its parent. Sum lifetime ms, then divide once by the
+>               // PARENT's call count to land back in the panel's reading unit.
+@emit+3 L666-668
+>           // Splits flat keys like "stars ∙ draws" into groups by prefix.
+>           // Each group becomes its own collapsible sectionHeader automatically —
+>           // no need to predeclare section names in config, works with any pass set.
+@emit+4 L673
+>           // Group entries by prefix
+@emit+5 L684
+>           // Sort groups by their own total descending if requested
+@emit+6 L696-697
+>             // Dynamic groups default to collapsed on first sight —
+>             // mark as seen so toggling works normally afterward
+@emit+7 L756-758
+>           // Keep the dial/slider in sync with its variable when the user isn't
+>           // actively dragging it, so external changes (undo, reset-to-profile,
+>           // profile apply) move the control visibly — not just its number.
+@_resolveValue+1 L800-813
+>     // ── `data.*` — the panel's OWN data namespace ─────────────────────────
+>     // This branch MUST come before the generic dot-path below. Anything with
+>     // a dot in it was being handed straight to resolveVariable(), which reads
+>     // the first segment as a GOVERNOR MODULE NAME — so "data.hz" looked up a
+>     // module called "data", found nothing, and returned ''.
+>     //
+>     // The PULSE panel is the only panel in the repo that binds to dotted data
+>     // paths, and EVERY ONE of its lines was resolving to empty because of
+>     // this. Nobody caught it because a blank panel and a zeroed panel look
+>     // the same at a glance — you read "0" where there was actually nothing at
+>     // all. (The undotted form, `hz`, hits the `in data` check further down and
+>     // has always worked; that's why the bug is exactly panel-shaped.)
+>     //
+>     // Walks the path, so nested providers (data.blame.physics) work too.
+@computeLayout+1 L834-843
+>     // FIX ("Glasses ratio satellite doesn't work at all"): PanelStyle.apply()
+>     // used to run AFTER the shrunk early-return below — DEBUG_STATE.scale
+>     // (which the shrunk-size math immediately below also reads) never got
+>     // refreshed at all whenever EVERY visible panel happened to be shrunk,
+>     // since none of them ever reached the line that used to call apply().
+>     // cycleRatio() (dbg-glasses satellite) would update the underlying
+>     // ManualOverrides.psOverall value correctly, but nothing ever folded it
+>     // into DEBUG_STATE.scale, so no panel's size ever visibly changed.
+>     // apply() is documented as idempotent/cheap and safe at the top of
+>     // every computeLayout — this just actually puts it there.
+@computeLayout+2 L846
+>     // SHRUNK: the lowest size — a one-line header bar in panel style.
+@computeLayout+3 L860-861
+>     // Horizontal minimized minimum width — precisely calculated:
+>     // left_pad(8) + min_text(30) + gap(4) + knob_zone(46) = 88px

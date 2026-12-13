@@ -1,0 +1,32 @@
+#part 2/2  @cloneAsteroids+1 … @cloneAsteroids+1  (1 blocks)
+#file fc_util.js js/core/future-cache/fc_util.js 7e55df618f506f66b00b8e039bf6591df37e6554
+@cloneAsteroids+1 L71-99
+> // ── PACKED SNAPSHOTS (2026-07-12, Noon: the 1024-depth enabler) ────────────
+> // An object-clone snapshot costs ~3MB/tick at 160 planets (≈3GB at depth
+> // 1024) and ~29k allocations per ghost tick. Packed, a tick stores:
+> //   · desc[]  — one shallow body descriptor per body ({...b} minus the
+> //     particle/spring arrays) — Dormancy/TrajectoryPreview read cx/cy/mass/
+> //     radius off these exactly as before, and splice pushes into them.
+> //   · pdata   — Float64Array, 5 values per particle (x y vx vy heat).
+> //     Float64 ON PURPOSE: playback must be byte-for-byte what the ghost
+> //     computed. fx/fy are zeroed at tick start — never stored.
+> //   · pdead / sbrk — Uint8 per particle / per spring. Spring NUMBERS are
+> //     static for a spring's whole life (only `broken` evolves).
+> // ≈ 8× smaller, ~180 allocations per tick instead of ~29k.
+> //
+> // STRUCTURE GENERATIONS: particle/spring arrays never change length in a
+> // body's life; structure changes only when bodies are born/die (splits,
+> // merges, spawns). Each such tick stores a full-clone KEYFRAME instead of a
+> // packed entry; packed entries in between share the keyframe's structure.
+> // Playback of a packed tick pairs descriptors with the CURRENT live graph
+> // by id and writes the floats into the existing particle objects in place —
+> // zero allocation on the play path, and body/particle object identity stays
+> // stable across played ticks (kinder to selection + trails than the old
+> // adopt-a-new-graph-every-tick flow). Any pairing surprise bails to a cache
+> // miss + invalidate — live physics recomputes, never corrupts.
+> //
+> // THE WORKING SET: the ghost no longer clones the whole world every tick.
+> // One persistent graph (_ws) lives at the frontier and keeps stepping;
+> // each tick packs a snapshot of it. _ws is (re)seeded from LIVE state only,
+> // and only when null — and null ⟺ buffer empty (invalidate/wrap/reset all
+> // null it), so a stale working set can never extend a live frontier.

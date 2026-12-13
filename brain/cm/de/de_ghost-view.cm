@@ -1,0 +1,9 @@
+#part 1/1  @(top)+1 … @_draw+1  (3 blocks)
+#file de_ghost-view.js js/debug/de_ghost-view.js 1761f496765b22fce566a4f10809289bb47613a7
+@(top)+1 L1-2
+> // → de_ghost-view.md#file
+> // @role: draws the future FutureCache has already computed on top of the present — how far it reaches in world distance, and whether it is smooth. A counter saying twelve cannot tell you if they are the RIGHT twelve
+@mode L17
+>   // → de_ghost-view.md#ghostview
+@_draw+1 L46
+>       // → de_ghost-view.md#draw

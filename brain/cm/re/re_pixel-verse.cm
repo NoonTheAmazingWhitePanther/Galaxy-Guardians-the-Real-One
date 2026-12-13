@@ -1,0 +1,13 @@
+#part 1/1  @makeLut … @bench+1  (5 blocks)
+#file re_pixel-verse.js js/rendering/re_pixel-verse.js 138dc7faa9bc4b073ba5797d307874ecece45dab
+@makeLut L1-2
+> // → re_pixel-verse.md#file
+> // @role: THE PIXEL VERSE — a buffer this engine owns and uploads once per frame, PS1-style. THE ONE RULE: never getImageData, because a readback stalls the pipeline for tens of milliseconds on a phone
+@PixelVerse+1 L11
+>   // → re_pixel-verse.md#pixelverse
+@PixelVerse+2 L15
+>     // → re_pixel-verse.md#constructor
+@stamp+1 L55
+>     // → re_pixel-verse.md#stamp
+@bench+1 L143
+>       // → re_pixel-verse.md#bench

@@ -1,0 +1,65 @@
+#part 1/2  @(top)+1 … @_tick+9  (11 blocks)
+#file qo_tick.js js/core/que-ops/qo_tick.js 445418737239bfcfc816257c2afaa87d8e0f9a6c
+@(top)+1 L1-6
+> /**
+>  * qo_tick — the frame: spending the millisecond budget
+>  *
+>  * Part of QueOps. The exported object stays in co_que-ops.js as a facade;
+>  * these are the module functions it points at, moved unchanged.
+>  */
+@_tick L16-26
+> /**
+>  * Drain the queue for ONE OPENING of the frame.
+>  *
+>  *   _tick()        — the PRE lane, unchanged in every respect.
+>  *   _tick('post')  — the POST lane (qo_lane.js), after the blit, opportunistic.
+>  *
+>  * The post lane is the SAME scheduler through the SAME gates. What differs is
+>  * only its budget (what the beat genuinely has left) and three things it must
+>  * not do twice in one frame: sample fps, adapt the cooling state, and open the
+>  * shared `_frame` ledger that FutureCache meters itself against.
+>  */
+@_tick+1 L36-45
+>   // Open the shared ledger for the whole frame — QueOps.tick() runs first
+>   // each frame, so this timestamp becomes the reference point everything
+>   // downstream (FutureCache.pump today) measures "remaining" against.
+>   // ── ONE FRAME, ONE BUDGET (Noon 2026-07-28) ──────────────────────────
+>   // This used to be the legacy 14ms ceiling ALWAYS, even while FIT MODE was
+>   // admitting against the beat minus the pad. FutureCache.pump() meters its
+>   // ghost ticks with QueOps.remaining(), which reads this field — so the
+>   // cache was budgeting against 14ms while the queue budgeted against
+>   // ~15.01ms. Two frame budgets inside one frame, disagreeing every tick.
+>   // The ledger now carries whichever budget is actually gating admission.
+@_tick+2 L56-58
+>   // FIT MODE owns the frame-time gate: the beat minus the pad, recomputed every
+>   // frame so a pulseHz change moves it immediately. Legacy mode keeps the old
+>   // hardcoded ceiling so a capture taken before today stays comparable.
+@_tick+3 L62-64
+>   // THE POST LANE'S CEILING is the beat's real unspent remainder, computed
+>   // fresh at this instant — never the pre lane's budget, which was decided
+>   // before physics and the draw had taken their turn.
+@_tick+4 L81-83
+>   // LANE GATE — cheapest test in the loop, so it goes first. An op that
+>   // belongs to the other opening is set aside untouched: not deferred, not
+>   // counted as pressure, not aged. It simply is not this lane's business.
+@_tick+5 L87-90
+>   // Time / budget exhausted → defer everything remaining.
+>   // THE MS-ONLY GATE: in the default mode only the CLOCK closes the frame.
+>   // `remaining` keeps counting so the legacy number stays readable, but a
+>   // declared cost no longer refuses admission to work the beat can afford.
+@_tick+6 L99
+>   // Cycle gate — only run every N frames
+@_tick+7 L105-107
+>   // Due gate — absolute deadline, stamped once at enqueue (see _add).
+>   // frameStart is "now" for the whole frame; dueAt never moves, so an op
+>   // deferred here is guaranteed due on a later frame — no treadmill.
+@_tick+8 L111-112
+>     // NOT a pressure deferral — this op is waiting on its own deadline, which
+>     // is the system working. Counting it here is what made deferCount noise.
+@_tick+9 L116-121
+>   // ── Toss-on-stale (Rule 3, 2026-07-17) ─────────────────────────────
+>   // Defer once, run once — or bin it. Both gates are OPT-IN per op; no
+>   // existing call site changes behavior. Checked only once an op is due,
+>   // before it spends any subject budget.
+>   // Expired: the op's moment has passed (dueAt + maxLateMs). Running
+>   // cosmetic work late is running work that's already wrong.

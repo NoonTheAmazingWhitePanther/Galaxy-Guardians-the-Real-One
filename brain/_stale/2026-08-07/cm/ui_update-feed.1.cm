@@ -1,0 +1,70 @@
+#part 1/2  @(top)+1 … @_place  (7 blocks)
+#file ui_update-feed.js js/ui/ui_update-feed.js 88ea17e968cf4f7a461c591d4c0b1c799678eac4
+@(top)+1 L1-43
+> /**
+>  * js/ui/ui_update-feed.js
+>  *
+>  * THE UPDATE STACK — relocated and rebuilt (Noon, 2026-07-18).
+>  *
+>  * WHY IT MOVED: the AUTOMATE on/off button now sits beneath the FPS top bar,
+>  * which is where the old single-line update toast lived. So updates get their
+>  * own home: the LEFT edge, directly beneath the debug button.
+>  *
+>  * WHAT IT IS NOW: not one message at a time, but a STACK — the nostalgic
+>  * shape, where updates were counted and each new one dropped the older ones a
+>  * line until they fell off the bottom.
+>  *
+>  *   · a new line slides IN FROM THE LEFT at the top of the stack
+>  *   · every line already standing DROPS ONE LINE, animated, same rhythm
+>  *   · lines dim as they descend — brightest at the top, faintest at the last
+>  *   · the line pushed past the last row fades out and is gone
+>  *   · a lone line that nothing pushes still retires on its own hold timer,
+>  *     so the stack empties itself when the session goes quiet
+>  *
+>  * CAPACITY IS DERIVED, NOT GUESSED: rows = available height / line height,
+>  * and line height follows the font size — "the stacks available by line
+>  * amount and font size." The updStackMax knob CAPS that, it doesn't define
+>  * it, so the stack can never overrun the screen on a small device no matter
+>  * what the knob says.
+>  *
+>  * UpdateFeed.push(anything) still accepts anything — strings, numbers,
+>  * objects, errors, arrays — and normalizes to ONE line. Every existing
+>  * caller (de_router, de_tetris-fan, ma_*-pages, de_work-wheel) is unchanged.
+>  *
+>  * THE UPDATE COLORS (Noon, 2026-07-21 — rules.md §24). Every line carries a
+>  * LEVEL, and the level is the color. Four, exactly:
+>  *
+>  *   BLUE    system   — the engine reporting what it did (the old default;
+>  *                      every legacy push() lands here)
+>  *   GREEN   user     — a manual change by the person (knob → MANUAL / AUTO)
+>  *   RED     error    — something that must be loaded/working is not, WITH a
+>  *                      description of what is missing. Holds 3× longer.
+>  *   YELLOW  warn     — something might not fit right. Holds 2× longer.
+>  *
+>  * The hue IS the meaning, in every mode — §24 supersedes the old console-mode
+>  * green redress (console mode keeps the glow, not the hue).
+>  */
+@(top)+2 L47
+> // THE UPDATE COLORS — level → { color, shadow, holdMult } (rules.md §24)
+@(top)+3 L55
+> // Defaults; every one is a live knob — see the UPDATES panel / console.
+@_oneLine+1 L86-88
+>   // THE HISTORY RING — the last 40 lines with their §24 level, newest first.
+>   // The on-screen stack retires; the ring remembers, so a placed UPDATES
+>   // widget (GUI editor) can show recent traffic at any size.
+@rows L94-98
+>   /**
+>    * Rows that actually fit between the debug button and the bottom of the
+>    * screen, capped by the knob. Derived, so a small screen or a big font can
+>    * never push the stack off the bottom.
+>    */
+@_topPx L110-116
+>   /**
+>    * Top edge of the stack: directly beneath the debug button. That button is
+>    * `top: calc(var(--safe) + var(--pad-size))` and `--pad-size` tall (see
+>    * styles.css #debug-btn), so the row under it starts one pad-size lower.
+>    * Read from the live custom properties rather than hard-coded, so the stack
+>    * follows any UI scale change instead of drifting away from the button.
+>    */
+@_place L145
+>   /** Put one line at row i, with the depth fade that makes the stack read. */

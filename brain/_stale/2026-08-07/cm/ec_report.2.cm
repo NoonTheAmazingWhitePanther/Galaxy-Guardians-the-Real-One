@@ -1,0 +1,9 @@
+#part 2/2  @snapshot+1 … @full  (2 blocks)
+#file ec_report.js js/debug/export-config/ec_report.js b2c09a3897c733fc0ebb298b669c709dd1a46c41
+@snapshot+1 L127-130
+>       // Only present when recording is on, so an export with history OFF is
+>       // byte-identical to what it was before this feature existed.
+>       // Present only when a run has been recorded — an export with no capture
+>       // stays exactly the shape it was before this existed.
+@full L140
+>   /** Everything, including the untouched knobs and the config constants. */

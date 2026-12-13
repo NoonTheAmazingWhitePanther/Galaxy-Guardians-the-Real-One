@@ -1,0 +1,66 @@
+#part 3/5  @stats+5 … @exportAnchored  (6 blocks)
+#file co_ms-probe.js js/core/co_ms-probe.js eca1d78dd4c48d915f8ac0d335524e9583463a55
+@stats+5 L243-251
+>     // The dot atlas IS how bodies are drawn — captureSprite bakes a body's
+>     // billboard and draw blits it, both inside render.drawAll.bodies. Their
+>     // `dotatlas` namespace made them siblings of it instead, so bodies' 60ms
+>     // showed no children at all while 16368 draw calls sat one level up
+>     // pretending to be unrelated. Verified by call site.
+>     // draw is the per-body billboard blit, called from re_bodies.js:162 inside
+>     // drawBodies. captureSprite (DotAtlas.refresh) and initBody are both
+>     // called from INSIDE that draw, so they are its children, not its
+>     // siblings — flattening them alongside it would count their time twice.
+@stats+6 L258-261
+>     // main.js:1080 already declared the law in a comment — "frame.js is the
+>     // ROOT of the probe tree: children must sum to it" — and every frame.*
+>     // probe is recorded inside the frame.js wrapper. The labels simply never
+>     // expressed it, so all ten frame.* siblings scored as roots.
+@stats+7 L272-293
+>   /**
+>    * ═══ §46 THE ANCHOR (Noon 2026-07-30) ════════════════════════════════════
+>    *
+>    * A label is a NAME. An anchor is an ADDRESS. `render.drawAll.sun` says what
+>    * the number is about; `re_renderer.js@DrawAll` says where to go and read it.
+>    *
+>    * DECLARED, not inferred — for the same reason NEST is declared above. A
+>    * namespace is not a location: 31 of these 62 labels are recorded inside
+>    * main.js@mainLoop and 15 inside re_renderer.js@DrawAll, so nothing in the
+>    * label string could ever have implied the file. Every row below was
+>    * derived from its actual call site and re-derived twice after two anchor
+>    * bugs: locals matched as symbols (`const alpha =` claimed 26 labels), then
+>    * nested callbacks did (`fn: () =>` at ph_tick.js:837 claimed 4).
+>    *
+>    * This is the SHARED key. brain/bx_anchors.list, brain/cm/*.cm and
+>    * brain/ms/* all address by `file@symbol`, so "why is this 96" and "what
+>    * does this cost" resolve at ONE address instead of two vocabularies.
+>    *
+>    * A label with no row is not an error — it is an unanchored probe, and
+>    * unanchoredCount() reports how many, the same way coverage() reports
+>    * unaccounted time. Invisible is the only kind that cannot be fixed.
+>    */
+@anchor L359-364
+>   /**
+>    * anchor(label) → 'file.js@symbol' | null
+>    * Exact row first, then the longest registered PREFIX: a probe added next
+>    * month under `render.drawAll.*` inherits its parent's address instead of
+>    * silently returning null.
+>    */
+@unanchoredCount L377-380
+>   /**
+>    * unanchoredCount() → { total, unanchored, labels }
+>    * The honest gap. Run it after adding probes.
+>    */
+@exportAnchored L387-399
+>   /**
+>    * exportAnchored() → [{ anchor, label, idle, work, bench, calls, n }]
+>    * What the //~ stamper consumes. One row per ANCHORED label; unanchored
+>    * probes are omitted rather than stamped at a guessed address.
+>    *
+>    * idle  — min of the window: the cheapest this ever was
+>    * work  — avg: the honest steady-state number
+>    * bench — max: the worst observed
+>    *
+>    * THIN SAMPLES ARE FLAGGED, not hidden. A window that never filled reports
+>    * thin:true, and the stamper refuses to write a thin row into source: a
+>    * wrong number in a comment reads as current forever (HONESTY LAW).
+>    */

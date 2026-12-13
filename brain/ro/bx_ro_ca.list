@@ -1,0 +1,3 @@
+#date 2026-09-15  #version 1.013  #shard ca
+# module | role
+ca_camera.js|viewport math — zoom, pan, screen-to-world. PURE STATE AND MATH: no event listeners at all, because every camera input lives in in_camera.js inside the priority chain

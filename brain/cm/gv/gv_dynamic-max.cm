@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @_govBase  (2 blocks)
+#file gv_dynamic-max.js js/core/governor/gv_dynamic-max.js e390f233d15a02cbd2ab295ea5bcb4ad94023614
+@(top)+1 L1-2
+> // → gv_dynamic-max.md#file
+> // @role: resolveDynamicMax — a knob whose ceiling tracks a governor's live BASE
+@_govBase L7
+> // → gv_dynamic-max.md#govbase

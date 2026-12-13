@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file gv_physics.js js/core/governor/gv_physics.js eb573ccefb4e68bb49b095efb4e54605fdf41812
+@(top)+1 L1-2
+> // → gv_physics.md#file
+> // @role: PhysicsGov — substeps, time scale, and the Bresenham physics tick-skip
+@(top)+2 L5
+> // → gv_physics.md#physicsgov

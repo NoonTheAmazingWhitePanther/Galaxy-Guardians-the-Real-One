@@ -1,0 +1,89 @@
+#part 1/2  @(top)+1 … @(top)+1  (1 blocks)
+#file rc_check.js js/debug/maps/ai-recipes/rc_check.js 7af37e6dce180f87087e4392e43147623b3b18ad
+@(top)+1 L1-86
+> /**
+>  * js/debug/maps/ai-recipes/rc_check.js
+>  * THE CHECK — the one run that must happen before a zip is called complete
+>  *
+>  * ═══ THE LAW THIS FILE SERVES (Noon 2026-08-06, GG443) ══════════════════
+>  *
+>  *   A COMPLETE ZIP IS ONLY COMPLETE AFTER THE CHECK HAS RUN AND ITS MS
+>  *   HAVE BEEN REPORTED. Not the gates — the gates run in Node and prove the
+>  *   code loads. THE CHECK runs on the device and proves what it costs.
+>  *
+>  * GG442 shipped six defect fixes, four controllers and a whole version scheme
+>  * on Node evidence alone, and closed with the sentence "No device run. Every
+>  * number in this document is from Node." The stamp body was three artifacts
+>  * stale. Nothing was wrong with any of it — and nothing was known about any
+>  * of it either. That is the gap this recipe closes.
+>  *
+>  * On a server this is a cron job. Here it is a chip and twenty minutes.
+>  *
+>  * ═══ THE THREE THINGS IT DECLARES ═══════════════════════════════════════
+>  *
+>  *   DEVICE NEED    what this hardware costs at 0, 85 and 140 planets, and
+>  *                  therefore what LOD and renderScale it needs to hold 30.
+>  *                  Read from the ms rows and the two floors.
+>  *   BATTERY NEED   %/hour and hours-from-full, from `power` at both ends.
+>  *                  Only a long run can produce this; see ai_power.js.
+>  *   RESKIP %       what the mask settles at under each controller, from
+>  *                  `mask`. The device's own verdict, not ours.
+>  *
+>  * The run does not synthesise these into one paragraph, and should not. It
+>  * prints the rows; the reader writes the declaration into the stamp. That is
+>  * the round trip the console was built for — device measures, human carries,
+>  * model reads. A verb that wrote the conclusion itself would be inference
+>  * wearing a measurement's clothes.
+>  *
+>  * ═══ WHY IT IS LONG, AND WHY THAT IS NOT WASTE ══════════════════════════
+>  *
+>  * Four separate reasons, none of them padding:
+>  *
+>  *   1. BATTERY IS A DIFFERENCE. Level comes in whole percent. Under ten
+>  *      minutes you divide a rounding step and call it a rate.
+>  *   2. CONTROLLERS NEED PHASES TO CLOSE. ADAPT decides every 3 seconds; M1
+>  *      needs MIN_PAINTS 5 behind a verdict. A short window reads the
+>  *      STARTING mask and writes it down as the settled one.
+>  *   3. HEAT IS THE BINDING BUDGET. A hot POCO resolves 9.5ms, a rested one
+>  *      1.4ms — a 6.9x swing in what the rig can see. Every `rest` here is
+>  *      load-bearing; deleting them makes the run shorter and the numbers
+>  *      the cooling curve.
+>  *   4. THE FLOOR IS READ TWICE. Once at the top, once at the bottom. If they
+>  *      disagree the device drifted across the run and everything between
+>  *      them is suspect. A run that cannot detect its own drift cannot be
+>  *      trusted to report anything else.
+>  *
+>  * ═══ ORDER IS LOAD-BEARING ══════════════════════════════════════════════
+>  *
+>  * Ascending load, always, so the light readings are not taken in the shadow
+>  * of the heavy one. Instrument declared BEFORE anything is measured, because
+>  * `residue` finding nine knobs stuck MANUAL invalidates every row after it
+>  * and you want to know that in minute one, not minute twenty. `caps` first
+>  * of all, because it is the verb that says whether `share` and `export` will
+>  * work at all on this shell — and a twenty-minute run whose transcript cannot
+>  * leave the phone is twenty minutes spent.
+>  *
+>  * THE SEVEN EXPORTS ARE DELIBERATE. Each `run ms-*` ends in its own `export`,
+>  * and so does this. If share fails, if the final export fails, if the browser
+>  * dies at minute eighteen — the earlier files are already on disk. A long run
+>  * that keeps nothing until the end is a long run you get to do twice.
+>  *
+>  * ═══ HOW TO CHANGE IT ═══════════════════════════════════════════════════
+>  *
+>  * This recipe WILL need changing — every new controller, knob or lane earns
+>  * an arm here or it ships unmeasured, which is the exact fault it exists to
+>  * prevent. The rules for changing it:
+>  *
+>  *   · A NEW ARM GOES IN ITS OWN PART, with a rest before it.
+>  *   · EVERY KNOB IT SETS IS RELEASED TO auto BEFORE THE NEXT PART. A trial
+>  *     value that persists is vault residue and poisons the next session.
+>  *   · EVERY SET IS FOLLOWED BY A READ. `knob x 1` alone proves nothing —
+>  *     that is precisely how queOpsPostLane shipped four times unreachable.
+>  *   · scripts/check-the-check.mjs MUST STILL PASS. It verifies every line is
+>  *     a declared verb, every knob is declared in gv_knobs.js, and every knob
+>  *     set is released. Run it before shipping the change.
+>  *   · UPDATE readme.md, section THE CHECK, in the same breath.
+>  *
+>  * BUDGET ~15-20 minutes on a POCO C71 at these loads. Longer on a slower
+>  * device, because `avg` and `rest` are wall-clock and `probe` is time-boxed.
+>  */

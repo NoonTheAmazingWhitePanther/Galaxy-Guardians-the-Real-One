@@ -1,0 +1,86 @@
+#part 1/3  @(top)+1 … @(top)+1  (1 blocks)
+#file rp_auto-m1.js js/core/render-pulse/rp_auto-m1.js 2e52018581df1deceb8cff4a328c09b144d39509
+@(top)+1 L1-83
+> /**
+>  * js/core/render-pulse/rp_auto-m1.js
+>  * AUTO M1 — the piano, climbed one key at a time. (Noon, GG442)
+>  *
+>  * The second adaptive mode. ADAPT and M1 answer the same question and are not
+>  * the same instrument, so both exist:
+>  *
+>  *   ADAPT  jumps to a WHOLE PATTERN. It reads `beatsMissed`, rounds it to a
+>  *          stride, and rewrites all 60 keys at once. Fast, coarse, and it can
+>  *          only land on the 8 patterns that a stride of 1..8 produces —
+>  *          60, 30, 20, 15, 12, 10, 9 or 8 keys. Nothing in between exists.
+>  *
+>  *   M1     WALKS. One key at a time, up or down, until it sits on the highest
+>  *          key count the device can actually paint — and then stays there.
+>  *          Slower to arrive, but it can arrive at 43 keys, which ADAPT has no
+>  *          way to express. On a device sitting between two strides that gap is
+>  *          the whole difference: ADAPT must choose 30 or 20, and the truth was
+>  *          26.
+>  *
+>  * ── THE SIGNAL IS STARVATION, NOT SPACING ────────────────────────────────
+>  * This is the part that is easy to get wrong, and getting it wrong produces a
+>  * controller that looks like it works.
+>  *
+>  * ADAPT reads `beatsMissed`. That number counts beats consumed by the last
+>  * painted frame — but a SPARSE MASK also consumes beats, on purpose. At a
+>  * stride of 3, `beatsMissed` reads 3 on a perfectly healthy device that is
+>  * missing nothing. Feed that to a ±1 climber and it walks downward forever,
+>  * reading its own pattern as failure.
+>  *
+>  * So M1 reads the other thing the pulse already records: an ON key whose beat
+>  * passed with no blit. That is a beat the mask ASKED FOR and did not get —
+>  * starvation, not spacing. A key you turned off is free; a key that was on and
+>  * went dark is the only evidence of over-asking that exists. M1 counts those
+>  * between paints and averages the rate per painted frame.
+>  *
+>  * ── ALWAYS PREFER TO DRAW ────────────────────────────────────────────────
+>  * Noon: *"remembering always to draw rather than not to draw."*
+>  *
+>  * That is a real asymmetry and it is built in as a DEADBAND, which is also
+>  * where "and stays" lives:
+>  *
+>  *     rate >= 1.0   every painted frame is missing at least one owed beat.
+>  *                   Unambiguous over-ask.  ->  one key OFF.
+>  *     rate == 0     nothing was missed at all.  ->  one key ON, but only
+>  *                   after CLEAN_RUN consecutive clean phases.
+>  *     0 < rate < 1  HOLD. Something was missed, but not every frame.
+>  *
+>  * The middle band is the point. A controller with no deadband oscillates ±1
+>  * forever, and a piano whose pattern changes every three seconds is a piano
+>  * you cannot read. Down is immediate because a dropped frame is visible now;
+>  * up is patient because climbing into starvation costs the thing we are
+>  * protecting. Decrease on evidence, climb on silence.
+>  *
+>  * ── THE CEILING IS THE SCREEN, NOT THE BOARD ─────────────────────────────
+>  * "until it reaches the screen Hz and stays". The board is 60 slots, but when
+>  * the grid is over-clocked above the panel (RenderPulse's 2x/4x/6x/8x rungs,
+>  * which exist to tighten the blame window) the extra beats CANNOT paint — no
+>  * mask can make a 60Hz panel show 120 frames. Climbing into them would mean
+>  * M1 spending forever turning on keys that are structurally guaranteed to
+>  * starve, then turning them off again. So the ceiling is the number of slots
+>  * the display can actually honour, and at the default matched rung that is
+>  * all 60.
+>  *
+>  * ── THE RANDOM KEY, AND WHAT IT COSTS ────────────────────────────────────
+>  * Noon asked for a RANDOM key, and random is what this does — uniformly among
+>  * the currently-ON keys going down, the currently-OFF keys coming up.
+>  *
+>  * Stating the tradeoff rather than quietly designing it away (CLAUDE.md §1):
+>  * random holes are UNEVEN. ADAPT spreads its keys with Bresenham precisely so
+>  * the worst gap is never more than one beat wider than the best, because a
+>  * periodic wide gap is judder. M1's holes land where chance puts them, so at
+>  * 45 of 60 keys you can get three adjacent dark beats by luck. In exchange it
+>  * can express any count at all, which Bresenham cannot, and the unevenness is
+>  * bounded by how few keys are off. An even-spread variant of the same climber
+>  * is a real option and is filed, not built — it needs a measurement to say
+>  * whether the judder is visible before it is worth the code.
+>  *
+>  * ── ARBITRATION ──────────────────────────────────────────────────────────
+>  * Two controllers, one mask. M1 yields to ADAPT — it imports ADAPT and shuts
+>  * itself off if ADAPT is holding, so the dependency runs one way and there is
+>  * no import cycle. The other direction is handled by the hand: tapping ADAPT
+>  * on the piano releases M1 first. Neither ever runs while the other holds.
+>  */

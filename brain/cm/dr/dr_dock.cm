@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @maximizePanel  (2 blocks)
+#file dr_dock.js js/debug/router/dr_dock.js 83aafcbbd5d63f1292faf5602799ddf94ed51741
+@(top)+1 L1-2
+> // → dr_dock.md#file
+> // @role: shrinking, maximising, collecting, packing. A part of DebugRouter, assembled by the barrel
+@maximizePanel L36
+>   // → dr_dock.md#dock

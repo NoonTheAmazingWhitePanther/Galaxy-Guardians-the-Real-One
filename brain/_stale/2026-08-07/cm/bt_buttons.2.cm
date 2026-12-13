@@ -1,0 +1,57 @@
+#part 2/2  @dbgClearTimer+7 … @selResetOthers+2  (9 blocks)
+#file bt_buttons.js js/main/boot/bt_buttons.js 49f3086c0978baf7f3e61665160c6931aaa10748
+@dbgClearTimer+7 L166-175
+>   // The "selection" panel's show/hide is DYNAMIC — driven by whether
+>   // something is currently captured (DebugRouter.syncSelectionPanel),
+>   // not part of the user's saved layout the way every other panel's
+>   // pin/visibility is. PrefsStore.init() just above restores `pinned`
+>   // from whatever it happened to be at the last autosave — if that
+>   // landed mid-selection, this would otherwise show an empty, stale
+>   // panel on every fresh load, since TuningLayer draws pinned panels
+>   // regardless of `.visible`. Force it back to "nothing selected yet"
+>   // here; x/y/minimized etc. still restore normally, so it reappears
+>   // wherever it was last left once a real selection happens again.
+@dbgClearTimer+8 L188-196
+>   // BUG FIX ("InAims does not work"): window._InAims was ONLY ever set
+>   // inside resetGame() — which nothing calls at startup (it's exposed for
+>   // manual use only). So in a normal session this global stayed undefined
+>   // forever: every aims-sat isActive gate in canvas-satellites.js read
+>   // `window._InAims?.enabled` → always false → the aims satellites never
+>   // rendered and never responded, no matter what AIMS itself was doing.
+>   // (The global exists instead of a direct import because in-aims.js
+>   // imports canvas-satellites.js — importing back would be a circular
+>   // import, a bug class this project has hit before.)
+@dbgClearTimer+9 L201-202
+>     // TAP = on/off (unchanged). HOLD = cycle profile — Trackpad → Joystick
+>     // → Offset → Trackpad. See aims-profiles.js and rules.md §8.
+@aimsSyncTitle+1 L214-217
+>         // RULE (same as debug-btn): a long press only ever changes an
+>         // ALREADY-active button's secondary state, never turns it on as
+>         // a side effect. AIMS isn't on yet → do nothing here; pointerup
+>         // below still runs the normal tap (turns AIMS on).
+@aimsSyncTitle+2 L242
+>   // ✅ PAINTING BUTTON — wire to PaintingState toggle
+@aimsSyncTitle+3 L254-261
+>   // ✅ SELECTION TOOL BUTTON — previously had NO wiring anywhere (not here,
+>   // not in button-definitions.js): tapping it did nothing at all. Tap
+>   // toggles on/off (gold when active — CSS already had #selection-btn.active
+>   // styled, just nothing ever set the class). Hold cycles capture mode
+>   // (Box → Polygon → Pointer) and updates the glyph, per in-selection-tool.js's
+>   // own doc header. Same tap-vs-hold shape as satWireHold, but that helper
+>   // always flashes `.active` for 120ms rather than syncing it to persistent
+>   // state, so this needs its own small handler.
+@selResetOthers L270-273
+>     // 3RD SELECTION LAW (2026-07-19, Noon): toggling Selection ON resets
+>     // every other button EXCEPT AIMS. One mode owns the stage; AIMS is the
+>     // pointer layer, not a mode, so it stays. Each reset walks the same
+>     // path the button's own tap would, DOM classes included.
+@selResetOthers+1 L290-292
+>           // The label is no longer this button's to write — it is the
+>           // "Benchmark Not Available" notice now (deactivated 2026-07-24).
+>           // Stand the flag down, leave the text alone.
+@selResetOthers+2 L302-306
+>         // RULE (same as debug-btn/aims-btn): a long press only ever
+>         // changes an ALREADY-active button's secondary state, never
+>         // turns it on as a side effect. Selection isn't on yet → do
+>         // nothing here; pointerup below still runs the normal tap
+>         // (turns Selection on).

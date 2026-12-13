@@ -1,0 +1,13 @@
+#part 1/1  @(top)+1 … @_renderInner+1  (5 blocks)
+#file ma_panel-port.js js/ui/maps/ma_panel-port.js 28a4e3e34b15c3e540750453237b9369cf740296
+@(top)+1 L1-2
+> // → ma_panel-port.md#file
+> // @role: THE PANEL PORT — a viewport carrying CANVAS panels inside an HTML grid cell. THE CROSSING, RESOLVED: a button is a hit-target and belongs to the layout; a panel is a live drawing and belongs to the canvas. Not one axis, two
+@(top)+2 L21
+>   // → ma_panel-port.md#panelport
+@claim+1 L38
+>     // → ma_panel-port.md#claim
+@_arrangeGrid+1 L106
+>     // → ma_panel-port.md#arrangegrid
+@_renderInner+1 L147
+>     // → ma_panel-port.md#renderinner

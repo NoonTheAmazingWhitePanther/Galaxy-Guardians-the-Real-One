@@ -1,0 +1,60 @@
+#part 6/6  @mainLoop+48 … @mainLoop+54  (7 blocks)
+#file mn_loop.js js/main/mn_loop.js 19b2b57a1081e0c84417f44b978be21fccf41573
+@mainLoop+48 L430-433
+>     // DOM paints born in this loop obey the same gate as canvas paints
+>     // (rules.md: whatever is painted is painted inside shouldRender —
+>     // a must). Inputs and physics above stay constant; only the PAINT
+>     // skips with the frame.
+@mainLoop+49 L438-457
+>   // ── THE ANIMATION LIST (co_anim-ops.js, GG442) ────────────────────────
+>   // Moved here from the top of the frame. Two reasons, and the second is the
+>   // one that matters.
+>   //
+>   // FIRST: the pre-blit region is now purely WORK. Playback and computation
+>   // are no longer billed to one phase, so mark('queops') finally means what
+>   // its name says.
+>   //
+>   // SECOND: IT RUNS BEFORE queops.post ON PURPOSE. AnimOps has a proven fixed
+>   // cost — two adds, one floor, one modulo per entry, enforced by a throw in
+>   // register(). It cannot overrun, so it needs no budget. The post lane is the
+>   // opposite: opportunistic, and it budgets itself live from _frameStart. Run
+>   // anim first and the lane's budget already accounts for it. Run the lane
+>   // first and it can spend the whole remainder, after which anim runs anyway
+>   // because it is unbudgeted. Anim-first is the only order in which the two
+>   // agree about how much beat is left.
+>   //
+>   // OUTSIDE THE _drawNow GATE, DELIBERATELY. An animation that stops advancing
+>   // on skipped frames jumps when drawing resumes — and with ADAPT, M1 and RED
+>   // now holding most beats dark, that is no longer a footnote.
+@mainLoop+50 L460-470
+>   // ── THE SECOND OPENING (qo_lane.js, GG442) ────────────────────────────
+>   // The blit is done and the thread owns whatever is left of the pulse window
+>   // until vsync. On a beat that finished early that remainder is real, idle
+>   // time, and the queue was previously deferring work across it to the next
+>   // frame. This drains into it — and ONLY into it: the lane computes its own
+>   // budget from the beat's unspent remainder and returns 0 on any frame that
+>   // already overran, so it can never turn one late frame into two.
+>   //
+>   // Placed BEFORE endFrame() deliberately. Ops that run here are inside the
+>   // beat and must be judged by the same verdict as everything else; hiding
+>   // them after the ledger closes would make the pulse's blame column lie.
+@mainLoop+51 L473-479
+>   // NAME THE POST REGION, OR IT CANNOT BE BLAMED. The blame ledger picks the
+>   // largest entry in _phases, and _phases is written only by mark(). The last
+>   // mark before this was 'render', so everything after the blit was not merely
+>   // landing in `other` — it was never a candidate at all. Moving work across
+>   // the blit without this line would move it out of the ledger's sight, and
+>   // "what ate the frame" would get quietly less true every time we put more
+>   // here.
+@mainLoop+52 L482-485
+>   // The frame's verdict: overran its pulse window? Name the phase that ate
+>   // it. This runs every frame, rendered or not — skipped frames get judged
+>   // too, that's the whole point.
+>   // History recorder — one integer compare per frame when the knob is 0.
+@mainLoop+53 L489-491
+>   // §27 — close the ROOT. frame.js is everything this callback cost; the
+>   // MSPROBE tree's children divide it, and (frame.js − Σchildren) is the
+>   // gap the law exists to expose.
+@mainLoop+54 L494-495
+>   // LAST LINE IN THE CALLBACK. Everything after this point belongs to the
+>   // browser, and the whole question is how long it keeps it.

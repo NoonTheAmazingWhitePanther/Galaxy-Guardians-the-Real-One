@@ -1,0 +1,417 @@
+{
+  "source": "js/core/co_governor.js",
+  "outDir": "js/core/governor",
+  "barrelHeader": [
+    1,
+    6
+  ],
+  "barrelNote": "// THE BARREL (nr_03 S.64). This path and this export set are unchanged, so\n// all 66 import sites across js/ were untouched by the split. The parts live\n// in js/core/governor/ and are named gv_*.\n//\n// This file is a re-export barrel and nothing else. No logic lives here — if\n// you are looking for a knob, it is gv_knobs.js; for the object that owns it,\n// gv_overrides.js; for a governor, the gv_ file named after it.",
+  "dropLines": [
+    128,
+    129,
+    130,
+    1098,
+    1262
+  ],
+  "parts": [
+    {
+      "file": "gv_registry.js",
+      "role": "the module registry and resolveVariable — a dotted path to a get/set pair",
+      "lines": [
+        [
+          8,
+          85
+        ]
+      ],
+      "exports": [
+        "GovernorRegistry",
+        "resolveVariable"
+      ],
+      "privates": [
+        "_registry"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gv_render-path.js",
+      "role": "RENDER_PATHS, the three-state render path table, and the live record",
+      "lines": [
+        [
+          87,
+          127
+        ]
+      ],
+      "exports": [
+        "RENDER_PATHS",
+        "renderPath"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_knobs.js",
+      "role": "THE KNOB TABLE — every tunable, its default, and the comment that is its documentation",
+      "lines": [
+        {
+          "text": "// THE KNOB TABLE. This literal is the source de_knob-info.js is GENERATED\n// from (O.6) — the trailing comment on each line IS the knob's documentation,\n// so edit it here and re-run scripts/gen-knob-info.mjs.\n//\n// Pure data: no getters, no methods, nothing that runs. That is what lets\n// gv_overrides.js spread it without invoking anything.\nexport const KNOBS = {"
+        },
+        [
+          131,
+          452
+        ],
+        {
+          "text": "};"
+        }
+      ],
+      "exports": [
+        "KNOBS"
+      ],
+      "imports": []
+    },
+    {
+      "file": "gv_overrides.js",
+      "role": "ManualOverrides — the knob table plus undo, the residue audit, set/get/reset",
+      "lines": [
+        {
+          "text": "// ── Unified Manual Override State ─────────────────────────────────────────\n// The knobs are SPREAD, never Object.assign'd onto: the accessors at the foot\n// of this literal (renderPathName, renderFrameSkipProxy) must stay accessors.\n// Object.assign invokes a getter and copies the RESULT, which would freeze\n// them into stale data properties with nothing thrown. Spread is safe here\n// only because gv_knobs.js is pure data — check that before reordering.\nexport const ManualOverrides = {\n  ...KNOBS,\n"
+        },
+        [
+          454,
+          637
+        ]
+      ],
+      "exports": [
+        "ManualOverrides"
+      ],
+      "imports": [
+        {
+          "from": "./gv_knobs.js",
+          "names": [
+            "KNOBS"
+          ]
+        },
+        {
+          "from": "./gv_render-path.js",
+          "names": [
+            "renderPath"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_defaults.js",
+      "role": "OVERRIDE_DEFAULTS — the frozen base snapshot, taken at load before anything can overwrite a default",
+      "lines": [
+        [
+          639,
+          655
+        ]
+      ],
+      "exports": [
+        "OVERRIDE_DEFAULTS"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_trail.js",
+      "role": "TrailGov — the stamp trail and the phosphor ring. Plain user settings, no adaptation",
+      "lines": [
+        [
+          657,
+          691
+        ]
+      ],
+      "exports": [
+        "TrailGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_physics.js",
+      "role": "PhysicsGov — substeps, time scale, and the Bresenham physics tick-skip",
+      "lines": [
+        [
+          693,
+          777
+        ]
+      ],
+      "exports": [
+        "PhysicsGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_screen.js",
+      "role": "ScreenGov — detects the display's real refresh rate. THE target every other governor holds",
+      "lines": [
+        [
+          779,
+          878
+        ]
+      ],
+      "exports": [
+        "ScreenGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_render.js",
+      "role": "RenderGov — the draw-skip gate, based against the detected screen rate",
+      "lines": [
+        [
+          880,
+          966
+        ]
+      ],
+      "exports": [
+        "RenderGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        },
+        {
+          "from": "./gv_screen.js",
+          "names": [
+            "ScreenGov"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_input.js",
+      "role": "InputGov — pointermove throttle. Same Bresenham math counted per event, not per frame",
+      "lines": [
+        [
+          968,
+          1023
+        ]
+      ],
+      "exports": [
+        "InputGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_cache.js",
+      "role": "CacheGov — how much spare frame time FutureCache may spend precomputing. A budget, not a skip gate",
+      "lines": [
+        [
+          1025,
+          1092
+        ]
+      ],
+      "exports": [
+        "CacheGov"
+      ],
+      "imports": [
+        {
+          "from": "./gv_overrides.js",
+          "names": [
+            "ManualOverrides"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_dynamic-max.js",
+      "role": "resolveDynamicMax — a knob whose ceiling tracks a governor's live BASE",
+      "lines": [
+        {
+          "text": "// _govBase is exported ONLY because gv_class.js needs it. It is not part of\n// the barrel and no consumer outside js/core/governor/ may import it."
+        },
+        [
+          1094,
+          1097
+        ],
+        {
+          "text": "export function _govBase(source) {"
+        },
+        [
+          1099,
+          1107
+        ]
+      ],
+      "exports": [
+        "_govBase",
+        "resolveDynamicMax"
+      ],
+      "imports": [
+        {
+          "from": "./gv_physics.js",
+          "names": [
+            "PhysicsGov"
+          ]
+        },
+        {
+          "from": "./gv_render.js",
+          "names": [
+            "RenderGov"
+          ]
+        },
+        {
+          "from": "./gv_input.js",
+          "names": [
+            "InputGov"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "gv_class.js",
+      "role": "the Governor class — what a debug panel button or slider actually drives",
+      "lines": [
+        [
+          1109,
+          1260
+        ]
+      ],
+      "exports": [
+        "Governor"
+      ],
+      "imports": [
+        {
+          "from": "./gv_dynamic-max.js",
+          "names": [
+            "_govBase"
+          ]
+        }
+      ]
+    }
+  ],
+  "barrel": {
+    "reexport": [
+      {
+        "from": "./governor/gv_registry.js",
+        "names": [
+          "GovernorRegistry",
+          "resolveVariable"
+        ]
+      },
+      {
+        "from": "./governor/gv_render-path.js",
+        "names": [
+          "RENDER_PATHS",
+          "renderPath"
+        ]
+      },
+      {
+        "from": "./governor/gv_overrides.js",
+        "names": [
+          "ManualOverrides"
+        ]
+      },
+      {
+        "from": "./governor/gv_defaults.js",
+        "names": [
+          "OVERRIDE_DEFAULTS"
+        ]
+      },
+      {
+        "from": "./governor/gv_trail.js",
+        "names": [
+          "TrailGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_physics.js",
+        "names": [
+          "PhysicsGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_screen.js",
+        "names": [
+          "ScreenGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_render.js",
+        "names": [
+          "RenderGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_input.js",
+        "names": [
+          "InputGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_cache.js",
+        "names": [
+          "CacheGov"
+        ]
+      },
+      {
+        "from": "./governor/gv_dynamic-max.js",
+        "names": [
+          "resolveDynamicMax"
+        ]
+      },
+      {
+        "from": "./governor/gv_class.js",
+        "names": [
+          "Governor"
+        ]
+      }
+    ],
+    "default": {
+      "name": "Governor",
+      "from": "./governor/gv_class.js"
+    }
+  },
+  "dropNotes": {
+    "128": "blank seam",
+    "129": "restated verbatim in gv_overrides.js",
+    "130": "restated verbatim in gv_overrides.js",
+    "1098": "restated in gv_dynamic-max.js with `export` added",
+    "1262": "becomes the barrel's default clause"
+  },
+  "sourceSha": "646571418548",
+  "appliedOn": "2026-08-02"
+}

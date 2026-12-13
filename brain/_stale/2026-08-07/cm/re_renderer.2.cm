@@ -1,0 +1,55 @@
+#part 2/2  @DrawAll+7 … @DrawAll+20  (14 blocks)
+#file re_renderer.js js/rendering/re_renderer.js c926d964b019bb97cb733044158b273d41ece198
+@DrawAll+7 L86-96
+>   // FIX: the accumulator's stage buffers are now built at device-pixel
+>   // resolution (CSS px × dpr — see accumulator.js), not CSS-pixel
+>   // resolution like before. Everything drawn onto sCtx below (starfield,
+>   // sun, trails, bodies, particles, flashes, overlays) was written
+>   // assuming CSS-pixel-equivalent coordinates — same convention the main
+>   // canvas uses, and same fix: one dpr scale, applied once, covers all
+>   // of it. Balanced in the finally block below so it always restores
+>   // even if something in the try block throws.
+>   // PROBED (Noon 2026-07-26) — part of drawAll's persistent 18% unaccounted.
+>   // Small, but "small" was an assumption until it was measured, and an
+>   // unmeasured assumption is how the star atlas hid 19.5fps for a month.
+@DrawAll+8 L105
+>     // 3. Starfield
+@DrawAll+9 L112
+>     // 4. Camera transform
+@DrawAll+10 L118-125
+>     // 5–7. Sun stack. THREE ms probes now, not one (Noon 2026-07-26).
+>     //
+>     // This was deliberately one probe, and the coverage ledger showed why that
+>     // was a mistake: render.drawAll.sun was 1.323ms — 59% of drawAll and the
+>     // single largest LEAF in the whole tree — with no children at all. So the
+>     // most expensive measured thing in the engine was also the most opaque,
+>     // and every sun knob had to be A/B'd blind to find out that tentacles
+>     // were 6.1fps of it. Three probes turn that into a read.
+@DrawAll+11 L144-145
+>     // (7.5 retired — THE WYSIWYG TRAIL LAW. The trail is the phosphor above;
+>     // nothing synthetic is stamped here anymore.)
+@DrawAll+12 L147
+>     // 8. Bodies
+@DrawAll+13 L154
+>     // 9. Loose particles
+@DrawAll+14 L161
+>     // 10. Flashes
+@DrawAll+15 L168
+>     // 11. Orbit preview + world-space overlays (injected)
+@DrawAll+16 L171
+>     // 12. Restore camera
+@DrawAll+17 L175-180
+>     // 13. ALWAYS revert tween — even if DOMException was thrown.
+>     // PROBED (Noon 2026-07-26): revertTween walks every body and every loose
+>     // particle to undo the interpolation, so it scales with load exactly like
+>     // its tween counterpart does — and tween was probed while this was not.
+>     // At zero bodies it is free; that is precisely why it hid, and precisely
+>     // why it must be visible before the load session.
+@DrawAll+18 L182
+>     // 14. ALWAYS balance the dpr-scale save from above — even on throw
+@DrawAll+19 L186
+>   // 15. Flip: blit finished stage to main canvas
+@DrawAll+20 L189-191
+>   // 16. Commit draw call counts for this frame. PROBED because the DRAW CALLS
+>   // panel is debug chrome that runs in the shipped frame, and this session
+>   // learned twice over that debug chrome outweighs the scene it measures.

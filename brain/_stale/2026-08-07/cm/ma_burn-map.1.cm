@@ -1,0 +1,65 @@
+#part 1/2  @(top)+1 … @update+1  (10 blocks)
+#file ma_burn-map.js js/heat/maps/dynamic/ma_burn-map.js 20a4125a5042846555ab54584ff40ed06873bf1e
+@(top)+1 L1-23
+> /**
+>  * js/heat/maps/dynamic/ma_burn-map.js
+>  * Spatial grid of burn heat intensity for distributed solar events.
+>  *
+>  * MIGRATED UNDER THE MAP RULE (2026-07-12) — the first outlaw brought in.
+>  * Same API, same falloff math, same consumers (tick.js, burning-system.js);
+>  * the storage is now a renter of the one lattice, obeying the Alignment Law
+>  * (sun-centered shared span — which also FIXES the old private grid's blind
+>  * spot: it started at world (0,0), so anything at negative coordinates never
+>  * burned).
+>  *
+>  * THE PAINT LAW — the third write law, and BurnMap is its founder:
+>  * clear-and-repaint every tick, MAX-blend (hottest source wins per cell),
+>  * no decay, no tracking. For fields where an authority rewrites the whole
+>  * truth each tick. (First law: deposit — persistent ids, delta-tracked.
+>  * Second law: pulse — fire-and-forget, decay-retired.)
+>  *
+>  * One grid, many sources (suns, novas, supernovas, flares).
+>  * Written once per tick, read by particles and bodies: O(1) lookups replace
+>  * per-particle distance checks. Reads come from the RAW grid (exact, this
+>  * tick's truth); the renter's smoothed buffer exists for anyone who prefers
+>  * to ABSORB softened heat (paint styles, dormancy senses).
+>  */
+@cellSize L42
+>   // Kept for any external reader that scaled by these; live values now.
+@clear L47
+>   /** Clear all heat (call at tick start before update). */
+@set L50
+>   /** Write heat to a grid cell (cell coords), MAX-blend, clamped to 1. */
+@get L58
+>   /** Read heat from a grid cell (cell coords). */
+@queryHeat L65
+>   /** Query heat at world position — O(1), exact (raw grid, this tick). */
+@writeSource L72-75
+>   /**
+>    * Write one burn source with linear falloff (hot at source, cool at edge).
+>    * Same math as always — only the cell geometry now comes from the lattice.
+>    */
+@writeSource+1 L93-99
+>   /**
+>    * Update burn map with all active sources.
+>    * Call once per physics tick before particle/body heat updates.
+>    * @param {Object} suns - single sun {x, y, burnRadius, mass}
+>    * @param {Array} novas - [{x, y, life, ...}] temporary burn sources
+>    * @param {Array} supernovas - [{x, y, life, ...}] large temporary sources
+>    */
+@writeSource+2 L100-106
+>   // ═══ PRIME 2 — THE UNCHANGED-SOURCE GUARD (§22.1's paint-law cousin) ═══
+>   // The PAINT law says an authority rewrites the whole truth each tick — but
+>   // rewriting an UNCHANGED truth is provably-zero work. While any nova or
+>   // supernova lives, every tick repaints (their life fades per tick). Calm,
+>   // the map repaints only when the signature moves: sun x/y/burnRadius, or
+>   // the renter's geometry version (anchor move / resolution dial both bump
+>   // it, and both zero the grid — the repaint restores the truth).
+@update+1 L134-140
+>   // ── THE HEAT OVERLAY ────────────────────────────────────────────────────
+>   // debugDraw() has existed since the original burn map and was never called
+>   // by anything — the BURN MAP panel that was supposed to drive it was never
+>   // in the manifest, so the knobs it bound to (BurnMap.debugVisible /
+>   // .debugOpacity) were never written either. Both halves were half-built and
+>   // neither knew it. The panel is implanted now, so these are the real knobs
+>   // it turns, and drawOverlay is the world-space pass main.js calls.

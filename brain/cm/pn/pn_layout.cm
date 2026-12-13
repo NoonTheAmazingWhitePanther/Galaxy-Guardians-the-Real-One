@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @computeLayout+1  (2 blocks)
+#file pn_layout.js js/debug/panel/pn_layout.js 568089ed4c0a71125c96e3f37471afbd3f1f4567
+@(top)+1 L1-2
+> // → pn_layout.md#file
+> // @role: computeLayout — geometry by arithmetic, one pass, no drawing
+@computeLayout+1 L10
+>     // → pn_layout.md#computelayout

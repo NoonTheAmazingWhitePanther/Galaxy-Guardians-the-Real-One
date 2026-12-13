@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard sh
+# module | path | lines | hash | exports        ROLE IS NOT HERE:
+# roles live in ondemand/bx_ro_sh.list
+sh_confirm.js|js/debug/ai/share/|45|7dee|CONFIRM,default
+sh_paste.js|js/debug/ai/share/|60|86c0|PASTE,default
+sh_tray.js|js/debug/ai/share/|133|b21b|TRAY,default
+sh_where.js|js/debug/ai/share/|55|1d85|WHERE,default

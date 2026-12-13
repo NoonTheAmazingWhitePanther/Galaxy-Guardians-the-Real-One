@@ -1,0 +1,51 @@
+#part 2/2  @drawHalo+1 … @drawRay+1  (8 blocks)
+#file re_sun.js js/rendering/re_sun.js ed8171c7bb18d1e20c73f9eb30c9db55e7842ea2
+@drawHalo+1 L185-188
+>     // BAKED (2026-07-18): four fresh createRadialGradient() builds + four huge
+>     // alpha discs, every frame, none of it body-dependent. Now one blit. The
+>     // ±5% breathing rides on the blit scale. Falls through to the live path
+>     // untouched if the bake is off or not ready, so this is a pure A/B.
+@drawHalo+2 L193-204
+>     // ── THE SAME LEVER TWICE (§43), FIXED GG441 ─────────────────────────
+>     // This call omitted `amb`, so it defaulted to 1. `drawSolarRays` passes
+>     // `SunKnobs.ambient`. THE MOMENT sunAmbient LEAVES 1, THE TWO CALL SITES
+>     // PRODUCE DIFFERENT KEYS AND THE BAKE THRASHES — a full two-canvas rebake
+>     // TWICE PER FRAME, forever, silently.
+>     //
+>     // That is almost certainly the -11.5fps that turned `sunBake` off, and the
+>     // note above ("the bake has NEVER SUCCEEDED", debugInfo 'pending',
+>     // rebakes:0) is consistent with a second reading taken with the knob
+>     // already at 0 — in which case `ensure()` was never called and 'pending'
+>     // was reporting the knob, not the bake. UNVERIFIED EITHER WAY: this fix is
+>     // reasoned from the code, and `sunBake` stays at 0 until the POCO votes.
+@drawFlare L213
+>     // Flares (6 instead of 12)
+@drawFlare+1 L232-234
+>     // ATLAS FIRST, LIVE FALLBACK. Identical shape to the halo bake so the two
+>     // are one pattern: if the sheet is not ready the original loop runs
+>     // untouched, which keeps this a pure A/B rather than a replacement.
+@drawFlare+2 L242
+>     // Draw pre-rendered sun sphere
+@drawFlare+3 L248-249
+>     // God rays (3 instead of 6) — alpha is baked INTO the sheet, so the atlas
+>     // path needs neither the save/restore nor the globalAlpha write.
+@drawSolarTentacles+1 L273-288
+>     // ── THE RECORDING PLAYS (Noon, GG441b) ──────────────────────────────
+>     // THIS RETURN IS FIRST FOR A REASON. Everything below it is the LIVE
+>     // system — the Math.random() spawn roll, the phase advance, the life
+>     // decay, the array splice, and one drawImage per living tentacle — and
+>     // when the atlas is ready NONE OF IT RUNS. One blit, indexed by AnimOps.
+>     //
+>     // GG441's first attempt baked the tentacle SHAPE and kept the system
+>     // running around it. That removed the expensive part and left the
+>     // restless part, so the family could never actually be at rest. Noon:
+>     // "if we run it for a few seconds and bake it as a sequence it be
+>     // repeating the same over and over again which fits AnimOps."
+>     //
+>     // THE RANDOMNESS ONLY EVER NEEDED TO HAPPEN ONCE. It happens at bake
+>     // time now, seeded, and the loop is exact rather than crossfaded — see
+>     // sun/su_tentacle-loop.js for why the modulo makes frame 0 and frame
+>     // LOOP the same frame by construction.
+@drawRay+1 L370-371
+>     // BAKED — the widest fill in the whole renderer (radius x 6, under
+>     // `lighter`), rebuilt from a fresh gradient every frame. Now a blit.

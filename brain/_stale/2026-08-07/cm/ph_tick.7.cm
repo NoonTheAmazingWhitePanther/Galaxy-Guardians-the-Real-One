@@ -1,0 +1,56 @@
+#part 7/8  @tickBodies+28 … @tickBodies+37  (10 blocks)
+#file ph_tick.js js/physics/ph_tick.js 53910da2e469aa2847c118f4723e08c3215b929e
+@tickBodies+28 L826-835
+>   // ── SWEPT COAST CHECK — the "Collided?" flag (Noon, 2026-07-12) ──────────
+>   // A K×dt catch-up jump can cross a body without either endpoint ever
+>   // overlapping it — classic tunneling, which showed at ×12 when stale
+>   // classifications let bodies coast through events. Here the jump itself is
+>   // ray-cast: the segment launch-COM → landed-COM against every same-plane
+>   // body's circle. On a crossing: the body is pulled BACK along its own jump
+>   // to the impact fraction (the measured "moment of explosion" inside the
+>   // jump), flagged `coastHit` with that fraction in `coastHitT`, and force-
+>   // woken — next tick, normal exact collision physics detonates at the true
+>   // point instead of never. Runs only for bodies that jumped this tick.
+@tickBodies+29 L852
+>       // segment (x0,y0)+t·J vs circle(B.cx,B.cy,R), t ∈ [0,1] — smaller root
+@tickBodies+30 L863
+>       // pull the whole body back to just before the impact fraction
+@tickBodies+31 L873-876
+>       // The flash on the impact grid — through QueOps, so a ghost-computed
+>       // hit is CAPTURED and replayed when its tick actually plays (the
+>       // "computed once, replayed exact" law), instead of painting the live
+>       // map with a predicted future. Live path: fires next QueOps pass.
+@tickBodies+32 L878-881
+>       // maxLateMs: a pulse painted long after the hit lands where the body
+>       // no longer is — cosmetic, so it expires rather than lies. NO key:
+>       // distinct impacts must never coalesce. Ghost replay is safe — the
+>       // re-add at playback stamps a fresh dueAt, so replays aren't "late".
+@tickBodies+33 L888-890
+>   // Queue splitDeadParticles for bodies that had spring breaks OR burn
+>   // deaths this tick. Stable bodies with neither skip this entirely —
+>   // big win at scale.
+@tickBodies+34 L903
+>       // Run immediately — split must happen before filter
+@tickBodies+35 L906-916
+>       // Defer — queue at low priority, runs next frame if budget allows.
+>       // Captured BY ID, not object ref: under the packed cache a ghost-
+>       // captured ref would point into the frontier working set, not the
+>       // graph that's live when this replays. Id resolves against whatever
+>       // state.bodies is at fire time — the only honest target.
+>       // key: one pending split per body — a body breaking springs several
+>       // ticks in a row coalesces into ONE op instead of stacking dupes.
+>       // staleIf: the old in-fn guard, lifted — a dead/gone body's split is
+>       // binned (counted stale) instead of running as a silent no-op that
+>       // burns a physics-lane slot. The fn keeps its own guard as the last
+>       // line of defense at actual fire time.
+@tickBodies+36 L933
+>   // Filter dead bodies
+@tickBodies+37 L942-949
+>   // ── PLANE MERGE: interpolation into the prime meta plane ──
+>   // Brush planets land on planes 1..N-1 so dense strokes don't explode on
+>   // contact. The planes are a landing pad, not a home: after GRACE ticks a
+>   // body asks plane 0 for clearance; granted (or FORCE tries exhausted) it
+>   // merges home, and mergeSoft eases its first collisions in (0 → 1
+>   // smoothstep in collisions.js) so even a forced overlap separates gently.
+>   // Everything counts in TICKS off body state — fully deterministic, so
+>   // ghost stepping (FutureCache) reproduces every merge byte-for-byte.

@@ -1,0 +1,55 @@
+#part 2/4  @isMixer … @emit+1  (14 blocks)
+#file de_panel.js js/debug/de_panel.js c56a185e56dbb0459878a7ae19a0aca4b4526070
+@isMixer L327-328
+>   // Does the minimized view show the full mixer? (≥2 adjustable channels and
+>   // no explicit single-knob config overriding it.)
+@captureRatioBaseline L333-334
+>   // ── Ratio knob — scales multiple variables together preserving ratio ────
+>   // Called once at drag start to snapshot current values as the 1.0x baseline
+@captureRatioBaseline+1 L344-346
+>     // Mixer master: baseline = every channel's current value. base is retained
+>     // unclamped so scaling past a channel's max is remembered — pulling the
+>     // master back restores the true ratio (values "way past" 200% come back).
+@applyRatioScale L352-354
+>   // Called continuously while dragging — factor is e.g. 1.5 = 150% of baseline.
+>   // Each channel is set to base×factor, clamped to its own [min,max] for display
+>   // while the baseline keeps the true (unclamped) intent.
+@toggleMinOrientation+1 L373
+>     // Reset user size when switching orientation so it auto-fits
+@buildLines+1 L395-400
+>     // PER-LINE PRESENTATION DELAY: any config line may declare
+>     // `refreshEvery: N` — its produced rows are memoized and only re-resolved
+>     // every Nth layout pass. Works per line, per set (give the same value to
+>     // several lines), or effectively per panel (set it on every line). Change
+>     // the config value live and the cadence follows — the panel's own
+>     // refreshRate stays the outer clock, this divides it.
+@buildLines+2 L420
+>       // sectionHeader — collapsible group header
+@buildLines+3 L427
+>         // Compute section total if collapsed
+@buildLines+4 L450
+>       // Skip lines inside a collapsed section
+@buildLines+5 L455-457
+>           // NEW HEADER: the title lives in a dedicated band (drawn with the
+>           // icons, larger + separator). The summary value that used to share
+>           // the headline moves one row BELOW, right-aligned — its own line.
+@buildLines+6 L505
+>           // data is MsProbe.allAsMap() — keyed by probe label
+@buildLines+7 L521-527
+>           // data is MsProbe.allAsMap(). Builds a probe hierarchy from dot
+>           // paths: a probe is the CHILD of the longest other probe whose
+>           // label + '.' prefixes it (render.drawAll.trails → render.drawAll).
+>           // Parents with children render as collapsible headers showing their
+>           // OWN measured ms; expand to see the mini functions inside, sorted
+>           // heaviest-first, with ▲ heaviest / ▽ cheapest and a synthetic
+>           // (self) row for the unprobed remainder.
+@distMode L551-557
+>           // TWO READINGS (§27.1). The tree shows either the TIMING view
+>           // (last avg max — what a probe costs) or the DISTRIBUTION view
+>           // (n · crowd · spread — how the samples SIT inside the window).
+>           // Same tree, same rows; only the three numbers change. Driven by
+>           // the msProbeView knob so it is a tap, not a rebuild.
+>           //   crowd  — how tightly the window clusters around its own average
+>           //   spread — packs (the tens) read as first→last, the drift
+@emit+1 L601
+>               // heaviest / cheapest markers only when the ranking means something

@@ -1,0 +1,7 @@
+#part 1/1  @(top)+1 … @(top)+2  (2 blocks)
+#file co_que-ops.js js/core/co_que-ops.js 88a7c8139ca245651a084734e1af68475e1425a2
+@(top)+1 L1-2
+> // → co_que-ops.md#file
+> // @role: the deferred-work queue assembled from js/core/que-ops/ — budgets MEASURED milliseconds, never operation counts, and reads its knobs through ManualOverrides
+@(top)+2 L6
+> // → co_que-ops.md#queops

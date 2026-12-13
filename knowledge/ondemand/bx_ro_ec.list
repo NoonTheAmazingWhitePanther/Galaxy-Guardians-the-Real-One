@@ -1,0 +1,7 @@
+#date 2026-09-15  #version 1.013  #shard ec
+# module | role
+ec_capture.js|the timed sampler — TARGET_SAMPLES, the capture state, and everything that runs while a capture is live
+ec_deliver.js|DELIVERY — clipboard with its fallback, the WebView test, download, and the share sheet. The only part that touches the DOM
+ec_num.js|_num — round a number to four places, leave anything else alone. The one helper every report line goes through
+ec_report.js|what the numbers mean — changed knobs, manual keys, the runtime vitals, the device, the snapshot, and the two report bodies
+ec_triggers.js|the knob-shaped doors — six setter pairs a panel writes to in order to fire an action, plus debugInfo

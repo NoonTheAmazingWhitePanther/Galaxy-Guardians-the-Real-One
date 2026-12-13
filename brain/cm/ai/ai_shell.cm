@@ -1,0 +1,15 @@
+#part 1/1  @(top)+1 … @_submit+1  (6 blocks)
+#file ai_shell.js js/debug/ai/ai_shell.js aab34adc6e89993f63bb459290e66fd96feefe47
+@(top)+1 L1-2
+> // → ai_shell.md#file
+> // @role: the window itself — state, build, submit, dispatch. A part of AiConsole, assembled by the barrel
+@(top)+2 L16
+>   // → ai_shell.md#shell
+@open+1 L31
+>     // → ai_shell.md#open
+@_build+1 L48
+>       // → ai_shell.md#build
+@mkBtn+1 L70
+>         // → ai_shell.md#mkbtn
+@_submit+1 L286
+>     // → ai_shell.md#submit

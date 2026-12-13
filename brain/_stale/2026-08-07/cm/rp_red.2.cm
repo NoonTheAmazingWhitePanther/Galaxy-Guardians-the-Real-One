@@ -1,0 +1,72 @@
+#part 2/3  @(top)+2 … @tick+1  (11 blocks)
+#file rp_red.js js/core/render-pulse/rp_red.js 82f9e6dd8a8a3956ef04f0618379c8955a3a8fdb
+@(top)+2 L106-133
+> // ── THE RETURN SPACING (Noon, GG442) ─────────────────────────────────────
+> // Noon: *"Each adds one extra space in the return list, giving more breath
+> // time to a frame #."*
+> //
+> // RED cuts instantly and, at spacing 1, restores instantly too — one key back
+> // on every paint that was owed nothing. That symmetry is exactly what produces
+> // the shimmer: a key is cut, the frame gets cheaper, the key returns on the
+> // very next clean paint, and it walks straight back into the load that killed
+> // it. The cut is evidence; the immediate return is a guess.
+> //
+> // SPACING puts air on the return side only. At 3, a fill lands on every third
+> // clean paint, so a restored key gets three frames of proven calm behind it
+> // instead of one — and the key behind it in the queue gets nine. Cutting stays
+> // instantaneous at every setting, because a dropped frame is visible now.
+> //
+> // This is NOT M1's deadband rebuilt. A deadband refuses to act on ambiguous
+> // evidence. Spacing acts on every piece of evidence it gets; it just declines
+> // to act on the same evidence twice in a row. RED still has no averaging, no
+> // clock and no minimum sample — it is asymmetric, not cautious.
+> //
+> //   1  cut fast, return fast    the original. Most reactive, most shimmer.
+> //   2  one clean paint of air
+> //   3  two
+> //   4  three                    slowest recovery, calmest board.
+> //
+> // The right setting is a device question and `churn` is how it is answered:
+> // climb the spacing until the shimmer stops, and the number you land on is a
+> // measurement of how bursty this workload really is.
+@_restoreAll L148
+> /** Hand back everything RED took, in one pass. Used by disable(). */
+@_syncBase L158-164
+> /**
+>  * Did anyone other than RED touch the mask since RED last wrote it?
+>  *
+>  * If so the receipt is void — see the layering note in the header. Dropping it
+>  * costs nothing: the keys stay exactly as the method left them, and RED simply
+>  * stops claiming it may put any of them back.
+>  */
+@_oldestOwned L173
+> /** The key that has been dark longest. -1 when RED holds nothing. */
+@spacing L185
+>   /** Clean paints required per fill. 1 = the original RED. */
+@held L188
+>   /** How many keys RED is currently holding dark. */
+@churn L190
+>   /** Smoothed key changes per painted frame. ~0 = settled. >1 = thrashing. */
+@enable L193-198
+>   /**
+>    * @param {number} spacing clean paints per fill, 1..4. Changing it on a RED
+>    *   that is already running is a live retune, not a restart — the keys it
+>    *   holds stay held, because throwing away a converged pattern to change how
+>    *   fast it recovers would discard the thing the setting is meant to protect.
+>    */
+@toggle L218-222
+>   /**
+>    * Tapping the setting RED is already running at turns it off; tapping a
+>    * different one retunes it live. That is what makes the row read as four
+>    * states of one control rather than four separate buttons.
+>    */
+@tick L229-234
+>   /**
+>    * One frame. A compare when off, and nothing at all on frames that did not
+>    * paint. On a painted frame: a walk over the beats since the last paint,
+>    * which is `beatsMissed` long — 1 on a healthy device, small on a struggling
+>    * one. Bounded by the very thing it is measuring.
+>    */
+@tick+1 L237-238
+>     // A METHOD MAY HAVE REDEFINED THE BOARD SINCE THE LAST FRAME. Drop the
+>     // receipt if so, and carry on from whatever it declared.
