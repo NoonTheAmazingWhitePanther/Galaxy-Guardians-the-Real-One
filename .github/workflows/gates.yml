@@ -1,0 +1,48 @@
+# gates — runs `npm run check` on every push to main. REPORT ONLY.
+# The job is green whatever the gates say; the verdict is the table in the
+# run summary. Checked out as SYANIN-work because check-constellation reads
+# the folder name to know which member it is standing in.
+# Reads only (contents: read). Writes nothing back — CLAUDE.md §8.
+name: gates
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: SYANIN-work
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: install
+        working-directory: SYANIN-work
+        run: npm ci --no-audit --no-fund
+
+      - name: gates (report only)
+        working-directory: SYANIN-work
+        run: |
+          set +e
+          npm run check > gates.txt 2>&1
+          code=$?
+          {
+            echo "## Gates — exit $code"
+            echo
+            echo '```'
+            tail -1 gates.txt
+            echo
+            sed -n '/^  FAIL  (/,/^  PASS  (/p' gates.txt | sed '$d'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          tail -1 gates.txt
+          exit 0
