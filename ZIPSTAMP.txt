@@ -1,66 +1,49 @@
-SYANIN 1.012 — ordinal 41012 — 2026-09-08
+SYANIN 1.013 — ordinal 41013 — 2026-09-15
 
-PLANETS WERE VANISHING INTO A DIFFERENT METAVERSE, AND IT WAS TWO CLOCKS, NOT
-ONE. The complaint was melting bodies disappearing instantly at the burn
-radius instead of fading. Traced to p.heat (pt_integrate.js, structural,
-gates death) and body.heat (he_burning-system.js, cosmetic, BurnMap-driven)
-being two unrelated producers of the same idea — ru_08. Death itself was a
-same-tick splice in compactDead, zero transition frames, independent of
-either value. A third, unsynced producer turned up mid-fix: re_bodies.js's
-whole-hull burnFactor computed raw sun-distance directly, never reading
-BurnMap, body.heat, or p.heat at all.
+WRITTEN LATE, FROM THE RECORD. The 41013 close bumped co_version.js and
+shipped with this file still announcing 41012. This stamp was written on
+2026-12-13 from docs/summaries/su_2026-09-16_the-melt-target-was-already-
+written.md and adds nothing that summary does not say. The 41012 stamp is
+kept at archive/zipstamp/ZIPSTAMP_41012.txt.
 
-THE FIX BECAME A MATERIAL SYSTEM. js/materials/ma_base-material.js declares
-what a body is made of — meltPoint, vaporPoint, specificHeat, baseColor —
-static, shared, never mutated. js/heat/he_thermal-system.js is the one
-producer everything else reads: ambientC() maps BurnMap to Celsius,
-stepParticleHeat() is the dt-correct replacement for the old frame-rate-
-coupled heatLerpSpeed, meltFraction() is the only place Celsius becomes a
-0..1 number for renderers. Body-death is now held, not spliced — an AnimOps
-`melt` family, loop:false, done-gated, composited through the Accumulator
-surface that was already there. Absorbed PALS into Material's baseColor by
-ruling; loose particles carry material forward and read the same producer
-as body-owned particles, also by ruling ("act the same unless declared
-otherwise").
+THE MELT TARGET WAS ALREADY WRITTEN. The complaint: planets dissolve where
+they stand instead of melting into the sun, and burning debris "just
+disappears". Three gaps, found by reading the draw and tick code rather
+than trusting prior prose. No device was available. Everything below is
+STRUCTURAL — none of it is a millisecond.
 
-RING PARTICLES WERE BUILT, TESTED, AND KILLED IN THE SAME SESSION.
-RING_PARTICLES went 0 -> 6 to give death debris real orbital motion, judged
-extremely bad on device, and removed completely — not reverted to 0, the
-loop is gone, spawnRing renamed spawnDeathBurst (flash/nova only). isRing
-removed project-wide in the same pass: two dead spawn sites, two dead
-ternaries in pt_loose.js, and a whole second render path in re_particles.js
-(its own Map, its own shadow-blurred batch) that only ever fired for a
-feature that no longer exists.
+BODY DEATH WAS A DISSOLVE, NOT A MELT. re_bodies.js's _dying render shrank
+and faded the gradient in place; cx/cy never moved. he_burning-system.js
+already had getMeltTarget() — written and called from nowhere. Now wired:
+ph_creation.js calls it once when _dying is set and stores a start/target
+pair; pt_split.js's compactDead lerps body.cx/cy between them on the same
+AnimOps.index the fade reads, after updateCOM, so it wins for render.
 
-THE SAME SHAPE, A SECOND TIME. gen-brain's missing double-run guard —
-flagged and left unfixed at 1.011 — fired again this close. First run
-correctly recorded real drift (15 changed, 2 new). A second run, triggered
-by editing todo_claude.md after brain had already stamped 1.012, reset
-#DRIFT to false-zero. Recovered the same way as last time: brain/ restored
-from the untouched 1.011 upload, gen-readme1st and gen-brain rerun once,
-in the correct order. The guard itself is still not written. Second
-occurrence, same fault, still in todo_claude.md.
+DEBRIS DIED FASTEST WHILE HEADING FOR THE SUN. pt_loose.js decayed hot
+debris at meltRate * dt * 2.5 — the fastest branch in the file — in the
+same branch that pulls it sunward. Life hit zero before position arrived.
+Noon chose the cheaper of two fixes: 2.5 -> 0.6, one line. Still a clock,
+not an arrival check, and disclosed as such in the comment above it.
 
-A REAL BUDGET GATE, WRONGLY DISMISSED MID-SESSION. Told the person
-todo_claude.md's 1,400-token figure "isn't enforced anywhere" after
-grep missing check-budget.mjs. It is enforced, exactly, and the file was
-over by 152 real tokens. Trimmed to 1,509 (gen-knowledge's tokenizer) /
-1,384 (check-budget.mjs's) — both under. Correction stated plainly when
-found, not quietly fixed and left unsaid.
+SIX MATERIALS, ONE MATERIAL. ma_base-material.js spread one sharedThermal
+into all six; only baseColor differed. Springs read no material at all.
+Each material now carries its own numbers — still placeholder, now per-
+material — plus springStiffMult and springBreakMult, read by makeBody at
+spring creation. pt_springs.js untouched; core immutability intact.
 
-Gates: 80, 79 PASS / 1 FAIL / 0 CRASH, three consecutive runs owed after
-this stamp. Standing set — detach (5, ru_01) and dropped-imports refusing a
-half question by design, unchanged from 1.011. siblings now PASSES for real
-(was a sandbox artifact, no docs pair passed); two new sibling .md files
-written for ma_base-material.js and he_thermal-system.js — the only two
-files this session that owed one. bx_map.list sits 5 tokens over its
-generated budget, tied to the two new modules — real growth, not drift; the
-ceiling likely wants a small bump, not the content cut. Not this close.
-Paired against docs: 58 PASS / 0 FAIL — docs' own VERSION.txt, INDEX.md,
-index-repo.html and readme.md hadn't moved past 1.011 (CLAUDE.md was still
-1.007), bumped and verified together with work this same close.
+THE 81ST GATE. check-melt-material.mjs imports the real modules under the
+DOM shim and calls makeBody and splitDeadParticles. Section 4 is a source-
+literal guard on the pt_loose.js multiplier. --mutate fires all four
+sections: 9 PASS clean, 4 FAIL under mutation.
 
-NOT ONE PIXEL OF ANY OF THIS HAS MET THE POCO. A full heat/material rewrite,
-a held-not-spliced death sequence, and a debris system rebuilt twice in one
-session all ship unverified on glass. `hello knobs` -> `hello` -> `rates`
-remains first.
+A CLEAN UNPACK HAS NO node_modules. Without acorn and gpt-tokenizer the
+run read 65 PASS / 6 FAIL / 10 CRASH — thirteen percent of the suite
+silently unmeasured. npm install recovered all ten. Three runs after,
+byte-identical: 81 gates, 76 PASS / 5 FAIL / 0 CRASH. check-budget's
+estimate mode overcounts; three overages vanished under the real
+tokenizer.
+
+NOT ONE PIXEL OF THIS HAS MET THE POCO. The debris pull-vs-decay race is
+unmeasured against real frame timing; if debris still dies before arrival,
+the multiplier moves again. Material numbers are flavor, not research.
+`hello knobs` -> `hello` -> `rates` remains first.

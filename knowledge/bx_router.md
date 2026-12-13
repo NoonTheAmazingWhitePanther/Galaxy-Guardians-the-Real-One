@@ -4,7 +4,7 @@
 every close and carries the live stamp, what is open, and what was last touched.
 This file is HAND-WRITTEN and cannot know any of those three.
 
-**SYANIN 1.012.** Shipped in the knowledge zip. Open that zip FIRST, work second,
+**SYANIN 1.013.** Shipped in the knowledge zip. Open that zip FIRST, work second,
 docs only if needed. There is no GitHub — these zips are the only copy.
 
 

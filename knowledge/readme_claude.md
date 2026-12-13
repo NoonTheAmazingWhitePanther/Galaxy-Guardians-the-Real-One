@@ -1,8 +1,8 @@
 <!-- VERSION -->
-# SYANIN 1.012 — Claude reference
-Stamped 2026-09-08. Full readme: `readme.md`, **in the DOCS repo** (ru_07),
-bumped together at this close and **PAIRED at 1.012 / ordinal 41012**, verified
-by `check-constellation.mjs`. This file read
+# SYANIN 1.013 — Claude reference
+Version line synced to 1.013 / 41013 on 2026-12-13; body last reviewed at the
+1.012 close. Full readme: `readme.md`, **in the DOCS repo** (ru_07), last
+**PAIRED at 1.012 / ordinal 41012**, verified by `check-constellation.mjs`. This file read
 **SuperHorsePirate 1.020 / ordinal 21020** until 1.007 — two eras and a rename
 behind, while carrying a warning about exactly this. Sync the version line when
 it moves; otherwise edit only on architecture change.

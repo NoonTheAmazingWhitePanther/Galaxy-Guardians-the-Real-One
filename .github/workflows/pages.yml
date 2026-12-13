@@ -1,0 +1,44 @@
+# pages — publishes the RUNTIME ONLY to GitHub Pages.
+# Allowlist, not denylist: index.html, styles.css, js/, assets/. Nothing else
+# ships — not Movie/, docs/, brain/, archive/, knowledge/, scripts/. A new
+# private folder stays private without anyone remembering to exclude it.
+# Proven 2026-12-13, headless Chromium, 1 run each: the subset made the same
+# 557 requests and the same one 404 (best-preferences.json, optional) as the
+# full tree.
+# Runs only when a runtime file changes. Needs Settings > Pages > Source:
+# GitHub Actions. On a private repo that needs GitHub Pro.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, styles.css, 'js/**', 'assets/**', .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: runtime only
+        run: |
+          mkdir _site
+          cp -a index.html styles.css js assets _site/
+
+      - uses: actions/upload-pages-artifact@v3
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

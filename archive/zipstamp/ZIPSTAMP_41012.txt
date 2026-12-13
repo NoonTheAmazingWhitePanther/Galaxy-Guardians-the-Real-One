@@ -1,0 +1,66 @@
+SYANIN 1.012 — ordinal 41012 — 2026-09-08
+
+PLANETS WERE VANISHING INTO A DIFFERENT METAVERSE, AND IT WAS TWO CLOCKS, NOT
+ONE. The complaint was melting bodies disappearing instantly at the burn
+radius instead of fading. Traced to p.heat (pt_integrate.js, structural,
+gates death) and body.heat (he_burning-system.js, cosmetic, BurnMap-driven)
+being two unrelated producers of the same idea — ru_08. Death itself was a
+same-tick splice in compactDead, zero transition frames, independent of
+either value. A third, unsynced producer turned up mid-fix: re_bodies.js's
+whole-hull burnFactor computed raw sun-distance directly, never reading
+BurnMap, body.heat, or p.heat at all.
+
+THE FIX BECAME A MATERIAL SYSTEM. js/materials/ma_base-material.js declares
+what a body is made of — meltPoint, vaporPoint, specificHeat, baseColor —
+static, shared, never mutated. js/heat/he_thermal-system.js is the one
+producer everything else reads: ambientC() maps BurnMap to Celsius,
+stepParticleHeat() is the dt-correct replacement for the old frame-rate-
+coupled heatLerpSpeed, meltFraction() is the only place Celsius becomes a
+0..1 number for renderers. Body-death is now held, not spliced — an AnimOps
+`melt` family, loop:false, done-gated, composited through the Accumulator
+surface that was already there. Absorbed PALS into Material's baseColor by
+ruling; loose particles carry material forward and read the same producer
+as body-owned particles, also by ruling ("act the same unless declared
+otherwise").
+
+RING PARTICLES WERE BUILT, TESTED, AND KILLED IN THE SAME SESSION.
+RING_PARTICLES went 0 -> 6 to give death debris real orbital motion, judged
+extremely bad on device, and removed completely — not reverted to 0, the
+loop is gone, spawnRing renamed spawnDeathBurst (flash/nova only). isRing
+removed project-wide in the same pass: two dead spawn sites, two dead
+ternaries in pt_loose.js, and a whole second render path in re_particles.js
+(its own Map, its own shadow-blurred batch) that only ever fired for a
+feature that no longer exists.
+
+THE SAME SHAPE, A SECOND TIME. gen-brain's missing double-run guard —
+flagged and left unfixed at 1.011 — fired again this close. First run
+correctly recorded real drift (15 changed, 2 new). A second run, triggered
+by editing todo_claude.md after brain had already stamped 1.012, reset
+#DRIFT to false-zero. Recovered the same way as last time: brain/ restored
+from the untouched 1.011 upload, gen-readme1st and gen-brain rerun once,
+in the correct order. The guard itself is still not written. Second
+occurrence, same fault, still in todo_claude.md.
+
+A REAL BUDGET GATE, WRONGLY DISMISSED MID-SESSION. Told the person
+todo_claude.md's 1,400-token figure "isn't enforced anywhere" after
+grep missing check-budget.mjs. It is enforced, exactly, and the file was
+over by 152 real tokens. Trimmed to 1,509 (gen-knowledge's tokenizer) /
+1,384 (check-budget.mjs's) — both under. Correction stated plainly when
+found, not quietly fixed and left unsaid.
+
+Gates: 80, 79 PASS / 1 FAIL / 0 CRASH, three consecutive runs owed after
+this stamp. Standing set — detach (5, ru_01) and dropped-imports refusing a
+half question by design, unchanged from 1.011. siblings now PASSES for real
+(was a sandbox artifact, no docs pair passed); two new sibling .md files
+written for ma_base-material.js and he_thermal-system.js — the only two
+files this session that owed one. bx_map.list sits 5 tokens over its
+generated budget, tied to the two new modules — real growth, not drift; the
+ceiling likely wants a small bump, not the content cut. Not this close.
+Paired against docs: 58 PASS / 0 FAIL — docs' own VERSION.txt, INDEX.md,
+index-repo.html and readme.md hadn't moved past 1.011 (CLAUDE.md was still
+1.007), bumped and verified together with work this same close.
+
+NOT ONE PIXEL OF ANY OF THIS HAS MET THE POCO. A full heat/material rewrite,
+a held-not-spliced death sequence, and a debris system rebuilt twice in one
+session all ship unverified on glass. `hello knobs` -> `hello` -> `rates`
+remains first.

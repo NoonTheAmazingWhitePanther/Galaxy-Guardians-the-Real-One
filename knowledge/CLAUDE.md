@@ -1,4 +1,4 @@
-# CLAUDE.md — SYANIN 1.012
+# CLAUDE.md — SYANIN 1.013
 
 *Shipped in the knowledge zip, which is opened FIRST every session. Project
 knowledge is retired — it did not keep pace with the chats. `check-knowledge.mjs`
@@ -87,33 +87,27 @@ every write it makes is logged. Your own hand is never gated.
 
 ---
 
-## The three zips — THE ONLY COPY
+## The repo — THE COPY
 
-Ruled 1.004. **No GitHub, no remote, no version control.** These zips and the
-chat that carries them are the entire history of this project. Google Drive is
-the durable store; the chat is the transport.
+Ruled 2026-12-13, superseding 1.004's "no GitHub". **Git is the history:**
+`NoonTheAmazingWhitePanther/Galaxy-Guardians-the-Real-One`, branch `main`,
+ruled private. A close is a commit and a push. The three zips (knowledge,
+work, docs) are transport only, for a chat with no repo attached.
 
-Every close ships three, always:
+Every push to `main` runs the gate chain (`.github/workflows/gates.yml`).
+**Report-only: the job is always green.** The verdict is the table in the run
+summary — a green tick is not a pass.
 
-| | | |
-|---|---|---|
-| **knowledge** | 9 files, ~49k tok | **opened FIRST every session** |
-| **work** | the platform | opened second |
-| **docs** | the sibling | only if needed |
-
-`check-knowledge.mjs` holds every bundle file to the current stamp before the zip
-is built. It exists because project knowledge was retired and the safety net went
-with it: a bundle is only as current as the last close, and hand-carried files go
-stale in SILENCE. Three of nine did so the day this rule was made.
-
-**A deleted chat is a deleted backup.** There is no other copy.
+`check-knowledge.mjs` still holds every bundle file to the current stamp: a
+boot file is only as current as the last close, and hand-carried files go
+stale in SILENCE. Three of nine did so the day that rule was made.
 
 ## Delivery
 
 - Mid-session: changed code only (js, json, html, css). Never a `.md`.
 - **`styles.css` is generated.** Edit a part under `css/` and rebuild — `ru_10`.
 - **"the zip" = the whole platform, every file, all updates applied.**
-- Before zipping, in order: summary → todo → readme → thought → rules →
+- Before the close commit, in order: summary → todo → readme → thought → rules →
   regenerate `wi_code-index.md`. All `.md` written once, at that moment.
 - **The generator order at close.** `bump-version` → `gen-veil` →
   `gen-constellation` → `gen-tree` → `gen-readme1st` → `gen-knowledge` →
